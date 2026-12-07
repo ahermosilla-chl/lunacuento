@@ -18,7 +18,7 @@ struct InicioView: View {
     private let catalogo = Biblioteca.catalogo
     private let idioma = Idioma.actual
 
-    private var alturaHero: CGFloat { claseAncho == .regular ? 380 : 300 }
+    private var alturaHero: CGFloat { claseAncho == .regular ? 380 : 320 }
     private var ultimo: (cuento: Cuento, pagina: Int)? {
         guard let u = AlmacenProgreso().ultimo(), let c = Biblioteca.cuento(id: u.cuentoId) else { return nil }
         return (c, u.pagina)
@@ -58,39 +58,37 @@ struct InicioView: View {
     private var hero: some View {
         ZStack(alignment: .topLeading) {
             CieloNocturno(enfoqueX: 0)
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Text(verbatim: L("app.nombre"))
-                        .font(.baloo(30, .negrita, relativoA: .title))
+            // Título y saludo arriba, sobre el cielo: no tapan la cara del niño ni al zorro.
+            // El lápiz va junto al saludo, lejos de la luna (arriba a la derecha).
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: L("app.nombre"))
+                    .font(.baloo(28, .negrita, relativoA: .title2))
+                    .foregroundStyle(Paleta.moonText)
+                    .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
+                HStack(spacing: 10) {
+                    Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
+                        .font(.baloo(34, .negrita, relativoA: .largeTitle))
                         .foregroundStyle(Paleta.moonText)
-                        .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
-                    Spacer()
+                        .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                     Button {
                         borrador = nombreGuardado
                         editando = true
                     } label: {
                         Image(systemName: "pencil")
-                            .font(.system(size: 18, weight: .bold))
+                            .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(Paleta.sunInk)
-                            .frame(width: 48, height: 48)
+                            .frame(width: 44, height: 44)
                             .background(Circle().fill(Paleta.sun))
                     }
                     .buttonStyle(PulsarEscala())
                     .accessibilityLabel(L("mobile.change"))
                 }
-                Spacer(minLength: 0)
-                Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
-                    .font(.baloo(40, .negrita, relativoA: .largeTitle))
-                    .foregroundStyle(Paleta.moonText)
-                    .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
-                Text(verbatim: L("inicio.horaCuento"))
-                    .font(.nunito(19, .negrita, relativoA: .body))
-                    .foregroundStyle(Paleta.moonText)
-                    .shadow(color: Paleta.night3.opacity(0.9), radius: 6, x: 0, y: 2)
-                    .padding(.bottom, ultimo == nil ? 18 : 60)
             }
+            .accessibilityElement(children: .contain)
             .padding(.horizontal, 20)
-            .padding(.top, 62)
+            .padding(.top, 54)
         }
         .frame(height: alturaHero)
         .clipped()

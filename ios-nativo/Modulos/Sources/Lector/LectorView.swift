@@ -59,8 +59,11 @@ public struct LectorView: View {
         .focusable()
         .focused($foco)
         .focusEffectDisabled()
-        .onKeyPress(.rightArrow) { pedir(.adelante); return .handled }
-        .onKeyPress(.leftArrow) { pedir(.atras); return .handled }
+        .onKeyPress(phases: .down) { tecla in
+            guard let d = Direccion(tecla: tecla.key) else { return .ignored }
+            pedir(d)
+            return .handled
+        }
         .onReceive(reloj) { ahora in
             if let t = temporizador, t.haTerminado(ahora: ahora) { terminarNoche() }
         }

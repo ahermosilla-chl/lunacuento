@@ -151,3 +151,36 @@ struct LectorDestino: View {
             .toolbar(.hidden, for: .tabBar)
     }
 }
+
+/// Tablón de madera: canto iluminado arriba, veta y borde oscuro abajo, con sombra suave.
+struct TablonMadera: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle().fill(Paleta.woodEdge).frame(height: 6)
+            ZStack {
+                Rectangle().fill(Paleta.wood)
+                Canvas { contexto, tam in
+                    for i in 0..<7 {
+                        let y = tam.height * (0.15 + 0.12 * Double(i))
+                        var ruta = Path()
+                        ruta.move(to: CGPoint(x: 0, y: y))
+                        var x: CGFloat = 0
+                        let paso: CGFloat = 90 + CGFloat(i % 3) * 30
+                        while x < tam.width {
+                            ruta.addQuadCurve(
+                                to: CGPoint(x: x + paso, y: y),
+                                control: CGPoint(x: x + paso / 2, y: y + (i % 2 == 0 ? 2.5 : -2.5))
+                            )
+                            x += paso
+                        }
+                        contexto.stroke(ruta, with: .color(.black.opacity(0.09)), lineWidth: 1)
+                    }
+                }
+                VStack { Spacer(); Rectangle().fill(Color.black.opacity(0.18)).frame(height: 2) }
+            }
+            .frame(height: 18)
+        }
+        .shadow(color: .black.opacity(0.28), radius: 8, x: 0, y: 8)
+        .accessibilityHidden(true)
+    }
+}

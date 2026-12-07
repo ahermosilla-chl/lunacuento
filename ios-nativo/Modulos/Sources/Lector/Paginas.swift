@@ -40,6 +40,7 @@ struct PaginaTexto: View {
     let tamano: CGFloat
     let estilo: EstiloPagina
     let resaltado: NSRange?
+    var arriba = false
 
     var body: some View {
         ZStack {
@@ -50,7 +51,7 @@ struct PaginaTexto: View {
                     .foregroundStyle(estilo.tinta)
                     .lineSpacing(tamano * 0.28)
                     .minimumScaleFactor(0.55)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: arriba ? .topLeading : .leading)
                 Text(verbatim: String(numero))
                     .font(.nunito(14, .negrita, relativoA: .footnote))
                     .foregroundStyle(estilo.numero)
@@ -79,18 +80,22 @@ struct PaginaUnica: View {
     let idioma: Idioma
     let estilo: EstiloPagina
     let resaltado: NSRange?
+    /// Escala con el tamaño de texto del sistema (Dynamic Type).
+    @ScaledMetric(relativeTo: .body) private var escalaTexto: CGFloat = 1
 
     var body: some View {
         GeometryReader { geo in
+            let ancha = geo.size.width > 600
             VStack(spacing: 0) {
                 PaginaIlustracion(nombre: cuento.paginas[indice].imagen, estilo: estilo)
-                    .frame(height: geo.size.height * 0.5)
+                    .frame(height: geo.size.height * (ancha ? 0.62 : 0.5))
                 PaginaTexto(
                     texto: personalizar(cuento.paginas[indice].texto[idioma], nombre: nombre),
                     numero: indice + 1,
-                    tamano: max(15, min(geo.size.width / 17, 24)),
+                    tamano: max(15, min(geo.size.width / (ancha ? 16 : 17) * escalaTexto, ancha ? 46 : 24)),
                     estilo: estilo,
-                    resaltado: resaltado
+                    resaltado: resaltado,
+                    arriba: ancha
                 )
             }
         }

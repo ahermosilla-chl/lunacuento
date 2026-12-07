@@ -36,7 +36,7 @@ struct LibroView: View {
     }
 
     private var estilo: EstiloPagina { EstiloPagina(dormir: dormir) }
-    private let borde: CGFloat = 12
+    private let borde: CGFloat = 16
 
     var body: some View {
         GeometryReader { geo in
@@ -66,7 +66,7 @@ struct LibroView: View {
         .onChange(of: solicitud) { _, nueva in
             guard let pedida = nueva else { return }
             solicitud = nil
-            if abierto, !girando, estado.puede(pedida) { completar(pedida) }
+            if abierto, !girando, let paso = EntradaPagina.paso(pedida, estado: estado, reducirMovimiento: reducir) { completar(paso.direccion) }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(personalizar(cuento.paginas[min(estado.indice, cuento.paginas.count - 1)].texto[idioma], nombre: nombre))
@@ -84,7 +84,7 @@ struct LibroView: View {
     private func tamanoLibro(_ disponible: CGSize, doble: Bool) -> CGSize {
         let ratio: CGFloat = doble ? 1.62 : 0.74
         let maxW = disponible.width - 8
-        let maxH = disponible.height - 8
+        let maxH = disponible.height - 18
         var w = doble ? maxW : maxH * ratio
         var h = doble ? w / ratio : maxH
         if doble, h > maxH { h = maxH; w = h * ratio }
@@ -98,14 +98,19 @@ struct LibroView: View {
         let giro = direccion != nil
         let anchoPaginas = doble ? pw * 2 : pw
         return ZStack {
+            // Grosor de la tapa dura (losa más oscura debajo)
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .fill(Color(hexTexto: cuento.color))
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.black.opacity(0.35)))
+                .frame(width: tam.width, height: tam.height)
+                .offset(y: 8)
                 .shadow(color: .black.opacity(0.4), radius: 18, x: 0, y: 14)
-            // Canto de hojas apiladas
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Paleta.edge)
-                .frame(width: anchoPaginas, height: ph)
-                .offset(y: 4)
+            // Tapa dura visible alrededor de las páginas
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Color(hexTexto: cuento.color))
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Color.white.opacity(0.22), lineWidth: 1.5))
+                .frame(width: tam.width, height: tam.height)
+            cantoHojas(doble: doble, ancho: anchoPaginas, alto: ph)
             ZStack {
                 if doble {
                     paginasDobles(giro: giro, pw: pw, ph: ph)
@@ -136,10 +141,7 @@ struct LibroView: View {
             ladoIzquierdo(izq).frame(width: pw, height: ph)
             ladoDerecho(der).frame(width: pw, height: ph)
         }
-        // Sombra del lomo
-        LinearGradient(colors: [.clear, .black.opacity(0.22), .clear], startPoint: .leading, endPoint: .trailing)
-            .frame(width: 44, height: ph)
-            .allowsHitTesting(false)
+        lomoDoble(ph: ph)
         if let d = direccion, !reducir {
             if d == .adelante {
                 HojaGiratoria(
@@ -169,6 +171,7 @@ struct LibroView: View {
         let i = estado.indice
         let base = direccion == .adelante ? i + 1 : i
         unica(base).frame(width: pw, height: ph)
+        lomoUnico(pw: pw, ph: ph)
         if let d = direccion, !reducir {
             if d == .adelante {
                 HojaGiratoria(
@@ -186,6 +189,42 @@ struct LibroView: View {
                 .shadow(color: .black.opacity(0.3 * sombraHoja * 3), radius: 10, x: 6, y: 0)
             }
         }
+    }
+
+    /// Canto de hojas apiladas: láminas que asoman por el borde derecho e inferior (y el izquierdo en doble página).
+    private func cantoHojas(doble: Bool, ancho: CGFloat, alto: CGFloat) -> some View {
+        ZStack {
+            ForEach(Array((1...4).reversed()), id: \.self) { n in
+                let extra = CGFloat(n) * 1.8
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(n % 2 == 0 ? Paleta.edge : Paleta.paper)
+                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.black.opacity(0.14), lineWidth: 0.6))
+                    .frame(width: ancho + (doble ? extra * 2 : extra), height: alto + extra)
+                    .offset(x: doble ? 0 : extra / 2, y: extra / 2)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// Lomo central de la doble página: línea y sombra a ambos lados.
+    private func lomoDoble(ph: CGFloat) -> some View {
+        ZStack {
+            LinearGradient(colors: [.clear, .black.opacity(0.30), .clear], startPoint: .leading, endPoint: .trailing)
+                .frame(width: 64, height: ph)
+            Rectangle().fill(Color.black.opacity(0.4)).frame(width: 1.5, height: ph)
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// Lomo de la página única: sombra pegada al borde izquierdo.
+    private func lomoUnico(pw: CGFloat, ph: CGFloat) -> some View {
+        ZStack(alignment: .leading) {
+            LinearGradient(colors: [.black.opacity(0.32), .clear], startPoint: .leading, endPoint: .trailing)
+                .frame(width: 36, height: ph)
+            Rectangle().fill(Color.black.opacity(0.4)).frame(width: 2, height: ph)
+        }
+        .frame(width: pw, height: ph, alignment: .leading)
+        .allowsHitTesting(false)
     }
 
     /// Sombra dinámica: crece con el avance de la hoja (máx. cerca de la mitad del giro).
@@ -296,10 +335,8 @@ struct LibroView: View {
 
     private func tocar(en punto: CGPoint, ancho: CGFloat) {
         guard abierto, !girando else { return }
-        if punto.x > ancho * 0.6, estado.puedeAvanzar {
-            completar(.adelante)
-        } else if punto.x < ancho * 0.4, estado.puedeRetroceder {
-            completar(.atras)
+        if let paso = EntradaPagina.toque(x: punto.x, ancho: ancho, estado: estado, reducirMovimiento: reducir) {
+            completar(paso.direccion)
         }
     }
 

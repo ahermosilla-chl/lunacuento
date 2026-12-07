@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import Lector
 
 final class LectorTests: XCTestCase {
@@ -98,5 +99,48 @@ final class LectorTests: XCTestCase {
     func testTemporizadorVeinteMinutos() throws {
         let t = try XCTUnwrap(TemporizadorDormir(opcion: .minutos20, inicio: Date(timeIntervalSince1970: 0)))
         XCTAssertEqual(t.duracion, 1200, accuracy: 0.001)
+    }
+}
+
+/// Con "Reducir movimiento" el toque en los lados y las flechas pasan página (sin giro).
+final class ReducirMovimientoTests: XCTestCase {
+    private let estado = EstadoLibro(total: 6, indice: 2)
+
+    func testToqueDerechoPasaAdelanteSinAnimarConReducirMovimiento() {
+        let paso = EntradaPagina.toque(x: 90, ancho: 100, estado: estado, reducirMovimiento: true)
+        XCTAssertEqual(paso, PasoPagina(direccion: .adelante, animado: false))
+    }
+
+    func testToqueIzquierdoPasaAtrasSinAnimarConReducirMovimiento() {
+        let paso = EntradaPagina.toque(x: 10, ancho: 100, estado: estado, reducirMovimiento: true)
+        XCTAssertEqual(paso, PasoPagina(direccion: .atras, animado: false))
+    }
+
+    func testToqueCentralNoHaceNada() {
+        XCTAssertNil(EntradaPagina.toque(x: 50, ancho: 100, estado: estado, reducirMovimiento: true))
+    }
+
+    func testFlechasPasanPaginaConReducirMovimiento() {
+        XCTAssertEqual(EntradaPagina.tecla(.rightArrow, estado: estado, reducirMovimiento: true),
+                       PasoPagina(direccion: .adelante, animado: false))
+        XCTAssertEqual(EntradaPagina.tecla(.leftArrow, estado: estado, reducirMovimiento: true),
+                       PasoPagina(direccion: .atras, animado: false))
+        XCTAssertNil(EntradaPagina.tecla(.upArrow, estado: estado, reducirMovimiento: true))
+    }
+
+    func testSinReducirMovimientoElPasoSeAnima() {
+        XCTAssertEqual(EntradaPagina.tecla(.rightArrow, estado: estado, reducirMovimiento: false)?.animado, true)
+    }
+
+    func testNoPasaMasAllaDeLosExtremos() {
+        XCTAssertNil(EntradaPagina.toque(x: 10, ancho: 100, estado: EstadoLibro(total: 6), reducirMovimiento: true))
+        XCTAssertNil(EntradaPagina.tecla(.rightArrow, estado: EstadoLibro(total: 6, indice: 6), reducirMovimiento: true))
+    }
+
+    func testAplicarElPasoAvanzaElEstado() throws {
+        var e = estado
+        let paso = try XCTUnwrap(EntradaPagina.toque(x: 95, ancho: 100, estado: e, reducirMovimiento: true))
+        paso.direccion == .adelante ? e.avanzar() : e.retroceder()
+        XCTAssertEqual(e.indice, 3)
     }
 }

@@ -2,7 +2,8 @@ import SwiftUI
 import Contenido
 import Diseno
 
-/// Estante: cielo con título, filtros por tema y edad, y filas de libros sobre tablones de madera.
+/// Estante: cielo con título y filtros, y filas de libros parados sobre tablones de madera
+/// (el título y la edad van debajo de la madera).
 struct EstanteView: View {
     let nombre: String
 
@@ -10,23 +11,13 @@ struct EstanteView: View {
     @State private var ruta: [String] = []
     @State private var filtro = FiltroEstante()
     @State private var aviso: String?
+    @State private var anchoVista: CGFloat = 390
     @Namespace private var espacio
 
     private let catalogo = Biblioteca.catalogo
     private let idioma = Idioma.actual
-
-    private var visibles: [Item] {
-        let cuentos = catalogo.cuentos.map {
-            Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: $0.minutos,
-                 portada: $0.portada, pronto: false, premium: $0.premium,
-                 temas: $0.temas)
-        }
-        let pronto = catalogo.pronto.map {
-            Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: nil,
-                 portada: $0.portada, pronto: true, premium: false, temas: $0.temas)
-        }
-        return (cuentos + pronto).filter { filtro.admite(temas: $0.temas, edad: $0.edad) }
-    }
+    private let separacion: CGFloat = 18
+    private let margen: CGFloat = 20
 
     private struct Item: Identifiable {
         let id: String
@@ -39,6 +30,26 @@ struct EstanteView: View {
         let temas: [String]
     }
 
+    private var visibles: [Item] {
+        let cuentos = catalogo.cuentos.map {
+            Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: $0.minutos,
+                 portada: $0.portada, pronto: false, premium: $0.premium, temas: $0.temas)
+        }
+        let pronto = catalogo.pronto.map {
+            Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: nil,
+                 portada: $0.portada, pronto: true, premium: false, temas: $0.temas)
+        }
+        return (cuentos + pronto).filter { filtro.admite(temas: $0.temas, edad: $0.edad) }
+    }
+
+    private var regular: Bool { claseAncho == .regular }
+    private var porFila: Int { regular ? 3 : 2 }
+    /// Ancho de cada portada: reparte el ancho disponible (con tope) para que el estante llene la pantalla.
+    private var anchoPortada: CGFloat {
+        let libre = anchoVista - margen * 2 - separacion * CGFloat(porFila - 1)
+        return min(max(libre / CGFloat(porFila), 110), 280)
+    }
+
     var body: some View {
         NavigationStack(path: $ruta) {
             ScrollView {
@@ -49,6 +60,7 @@ struct EstanteView: View {
             }
             .background(Paleta.bg)
             .ignoresSafeArea(edges: .top)
+            .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { anchoVista = $0 }
             .toolbar(.hidden, for: .navigationBar)
             .destinoLector(nombre: nombre, espacio: espacio)
         }
@@ -59,55 +71,92 @@ struct EstanteView: View {
 
     private var cabecera: some View {
         ZStack(alignment: .bottomLeading) {
-            CieloNocturno(enfoqueX: 0.5)
-            VStack(alignment: .leading, spacing: 14) {
-                Text(verbatim: personalizar(L("estante.titulo"), nombre: nombre))
-                    .font(.baloo(34, .negrita, relativoA: .largeTitle))
-                    .foregroundStyle(Paleta.moonText)
-                    .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
-                    .accessibilityAddTraits(.isHeader)
-                filaChips(
-                    opciones: [(nil, L("shelf.all"))] + catalogo.filtros.compactMap { id in
-                        catalogo.temas[id].map { (id as String?, $0[idioma]) }
-                    },
-                    activo: filtro.tema,
-                    cambiar: { filtro.tema = $0 }
-                )
-                filaChips(
-                    opciones: [(nil, L("shelf.all"))] + GrupoEdad.allCases.map { ($0 as GrupoEdad?, L($0.claveTexto)) },
-                    activo: filtro.edad,
-                    cambiar: { filtro.edad = $0 }
-                )
+            // En iPhone el enfoque va a la derecha (castillo y luna): el título no cae sobre la cara del niño.
+            CieloNocturno(enfoqueX: regular ? 0.5 : 1)
+            if regular {
+                HStack(alignment: .bottom, spacing: 16) {
+                    titulo
+                    Spacer(minLength: 12)
+                    VStack(alignment: .trailing, spacing: 8) {
+                        chipsTema
+                        menuEdad
+                    }
+                    .frame(maxWidth: 560)
+                }
+                .padding(.horizontal, margen)
+                .padding(.bottom, 22)
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    titulo
+                    Spacer(minLength: 0)
+                    chipsTema
+                    menuEdad
+                }
+                .padding(.horizontal, margen)
+                .padding(.top, 64)
+                .padding(.bottom, 18)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 70)
-            .padding(.bottom, 22)
         }
-        .frame(minHeight: 330)
+        .frame(height: regular ? 300 : 330)
         .clipped()
     }
 
-    private func filaChips<T: Hashable>(opciones: [(T?, String)], activo: T?, cambiar: @escaping (T?) -> Void) -> some View {
+    private var titulo: some View {
+        Text(verbatim: personalizar(L("estante.titulo"), nombre: nombre))
+            .font(.baloo(regular ? 40 : 30, .negrita, relativoA: .largeTitle))
+            .foregroundStyle(Paleta.moonText)
+            .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
+            .minimumScaleFactor(0.7)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// Una sola fila de temas, con scroll horizontal.
+    private var chipsTema: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(Array(opciones.enumerated()), id: \.offset) { _, op in
-                    ChipFiltro(titulo: op.1, activo: op.0 == activo, sobreCielo: true) {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { cambiar(op.0) }
+                ChipFiltro(titulo: L("shelf.all"), activo: filtro.tema == nil, sobreCielo: true) {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { filtro.tema = nil }
+                }
+                ForEach(catalogo.filtros, id: \.self) { id in
+                    if let nombreTema = catalogo.temas[id] {
+                        ChipFiltro(titulo: nombreTema[idioma], activo: filtro.tema == id, sobreCielo: true) {
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { filtro.tema = id }
+                        }
                     }
                 }
             }
         }
     }
 
-    // MARK: Estantes de madera
+    /// Edad como selector secundario compacto.
+    private var menuEdad: some View {
+        Menu {
+            Button(L("shelf.all")) { filtro.edad = nil }
+            ForEach(GrupoEdad.allCases, id: \.self) { grupo in
+                Button(L(grupo.claveTexto)) { filtro.edad = grupo }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "figure.child")
+                Text(verbatim: filtro.edad.map { L($0.claveTexto) } ?? L("shelf.ageFilter"))
+                Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold))
+            }
+            .font(.nunito(14, .extra, relativoA: .footnote))
+            .foregroundStyle(filtro.edad == nil ? Paleta.moonText : Paleta.sunInk)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 36)
+            .background(Capsule().fill(filtro.edad == nil ? Paleta.night2 : Paleta.sun))
+        }
+        .accessibilityLabel(L("shelf.ageFilter"))
+    }
 
-    private var porFila: Int { claseAncho == .regular ? 4 : 2 }
+    // MARK: Estantes de madera
 
     private var estantes: some View {
         let filas = stride(from: 0, to: visibles.count, by: porFila).map {
             Array(visibles[$0 ..< min($0 + porFila, visibles.count)])
         }
-        return VStack(spacing: 8) {
+        return VStack(spacing: 28) {
             if filas.isEmpty {
                 Text(verbatim: L("shelf.empty"))
                     .font(.nunito(18, .semi, relativoA: .body))
@@ -118,61 +167,63 @@ struct EstanteView: View {
                 filaEstante(fila)
             }
         }
-        .padding(.top, 24)
-        .padding(.bottom, 40)
+        .padding(.top, 36)
+        // Margen inferior: en iPhone la barra de pestañas flota sobre el último libro.
+        .padding(.bottom, regular ? 48 : 120)
     }
 
+    /// Libros sobre el tablón, y debajo de la madera su título y edad.
     private func filaEstante(_ fila: [Item]) -> some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .bottom, spacing: 18) {
-                ForEach(fila) { libro in
-                    celda(libro)
-                }
-                if fila.count < porFila {
-                    ForEach(0 ..< (porFila - fila.count), id: \.self) { _ in
-                        Color.clear.frame(maxWidth: .infinity)
-                    }
-                }
+        let vacios = porFila - fila.count
+        return VStack(spacing: 0) {
+            HStack(alignment: .bottom, spacing: separacion) {
+                ForEach(fila) { libro in portada(libro).frame(maxWidth: .infinity) }
+                ForEach(0 ..< vacios, id: \.self) { _ in Color.clear.frame(maxWidth: .infinity) }
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 0)
-            Rectangle().fill(Paleta.woodEdge).frame(height: 5)
-            Rectangle().fill(Paleta.wood).frame(height: 14)
+            .padding(.horizontal, margen)
+            TablonMadera()
+            HStack(alignment: .top, spacing: separacion) {
+                ForEach(fila) { libro in rotulo(libro).frame(maxWidth: .infinity) }
+                ForEach(0 ..< vacios, id: \.self) { _ in Color.clear.frame(maxWidth: .infinity) }
+            }
+            .padding(.horizontal, margen)
+            .padding(.top, 14)
         }
     }
 
-    private func celda(_ libro: Item) -> some View {
-        let contenido = VStack(spacing: 6) {
-            LibroPortada(imagen: libro.portada, ancho: 132, pronto: libro.pronto, premium: libro.premium)
-                .matchedTransitionSource(id: libro.id, in: espacio)
-            VStack(spacing: 2) {
-                Text(verbatim: libro.titulo)
-                    .font(.baloo(16, .semi, relativoA: .callout))
-                    .foregroundStyle(Paleta.ink)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: etiquetaEdad(libro))
-                    .font(.nunito(13, .semi, relativoA: .caption))
-                    .foregroundStyle(Paleta.muted)
-                    .lineLimit(1)
+    @ViewBuilder
+    private func portada(_ libro: Item) -> some View {
+        let imagen = LibroPortada(imagen: libro.portada, ancho: anchoPortada, pronto: libro.pronto, premium: libro.premium)
+        if libro.pronto {
+            imagen
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(libro.titulo + ". " + L("shelf.soon"))
+        } else {
+            Button {
+                if libro.premium { aviso = L("cuento.bloqueadoAviso") } else { ruta.append(libro.id) }
+            } label: {
+                imagen.matchedTransitionSource(id: libro.id, in: espacio)
             }
-            .padding(.bottom, 8)
+            .buttonStyle(LevantarLibro())
+            .accessibilityLabel(libro.titulo + ", " + etiquetaEdad(libro) + (libro.premium ? ". " + L("cuento.premium") : ""))
         }
-        .frame(maxWidth: .infinity)
-        return Group {
-            if libro.pronto {
-                contenido
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel(libro.titulo + ". " + L("shelf.soon"))
-            } else {
-                Button {
-                    if libro.premium { aviso = L("cuento.bloqueadoAviso") } else { ruta.append(libro.id) }
-                } label: { contenido }
-                    .buttonStyle(LevantarLibro())
-                    .accessibilityLabel(libro.titulo + ", " + etiquetaEdad(libro) + (libro.premium ? ". " + L("cuento.premium") : ""))
-            }
+    }
+
+    private func rotulo(_ libro: Item) -> some View {
+        VStack(spacing: 2) {
+            Text(verbatim: libro.titulo)
+                .font(.baloo(17, .semi, relativoA: .callout))
+                .foregroundStyle(Paleta.ink)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: etiquetaEdad(libro))
+                .font(.nunito(13, .semi, relativoA: .caption))
+                .foregroundStyle(Paleta.muted)
+                .lineLimit(1)
         }
+        .frame(maxWidth: anchoPortada)
+        .accessibilityHidden(true)
     }
 
     private func etiquetaEdad(_ libro: Item) -> String {
