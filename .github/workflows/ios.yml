@@ -3,7 +3,7 @@ name: iOS
 on:
   # Solo push (sin pull_request): evita corridas duplicadas del mismo commit.
   push:
-    branches: ["**"]
+    branches-ignore: [main, ios-capturas]
     paths:
       - "ios-nativo/**"
       - ".github/workflows/ios.yml"
