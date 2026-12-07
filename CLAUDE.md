@@ -131,3 +131,13 @@ Tokens (modo claro; el modo oscuro usa los mismos nombres en `globals.css`):
 - **Modo oscuro = noche mágica**: secciones claras pasan a azul-violeta con estrellas; tarjetas claras con brillo suave.
 - **Nitidez**: `scripts/ampliar-ilustraciones.mjs` (upscaler local gratuito, ver `docs/ampliar-ilustraciones.md`).
 - **Páginas ilustradas**: grupo `paginas` (18 imágenes) preparado en `scripts/ilustraciones.config.mjs`, **sin generar**; el lector las usa si existen (`pagina-<cuento>-<n>`). Presupuesto en `docs/presupuesto-ilustraciones.md`.
+
+## Ciclo corto iOS
+
+- **Un objetivo por prompt.** Una tarea cerrada, no una fase entera.
+- **Tope de 30 minutos** de trabajo por prompt. Si no alcanzas, **reporta lo que falta** (qué quedó hecho, qué no y por qué) en vez de seguir sin parar.
+- **Pruebas solo de lo tocado**: `ios-nativo/scripts/gate.sh --only <módulos>` (tabla de comprobaciones por módulo dentro del script y en `docs/ios/operaciones.md`).
+- **CI de iOS**: cada push compila y corre las pruebas unitarias (~10 min), sin capturas. Las capturas del simulador (iPhone 16 Pro e iPad Pro 13", claro y noche) corren solo al cerrar la fase: con `workflow_dispatch` o con `[capturas]` en el mensaje del último commit. Sin corridas duplicadas (push + pull_request).
+- **Fusión de PRs**: rebase, historia lineal (sin merge commits), nunca `--force`. El PR se fusiona solo cuando el dueño lo autoriza.
+- **Cierre de fase opcional en la Mac del dueño**: `ios-nativo/scripts/mac-gate.sh`. No es requisito: la puerta es el CI en la nube.
+- Decisiones no obvias por fase en `docs/ios/DECISIONES.md`; registro de builds en `docs/ios/operaciones.md`. Las especificaciones e informes del dueño viven en `docs/audit/` (fuera de git); `docs/AUDITORIA-IOS.md` sí se versiona.

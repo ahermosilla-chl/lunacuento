@@ -1,0 +1,21 @@
+name: TestFlight (en pausa)
+
+# Estructura lista, SIN usar credenciales ni firmar nada. Solo corre a mano y solo si el dueño
+# define la variable de repositorio TESTFLIGHT_AUTORIZADO=true (después de abrir Apple Developer).
+on:
+  workflow_dispatch:
+
+jobs:
+  subir:
+    if: vars.TESTFLIGHT_AUTORIZADO == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Archivar y exportar
+        working-directory: ios-nativo
+        env:
+          LUNACUENTO_TESTFLIGHT: autorizado
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: ./scripts/testflight.sh

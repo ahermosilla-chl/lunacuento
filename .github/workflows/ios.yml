@@ -1,16 +1,18 @@
 name: iOS
 
 on:
-  pull_request:
-    paths:
-      - "ios-nativo/**"
-      - ".github/workflows/ios.yml"
+  # Solo push (sin pull_request): evita corridas duplicadas del mismo commit.
   push:
-    branches: ["claude/lunacuento-ios-**"]
+    branches: ["**"]
     paths:
       - "ios-nativo/**"
       - ".github/workflows/ios.yml"
   workflow_dispatch:
+    inputs:
+      capturas:
+        description: "Tomar capturas del simulador (iPhone 16 Pro e iPad Pro 13, claro y noche)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -39,6 +41,19 @@ jobs:
           sudo xcode-select -s "$XC/Contents/Developer"
           xcodebuild -version
           xcrun simctl list runtimes
+
+      - name: ¿Capturas en esta corrida?
+        working-directory: .
+        env:
+          MENSAJE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.capturas }}" = "true" ]; then
+            echo "CAPTURAS=true" >> "$GITHUB_ENV"
+          elif echo "$MENSAJE" | grep -qF "[capturas]"; then
+            echo "CAPTURAS=true" >> "$GITHUB_ENV"
+          else
+            echo "CAPTURAS=false" >> "$GITHUB_ENV"
+          fi
 
       - name: Instalar XcodeGen
         run: brew install xcodegen
@@ -76,11 +91,12 @@ jobs:
             CODE_SIGNING_ALLOWED=NO | tee pruebas.log | tail -60
 
       - name: Capturas del simulador
+        if: env.CAPTURAS == 'true'
         run: |
           ./scripts/capturas.sh build/Build/Products/Debug-iphonesimulator/Lunacuento.app capturas
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.CAPTURAS == 'true'
         with:
           name: capturas-ios
           path: ios-nativo/capturas/*.png
@@ -97,7 +113,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Publicar capturas en la rama ios-capturas
-        if: always() && github.event_name != 'workflow_dispatch' && hashFiles('ios-nativo/capturas/*.png') != ''
+        if: always() && env.CAPTURAS == 'true' && hashFiles('ios-nativo/capturas/*.png') != ''
         working-directory: .
         env:
           SHA: ${{ github.sha }}
@@ -115,10 +131,10 @@ jobs:
           git push origin ios-capturas
 
       - name: Comentar capturas en el PR
-        if: always() && github.event_name == 'pull_request' && hashFiles('ios-nativo/capturas/*.png') != ''
+        if: always() && env.CAPTURAS == 'true' && hashFiles('ios-nativo/capturas/*.png') != ''
         uses: actions/github-script@v7
         env:
-          SHA: ${{ github.event.pull_request.head.sha }}
+          SHA: ${{ github.sha }}
         with:
           script: |
             const fs = require("fs");
@@ -133,7 +149,11 @@ jobs:
               cuerpo += `| Claro · cuento | Noche · cuento | Arranque claro | Arranque noche |\n|---|---|---|---|\n| ${f("light","cuento")} | ${f("dark","cuento")} | <img src="${base}/${disp}-arranque-light.png" width="200"> | <img src="${base}/${disp}-arranque-dark.png" width="200"> |\n\n`;
             }
             cuerpo += `Descarga completa: artefacto **capturas-ios** de [esta ejecución](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).\n`;
-            const { data: comentarios } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
+            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...context.repo, commit_sha: sha });
+            const pr = prs.find(p => p.state === "open");
+            if (!pr) { core.info("Sin PR abierto para este commit: solo artefactos."); return; }
+            const numero = pr.number;
+            const { data: comentarios } = await github.rest.issues.listComments({ ...context.repo, issue_number: numero });
             const previo = comentarios.find(c => c.body.includes("<!-- ios-capturas -->"));
             if (previo) await github.rest.issues.updateComment({ ...context.repo, comment_id: previo.id, body: cuerpo });
-            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: cuerpo });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: numero, body: cuerpo });

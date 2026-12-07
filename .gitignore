@@ -12,3 +12,6 @@ npm-debug.log*
 scripts/.gasto-ilustraciones.json
 .capturas/
 .adjuntos-pr/
+
+# Especificaciones e informes del dueño (no se versionan)
+docs/audit/
