@@ -33,9 +33,15 @@ struct RaizView: View {
     #if DEBUG
     /// Solo para CI: "-orientacion landscape" gira la escena (capturas del iPad horizontal).
     private func girarSiPiden() {
-        guard UserDefaults.standard.string(forKey: "orientacion") == "landscape",
-              let escena = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
-        escena.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeLeft))
+        guard UserDefaults.standard.string(forKey: "orientacion") == "landscape" else { return }
+        // La escena tarda en existir: se reintenta unos segundos.
+        for retraso in [0.5, 1.5, 3.0] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + retraso) {
+                guard let escena = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+                escena.keyWindow?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+                escena.requestGeometryUpdate(.iOS(interfaceOrientations: .landscape)) { _ in }
+            }
+        }
     }
     #endif
 

@@ -10,7 +10,7 @@ lanzar() { # udid nombre-salida args...
   local UDID="$1" OUT="$2"; shift 2
   xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   xcrun simctl launch "$UDID" "$BUNDLE" "$@" -AppleLanguages "(es)" -AppleLocale es_CL >/dev/null
-  sleep 6
+  sleep 7
   xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/$OUT.png"
 }
 
