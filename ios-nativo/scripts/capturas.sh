@@ -13,12 +13,14 @@ for TIPO in iphone ipad; do
   xcrun simctl bootstatus "$UDID" -b
   xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
   xcrun simctl install "$UDID" "$APP"
+  # Arranque en frío: la primera vez el simulador tarda; se calienta y se cierra
+  xcrun simctl launch "$UDID" "$BUNDLE" >/dev/null; sleep 12; xcrun simctl terminate "$UDID" "$BUNDLE" || true
   for MODO in light dark; do
     xcrun simctl ui "$UDID" appearance "$MODO"
     for PANTALLA in inicio diseno cuento; do
       xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
       xcrun simctl launch "$UDID" "$BUNDLE" -pantalla "$PANTALLA" -AppleLanguages "(es)" -AppleLocale es_CL >/dev/null
-      sleep 5
+      sleep 6
       xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-${MODO}-${PANTALLA}.png"
     done
   done

@@ -51,7 +51,7 @@ struct InicioView: View {
                 Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
                     .font(.baloo(26, .semi, relativoA: .title2))
                     .foregroundStyle(Paleta.sun)
-                TextField(L("inicio.nombre"), text: $nombreGuardado)
+                TextField("", text: $nombreGuardado, prompt: Text(verbatim: L("inicio.nombre")).foregroundStyle(Paleta.moonMuted))
                     .font(.nunito(17, .semi, relativoA: .body))
                     .foregroundStyle(Paleta.moonText)
                     .tint(Paleta.sun)
