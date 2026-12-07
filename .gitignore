@@ -15,3 +15,7 @@ scripts/.gasto-ilustraciones.json
 
 # Especificaciones e informes del dueño (no se versionan)
 docs/audit/
+
+# iOS: configuración local (Team ID) y compilación para dispositivo
+ios-nativo/Local.xcconfig
+ios-nativo/build-dispositivo/

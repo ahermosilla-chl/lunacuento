@@ -25,6 +25,19 @@ cd ios-nativo && ./scripts/mac-gate.sh
 ```
 Genera el proyecto, compila, corre las pruebas y abre el simulador en iPad Pro 13" con la app instalada para probar el gesto de pasar página.
 
+## Instalar en tu iPad con Apple ID gratis (solo Mac)
+Sin cuenta de pago ni TestFlight. Usa el **Personal Team** de tu Xcode y el identificador de pruebas `com.lunacuento.app.dev` (el `com.lunacuento.app` real no se toca).
+```bash
+brew install xcodegen   # una vez
+cd ios-nativo && ./scripts/ipad.sh
+```
+- **Antes (una vez):** Xcode → Settings → Accounts → agrega tu Apple ID. Conecta el iPad con cable, desbloquéalo y toca *Confiar*.
+- **Team ID:** el script lo lee de `DEVELOPMENT_TEAM` (`DEVELOPMENT_TEAM=ABCDE12345 ./scripts/ipad.sh`) o de `ios-nativo/Local.xcconfig` (línea `DEVELOPMENT_TEAM = ABCDE12345`; está en `.gitignore`). Si falta, intenta sugerir el de Xcode y pregunta si lo guarda ahí. **Nunca va al repo.**
+- **Qué hace:** XcodeGen → detecta el iPad con `xcrun devicectl list devices` (si hay varios, pregunta cuál) → compila con firma automática → `devicectl device install app` → `devicectl device process launch`.
+- **Si falla** imprime en español los pasos para: Modo de desarrollador (Ajustes → Privacidad y seguridad), confianza del certificado (Ajustes → General → VPN y gestión de dispositivos) y firma (cuenta, Team ID, límites del Apple ID gratis).
+- **Límites del Apple ID gratis:** la app caduca a los 7 días (vuelve a correr el script), máximo 3 apps y 10 identificadores nuevos por semana. No hay compras dentro de la app reales; para probar StoreKit se usa el archivo StoreKit local (F4).
+- Registros en `ios-nativo/build-dispositivo/` (ignorado por git).
+
 ## TestFlight
 En pausa hasta que exista Apple Developer. Ver `docs/ios/DECISIONES.md`.
 
