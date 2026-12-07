@@ -7,6 +7,9 @@ struct InicioView: View {
 
     @AppStorage("nombre") private var nombreGuardado = ""
     @State private var ruta: [String] = []
+    @Environment(\.horizontalSizeClass) private var claseAncho
+
+    private var anchoRegular: Bool { claseAncho == .regular }
 
     private let catalogo = Biblioteca.catalogo
     private let idioma = Idioma.actual
@@ -41,33 +44,36 @@ struct InicioView: View {
     }
 
     private var cabecera: some View {
-        ZStack(alignment: .bottomLeading) {
+        ZStack(alignment: .topLeading) {
             CieloNocturno()
-            VStack(alignment: .leading, spacing: 10) {
-                Spacer(minLength: 90)
+            VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: L("app.nombre"))
                     .font(.baloo(46, .negrita, relativoA: .largeTitle))
                     .foregroundStyle(Paleta.moonText)
+                    .shadow(color: Paleta.night3.opacity(0.7), radius: 6, x: 0, y: 2)
                 Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
                     .font(.baloo(26, .semi, relativoA: .title2))
                     .foregroundStyle(Paleta.sun)
-                TextField("", text: $nombreGuardado, prompt: Text(verbatim: L("inicio.nombre")).foregroundStyle(Paleta.moonMuted))
-                    .accessibilityLabel(L("inicio.nombreEtiqueta"))
-                    .font(.nunito(17, .semi, relativoA: .body))
-                    .foregroundStyle(Paleta.moonText)
-                    .tint(Paleta.sun)
-                    .padding(.horizontal, 18)
-                    .frame(minHeight: 52)
-                    .background(Capsule().fill(Paleta.night3.opacity(0.7)))
-                    .overlay(Capsule().strokeBorder(Paleta.nightLine, lineWidth: 1.5))
-                    .frame(maxWidth: 420)
-                    .padding(.top, 6)
-                    .padding(.bottom, 56)
+                    .shadow(color: Paleta.night3.opacity(0.7), radius: 6, x: 0, y: 2)
             }
             .padding(.horizontal, 24)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 64)
         }
-        .frame(minHeight: 400)
+        .frame(height: anchoRegular ? 560 : 440)
+        .clipped()
+    }
+
+    private var campoNombre: some View {
+        TextField("", text: $nombreGuardado, prompt: Text(verbatim: L("inicio.nombre")).foregroundStyle(Paleta.muted))
+            .accessibilityLabel(L("inicio.nombreEtiqueta"))
+            .font(.nunito(17, .semi, relativoA: .body))
+            .foregroundStyle(Paleta.ink)
+            .tint(Paleta.violetInk)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 52)
+            .background(Capsule().fill(Paleta.surface))
+            .overlay(Capsule().strokeBorder(Paleta.line, lineWidth: 1.5))
+            .frame(maxWidth: 420)
     }
 
     private var estante: some View {
@@ -75,6 +81,7 @@ struct InicioView: View {
             Text(verbatim: L("inicio.elige"))
                 .font(.baloo(30, .negrita, relativoA: .title))
                 .foregroundStyle(Paleta.ink)
+            campoNombre
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20, alignment: .top)], spacing: 24) {
                 ForEach(catalogo.cuentos) { cuento in
                     Button {
