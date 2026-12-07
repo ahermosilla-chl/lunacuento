@@ -4,7 +4,7 @@
 - **Cada push** (`.github/workflows/ios.yml`): XcodeGen → compilar para simulador → pruebas unitarias. Unos 10 min. Sin capturas.
 - **Capturas** (iPhone 16 Pro e iPad Pro 13", claro y noche + arranque): solo con *Run workflow* (`workflow_dispatch`, casilla "capturas") o con `[capturas]` en el mensaje del último commit. Se publican en la rama `ios-capturas` y se comentan en el PR.
 - **Ver el resultado desde la sesión**: `gh api repos/ahermosilla-chl/lunacuento/actions/runs?branch=<rama>` y `.../jobs`; los registros están en el artefacto `registros-ios`.
-- **Solo lo tocado**: `ios-nativo/scripts/gate.sh --only diseno,contenido`.
+- **Solo lo tocado** (solo en Mac; en la nube la verificación es el CI): `ios-nativo/scripts/gate.sh --only diseno,contenido`.
 
 | Módulo | Comprobación (`gate.sh --only`) |
 |---|---|
