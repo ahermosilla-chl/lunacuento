@@ -130,7 +130,7 @@ jobs:
               cuerpo += `### ${disp === "iphone" ? "iPhone Pro" : 'iPad Pro 13"'}\n\n| Claro · inicio | Noche · inicio | Claro · diseño | Noche · diseño |\n|---|---|---|---|\n`;
               const f = (m, p) => `<img src="${base}/${disp}-${m}-${p}.png" width="200">`;
               cuerpo += `| ${f("light","inicio")} | ${f("dark","inicio")} | ${f("light","diseno")} | ${f("dark","diseno")} |\n\n`;
-              cuerpo += `| Claro · cuento | Noche · cuento | Pantalla de inicio |\n|---|---|---|\n| ${f("light","cuento")} | ${f("dark","cuento")} | <img src="${base}/${disp}-launch.png" width="200"> |\n\n`;
+              cuerpo += `| Claro · cuento | Noche · cuento | Arranque claro | Arranque noche |\n|---|---|---|---|\n| ${f("light","cuento")} | ${f("dark","cuento")} | <img src="${base}/${disp}-arranque-light.png" width="200"> | <img src="${base}/${disp}-arranque-dark.png" width="200"> |\n\n`;
             }
             cuerpo += `Descarga completa: artefacto **capturas-ios** de [esta ejecución](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).\n`;
             const { data: comentarios } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });

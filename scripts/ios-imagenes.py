@@ -16,3 +16,10 @@ for nombre, w in nombres:
     im.save(out, "JPEG", quality=84, optimize=True, progressive=False)
     total += os.path.getsize(out)
 print(len(nombres), "imágenes,", round(total / 1e6, 1), "MB")
+
+# Ilustración del cielo (hero de la web, 2304 px) para el módulo Diseno
+import os
+os.makedirs("ios-nativo/Modulos/Sources/Diseno/Imagenes", exist_ok=True)
+Image.open(f"{SRC}/hero-inicio-2304.webp").convert("RGB").save(
+    "ios-nativo/Modulos/Sources/Diseno/Imagenes/hero-inicio.jpg", "JPEG", quality=82, optimize=True)
+print("hero-inicio.jpg listo")

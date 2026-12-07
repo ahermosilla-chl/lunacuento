@@ -43,6 +43,7 @@ public enum Paleta {
 
     public static let night = Color(claro: 0x2D2877, noche: 0x241F66)
     public static let night2 = Color(claro: 0x3D36A0, noche: 0x352E8C)
+    public static let nightLine = Color(claro: 0x5A52C0, noche: 0x5A52C0)
     public static let night3 = Color(claro: 0x1D1A55, noche: 0x16134A)
     public static let moonText = Color(claro: 0xFFF8E7, noche: 0xFFF8E7)
     public static let moonMuted = Color(claro: 0xD5D2FA, noche: 0xD5D2FA)
@@ -60,7 +61,7 @@ public enum Paleta {
         ("violet", violet), ("violetInk", violetInk), ("violetSoft", violetSoft),
         ("sun", sun), ("sunInk", sunInk), ("sunSoft", sunSoft),
         ("rose", rose), ("mint", mint), ("mintSoft", mintSoft), ("sky", sky), ("grape", grape),
-        ("night", night), ("night2", night2), ("moonText", moonText), ("moonMuted", moonMuted),
+        ("night", night), ("night2", night2), ("nightLine", nightLine), ("moonText", moonText), ("moonMuted", moonMuted),
         ("wood", wood), ("woodEdge", woodEdge), ("paper", paper), ("paperInk", paperInk), ("edge", edge),
     ]
 }

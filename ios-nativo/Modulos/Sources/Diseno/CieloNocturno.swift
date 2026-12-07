@@ -1,27 +1,25 @@
 import SwiftUI
 
-/// Cielo de noche vivo: malla suave, estrellas que titilan, luciérnagas y luna.
-/// Con "Reducir movimiento" queda quieto.
+/// Cielo de noche vivo: la ilustración del hero a sangre completa (la luna es la de la ilustración),
+/// con estrellas que titilan y luciérnagas encima. Con "Reducir movimiento" queda quieto.
 public struct CieloNocturno: View {
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
 
-    public init() {}
+    /// 0 = muestra el borde izquierdo de la ilustración, 1 = el derecho (cuando el marco es más angosto que ella).
+    private let enfoqueX: CGFloat
+
+    public init(enfoqueX: CGFloat = 0.15) {
+        self.enfoqueX = enfoqueX
+    }
+
+    static let hero: UIImage? = {
+        guard let url = Bundle.module.url(forResource: "hero-inicio", withExtension: "jpg", subdirectory: "Imagenes") else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }()
 
     public var body: some View {
         ZStack {
-            MeshGradient(
-                width: 3, height: 3,
-                points: [
-                    [0, 0], [0.5, 0], [1, 0],
-                    [0, 0.5], [0.55, 0.45], [1, 0.5],
-                    [0, 1], [0.5, 1], [1, 1],
-                ],
-                colors: [
-                    Paleta.night3, Paleta.night3, Paleta.night,
-                    Paleta.night, Paleta.night2, Paleta.night,
-                    Paleta.night2, Paleta.night, Paleta.night3,
-                ]
-            )
+            ilustracion
             TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reducirMovimiento)) { linea in
                 Canvas { contexto, tamano in
                     let t = linea.date.timeIntervalSinceReferenceDate
@@ -29,16 +27,26 @@ public struct CieloNocturno: View {
                     Self.dibujarLuciernagas(&contexto, tamano, t)
                 }
             }
-            GeometryReader { geo in
-                let lado = min(max(geo.size.width * 0.2, 64), 120)
-                Circle()
-                    .fill(Paleta.moon)
-                    .frame(width: lado, height: lado)
-                    .shadow(color: Paleta.moon.opacity(0.55), radius: lado * 0.5)
-                    .position(x: geo.size.width - lado * 1.1, y: lado * 1.2)
+        }
+        .clipped()
+        .accessibilityHidden(true)
+    }
+
+    /// scaledToFill a mano: cubre todo el marco, pegada abajo (el niño y el zorro) y con el enfoque horizontal elegido.
+    private var ilustracion: some View {
+        GeometryReader { geo in
+            if let hero = Self.hero {
+                let escala = max(geo.size.width / hero.size.width, geo.size.height / hero.size.height)
+                let ancho = hero.size.width * escala
+                let alto = hero.size.height * escala
+                Image(uiImage: hero)
+                    .resizable()
+                    .frame(width: ancho, height: alto)
+                    .offset(x: -(ancho - geo.size.width) * enfoqueX, y: -(alto - geo.size.height))
+            } else {
+                Paleta.night
             }
         }
-        .accessibilityHidden(true)
     }
 
     /// Número pseudoaleatorio estable (0...1) para un índice.
@@ -50,7 +58,7 @@ public struct CieloNocturno: View {
     private static func dibujarEstrellas(_ contexto: inout GraphicsContext, _ tamano: CGSize, _ t: Double) {
         for i in 0..<60 {
             let x = azar(i, 1) * tamano.width
-            let y = azar(i, 2) * tamano.height * 0.85
+            let y = azar(i, 2) * tamano.height * 0.5
             let radio = 0.8 + azar(i, 3) * 1.6
             let brillo = 0.35 + 0.65 * (0.5 + 0.5 * sin(t * (0.6 + azar(i, 4)) + azar(i, 5) * 6.28))
             let rect = CGRect(x: x - radio, y: y - radio, width: radio * 2, height: radio * 2)

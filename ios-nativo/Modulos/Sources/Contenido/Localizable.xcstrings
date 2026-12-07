@@ -1701,6 +1701,23 @@
         }
       }
     },
+    "inicio.nombreEtiqueta": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del niño o la niña"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child's name"
+          }
+        }
+      }
+    },
     "inicio.pronto": {
       "extractionState": "manual",
       "localizations": {
