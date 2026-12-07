@@ -1,0 +1,30 @@
+// swift-tools-version: 6.0
+import PackageDescription
+
+// Módulos de Lunacuento. Modo de lenguaje Swift 5 para mantener el código simple.
+let package = Package(
+    name: "Modulos",
+    defaultLocalization: "es",
+    platforms: [.iOS(.v18)],
+    products: [
+        .library(name: "Diseno", targets: ["Diseno"]),
+        .library(name: "Contenido", targets: ["Contenido"]),
+        .library(name: "Lector", targets: ["Lector"]),
+        .library(name: "Puzzle", targets: ["Puzzle"]),
+        .library(name: "Dibujo", targets: ["Dibujo"]),
+        .library(name: "Compras", targets: ["Compras"]),
+    ],
+    targets: [
+        .target(name: "Diseno", resources: [.copy("Fuentes")]),
+        .target(name: "Contenido", resources: [
+            .copy("Ilustraciones"),
+            .copy("cuentos.json"),
+            .process("Localizable.xcstrings"),
+        ]),
+        .target(name: "Lector", dependencies: ["Diseno", "Contenido"]),
+        .target(name: "Puzzle", dependencies: ["Diseno", "Contenido"]),
+        .target(name: "Dibujo", dependencies: ["Diseno", "Contenido"]),
+        .target(name: "Compras"),
+    ],
+    swiftLanguageModes: [.v5]
+)

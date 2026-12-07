@@ -1,0 +1,8 @@
+# El proyecto se genera con XcodeGen (project.yml)
+Lunacuento.xcodeproj/
+build/
+DerivedData/
+*.xcresult
+.swiftpm/
+.build/
+Lunacuento/Info.plist

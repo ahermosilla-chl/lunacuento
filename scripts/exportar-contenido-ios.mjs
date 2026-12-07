@@ -1,0 +1,92 @@
+// Exporta el contenido de la web a la app iOS:
+//  - ios-nativo/Modulos/Sources/Contenido/cuentos.json  (desde src/lib/stories.ts)
+//  - ios-nativo/Modulos/Sources/Contenido/Localizable.xcstrings  (desde src/lib/i18n.ts + textos propios de la app)
+// Uso: node --experimental-strip-types scripts/exportar-contenido-ios.mjs
+import { writeFileSync } from "node:fs";
+import { STORIES, COMING_SOON, VALUES, FILTERS } from "../src/lib/stories.ts";
+import { DICT, DEFAULT_NAME } from "../src/lib/i18n.ts";
+
+const OUT = "ios-nativo/Modulos/Sources/Contenido";
+const PORTADAS = {
+  "la-lampara-de-la-luna": "portada-lampara-de-la-luna",
+  "tilo-y-las-moras": "portada-tilo-y-las-moras",
+  "el-dragon-que-no-podia-dormir": "portada-dragon-que-no-podia-dormir",
+  jardin: "portada-primer-dia-de-jardin",
+  hermanito: "portada-un-hermanito-en-casa",
+  chupete: "portada-adios-chupete",
+};
+const bi = (o) => ({ es: o.es, en: o.en });
+
+const cuentos = STORIES.map((s) => ({
+  id: s.id,
+  titulo: bi(s.title),
+  resumen: bi(s.blurb),
+  temas: s.values,
+  edad: s.age,
+  minutos: s.minutes,
+  color: s.color,
+  portada: PORTADAS[s.id],
+  paginaPortada: s.coverPage,
+  colorear: `colorear-${s.coloring}`,
+  premium: s.premium,
+  paginas: s.pages.map((p, i) => ({
+    escena: p.scene,
+    texto: bi(p.text),
+    imagen: `pagina-${s.id}-${i + 1}`,
+    // Narración con ElevenLabs: se llena en la fase de voz (sin generar nada todavía).
+    audio: null,
+  })),
+}));
+const pronto = COMING_SOON.map((b) => ({
+  id: b.id, titulo: bi(b.title), color: b.color, edad: b.age, temas: b.values, portada: PORTADAS[b.id],
+}));
+const temas = Object.fromEntries(Object.entries(VALUES).map(([k, v]) => [k, bi(v)]));
+const nombres = { es: DEFAULT_NAME.es, en: DEFAULT_NAME.en };
+writeFileSync(`${OUT}/cuentos.json`, JSON.stringify({ cuentos, pronto, temas, filtros: FILTERS, nombrePorDefecto: nombres }, null, 1) + "\n");
+
+// ---- String Catalog ----
+const SECCIONES = ["shelf", "reader", "coloring", "library", "continue", "quick", "mobile", "news", "gate", "buy"];
+function aplanar(obj, pref, out) {
+  for (const [k, v] of Object.entries(obj)) {
+    const clave = `${pref}.${k}`;
+    if (typeof v === "string") out[clave] = v;
+    else if (Array.isArray(v)) v.forEach((x, i) => { if (typeof x === "string") out[`${clave}.${i}`] = x; });
+    else if (v && typeof v === "object") aplanar(v, clave, out);
+  }
+}
+const claves = {};
+for (const lang of ["es", "en"]) {
+  const plano = {};
+  for (const sec of SECCIONES) aplanar(DICT[lang][sec], sec, plano);
+  // Textos propios de la app nativa
+  Object.assign(plano, {
+    es: {
+      "app.nombre": "Lunacuento", "app.lema": "Cuentos con su nombre",
+      "inicio.hola": "¡Hola, {n}!", "inicio.nombre": "¿Cómo se llama tu peque?", "inicio.elige": "¡Elige un cuento!",
+      "inicio.pronto": "Pronto", "cuento.premium": "Biblioteca completa", "cuento.gratis": "Gratis",
+      "cuento.paginas": "6 páginas", "cuento.edad": "{e} años", "cuento.minutos": "{m} min",
+      "cuento.vistaPrevia": "Primera página", "cuento.portada": "Portada de {t}",
+      "diseno.titulo": "Sistema de diseño", "diseno.colores": "Colores", "diseno.tipografia": "Tipografía", "diseno.botones": "Botones",
+      "diseno.muestra": "Cuentos con su nombre", "diseno.boton": "Leer un cuento",
+    },
+    en: {
+      "app.nombre": "Lunacuento", "app.lema": "Stories with their name",
+      "inicio.hola": "Hi, {n}!", "inicio.nombre": "What's your little one's name?", "inicio.elige": "Pick a story!",
+      "inicio.pronto": "Soon", "cuento.premium": "Full library", "cuento.gratis": "Free",
+      "cuento.paginas": "6 pages", "cuento.edad": "Ages {e}", "cuento.minutos": "{m} min",
+      "cuento.vistaPrevia": "First page", "cuento.portada": "Cover of {t}",
+      "diseno.titulo": "Design system", "diseno.colores": "Colors", "diseno.tipografia": "Typography", "diseno.botones": "Buttons",
+      "diseno.muestra": "Stories with their name", "diseno.boton": "Read a story",
+    },
+  }[lang]);
+  for (const [k, v] of Object.entries(plano)) (claves[k] ??= {})[lang] = v;
+}
+const strings = {};
+for (const k of Object.keys(claves).sort()) {
+  strings[k] = { extractionState: "manual", localizations: {} };
+  for (const lang of ["es", "en"]) {
+    strings[k].localizations[lang] = { stringUnit: { state: "translated", value: claves[k][lang] ?? claves[k].es } };
+  }
+}
+writeFileSync(`${OUT}/Localizable.xcstrings`, JSON.stringify({ sourceLanguage: "es", strings, version: "1.0" }, null, 2) + "\n");
+console.log(`cuentos: ${cuentos.length}, pronto: ${pronto.length}, claves: ${Object.keys(strings).length}`);

@@ -1,0 +1,78 @@
+name: Lunacuento
+options:
+  bundleIdPrefix: com.lunacuento
+  developmentLanguage: es
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  Modulos:
+    path: Modulos
+targets:
+  Lunacuento:
+    type: application
+    platform: iOS
+    sources:
+      - Lunacuento
+    dependencies:
+      - package: Modulos
+        product: Diseno
+      - package: Modulos
+        product: Contenido
+    info:
+      path: Lunacuento/Info.plist
+      properties:
+        CFBundleDisplayName: Lunacuento
+        CFBundleLocalizations: [es, en]
+        LSApplicationCategoryType: public.app-category.education
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchFondo
+          UIImageName: LaunchLuna
+          UIImageRespectsSafeAreaInsets: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunacuento.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+  LunacuentoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - LunacuentoTests
+    dependencies:
+      - target: Lunacuento
+      - package: Modulos
+        product: Diseno
+      - package: Modulos
+        product: Contenido
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.lunacuento.app.tests
+schemes:
+  Lunacuento:
+    build:
+      targets:
+        Lunacuento: all
+    test:
+      targets:
+        - LunacuentoTests

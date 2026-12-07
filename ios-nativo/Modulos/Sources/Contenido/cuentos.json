@@ -1,0 +1,380 @@
+{
+ "cuentos": [
+  {
+   "id": "la-lampara-de-la-luna",
+   "titulo": {
+    "es": "La lámpara de la luna",
+    "en": "The Moon's Lamp"
+   },
+   "resumen": {
+    "es": "Una luciérnaga le muestra a {n} que la noche está llena de cosas que descansan.",
+    "en": "A firefly shows {n} that the night is full of things that are resting."
+   },
+   "temas": [
+    "dark",
+    "sleep"
+   ],
+   "edad": "3–6",
+   "minutos": 4,
+   "color": "#2F3E9E",
+   "portada": "portada-lampara-de-la-luna",
+   "paginaPortada": 4,
+   "colorear": "colorear-luna",
+   "premium": false,
+   "paginas": [
+    {
+     "escena": {
+      "t": "night",
+      "win": true
+     },
+     "texto": {
+      "es": "Cuando la casa se quedó en silencio, {n} miró por la ventana. La noche parecía un gran manto oscuro, y eso daba un poquito de miedo.",
+      "en": "When the house went quiet, {n} looked out the window. The night looked like a big dark blanket, and that felt a little bit scary."
+     },
+     "imagen": "pagina-la-lampara-de-la-luna-1",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "win": true,
+      "ff": 1
+     },
+     "texto": {
+      "es": "Entonces algo brilló en el vidrio. Era Lía, una luciérnaga del tamaño de un botón. —¿Quieres ver lo que esconde la noche? —preguntó.",
+      "en": "Then something glowed on the glass. It was Lía, a firefly the size of a button. \"Do you want to see what the night is hiding?\" she asked."
+     },
+     "imagen": "pagina-la-lampara-de-la-luna-2",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "ff": 3,
+      "owl": true
+     },
+     "texto": {
+      "es": "{n} siguió su lucecita por el jardín. Bajo una hoja grande dormía un caracol. En la rama, un búho contaba estrellas en voz bajita.",
+      "en": "{n} followed her little light through the garden. Under a big leaf, a snail was sleeping. On a branch, an owl was counting stars in a tiny voice."
+     },
+     "imagen": "pagina-la-lampara-de-la-luna-3",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "ff": 6
+     },
+     "texto": {
+      "es": "—La noche no está vacía —dijo Lía—. Está llena de cosas que descansan, igual que tú.",
+      "en": "\"The night isn't empty,\" said Lía. \"It's full of things that are resting, just like you.\""
+     },
+     "imagen": "pagina-la-lampara-de-la-luna-4",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "moon": true,
+      "ff": 4
+     },
+     "texto": {
+      "es": "Arriba, la luna encendió su lámpara redonda. —Ella cuida a todos mientras duermen —susurró Lía.",
+      "en": "Up above, the moon switched on her round lamp. \"She looks after everyone while they sleep,\" Lía whispered."
+     },
+     "imagen": "pagina-la-lampara-de-la-luna-5",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "moon": true,
+      "win": true,
+      "ff": 1
+     },
+     "texto": {
+      "es": "{n} volvió a la cama con una sonrisa. Ahora, cuando se apaga la luz, sabe que la luna cuida su sueño. Buenas noches, {n}.",
+      "en": "{n} went back to bed with a smile. Now, when the lights go out, {n} knows the moon is watching over every dream. Good night, {n}."
+     },
+     "imagen": "pagina-la-lampara-de-la-luna-6",
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "tilo-y-las-moras",
+   "titulo": {
+    "es": "Tilo y las moras",
+    "en": "Tilo and the Blackberries"
+   },
+   "resumen": {
+    "es": "Tilo tiene una canasta llena de moras y nadie con quien comerlas. {n} tiene una idea.",
+    "en": "Tilo has a basket full of blackberries and no one to share them with. {n} has an idea."
+   },
+   "temas": [
+    "share"
+   ],
+   "edad": "2–5",
+   "minutos": 3,
+   "color": "#E0703A",
+   "portada": "portada-tilo-y-las-moras",
+   "paginaPortada": 4,
+   "colorear": "colorear-tilo",
+   "premium": false,
+   "paginas": [
+    {
+     "escena": {
+      "t": "day",
+      "hog": true,
+      "basket": true
+     },
+     "texto": {
+      "es": "En el bosque de los robles vivía Tilo, un erizo con una canasta llena de moras. —¡Son todas mías! —decía, abrazándola fuerte.",
+      "en": "In the oak forest lived Tilo, a hedgehog with a basket full of blackberries. \"They're all mine!\" he said, hugging it tight."
+     },
+     "imagen": "pagina-tilo-y-las-moras-1",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "dusk",
+      "hog": true,
+      "basket": true
+     },
+     "texto": {
+      "es": "Una tarde, {n} paseaba por el sendero y encontró a Tilo sentado solo, comiendo moras sin ganas.",
+      "en": "One afternoon, {n} was walking along the path and found Tilo sitting alone, nibbling blackberries without much joy."
+     },
+     "imagen": "pagina-tilo-y-las-moras-2",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "dusk",
+      "hog": true
+     },
+     "texto": {
+      "es": "—¿Por qué estás triste? —preguntó {n}. —Tengo muchas moras —suspiró Tilo—, pero nadie con quien comerlas.",
+      "en": "\"Why are you sad?\" asked {n}. \"I have lots of blackberries,\" Tilo sighed, \"but no one to eat them with.\""
+     },
+     "imagen": "pagina-tilo-y-las-moras-3",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "day",
+      "hog": true,
+      "friends": true
+     },
+     "texto": {
+      "es": "{n} tuvo una idea. —¿Y si invitamos a los demás? La ardilla trae nueces, el conejo trae zanahorias y tú pones las moras.",
+      "en": "{n} had an idea. \"What if we invite everyone? Squirrel brings nuts, Rabbit brings carrots and you bring the blackberries.\""
+     },
+     "imagen": "pagina-tilo-y-las-moras-4",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "dusk",
+      "hog": true,
+      "friends": true,
+      "basket": true
+     },
+     "texto": {
+      "es": "Esa tarde hubo un picnic bajo el roble más grande. La canasta de Tilo quedó vacía, pero su corazón quedó lleno.",
+      "en": "That afternoon there was a picnic under the biggest oak. Tilo's basket ended up empty, but his heart ended up full."
+     },
+     "imagen": "pagina-tilo-y-las-moras-5",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "hog": true,
+      "moon": true
+     },
+     "texto": {
+      "es": "—Compartir es como multiplicar —dijo Tilo, riendo—. Gracias, {n}. Mañana te guardo las moras más dulces.",
+      "en": "\"Sharing is like multiplying,\" Tilo said with a laugh. \"Thank you, {n}. Tomorrow I'll save you the sweetest blackberries.\""
+     },
+     "imagen": "pagina-tilo-y-las-moras-6",
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "el-dragon-que-no-podia-dormir",
+   "titulo": {
+    "es": "El dragón que no podía dormir",
+    "en": "The Dragon Who Couldn't Sleep"
+   },
+   "resumen": {
+    "es": "Brasa tiene miedo de que su fuego se apague en la oscuridad. {n} le enseña un secreto.",
+    "en": "Brasa is afraid its fire will go out in the dark. {n} shares a little secret."
+   },
+   "temas": [
+    "dark",
+    "sleep"
+   ],
+   "edad": "3–7",
+   "minutos": 4,
+   "color": "#E24F7A",
+   "portada": "portada-dragon-que-no-podia-dormir",
+   "paginaPortada": 4,
+   "colorear": "colorear-dragon",
+   "premium": true,
+   "paginas": [
+    {
+     "escena": {
+      "t": "night",
+      "moon": true,
+      "dragon": true
+     },
+     "texto": {
+      "es": "En lo alto de una colina vivía Brasa, un dragón verde del tamaño de un perro. Esa noche Brasa no podía dormir. Daba vueltas y vueltas en su cueva.",
+      "en": "On top of a hill lived Brasa, a green dragon the size of a dog. That night, Brasa couldn't sleep. Brasa tossed and turned in the cave."
+     },
+     "imagen": "pagina-el-dragon-que-no-podia-dormir-1",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "dragon": true
+     },
+     "texto": {
+      "es": "{n} oyó un suspiro pequeñito y subió la colina con su linterna. —¿Qué pasa? —preguntó. —Si cierro los ojos, mi fuego se apaga —dijo Brasa—. Y me da miedo la oscuridad.",
+      "en": "{n} heard a tiny sigh and climbed the hill with a flashlight. \"What's wrong?\" {n} asked. \"If I close my eyes, my fire goes out,\" said Brasa. \"And the dark scares me.\""
+     },
+     "imagen": "pagina-el-dragon-que-no-podia-dormir-2",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "dragon": true,
+      "moon": true
+     },
+     "texto": {
+      "es": "—Tu fuego no se va —dijo {n}—. Solo descansa, igual que tú. Vamos a respirar juntos, hondo y despacio. Una vez. Dos veces. Tres veces.",
+      "en": "\"Your fire isn't going anywhere,\" said {n}. \"It's just resting, like you. Let's breathe together, deep and slow. Once. Twice. Three times.\""
+     },
+     "imagen": "pagina-el-dragon-que-no-podia-dormir-3",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "dragon": true,
+      "ff": 3
+     },
+     "texto": {
+      "es": "Brasa respiró hondo y soltó una chispita dorada. Después, otra. Las chispas subieron como estrellas chiquitas y se quedaron brillando sobre la cueva.",
+      "en": "Brasa took a deep breath and let out a tiny golden spark. Then another. The sparks floated up like little stars and stayed glowing above the cave."
+     },
+     "imagen": "pagina-el-dragon-que-no-podia-dormir-4",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "dragon": true,
+      "ff": 7,
+      "moon": true
+     },
+     "texto": {
+      "es": "—Mira —susurró {n}—. Tu fuego se volvió una luz de noche. Ahora la oscuridad tiene lucecitas. Brasa sonrió, bostezó muy grande y apoyó la cabeza en las patas.",
+      "en": "\"Look,\" whispered {n}. \"Your fire turned into a night-light. Now the dark has little lights in it.\" Brasa smiled, gave a big yawn and rested its head on its paws."
+     },
+     "imagen": "pagina-el-dragon-que-no-podia-dormir-5",
+     "audio": null
+    },
+    {
+     "escena": {
+      "t": "night",
+      "dragon": true,
+      "ff": 4
+     },
+     "texto": {
+      "es": "Los ojos de Brasa se cerraron despacito. Las chispas siguieron brillando, suaves, cuidando su sueño. {n} bajó la colina en silencio. Buenas noches, Brasa. Buenas noches, {n}.",
+      "en": "Brasa's eyes closed slowly. The sparks kept glowing, soft and gentle, watching over the dream. {n} walked down the hill in silence. Good night, Brasa. Good night, {n}."
+     },
+     "imagen": "pagina-el-dragon-que-no-podia-dormir-6",
+     "audio": null
+    }
+   ]
+  }
+ ],
+ "pronto": [
+  {
+   "id": "jardin",
+   "titulo": {
+    "es": "El primer día de jardín",
+    "en": "First Day of Preschool"
+   },
+   "color": "#2FB58F",
+   "edad": "3–5",
+   "temas": [
+    "school"
+   ],
+   "portada": "portada-primer-dia-de-jardin"
+  },
+  {
+   "id": "hermanito",
+   "titulo": {
+    "es": "Un hermanito en casa",
+    "en": "A New Baby at Home"
+   },
+   "color": "#7C6CF0",
+   "edad": "2–6",
+   "temas": [
+    "sibling"
+   ],
+   "portada": "portada-un-hermanito-en-casa"
+  },
+  {
+   "id": "chupete",
+   "titulo": {
+    "es": "Adiós, chupete",
+    "en": "Bye-Bye, Pacifier"
+   },
+   "color": "#4FA9F0",
+   "edad": "1–3",
+   "temas": [
+    "sleep"
+   ],
+   "portada": "portada-adios-chupete"
+  }
+ ],
+ "temas": {
+  "dark": {
+   "es": "Miedo a la oscuridad",
+   "en": "Fear of the dark"
+  },
+  "share": {
+   "es": "Compartir",
+   "en": "Sharing"
+  },
+  "sleep": {
+   "es": "Hora de dormir",
+   "en": "Bedtime"
+  },
+  "school": {
+   "es": "Primer día de jardín",
+   "en": "First day of preschool"
+  },
+  "sibling": {
+   "es": "Un hermanito",
+   "en": "A new sibling"
+  }
+ },
+ "filtros": [
+  "dark",
+  "share",
+  "sleep"
+ ],
+ "nombrePorDefecto": {
+  "es": "Emilia",
+  "en": "Emma"
+ }
+}
