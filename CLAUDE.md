@@ -1,5 +1,7 @@
 # Lunacuento
 
+> **Giro de plataforma:** la app pasa a ser **nativa SwiftUI para iPhone y iPad** (Cuentos, Puzzle y Dibujo). **Capacitor y Android quedan en pausa.** La web sigue como vitrina. El diseño, los cuentos, las ilustraciones y los tokens siguen vigentes. Especificación en `docs/ios/ESPECIFICACION.md`; auditoría en `docs/AUDITORIA-IOS.md`; código en `ios-nativo/` (fases F0–F5, un PR por fase). Sin RevenueCat ni SDK de terceros: StoreKit 2 directo.
+
 Web premium y bilingüe (español / inglés) de cuentos digitales para niños de 0 a 7 años. Cada cuento usa el nombre del niño o niña, se puede leer o escuchar con las palabras iluminándose, tiene modo dormir y un dibujo para colorear. Modelo: **app gratis con 2 cuentos** en App Store y Google Play; un **pago único de US$7,99** (compra no consumible) desbloquea la biblioteca completa. La web es una **vitrina**: muestra la app, deja leer un cuento gratis y lleva a las tiendas.
 
 Responde y comenta siempre en español. Los textos visibles van en ES y EN.
@@ -30,7 +32,7 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 ## Fases
 
 1. **Web y lector** (prioridad): home vitrina, estante, lector-libro, colorear, planes (gratis vs. Biblioteca completa · US$7,99 · pago único, con botones a las tiendas, sin cobro), selector ES/EN. Compatible con exportación estática.
-2. **App con Capacitor + compras dentro de la app**: empaquetar `out/` para iOS y Android, compra no consumible "Biblioteca completa", restaurar compras, bloqueo de cuentos `premium` sin compra.
+2. **(En pausa; reemplazada por la app nativa iOS, ver `docs/ios/ESPECIFICACION.md`)** App con Capacitor + compras dentro de la app: empaquetar `out/` para iOS y Android, compra no consumible "Biblioteca completa", restaurar compras, bloqueo de cuentos `premium` sin compra.
 3. **Imágenes**: ilustraciones definitivas con la API de OpenAI, **siempre modelo `gpt-image-2`**, con una guía de estilo única para que todos los cuentos se vean de la misma familia aunque los personajes cambien. Se guardan como archivos locales.
 4. **Voz**: narración con ElevenLabs usando el endpoint con timestamps para iluminar palabra por palabra. Hasta entonces, `speechSynthesis` del navegador como respaldo. Audios locales.
 5. **Contenido**: llegar a 10 cuentos para el lanzamiento.
