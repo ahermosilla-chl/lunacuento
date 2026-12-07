@@ -19,3 +19,13 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Captura de la pantalla de arranque**: en Debug, el argumento `-retrasoArranque N` bloquea el primer cuadro N s, así el sistema mantiene visible la pantalla de arranque real (`LaunchFondo` + `LaunchLuna`) para capturarla.
 - **Capturas con `simctl`** (no XCUITest): más simple y rápido; las pantallas se abren con `-pantalla inicio|diseno|cuento`.
 - **Privacidad**: `PrivacyInfo.xcprivacy` declara solo UserDefaults (CA92.1); el CI falla si el archivo no llega al paquete.
+
+## Simulador en Xcode 27
+- La app **Simulator ya no existe en Xcode 27**: la reemplazó **Device Hub**. Los scripts no usan `open -a Simulator`; para mostrar el simulador hacen `open "devices://device/open?id=$UDID"` y, si falla, `open -a DeviceHub`. Si ninguno funciona, el script **no aborta** (`simctl` boot/install/launch/io screenshot/ui appearance funciona sin ventana).
+- **Los gestos del libro (arrastrar la página) hay que verificarlos en Device Hub**; las capturas de CI son estáticas y no prueban el tacto.
+
+## F1
+- **Hoja que gira** (`HojaGiratoria`, `Animatable`): `rotation3DEffect` con ancla en el lomo; el dorso se espeja con `scaleEffect(x: -1)`. Doble página solo en iPad horizontal con ancho ≥ 700 pt; en iPhone y iPad vertical, página única (giro de -90°).
+- **Gesto**: `DragGesture` con umbral 35 % o velocidad > 600 pt/s (lógica pura en `GestoPagina`, con pruebas). Con Reducir movimiento no hay giro: se decide al soltar y el cambio es directo.
+- **Voz**: `AVSpeechSynthesizer` con `willSpeakRange` ilumina la palabra; al terminar la página, pasa sola. Premium: candado con aviso, no abre (compra en F4).
+- **Progreso** solo en `UserDefaults` (`AlmacenProgreso`). Argumentos de depuración para capturas: `-pantalla inicio|estante|lector|dormir|final|diseno`, `-pagina N`, `-progresoDemo id:N`, `-orientacion landscape`.

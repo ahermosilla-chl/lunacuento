@@ -10,7 +10,10 @@ xcodegen generate
 IFS=$'\t' read -r UDID NOMBRE < <(python3 scripts/elegir-simulador.py ipad)
 echo "== Simulador: $NOMBRE"
 xcrun simctl boot "$UDID" 2>/dev/null || true
-open -a Simulator
+# Xcode 27: la app Simulator ya no existe; el simulador se ve en Device Hub. simctl sigue funcionando sin ventana,
+# así que si abrir Device Hub falla, el script NO aborta y sigue con compilar, probar y capturas.
+open "devices://device/open?id=$UDID" 2>/dev/null || open -a DeviceHub 2>/dev/null \
+  || echo "(No se pudo abrir Device Hub; sigo sin ventana, simctl funciona igual.)"
 
 echo "== Compilar y probar"
 xcodebuild test -project Lunacuento.xcodeproj -scheme Lunacuento \
