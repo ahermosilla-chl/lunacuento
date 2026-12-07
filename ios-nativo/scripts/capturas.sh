@@ -6,6 +6,14 @@ APP="$1"; SALIDA="$2"; BUNDLE="com.lunacuento.app"
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$SALIDA"
 
+lanzar() { # udid nombre-salida args...
+  local UDID="$1" OUT="$2"; shift 2
+  xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+  xcrun simctl launch "$UDID" "$BUNDLE" "$@" -AppleLanguages "(es)" -AppleLocale es_CL >/dev/null
+  sleep 6
+  xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/$OUT.png"
+}
+
 for TIPO in iphone ipad; do
   IFS=$'\t' read -r UDID NOMBRE < <(python3 "$AQUI/elegir-simulador.py" "$TIPO")
   echo "== $TIPO: $NOMBRE ($UDID)"
@@ -17,12 +25,18 @@ for TIPO in iphone ipad; do
   xcrun simctl launch "$UDID" "$BUNDLE" >/dev/null; sleep 12; xcrun simctl terminate "$UDID" "$BUNDLE" || true
   for MODO in light dark; do
     xcrun simctl ui "$UDID" appearance "$MODO"
-    for PANTALLA in inicio diseno cuento; do
-      xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
-      xcrun simctl launch "$UDID" "$BUNDLE" -pantalla "$PANTALLA" -AppleLanguages "(es)" -AppleLocale es_CL >/dev/null
-      sleep 6
-      xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-${MODO}-${PANTALLA}.png"
-    done
+    P="$TIPO-$MODO"
+    lanzar "$UDID" "$P-inicio" -pantalla inicio -progresoDemo "la-lampara-de-la-luna:2"
+    lanzar "$UDID" "$P-estante" -pantalla estante
+    lanzar "$UDID" "$P-lector" -pantalla lector -pagina 1
+    lanzar "$UDID" "$P-dormir" -pantalla dormir -pagina 1
+    lanzar "$UDID" "$P-final" -pantalla final
+    lanzar "$UDID" "$P-diseno" -pantalla diseno
+    if [ "$TIPO" = "ipad" ]; then
+      lanzar "$UDID" "$P-estante-horizontal" -pantalla estante -orientacion landscape
+      lanzar "$UDID" "$P-lector-horizontal" -pantalla lector -pagina 1 -orientacion landscape
+      lanzar "$UDID" "$P-dormir-horizontal" -pantalla dormir -pagina 1 -orientacion landscape
+    fi
   done
   # Pantalla de arranque real (UILaunchScreen): la app, en Debug, retrasa su primer cuadro con
   # -retrasoArranque, así el sistema mantiene a la vista el fondo LaunchFondo + la luna LaunchLuna.

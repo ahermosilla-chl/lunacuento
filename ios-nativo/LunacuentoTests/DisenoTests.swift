@@ -29,7 +29,7 @@ final class DisenoTests: XCTestCase {
     }
 
     func testPaletaCompleta() {
-        XCTAssertEqual(Paleta.todos.count, 26)
+        XCTAssertEqual(Paleta.todos.count, 28)
         XCTAssertEqual(hex(resolver(Paleta.nightLine, .light)), 0x5A52C0)
         XCTAssertEqual(hex(resolver(Paleta.nightLine, .dark)), 0x5A52C0)
     }

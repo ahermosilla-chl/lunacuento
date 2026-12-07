@@ -45,7 +45,7 @@ const nombres = { es: DEFAULT_NAME.es, en: DEFAULT_NAME.en };
 writeFileSync(`${OUT}/cuentos.json`, JSON.stringify({ cuentos, pronto, temas, filtros: FILTERS, nombrePorDefecto: nombres }, null, 1) + "\n");
 
 // ---- String Catalog ----
-const SECCIONES = ["shelf", "reader", "coloring", "library", "continue", "quick", "mobile", "news", "gate", "buy"];
+const SECCIONES = ["nav", "shelf", "reader", "coloring", "library", "continue", "quick", "mobile", "news", "gate", "buy"];
 function aplanar(obj, pref, out) {
   for (const [k, v] of Object.entries(obj)) {
     const clave = `${pref}.${k}`;
@@ -63,7 +63,7 @@ for (const lang of ["es", "en"]) {
     es: {
       "app.nombre": "Lunacuento", "app.lema": "Cuentos con su nombre",
       "inicio.hola": "¡Hola, {n}!", "inicio.nombre": "¿Cómo se llama tu peque?", "inicio.nombreEtiqueta": "Nombre del niño o la niña", "inicio.elige": "¡Elige un cuento!",
-      "inicio.pronto": "Pronto", "cuento.premium": "Biblioteca completa", "cuento.gratis": "Gratis",
+      "inicio.pronto": "Pronto", "inicio.horaCuento": "Es hora de un cuento", "estante.titulo": "¡Elige un cuento, {n}!", "cuento.bloqueadoAviso": "Este cuento está en la Biblioteca completa", "reader.sleepShort": "Dormir", "cuento.premium": "Biblioteca completa", "cuento.gratis": "Gratis",
       "cuento.paginas": "6 páginas", "cuento.edad": "{e} años", "cuento.minutos": "{m} min",
       "cuento.vistaPrevia": "Primera página", "cuento.portada": "Portada de {t}",
       "diseno.titulo": "Sistema de diseño", "diseno.colores": "Colores", "diseno.tipografia": "Tipografía", "diseno.botones": "Botones",
@@ -72,7 +72,7 @@ for (const lang of ["es", "en"]) {
     en: {
       "app.nombre": "Lunacuento", "app.lema": "Stories with their name",
       "inicio.hola": "Hi, {n}!", "inicio.nombre": "What's your little one's name?", "inicio.nombreEtiqueta": "Child's name", "inicio.elige": "Pick a story!",
-      "inicio.pronto": "Soon", "cuento.premium": "Full library", "cuento.gratis": "Free",
+      "inicio.pronto": "Soon", "inicio.horaCuento": "Time for a story", "estante.titulo": "Pick a story, {n}!", "cuento.bloqueadoAviso": "This story is in the Full library", "reader.sleepShort": "Sleep", "cuento.premium": "Full library", "cuento.gratis": "Free",
       "cuento.paginas": "6 pages", "cuento.edad": "Ages {e}", "cuento.minutos": "{m} min",
       "cuento.vistaPrevia": "First page", "cuento.portada": "Cover of {t}",
       "diseno.titulo": "Design system", "diseno.colores": "Colors", "diseno.tipografia": "Typography", "diseno.botones": "Buttons",

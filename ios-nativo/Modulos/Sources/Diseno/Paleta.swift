@@ -53,6 +53,9 @@ public enum Paleta {
     public static let woodEdge = Color(claro: 0xF4C58F, noche: 0xCC925A)
     public static let paper = Color(claro: 0xFFFDF6, noche: 0xF7F0DE)
     public static let paperInk = Color(claro: 0x0F1B3D, noche: 0x0F1B3D)
+    /// Modo dormir: papel oscuro y cálido, con letra crema.
+    public static let paperSleep = Color(claro: 0x3A2F36, noche: 0x3A2F36)
+    public static let paperSleepInk = Color(claro: 0xFBE9C8, noche: 0xFBE9C8)
     public static let edge = Color(claro: 0xEADFC6, noche: 0xD9C9A6)
 
     /// Para la muestra del sistema de diseño y para las pruebas.
@@ -62,7 +65,7 @@ public enum Paleta {
         ("sun", sun), ("sunInk", sunInk), ("sunSoft", sunSoft),
         ("rose", rose), ("mint", mint), ("mintSoft", mintSoft), ("sky", sky), ("grape", grape),
         ("night", night), ("night2", night2), ("nightLine", nightLine), ("moonText", moonText), ("moonMuted", moonMuted),
-        ("wood", wood), ("woodEdge", woodEdge), ("paper", paper), ("paperInk", paperInk), ("edge", edge),
+        ("wood", wood), ("woodEdge", woodEdge), ("paper", paper), ("paperInk", paperInk), ("paperSleep", paperSleep), ("paperSleepInk", paperSleepInk), ("edge", edge),
     ]
 }
 

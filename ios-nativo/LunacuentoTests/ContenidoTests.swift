@@ -58,3 +58,50 @@ final class ContenidoTests: XCTestCase {
         }
     }
 }
+
+final class FiltrosYProgresoTests: XCTestCase {
+    func testRangoDeEdad() {
+        XCTAssertEqual(Edades.rango("3–6"), 3...6)
+        XCTAssertEqual(Edades.rango("4-5"), 4...5)
+        XCTAssertNil(Edades.rango("todas"))
+    }
+
+    func testFiltroPorEdadUsaSolapamiento() {
+        let f = FiltroEstante(edad: .de4a5)
+        XCTAssertTrue(f.admite(temas: [], edad: "3–6"))
+        XCTAssertFalse(f.admite(temas: [], edad: "6–7"))
+        XCTAssertTrue(FiltroEstante(edad: .de6a7).admite(temas: [], edad: "3–6"))
+    }
+
+    func testFiltroPorTema() {
+        let f = FiltroEstante(tema: "sleep")
+        XCTAssertTrue(f.admite(temas: ["sleep", "dark"], edad: "3–6"))
+        XCTAssertFalse(f.admite(temas: ["share"], edad: "3–6"))
+        XCTAssertTrue(FiltroEstante().admite(temas: [], edad: "3–6"), "sin filtros admite todo")
+    }
+
+    private func almacen() -> (AlmacenProgreso, UserDefaults) {
+        let suite = "lc.pruebas.\(UUID().uuidString)"
+        let ud = UserDefaults(suiteName: suite)!
+        ud.removePersistentDomain(forName: suite)
+        return (AlmacenProgreso(defaults: ud), ud)
+    }
+
+    func testProgresoSeGuardaPorCuento() {
+        let (a, _) = almacen()
+        XCTAssertNil(a.pagina(de: "luna"))
+        XCTAssertNil(a.ultimo())
+        a.guardar(cuento: "luna", pagina: 3)
+        a.guardar(cuento: "bosque", pagina: 1)
+        XCTAssertEqual(a.pagina(de: "luna"), 3)
+        XCTAssertEqual(a.ultimo()?.cuentoId, "bosque")
+        XCTAssertEqual(a.ultimo()?.pagina, 1)
+    }
+
+    func testTerminarBorraElProgreso() {
+        let (a, _) = almacen()
+        a.guardar(cuento: "luna", pagina: 4)
+        a.terminar(cuento: "luna")
+        XCTAssertNil(a.pagina(de: "luna"))
+    }
+}

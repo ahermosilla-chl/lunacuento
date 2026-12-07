@@ -24,6 +24,8 @@ targets:
         product: Diseno
       - package: Modulos
         product: Contenido
+      - package: Modulos
+        product: Lector
     info:
       path: Lunacuento/Info.plist
       properties:
@@ -64,6 +66,8 @@ targets:
         product: Diseno
       - package: Modulos
         product: Contenido
+      - package: Modulos
+        product: Lector
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

@@ -1,4 +1,5 @@
 import SwiftUI
+import Contenido
 import Diseno
 
 @main
@@ -10,6 +11,13 @@ struct LunacuentoApp: App {
         let segundos = UserDefaults.standard.double(forKey: "retrasoArranque")
         if segundos > 0 {
             Thread.sleep(forTimeInterval: min(segundos, 15))
+        }
+        // Solo para CI: simula progreso de lectura ("-progresoDemo id:N") para ver la tarjeta "Sigue leyendo".
+        if let demo = UserDefaults.standard.string(forKey: "progresoDemo") {
+            let partes = demo.split(separator: ":")
+            if partes.count == 2, let pagina = Int(partes[1]) {
+                AlmacenProgreso().guardar(cuento: String(partes[0]), pagina: pagina)
+            }
         }
         #endif
     }

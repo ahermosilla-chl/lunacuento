@@ -39,4 +39,9 @@ public extension Font {
     static func nunito(_ tamano: CGFloat, _ peso: PesoNunito = .normal, relativoA estilo: Font.TextStyle = .body) -> Font {
         .custom(peso.rawValue, size: tamano, relativeTo: estilo)
     }
+
+    /// Baloo 2 de tamaño fijo (texto de los cuentos dentro del libro, que no debe desbordar la página).
+    static func balooFija(_ tamano: CGFloat, _ peso: PesoBaloo = .medio) -> Font {
+        .custom(peso.rawValue, fixedSize: tamano)
+    }
 }

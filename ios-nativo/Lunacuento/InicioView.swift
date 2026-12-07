@@ -2,122 +2,204 @@ import SwiftUI
 import Contenido
 import Diseno
 
+/// Inicio: hero con la ilustración (~300 pt, anclado a la izquierda), saludo, "Sigue leyendo" y fila de portadas.
 struct InicioView: View {
-    var abrirPrimerCuento = false
-
+    @Binding var pestana: Int
+    let nombre: String
     @AppStorage("nombre") private var nombreGuardado = ""
-    @State private var ruta: [String] = []
-    @Environment(\.horizontalSizeClass) private var claseAncho
 
-    private var anchoRegular: Bool { claseAncho == .regular }
+    @Environment(\.horizontalSizeClass) private var claseAncho
+    @State private var ruta: [String] = []
+    @State private var editando = false
+    @State private var borrador = ""
+    @State private var aviso: String?
+    @Namespace private var espacio
 
     private let catalogo = Biblioteca.catalogo
     private let idioma = Idioma.actual
 
-    private var nombre: String {
-        nombreGuardado.isEmpty ? catalogo.nombrePorDefecto[idioma] : nombreGuardado
+    private var alturaHero: CGFloat { claseAncho == .regular ? 380 : 300 }
+    private var ultimo: (cuento: Cuento, pagina: Int)? {
+        guard let u = AlmacenProgreso().ultimo(), let c = Biblioteca.cuento(id: u.cuentoId) else { return nil }
+        return (c, u.pagina)
     }
 
     var body: some View {
         NavigationStack(path: $ruta) {
             ScrollView {
-                VStack(spacing: 0) {
-                    cabecera
-                    estante
+                VStack(alignment: .leading, spacing: 0) {
+                    hero
+                    VStack(alignment: .leading, spacing: 20) {
+                        encabezadoFila
+                        filaPortadas
+                    }
+                    .padding(.top, ultimo == nil ? 28 : 76)
+                    .padding(.bottom, 32)
                 }
             }
             .background(Paleta.bg)
             .ignoresSafeArea(edges: .top)
             .scrollBounceBehavior(.basedOnSize)
-            .navigationDestination(for: String.self) { id in
-                if let cuento = Biblioteca.cuento(id: id) {
-                    CuentoVistaPreviaView(cuento: cuento, nombre: nombre)
-                }
-            }
             .toolbar(.hidden, for: .navigationBar)
+            .destinoLector(nombre: nombre, espacio: espacio)
         }
-        .onAppear {
-            if abrirPrimerCuento, ruta.isEmpty, let primero = catalogo.cuentos.first {
-                ruta = [primero.id]
+        .avisoCorto($aviso)
+        .alert(L("inicio.nombreEtiqueta"), isPresented: $editando) {
+            TextField(L("inicio.nombre"), text: $borrador)
+            Button(L("mobile.done")) {
+                nombreGuardado = borrador.trimmingCharacters(in: .whitespaces)
             }
+            Button(L("gate.cancel"), role: .cancel) {}
         }
     }
 
-    private var cabecera: some View {
+    // MARK: Hero
+
+    private var hero: some View {
         ZStack(alignment: .topLeading) {
-            CieloNocturno()
-            VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: L("app.nombre"))
-                    .font(.baloo(46, .negrita, relativoA: .largeTitle))
-                    .foregroundStyle(Paleta.moonText)
-                    .shadow(color: Paleta.night3.opacity(0.7), radius: 6, x: 0, y: 2)
-                Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
-                    .font(.baloo(26, .semi, relativoA: .title2))
-                    .foregroundStyle(Paleta.sun)
-                    .shadow(color: Paleta.night3.opacity(0.7), radius: 6, x: 0, y: 2)
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 64)
-        }
-        .frame(height: anchoRegular ? 560 : 440)
-        .clipped()
-    }
-
-    private var campoNombre: some View {
-        TextField("", text: $nombreGuardado, prompt: Text(verbatim: L("inicio.nombre")).foregroundStyle(Paleta.muted))
-            .accessibilityLabel(L("inicio.nombreEtiqueta"))
-            .font(.nunito(17, .semi, relativoA: .body))
-            .foregroundStyle(Paleta.ink)
-            .tint(Paleta.violetInk)
-            .padding(.horizontal, 18)
-            .frame(minHeight: 52)
-            .background(Capsule().fill(Paleta.surface))
-            .overlay(Capsule().strokeBorder(Paleta.line, lineWidth: 1.5))
-            .frame(maxWidth: 420)
-    }
-
-    private var estante: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text(verbatim: L("inicio.elige"))
-                .font(.baloo(30, .negrita, relativoA: .title))
-                .foregroundStyle(Paleta.ink)
-            campoNombre
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 20, alignment: .top)], spacing: 24) {
-                ForEach(catalogo.cuentos) { cuento in
+            CieloNocturno(enfoqueX: 0)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text(verbatim: L("app.nombre"))
+                        .font(.baloo(30, .negrita, relativoA: .title))
+                        .foregroundStyle(Paleta.moonText)
+                        .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
+                    Spacer()
                     Button {
-                        ruta.append(cuento.id)
+                        borrador = nombreGuardado
+                        editando = true
                     } label: {
-                        PortadaTarjeta(
-                            imagen: cuento.portada,
-                            titulo: cuento.titulo[idioma],
-                            edad: cuento.edad,
-                            pronto: false,
-                            premium: cuento.premium
-                        )
+                        Image(systemName: "pencil")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(Paleta.sunInk)
+                            .frame(width: 48, height: 48)
+                            .background(Circle().fill(Paleta.sun))
                     }
                     .buttonStyle(PulsarEscala())
+                    .accessibilityLabel(L("mobile.change"))
                 }
-                ForEach(catalogo.pronto) { libro in
-                    PortadaTarjeta(
-                        imagen: libro.portada,
-                        titulo: libro.titulo[idioma],
-                        edad: libro.edad,
-                        pronto: true,
-                        premium: false
-                    )
-                }
+                Spacer(minLength: 0)
+                Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
+                    .font(.baloo(40, .negrita, relativoA: .largeTitle))
+                    .foregroundStyle(Paleta.moonText)
+                    .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
+                Text(verbatim: L("inicio.horaCuento"))
+                    .font(.nunito(19, .negrita, relativoA: .body))
+                    .foregroundStyle(Paleta.moonText)
+                    .shadow(color: Paleta.night3.opacity(0.9), radius: 6, x: 0, y: 2)
+                    .padding(.bottom, ultimo == nil ? 18 : 60)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 62)
+        }
+        .frame(height: alturaHero)
+        .clipped()
+        .overlay(alignment: .bottom) {
+            if let u = ultimo {
+                tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
+                    .padding(.horizontal, 16)
+                    .offset(y: 52)
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 28)
-        .padding(.bottom, 48)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32)
-                .fill(Paleta.bg)
-                .offset(y: 0)
+    }
+
+    private func tarjetaSigueLeyendo(_ cuento: Cuento, pagina: Int) -> some View {
+        let total = cuento.paginas.count
+        return Button {
+            ruta.append(cuento.id)
+        } label: {
+            HStack(spacing: 14) {
+                if let portada = Ilustraciones.imagen(cuento.portada) {
+                    Image(uiImage: portada)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 52, height: 78)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: L("continue.title"))
+                        .font(.nunito(13, .extra, relativoA: .caption))
+                        .textCase(.uppercase)
+                        .foregroundStyle(Paleta.violetInk)
+                    Text(verbatim: cuento.titulo[idioma])
+                        .font(.baloo(20, .semi, relativoA: .headline))
+                        .foregroundStyle(Paleta.ink)
+                        .lineLimit(1)
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Paleta.violetSoft)
+                        Capsule().fill(Paleta.violet)
+                            .frame(width: 160 * CGFloat(pagina + 1) / CGFloat(total))
+                    }
+                    .frame(width: 160, height: 8)
+                    .accessibilityHidden(true)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "play.fill")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 56, height: 56)
+                    .background(Circle().fill(Paleta.violet))
+            }
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
+            .shadow(color: Paleta.ink.opacity(0.18), radius: 14, x: 0, y: 8)
+        }
+        .buttonStyle(PulsarEscala())
+        .accessibilityLabel(
+            L("continue.title") + ": " + cuento.titulo[idioma] + ". "
+                + L("continue.page").replacingOccurrences(of: "{a}", with: String(pagina + 1)).replacingOccurrences(of: "{b}", with: String(total))
         )
-        .offset(y: -28)
-        .padding(.bottom, -28)
+    }
+
+    // MARK: Fila de portadas
+
+    private var encabezadoFila: some View {
+        HStack {
+            Text(verbatim: L("inicio.elige"))
+                .font(.baloo(28, .negrita, relativoA: .title))
+                .foregroundStyle(Paleta.ink)
+            Spacer()
+            Button {
+                pestana = 1
+            } label: {
+                Text(verbatim: L("mobile.all"))
+                    .font(.nunito(17, .extra, relativoA: .callout))
+                    .foregroundStyle(Paleta.violetInk)
+                    .frame(minHeight: 44)
+            }
+        }
+        .padding(.horizontal, 20)
+    }
+
+    private var filaPortadas: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 16) {
+                ForEach(catalogo.cuentos) { cuento in
+                    Button {
+                        if cuento.premium {
+                            aviso = L("cuento.bloqueadoAviso")
+                        } else {
+                            ruta.append(cuento.id)
+                        }
+                    } label: {
+                        LibroPortada(imagen: cuento.portada, ancho: 132, premium: cuento.premium)
+                            .matchedTransitionSource(id: cuento.id, in: espacio)
+                    }
+                    .buttonStyle(LevantarLibro())
+                    .accessibilityLabel(cuento.titulo[idioma] + (cuento.premium ? ". " + L("cuento.premium") : ""))
+                }
+                ForEach(catalogo.pronto) { libro in
+                    LibroPortada(imagen: libro.portada, ancho: 132, pronto: true)
+                        .accessibilityLabel(libro.titulo[idioma] + ". " + L("inicio.pronto"))
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 10)
+            .padding(.bottom, 14)
+        }
+        .background(alignment: .bottom) {
+            Rectangle().fill(Paleta.wood).frame(height: 16)
+                .overlay(alignment: .top) { Rectangle().fill(Paleta.woodEdge).frame(height: 4) }
+        }
     }
 }
