@@ -23,14 +23,25 @@ public struct BotonPildora: View {
     }
 }
 
-/// Se encoge un poco al tocarlo, con resorte.
+/// Se encoge un poco al tocarlo, con resorte. Con "Reducir movimiento" no hay escala ni resorte:
+/// solo baja la opacidad mientras se presiona.
 public struct PulsarEscala: ButtonStyle {
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.96 : 1)
-            .animation(.spring(response: 0.28, dampingFraction: 0.6), value: configuration.isPressed)
+        Cuerpo(configuracion: configuration)
+    }
+
+    private struct Cuerpo: View {
+        let configuracion: ButtonStyleConfiguration
+        @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
+
+        var body: some View {
+            configuracion.label
+                .scaleEffect(configuracion.isPressed && !reducirMovimiento ? 0.96 : 1)
+                .opacity(configuracion.isPressed && reducirMovimiento ? 0.7 : 1)
+                .animation(reducirMovimiento ? nil : .spring(response: 0.28, dampingFraction: 0.6), value: configuracion.isPressed)
+        }
     }
 }
 

@@ -62,7 +62,7 @@ for (const lang of ["es", "en"]) {
   Object.assign(plano, {
     es: {
       "app.nombre": "Lunacuento", "app.lema": "Cuentos con su nombre",
-      "inicio.hola": "¡Hola, {n}!", "inicio.nombre": "¿Cómo se llama tu peque?", "inicio.elige": "¡Elige un cuento!",
+      "inicio.hola": "¡Hola, {n}!", "inicio.nombre": "¿Cómo se llama tu peque?", "inicio.nombreEtiqueta": "Nombre del niño o la niña", "inicio.elige": "¡Elige un cuento!",
       "inicio.pronto": "Pronto", "cuento.premium": "Biblioteca completa", "cuento.gratis": "Gratis",
       "cuento.paginas": "6 páginas", "cuento.edad": "{e} años", "cuento.minutos": "{m} min",
       "cuento.vistaPrevia": "Primera página", "cuento.portada": "Portada de {t}",
@@ -71,7 +71,7 @@ for (const lang of ["es", "en"]) {
     },
     en: {
       "app.nombre": "Lunacuento", "app.lema": "Stories with their name",
-      "inicio.hola": "Hi, {n}!", "inicio.nombre": "What's your little one's name?", "inicio.elige": "Pick a story!",
+      "inicio.hola": "Hi, {n}!", "inicio.nombre": "What's your little one's name?", "inicio.nombreEtiqueta": "Child's name", "inicio.elige": "Pick a story!",
       "inicio.pronto": "Soon", "cuento.premium": "Full library", "cuento.gratis": "Free",
       "cuento.paginas": "6 pages", "cuento.edad": "Ages {e}", "cuento.minutos": "{m} min",
       "cuento.vistaPrevia": "First page", "cuento.portada": "Cover of {t}",

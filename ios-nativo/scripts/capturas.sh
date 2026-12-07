@@ -24,13 +24,15 @@ for TIPO in iphone ipad; do
       xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-${MODO}-${PANTALLA}.png"
     done
   done
-  # Pantalla de inicio (launch screen): se captura justo al lanzar
-  xcrun simctl ui "$UDID" appearance dark
-  xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
-  xcrun simctl launch "$UDID" "$BUNDLE" >/dev/null &
-  sleep 0.35
-  xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-launch.png" || true
-  wait || true
+  # Pantalla de arranque real (UILaunchScreen): la app, en Debug, retrasa su primer cuadro con
+  # -retrasoArranque, así el sistema mantiene a la vista el fondo LaunchFondo + la luna LaunchLuna.
+  for MODO in light dark; do
+    xcrun simctl ui "$UDID" appearance "$MODO"
+    xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+    xcrun simctl launch "$UDID" "$BUNDLE" -retrasoArranque 8 >/dev/null
+    sleep 3
+    xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-arranque-${MODO}.png"
+  done
   xcrun simctl shutdown "$UDID" || true
 done
 ls -la "$SALIDA"
