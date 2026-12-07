@@ -1,0 +1,3 @@
+Baloo 2 (c) The Baloo Project Authors y Nunito (c) The Nunito Project Authors.
+Licencia SIL Open Font License 1.1: https://openfontlicense.org
+Fuentes originales: https://github.com/google/fonts (ofl/baloo2, ofl/nunito). Aquí van recortadas a escritura latina y en pesos estáticos.

@@ -1,0 +1,139 @@
+name: iOS
+
+on:
+  pull_request:
+    paths:
+      - "ios-nativo/**"
+      - ".github/workflows/ios.yml"
+  push:
+    branches: ["claude/lunacuento-ios-**"]
+    paths:
+      - "ios-nativo/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar-y-probar:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios-nativo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Elegir el Xcode más reciente (estable)
+        working-directory: .
+        run: |
+          ls -d /Applications/Xcode_*.app || true
+          XC=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          echo "Usando $XC"
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar el proyecto
+        run: xcodegen generate
+
+      - name: Elegir simuladores
+        run: |
+          echo "IPHONE=$(python3 scripts/elegir-simulador.py iphone)" | tee -a "$GITHUB_ENV" | tr '\t' ' '
+          echo "IPAD=$(python3 scripts/elegir-simulador.py ipad)" | tee -a "$GITHUB_ENV" | tr '\t' ' '
+
+      - name: Compilar para simulador (iPhone y iPad)
+        run: |
+          set -o pipefail
+          xcodebuild build -project Lunacuento.xcodeproj -scheme Lunacuento \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee build.log | tail -40
+
+      - name: Revisar el paquete de la app
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/Lunacuento.app
+          ls "$APP"
+          test -f "$APP/PrivacyInfo.xcprivacy" || { echo "Falta PrivacyInfo.xcprivacy"; exit 1; }
+          du -sh "$APP"
+          plutil -p "$APP/Info.plist" | head -40
+
+      - name: Correr las pruebas
+        run: |
+          set -o pipefail
+          UDID=$(echo "$IPHONE" | cut -f1)
+          xcodebuild test -project Lunacuento.xcodeproj -scheme Lunacuento \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath build -resultBundlePath build/pruebas.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tee pruebas.log | tail -60
+
+      - name: Capturas del simulador
+        run: |
+          ./scripts/capturas.sh build/Build/Products/Debug-iphonesimulator/Lunacuento.app capturas
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-ios
+          path: ios-nativo/capturas/*.png
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros-ios
+          path: |
+            ios-nativo/build.log
+            ios-nativo/pruebas.log
+            ios-nativo/build/pruebas.xcresult
+          if-no-files-found: warn
+
+      - name: Publicar capturas en la rama ios-capturas
+        if: always() && github.event_name != 'workflow_dispatch' && hashFiles('ios-nativo/capturas/*.png') != ''
+        working-directory: .
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/capt && cp ios-nativo/capturas/*.png /tmp/capt/
+          if git ls-remote --exit-code --heads origin ios-capturas >/dev/null; then
+            git fetch origin ios-capturas && git checkout -f -B ios-capturas FETCH_HEAD
+          else
+            git checkout --orphan ios-capturas && git rm -rf . >/dev/null
+          fi
+          mkdir -p "$SHA" && cp /tmp/capt/*.png "$SHA/"
+          git add "$SHA" && git commit -qm "Capturas iOS $SHA"
+          git push origin ios-capturas
+
+      - name: Comentar capturas en el PR
+        if: always() && github.event_name == 'pull_request' && hashFiles('ios-nativo/capturas/*.png') != ''
+        uses: actions/github-script@v7
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const fs = require("fs");
+            const sha = process.env.SHA;
+            const base = `https://raw.githubusercontent.com/${context.repo.owner}/${context.repo.repo}/ios-capturas/${sha}`;
+            const archivos = fs.readdirSync("ios-nativo/capturas").filter(f => f.endsWith(".png")).sort();
+            let cuerpo = `<!-- ios-capturas -->\n## Capturas del simulador (${sha.slice(0, 7)})\n\n`;
+            for (const disp of ["iphone", "ipad"]) {
+              cuerpo += `### ${disp === "iphone" ? "iPhone Pro" : 'iPad Pro 13"'}\n\n| Claro · inicio | Noche · inicio | Claro · diseño | Noche · diseño |\n|---|---|---|---|\n`;
+              const f = (m, p) => `<img src="${base}/${disp}-${m}-${p}.png" width="200">`;
+              cuerpo += `| ${f("light","inicio")} | ${f("dark","inicio")} | ${f("light","diseno")} | ${f("dark","diseno")} |\n\n`;
+              cuerpo += `| Claro · cuento | Noche · cuento | Pantalla de inicio |\n|---|---|---|\n| ${f("light","cuento")} | ${f("dark","cuento")} | <img src="${base}/${disp}-launch.png" width="200"> |\n\n`;
+            }
+            cuerpo += `Descarga completa: artefacto **capturas-ios** de [esta ejecución](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).\n`;
+            const { data: comentarios } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
+            const previo = comentarios.find(c => c.body.includes("<!-- ios-capturas -->"));
+            if (previo) await github.rest.issues.updateComment({ ...context.repo, comment_id: previo.id, body: cuerpo });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: cuerpo });

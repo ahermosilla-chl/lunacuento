@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Toma capturas del simulador (iPhone Pro y iPad Pro 13", claro y noche) con simctl.
+# Requiere la app ya compilada para simulador. Uso: capturas.sh <ruta .app> <carpeta de salida>
+set -euo pipefail
+APP="$1"; SALIDA="$2"; BUNDLE="com.lunacuento.app"
+AQUI="$(cd "$(dirname "$0")" && pwd)"
+mkdir -p "$SALIDA"
+
+for TIPO in iphone ipad; do
+  IFS=$'\t' read -r UDID NOMBRE < <(python3 "$AQUI/elegir-simulador.py" "$TIPO")
+  echo "== $TIPO: $NOMBRE ($UDID)"
+  xcrun simctl boot "$UDID" || true
+  xcrun simctl bootstatus "$UDID" -b
+  xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+  xcrun simctl install "$UDID" "$APP"
+  for MODO in light dark; do
+    xcrun simctl ui "$UDID" appearance "$MODO"
+    for PANTALLA in inicio diseno cuento; do
+      xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+      xcrun simctl launch "$UDID" "$BUNDLE" -pantalla "$PANTALLA" -AppleLanguages "(es)" -AppleLocale es_CL >/dev/null
+      sleep 5
+      xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-${MODO}-${PANTALLA}.png"
+    done
+  done
+  # Pantalla de inicio (launch screen): se captura justo al lanzar
+  xcrun simctl ui "$UDID" appearance dark
+  xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+  xcrun simctl launch "$UDID" "$BUNDLE" >/dev/null &
+  sleep 0.35
+  xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/${TIPO}-launch.png" || true
+  wait || true
+  xcrun simctl shutdown "$UDID" || true
+done
+ls -la "$SALIDA"
