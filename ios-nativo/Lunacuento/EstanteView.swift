@@ -72,17 +72,16 @@ struct EstanteView: View {
     private var cabecera: some View {
         ZStack(alignment: .bottomLeading) {
             // En iPhone el enfoque va a la derecha (castillo y luna): el título no cae sobre la cara del niño.
-            CieloNocturno(enfoqueX: regular ? 0.5 : 1)
+            CieloNocturno(enfoqueX: regular ? 0 : 1, fraccionSuperior: regular ? 0.33 : nil)
             if regular {
-                HStack(alignment: .bottom, spacing: 16) {
+                // iPad: el bloque va abajo a la derecha, sobre la colina (no tapa la cara del niño ni el castillo).
+                VStack(alignment: .trailing, spacing: 10) {
                     titulo
-                    Spacer(minLength: 12)
-                    VStack(alignment: .trailing, spacing: 8) {
-                        chipsTema
-                        menuEdad
-                    }
-                    .frame(maxWidth: 560)
+                    chipsTema
+                    menuEdad
                 }
+                .frame(maxWidth: 600)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 .padding(.horizontal, margen)
                 .padding(.bottom, 22)
             } else {
@@ -97,7 +96,7 @@ struct EstanteView: View {
                 .padding(.bottom, 18)
             }
         }
-        .frame(height: regular ? 300 : 330)
+        .frame(height: regular ? min(max(anchoVista * 0.37, 340), 520) : 330)
         .clipped()
     }
 

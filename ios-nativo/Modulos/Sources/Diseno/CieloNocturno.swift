@@ -7,9 +7,13 @@ public struct CieloNocturno: View {
 
     /// 0 = muestra el borde izquierdo de la ilustración, 1 = el derecho (cuando el marco es más angosto que ella).
     private let enfoqueX: CGFloat
+    /// nil = pegada abajo. Un valor 0...1 coloca esa fracción de la altura de la ilustración en el borde superior
+    /// (en pantallas anchas deja ver la cara del niño y las torres del castillo sin recortar la cabeza).
+    private let fraccionSuperior: CGFloat?
 
-    public init(enfoqueX: CGFloat = 0.15) {
+    public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil) {
         self.enfoqueX = enfoqueX
+        self.fraccionSuperior = fraccionSuperior
     }
 
     static let hero: UIImage? = {
@@ -42,11 +46,17 @@ public struct CieloNocturno: View {
                 Image(uiImage: hero)
                     .resizable()
                     .frame(width: ancho, height: alto)
-                    .offset(x: -(ancho - geo.size.width) * enfoqueX, y: -(alto - geo.size.height))
+                    .offset(x: -(ancho - geo.size.width) * enfoqueX, y: -desplazamientoY(alto: alto, marco: geo.size.height))
             } else {
                 Paleta.night
             }
         }
+    }
+
+    private func desplazamientoY(alto: CGFloat, marco: CGFloat) -> CGFloat {
+        let maximo = max(alto - marco, 0)
+        guard let f = fraccionSuperior else { return maximo }
+        return min(max(f * alto, 0), maximo)
     }
 
     /// Número pseudoaleatorio estable (0...1) para un índice.

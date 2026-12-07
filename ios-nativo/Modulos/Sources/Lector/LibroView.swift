@@ -121,7 +121,7 @@ struct LibroView: View {
             .frame(width: anchoPaginas, height: ph)
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             if abierto, progreso == 0, estado.puedeAvanzar, !estado.esFinal {
-                EsquinaPagina()
+                EsquinaPagina(dormir: dormir)
                     .frame(width: pw, height: ph)
                     .offset(x: doble ? pw / 2 : 0)
             }
@@ -197,13 +197,19 @@ struct LibroView: View {
             ForEach(Array((1...4).reversed()), id: \.self) { n in
                 let extra = CGFloat(n) * 1.8
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(n % 2 == 0 ? Paleta.edge : Paleta.paper)
+                    .fill(colorCanto(n))
                     .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.black.opacity(0.14), lineWidth: 0.6))
                     .frame(width: ancho + (doble ? extra * 2 : extra), height: alto + extra)
                     .offset(x: doble ? 0 : extra / 2, y: extra / 2)
             }
         }
         .allowsHitTesting(false)
+    }
+
+    /// Láminas del canto: cremas de día; en modo dormir, tonos oscuros y apagados (sin brillo).
+    private func colorCanto(_ n: Int) -> Color {
+        if dormir { return n % 2 == 0 ? Color(hexTexto: "#2A2128") : Color(hexTexto: "#33282F") }
+        return n % 2 == 0 ? Paleta.edge : Paleta.paper
     }
 
     /// Lomo central de la doble página: línea y sombra a ambos lados.

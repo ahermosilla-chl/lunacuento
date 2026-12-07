@@ -117,6 +117,8 @@ struct PapelVacio: View {
 
 /// Esquina que invita a pasar la página.
 struct EsquinaPagina: View {
+    var dormir = false
+
     var body: some View {
         GeometryReader { geo in
             Path { ruta in
@@ -125,8 +127,8 @@ struct EsquinaPagina: View {
                 ruta.addLine(to: CGPoint(x: geo.size.width - 56, y: geo.size.height))
                 ruta.closeSubpath()
             }
-            .fill(Paleta.edge)
-            .shadow(color: .black.opacity(0.15), radius: 4, x: -2, y: -2)
+            .fill(dormir ? Color(hexTexto: "#2A2128") : Paleta.edge)
+            .shadow(color: .black.opacity(dormir ? 0.08 : 0.15), radius: 4, x: -2, y: -2)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
