@@ -142,11 +142,29 @@ jobs:
             const base = `https://raw.githubusercontent.com/${context.repo.owner}/${context.repo.repo}/ios-capturas/${sha}`;
             const archivos = fs.readdirSync("ios-nativo/capturas").filter(f => f.endsWith(".png")).sort();
             let cuerpo = `<!-- ios-capturas -->\n## Capturas del simulador (${sha.slice(0, 7)})\n\n`;
+            const tabla = (disp, filas) => {
+              const f = (m, p) => `<img src="${base}/${disp}-${m}-${p}.png" width="${disp === "ipad" ? 260 : 200}">`;
+              let t = "";
+              for (const fila of filas) {
+                t += `| ${fila.map(([m, p, e]) => e).join(" | ")} |\n|${fila.map(() => "---").join("|")}|\n| ${fila.map(([m, p]) => f(m, p)).join(" | ")} |\n\n`;
+              }
+              return t;
+            };
             for (const disp of ["iphone", "ipad"]) {
-              cuerpo += `### ${disp === "iphone" ? "iPhone Pro" : 'iPad Pro 13"'}\n\n| Claro · inicio | Noche · inicio | Claro · diseño | Noche · diseño |\n|---|---|---|---|\n`;
-              const f = (m, p) => `<img src="${base}/${disp}-${m}-${p}.png" width="200">`;
-              cuerpo += `| ${f("light","inicio")} | ${f("dark","inicio")} | ${f("light","diseno")} | ${f("dark","diseno")} |\n\n`;
-              cuerpo += `| Claro · cuento | Noche · cuento | Arranque claro | Arranque noche |\n|---|---|---|---|\n| ${f("light","cuento")} | ${f("dark","cuento")} | <img src="${base}/${disp}-arranque-light.png" width="200"> | <img src="${base}/${disp}-arranque-dark.png" width="200"> |\n\n`;
+              cuerpo += `### ${disp === "iphone" ? "iPhone Pro" : 'iPad Pro 13"'}\n\n`;
+              cuerpo += tabla(disp, [
+                [["light","inicio","Claro · inicio"], ["dark","inicio","Noche · inicio"], ["light","estante","Claro · estante"], ["dark","estante","Noche · estante"]],
+                [["light","lector","Claro · lector"], ["dark","lector","Noche · lector"], ["light","dormir","Claro · dormir"], ["dark","dormir","Noche · dormir"]],
+                [["light","final","Claro · final"], ["dark","final","Noche · final"], ["light","diseno","Claro · diseño"], ["dark","diseno","Noche · diseño"]],
+              ]);
+              if (disp === "ipad") {
+                cuerpo += tabla(disp, [
+                  [["light","estante-horizontal","Claro · estante horizontal"], ["dark","estante-horizontal","Noche · estante horizontal"]],
+                  [["light","lector-horizontal","Claro · doble página"], ["dark","lector-horizontal","Noche · doble página"]],
+                  [["light","dormir-horizontal","Claro · dormir horizontal"], ["dark","dormir-horizontal","Noche · dormir horizontal"]],
+                ]);
+              }
+              cuerpo += `| Arranque claro | Arranque noche |\n|---|---|\n| <img src="${base}/${disp}-arranque-light.png" width="200"> | <img src="${base}/${disp}-arranque-dark.png" width="200"> |\n\n`;
             }
             cuerpo += `Descarga completa: artefacto **capturas-ios** de [esta ejecución](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).\n`;
             const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...context.repo, commit_sha: sha });
