@@ -48,11 +48,13 @@ struct DisenoView: View {
                     }
                 }
 
-                ZStack {
+                ZStack(alignment: .topLeading) {
                     CieloNocturno()
                     Text(verbatim: L("app.lema"))
                         .font(.baloo(24, .semi, relativoA: .title2))
                         .foregroundStyle(Paleta.moonText)
+                        .shadow(color: Paleta.night3.opacity(0.7), radius: 5, x: 0, y: 2)
+                        .padding(20)
                 }
                 .frame(height: 200)
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
