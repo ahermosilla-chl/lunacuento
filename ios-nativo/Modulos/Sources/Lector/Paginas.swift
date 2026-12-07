@@ -21,9 +21,13 @@ struct PaginaIlustracion: View {
         ZStack {
             estilo.fondo
             if let imagen = Ilustraciones.imagen(nombre) {
-                Image(uiImage: imagen)
-                    .resizable()
-                    .scaledToFill()
+                // Color.clear toma el tamaño propuesto; la imagen llena ese marco sin ensanchar la página.
+                Color.clear
+                    .overlay {
+                        Image(uiImage: imagen)
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipShape(RoundedRectangle(cornerRadius: redondeo, style: .continuous))
                     .padding(estilo.dormir ? 10 : 12)
                     .brightness(estilo.dormir ? -0.25 : 0)
