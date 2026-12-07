@@ -1,0 +1,38 @@
+# Operaciones iOS
+
+## Cómo se prueba
+- **Cada push** (`.github/workflows/ios.yml`): XcodeGen → compilar para simulador → pruebas unitarias. Unos 10 min. Sin capturas.
+- **Capturas** (iPhone 16 Pro e iPad Pro 13", claro y noche + arranque): solo con *Run workflow* (`workflow_dispatch`, casilla "capturas") o con `[capturas]` en el mensaje del último commit. Se publican en la rama `ios-capturas` y se comentan en el PR.
+- **Ver el resultado desde la sesión**: `gh api repos/ahermosilla-chl/lunacuento/actions/runs?branch=<rama>` y `.../jobs`; los registros están en el artefacto `registros-ios`.
+- **Solo lo tocado**: `ios-nativo/scripts/gate.sh --only diseno,contenido`.
+
+| Módulo | Comprobación (`gate.sh --only`) |
+|---|---|
+| contenido | `ContenidoTests`: JSON, 6 páginas ES/EN, ilustraciones, textos |
+| diseno | `DisenoTests`: fuentes, paleta claro/noche, cielo |
+| lector | `LectorTests` (F1): páginas, umbral del gesto, temporizador |
+| dibujo | `DibujoTests` (F2): relleno por píxeles, herramientas |
+| puzzle | `PuzzleTests` (F3): piezas, encaje, progreso |
+| compras | `ComprasTests` (F4): StoreKit Testing, restaurar, bloqueo |
+| app | compila la app para simulador |
+| web | `npm run lint` + `npm run build` |
+
+## Cierre de fase en la Mac (opcional)
+Solo cuando el dueño esté en casa y quiera sentir el gesto. **No es requisito para fusionar**: el CI en la nube es la puerta.
+```bash
+brew install xcodegen   # una vez
+cd ios-nativo && ./scripts/mac-gate.sh
+```
+Genera el proyecto, compila, corre las pruebas y abre el simulador en iPad Pro 13" con la app instalada para probar el gesto de pasar página.
+
+## TestFlight
+En pausa hasta que exista Apple Developer. Ver `docs/ios/DECISIONES.md`.
+
+## Registro de builds
+| Fecha | Fase / commit | Resultado | Notas |
+|---|---|---|---|
+| 2026-12-07 | F0 · `068f339` | verde (~13 min) | primera compilación en macOS |
+| 2026-12-07 | F0 · `85f6320` | verde | texto de ayuda, calentamiento del simulador |
+| 2026-12-07 | F0 · `1c60cde` | verde | ajustes de auditoría, cielo con la ilustración |
+| 2026-12-07 | F0 · `2cb839c` | verde en el 3.er intento (~25 min con capturas) | encabezado legible, arranque real. Los 2 primeros intentos se cancelaron a los 15 min sin runner de macOS (cola de GitHub), sin ejecutar pasos: relanzar con `gh api -X POST repos/<repo>/actions/runs/<id>/rerun` |
+| 2026-12-07 | F0 · PR #9 fusionado con rebase | — | main en `56e6b0d` |
