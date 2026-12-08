@@ -23,7 +23,7 @@ struct LibroPortada: View {
                     .saturation(pronto ? 0.6 : 1)
                     .shadow(color: Paleta.ink.opacity(0.35), radius: 8, x: 0, y: 8)
             } else {
-                // ILUSTRACION-PENDIENTE: portada de respaldo (color + ícono + título).
+                // Plan B (ILUSTRACION-PENDIENTE): portada de respaldo solo si falta la imagen; hoy todas existen.
                 PortadaRespaldo(titulo: titulo, colorHex: color, temas: temas)
                     .frame(width: ancho, height: ancho * 1.5)
                     .saturation(pronto ? 0.6 : 1)

@@ -1,8 +1,8 @@
 import SwiftUI
 
-// ILUSTRACION-PENDIENTE: respaldos para cuentos que aún no tienen portada ni páginas ilustradas
-// (el-doctor-de-peluche, un-dia-gris, el-columpio-de-dos, la-sonrisa-de-la-luna). Cuando lleguen
-// las imágenes `portada-*` y `pagina-*-n`, se usan solas y estos respaldos dejan de verse.
+// Plan B (ILUSTRACION-PENDIENTE): respaldos por si a un cuento le falta la portada o una página.
+// Hoy los 10 cuentos tienen portada y páginas ilustradas, así que no se ven; quedan para cuentos
+// futuros que lleguen antes que sus imágenes.
 
 /// Portada de respaldo: color de tapa del cuento, ícono simple del tema y título.
 public struct PortadaRespaldo: View {

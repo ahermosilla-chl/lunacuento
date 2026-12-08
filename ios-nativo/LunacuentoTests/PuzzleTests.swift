@@ -403,7 +403,9 @@ final class PuzzleTests: XCTestCase {
         let paginasConImagen = Biblioteca.catalogo.cuentos.flatMap(\.paginas).filter { Ilustraciones.url($0.imagen) != nil }.count
         let portadasConImagen = Biblioteca.catalogo.cuentos.filter { Ilustraciones.url($0.portada) != nil }.count
         XCTAssertEqual(imagenes.count, portadasConImagen + paginasConImagen, "portada + páginas con ilustración")
-        // ILUSTRACION-PENDIENTE: un cuento sin imágenes no ofrece puzzles (nunca un tablero vacío).
+        // Los 10 cuentos vuelven a ofrecer su portada y sus 6 páginas.
+        XCTAssertEqual(imagenes.count, Biblioteca.catalogo.cuentos.count * 7)
+        for c in Biblioteca.catalogo.cuentos { XCTAssertTrue(imagenes.contains { $0.id == "\(c.id)-portada" }, c.id) }
         for imagen in imagenes { XCTAssertNotNil(Ilustraciones.url(imagen.recurso), imagen.id) }
         XCTAssertEqual(Set(imagenes.map(\.id)).count, imagenes.count, "sin duplicados")
     }

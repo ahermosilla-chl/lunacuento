@@ -299,7 +299,7 @@ struct LibroView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .padding(tam.height * 0.07)
             } else {
-                // ILUSTRACION-PENDIENTE: tapa de respaldo con el color del cuento.
+                // Plan B (ILUSTRACION-PENDIENTE): tapa de respaldo solo si falta la portada.
                 PortadaRespaldo(titulo: cuento.titulo[idioma], colorHex: cuento.color, temas: cuento.temas)
                     .aspectRatio(2.0 / 3.0, contentMode: .fit)
                     .padding(tam.height * 0.07)

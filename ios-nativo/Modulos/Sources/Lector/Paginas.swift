@@ -35,7 +35,7 @@ struct PaginaIlustracion: View {
                     .padding(estilo.dormir ? 10 : 12)
                     .brightness(estilo.dormir ? -0.25 : 0)
             } else if let escena {
-                // ILUSTRACION-PENDIENTE: escena suave de respaldo (cielo, colinas, sol o luna).
+                // Plan B (ILUSTRACION-PENDIENTE): escena de respaldo solo si faltan la página y la portada.
                 EscenaRespaldo(momento: escena.t, luna: escena.moon ?? false, ventana: escena.win ?? false,
                                amigos: escena.friends ?? false, colorHex: color)
                     .clipShape(RoundedRectangle(cornerRadius: redondeo, style: .continuous))

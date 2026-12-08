@@ -110,10 +110,10 @@ final class DibujoTests: XCTestCase {
 
     // MARK: Láminas y acceso
 
-    func testCatalogoDe18Laminas() {
+    func testCatalogoDe25Laminas() {
         let todas = CatalogoLaminas.todas
-        XCTAssertEqual(todas.count, 18)
-        XCTAssertEqual(Set(todas.map(\.id)).count, 18)
+        XCTAssertEqual(todas.count, 25)
+        XCTAssertEqual(Set(todas.map(\.id)).count, 25)
         for l in todas { XCTAssertNotNil(CatalogoLaminas.imagen(l), "falta \(l.recurso)") }
     }
 
@@ -165,5 +165,25 @@ extension DibujoTests {
         let seguidor = modelo.lienzo.gestureRecognizers?.compactMap { $0 as? SeguidorTrazo }.first
         XCTAssertNotNil(seguidor)
         XCTAssertEqual(seguidor?.cancelsTouchesInView, false, "no le quita toques a PencilKit")
+    }
+}
+
+/// Las láminas de los 10 cuentos están en Pintar y sus zonas cierran (relleno por píxeles).
+extension DibujoTests {
+    func testCadaCuentoTieneSuLaminaConZonasCerradas() throws {
+        let todas = CatalogoLaminas.todas
+        for id in ["luna", "tilo", "dragon", "jardin", "hermanito", "chupete", "doctor", "lluvia", "columpio", "sonrisa"] {
+            let lamina = try XCTUnwrap(todas.first { $0.id == id }, id)
+            let imagen = try XCTUnwrap(CatalogoLaminas.imagen(lamina), id)
+            let g = try XCTUnwrap(CatalogoLaminas.gris(imagen), id)
+            let r = RegionesRaster.analizar(gris: g.datos, ancho: g.ancho, alto: g.alto)
+            // Zonas útiles (>0,1 % del dibujo): muchas y ninguna se come casi todo (no hay fugas grandes).
+            var areas = [Int32: Int]()
+            for e in r.etiquetas where e != 0 { areas[e, default: 0] += 1 }
+            let total = g.ancho * g.alto
+            let utiles = areas.values.filter { $0 * 1000 > total }.count
+            XCTAssertGreaterThanOrEqual(utiles, 12, "\(id): pocas zonas")
+            XCTAssertLessThan(Double(areas.values.max() ?? 0) / Double(total), 0.75, "\(id): una zona demasiado grande")
+        }
     }
 }

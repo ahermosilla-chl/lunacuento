@@ -27,14 +27,10 @@ final class ContenidoTests: XCTestCase {
 
     func testTodasLasIlustracionesExisten() throws {
         let c = try Biblioteca.cargar()
-        // Portadas: siempre, salvo los 4 cuentos con ILUSTRACION-PENDIENTE (usan PortadaRespaldo y
-        // EscenaRespaldo). Páginas: la propia o, si aún no llegó, la portada.
-        let pendientes: Set<String> = ["el-doctor-de-peluche", "un-dia-gris", "el-columpio-de-dos", "la-sonrisa-de-la-luna"]
-        for cuento in c.cuentos where !pendientes.contains(cuento.id) || Ilustraciones.url(cuento.portada) != nil {
+        // Los 10 cuentos tienen portada y sus 6 páginas propias (los respaldos quedan solo como plan B).
+        for cuento in c.cuentos {
             XCTAssertNotNil(Ilustraciones.imagen(cuento.portada), "Falta la portada \(cuento.portada)")
-            for p in cuento.paginas {
-                XCTAssertNotNil(Ilustraciones.imagen(Ilustraciones.nombrePagina(p.imagen, portada: cuento.portada)), p.imagen)
-            }
+            for p in cuento.paginas { XCTAssertNotNil(Ilustraciones.imagen(p.imagen), "Falta \(p.imagen)") }
         }
         for p in c.pronto { XCTAssertNotNil(Ilustraciones.imagen(p.portada)) }
     }
@@ -171,9 +167,9 @@ extension ContenidoTests {
     }
 }
 
-/// Cuentos sin ilustraciones todavía (ILUSTRACION-PENDIENTE): respaldos sin crash.
+/// Plan B (ILUSTRACION-PENDIENTE): cada cuento trae color, temas y escena por si faltara una imagen.
 extension ContenidoTests {
-    func testCuentosSinIlustracionTienenEscenaYColorParaElRespaldo() throws {
+    func testCuentosTienenEscenaYColorParaElRespaldo() throws {
         for id in ["el-doctor-de-peluche", "un-dia-gris", "el-columpio-de-dos", "la-sonrisa-de-la-luna"] {
             let c = try XCTUnwrap(Biblioteca.cuento(id: id))
             XCTAssertTrue(c.color.hasPrefix("#") && c.color.count == 7, id)
