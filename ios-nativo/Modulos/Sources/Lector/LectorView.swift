@@ -5,8 +5,10 @@ import Diseno
 
 /// Pantalla del lector: barra superior, libro, controles, modo dormir con temporizador y pantalla final.
 public struct LectorView: View {
-    let cuento: Cuento
+    /// Cuento en pantalla: cambia solo en la noche de cuentos (pasa al siguiente).
+    @State private var cuento: Cuento
     let nombre: String
+    private let nocheInicial: Bool
     let conApertura: Bool
 
     @Environment(\.dismiss) private var cerrar
@@ -19,14 +21,18 @@ public struct LectorView: View {
     @State private var dormir: Bool
     @State private var temporizador: TemporizadorDormir?
     @State private var buenasNoches: Bool
+    /// Noche de cuentos: al terminar un cuento en modo dormir sigue el siguiente (bucle).
+    @State private var noche = false
+    @State private var brilloOriginal: CGFloat?
     @FocusState private var foco: Bool
 
     private let idioma = Idioma.actual
     private let reloj = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     public init(cuento: Cuento, nombre: String, paginaInicial: Int = 0, dormirInicial: Bool = false,
-                conApertura: Bool = true, buenasNochesInicial: Bool = false) {
-        self.cuento = cuento
+                conApertura: Bool = true, buenasNochesInicial: Bool = false, nocheInicial: Bool = false) {
+        self._cuento = State(initialValue: cuento)
+        self.nocheInicial = nocheInicial
         self.nombre = nombre
         self.conApertura = conApertura
         self._estado = State(initialValue: EstadoLibro(total: cuento.paginas.count, indice: paginaInicial))
@@ -49,6 +55,7 @@ public struct LectorView: View {
                         resaltado: escuchando ? narrador.rango : nil, conApertura: conApertura,
                         estado: $estado, solicitud: $solicitud, alCambiar: alCambiarPagina
                     )
+                    .id(cuento.id) // el siguiente cuento de la noche entra con su propia apertura
                     .padding(.horizontal, 8)
                     controles
                 }
@@ -68,10 +75,24 @@ public struct LectorView: View {
             return .handled
         }
         .onReceive(reloj) { ahora in
-            if let t = temporizador, t.haTerminado(ahora: ahora) { terminarNoche() }
+            guard let t = temporizador else { return }
+            if t.haTerminado(ahora: ahora) { terminarNoche(); return }
+            // Último minuto: la música y la voz bajan poco a poco.
+            let v = t.volumen(ahora: ahora)
+            if v < 1 {
+                MusicaFondo.atenuar(v, duracion: 0.9)
+                narrador.volumen = v
+            }
         }
         .onChange(of: dormir) { _, activo in
-            UIApplication.shared.isIdleTimerDisabled = activo
+            UIApplication.shared.isIdleTimerDisabled = activo || noche
+            atenuarBrillo(activo)
+            if !activo {
+                temporizador = nil
+                terminarModoNoche()
+                MusicaFondo.atenuar(1)
+                narrador.volumen = 1
+            }
             MusicaFondo.modoDormir(activo) // más lenta y más baja
             if !activo { temporizador = nil }
             if escuchando { leer() }
@@ -79,8 +100,10 @@ public struct LectorView: View {
         .onChange(of: estado.indice) { _, nuevo in
             let almacen = AlmacenProgreso()
             if nuevo >= cuento.paginas.count {
-                Sonidos.reproducir(.celebrate)
-                rafaga += 1
+                if !noche { // de noche no hay fanfarria: solo sigue el próximo cuento
+                    Sonidos.reproducir(.celebrate)
+                    rafaga += 1
+                }
                 almacen.terminar(cuento: cuento.id)
             } else {
                 almacen.guardar(cuento: cuento.id, pagina: nuevo)
@@ -89,6 +112,7 @@ public struct LectorView: View {
         .onAppear {
             foco = true
             UIApplication.shared.isIdleTimerDisabled = dormir
+            atenuarBrillo(dormir)
             MusicaFondo.lector(true) // bucle de cuentos (en modo dormir, la sintetizada suave)
             MusicaFondo.modoDormir(dormir)
             if estado.indice < cuento.paginas.count {
@@ -99,9 +123,13 @@ public struct LectorView: View {
                     if escuchando { solicitud = .adelante }
                 }
             }
+            if nocheInicial { iniciarNoche() }
         }
         .onDisappear {
             narrador.detener()
+            terminarModoNoche()
+            atenuarBrillo(false)
+            MusicaFondo.atenuar(1)
             MusicaFondo.lector(false)
             MusicaFondo.modoDormir(false)
             MusicaFondo.ducking(false)
@@ -161,7 +189,14 @@ public struct LectorView: View {
         Menu {
             Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "10")) { activarDormir(.minutos10) }
             Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "20")) { activarDormir(.minutos20) }
-            Button(L("reader.timerOff")) { activarDormir(.ninguno) }
+            Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "60")) { activarDormir(.minutos60) }
+            Button(L("reader.timerAllNight")) { activarDormir(.todaLaNoche) }
+            Divider()
+            Button {
+                iniciarNoche()
+            } label: {
+                Label(L("reader.storyNight"), systemImage: "moon.stars.fill")
+            }
             if dormir {
                 Button(L("reader.sleepOn"), role: .destructive) { dormir = false }
             }
@@ -308,7 +343,60 @@ public struct LectorView: View {
         dormir = true
     }
 
+    // MARK: Noche de cuentos
+
+    /// Empieza la playlist desde este cuento, en modo dormir y con 60 min por defecto.
+    private func iniciarNoche() {
+        noche = true
+        temporizador = TemporizadorDormir(opcion: ColaNoche.temporizadorPorDefecto)
+        dormir = true
+        UIApplication.shared.isIdleTimerDisabled = true
+        MusicaFondo.mantenerEnFondo(true)
+        ReproduccionRemota.compartida.activar(titulo: cuento.titulo[idioma], alternar: {
+            alternarEscuchar()
+            ReproduccionRemota.compartida.titular(cuento.titulo[idioma], sonando: escuchando)
+        }, siguiente: { siguienteCuento() })
+        if !escuchando {
+            escuchando = true
+            leer()
+        }
+    }
+
+    private func terminarModoNoche() {
+        guard noche else { return }
+        noche = false
+        MusicaFondo.mantenerEnFondo(false)
+        ReproduccionRemota.compartida.desactivar()
+    }
+
+    /// Pasa al siguiente cuento desbloqueado (vuelve al primero al acabar la lista).
+    private func siguienteCuento() {
+        guard noche, let sig = ColaNoche.siguiente(despues: cuento.id, en: Biblioteca.catalogo.cuentos) else { return }
+        narrador.detener()
+        cuento = sig
+        estado = EstadoLibro(total: sig.paginas.count, indice: 0)
+        ReproduccionRemota.compartida.titular(sig.titulo[idioma], sonando: true)
+        escuchando = true
+        // Deja terminar la apertura del libro antes de leer.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (conApertura ? 2.6 : 0.3)) {
+            if noche, escuchando, estado.indice == 0, cuento.id == sig.id { leer() }
+        }
+    }
+
+    /// Modo dormir: el brillo baja; al salir vuelve al de antes.
+    private func atenuarBrillo(_ activo: Bool) {
+        let pantalla = UIScreen.main
+        if activo {
+            if brilloOriginal == nil { brilloOriginal = pantalla.brightness }
+            pantalla.brightness = min(brilloOriginal ?? 0.3, 0.3)
+        } else if let b = brilloOriginal {
+            pantalla.brightness = b
+            brilloOriginal = nil
+        }
+    }
+
     private func terminarNoche() {
+        terminarModoNoche()
         temporizador = nil
         narrador.detener()
         escuchando = false
@@ -334,7 +422,14 @@ public struct LectorView: View {
     }
 
     private func alCambiarPagina() {
-        if estado.esFinal {
+        if estado.esFinal, noche, dormir {
+            // Noche de cuentos: pausa suave y sigue el próximo cuento, sin anunciar nada.
+            narrador.detener()
+            let terminado = cuento.id
+            DispatchQueue.main.asyncAfter(deadline: .now() + ColaNoche.pausaEntreCuentos) {
+                if noche, cuento.id == terminado { siguienteCuento() }
+            }
+        } else if estado.esFinal {
             escuchando = false
             narrador.detener()
         } else if escuchando {

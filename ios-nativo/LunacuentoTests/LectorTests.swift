@@ -1,6 +1,7 @@
 import XCTest
 import SwiftUI
 @testable import Lector
+import Contenido
 
 final class LectorTests: XCTestCase {
     // MARK: Páginas
@@ -142,5 +143,43 @@ final class ReducirMovimientoTests: XCTestCase {
         let paso = try XCTUnwrap(EntradaPagina.toque(x: 95, ancho: 100, estado: e, reducirMovimiento: true))
         paso.direccion == .adelante ? e.avanzar() : e.retroceder()
         XCTAssertEqual(e.indice, 3)
+    }
+}
+
+/// Noche de cuentos: cola en bucle, solo desbloqueados; temporizador con atenuación final.
+extension LectorTests {
+    private var cuentos: [Cuento] { Biblioteca.catalogo.cuentos }
+
+    func testLaColaSigueElOrdenYVuelveAlPrimero() throws {
+        let todos: (Cuento) -> Bool = { _ in true }
+        let ids = cuentos.map(\.id)
+        try XCTSkipIf(ids.count < 2)
+        for (i, id) in ids.enumerated() {
+            XCTAssertEqual(ColaNoche.siguiente(despues: id, en: cuentos, desbloqueado: todos)?.id, ids[(i + 1) % ids.count])
+        }
+    }
+
+    func testLaColaSoloUsaCuentosDesbloqueados() throws {
+        let primero = try XCTUnwrap(cuentos.first)
+        let soloPrimero: (Cuento) -> Bool = { $0.id == primero.id }
+        // Con un único cuento desbloqueado, se repite a sí mismo (bucle infinito).
+        XCTAssertEqual(ColaNoche.siguiente(despues: primero.id, en: cuentos, desbloqueado: soloPrimero)?.id, primero.id)
+        // Desde un cuento bloqueado, empieza por el primero desbloqueado.
+        let otro = try XCTUnwrap(cuentos.last)
+        XCTAssertEqual(ColaNoche.siguiente(despues: otro.id, en: cuentos, desbloqueado: soloPrimero)?.id, primero.id)
+        XCTAssertNil(ColaNoche.siguiente(despues: primero.id, en: cuentos, desbloqueado: { _ in false }))
+        // Por defecto, los premium no entran.
+        XCTAssertTrue(ColaNoche.disponibles(cuentos).allSatisfy { !$0.premium })
+    }
+
+    func testTodaLaNocheNoTieneLimiteYSesentaMinutosAtenua() throws {
+        XCTAssertNil(TemporizadorDormir(opcion: .todaLaNoche))
+        XCTAssertEqual(ColaNoche.temporizadorPorDefecto, .minutos60)
+        let inicio = Date()
+        let t = try XCTUnwrap(TemporizadorDormir(opcion: .minutos60, inicio: inicio))
+        XCTAssertEqual(t.volumen(ahora: inicio), 1)
+        XCTAssertEqual(t.volumen(ahora: inicio.addingTimeInterval(3600 - 30)), 0.5, accuracy: 0.01)
+        XCTAssertEqual(t.volumen(ahora: inicio.addingTimeInterval(3600)), 0)
+        XCTAssertTrue(t.haTerminado(ahora: inicio.addingTimeInterval(3600)))
     }
 }

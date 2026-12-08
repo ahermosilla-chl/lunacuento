@@ -77,6 +77,7 @@ extension DisenoTests {
         var llamadas: [String] = []
         init(_ categoria: AVAudioSession.Category) { categoriaActual = categoria }
         func usarAmbient() throws { llamadas.append("ambient"); categoriaActual = .ambient }
+        func usarPlayback() throws { llamadas.append("playback"); categoriaActual = .playback }
         func activar() throws { llamadas.append("activar") }
         func desactivarAvisandoAOtros() throws { llamadas.append("desactivar") }
     }
@@ -88,11 +89,11 @@ extension DisenoTests {
         XCTAssertEqual(sesion.llamadas, ["activar"], "solo activa, sin tocar la categoría")
     }
 
-    func testPrepararUsaAmbientSiNoEsPlayback() throws {
-        let sesion = SesionFalsa(.playAndRecord)
+    func testPrepararUsaPlaybackSiNoLoEs() throws {
+        let sesion = SesionFalsa(.ambient)
         try PreparacionSesion.preparar(sesion)
-        XCTAssertEqual(sesion.categoriaActual, .ambient)
-        XCTAssertEqual(sesion.llamadas, ["ambient", "activar"])
+        XCTAssertEqual(sesion.categoriaActual, .playback)
+        XCTAssertEqual(sesion.llamadas, ["playback", "activar"])
     }
 
     func testRestaurarVuelveAAmbientSoloDesdePlayback() {

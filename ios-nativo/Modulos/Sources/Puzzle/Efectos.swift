@@ -6,7 +6,6 @@ import UIKit
 public final class EfectosPuzzle {
     private let suave = UIImpactFeedbackGenerator(style: .light)
     private let firme = UIImpactFeedbackGenerator(style: .medium)
-    private let aviso = UINotificationFeedbackGenerator()
     public var conSonido = true
 
     public init() {
@@ -30,8 +29,6 @@ public final class EfectosPuzzle {
         firme.prepare()
     }
 
-    public func completar() {
-        aviso.notificationOccurred(.success)
-        if conSonido { Sonidos.reproducir(.celebrate) }
-    }
+    /// Al completar, los sonidos y la háptica los pone el trofeo (`TrofeoView`).
+    public func completar() {}
 }

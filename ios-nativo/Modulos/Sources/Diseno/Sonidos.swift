@@ -36,6 +36,10 @@ public enum Sonido: String, CaseIterable, Sendable {
     case introMagia = "intro_magia"
     /// El Inicio entra en cascada (~1,5 s).
     case entradaInicio = "entrada_inicio"
+    /// Trofeo del Puzzle: mientras se arma, fanfarria y vivas al completarse.
+    case trofeoArma = "trofeo_arma"
+    case trofeoFanfarria = "trofeo_fanfarria"
+    case trofeoVivas = "trofeo_vivas"
 }
 
 /// Síntesis pura de las muestras (mono, Float32): sin audio de sistema, así se puede probar.
@@ -132,6 +136,9 @@ public enum SintesisSonidos {
         case .piezaEncaja: return muestras(.magia)
         case .introMagia: return muestras(.open)
         case .entradaInicio: return muestras(.whoosh)
+        case .trofeoArma: return muestras(.open)
+        case .trofeoFanfarria: return muestras(.celebrate)
+        case .trofeoVivas: return muestras(.chispa)
         default: break
         }
         var m: Mezcla
@@ -176,7 +183,8 @@ public enum SintesisSonidos {
             m = Mezcla(duracion: 0.7)
             for (i, f) in [G6, C7, E7].enumerated() { m.tono(Double(i) * 0.06, f, 0.35, 0.07, campana: true) }
             m.ruido(0, 0.2, 0.04, 5000, 9000, q: 0.8)
-        case .piezaTomar, .piezaSoltar, .piezaEncaja, .introMagia, .entradaInicio:
+        case .piezaTomar, .piezaSoltar, .piezaEncaja, .introMagia, .entradaInicio,
+             .trofeoArma, .trofeoFanfarria, .trofeoVivas:
             return [] // ya resueltos arriba
         }
         return limitar(m.datos)
@@ -326,12 +334,9 @@ public enum Sonidos {
         }
     }
 
-    /// Devuelve la sesión a `.ambient` (lo llama el narrador al terminar) para que los clicks vuelvan a
-    /// respetar el interruptor de silencio.
-    public static func restaurarSesionAmbiente() {
-        guard !sinMotor else { return }
-        MotorSonidos.compartido.restaurarAmbiente()
-    }
+    /// Ya no cambia nada: la sesión queda en `.playback` todo el tiempo (desactivarla o volver a `.ambient`
+    /// al terminar la narración cortaba la música de fondo al pasar página).
+    public static func restaurarSesionAmbiente() {}
 
     /// Sonido más háptica ligera (los toques de botones).
     public static func tocar(_ sonido: Sonido, haptica: Bool = true) {
@@ -344,6 +349,7 @@ public enum Sonidos {
 protocol SesionAudio {
     var categoriaActual: AVAudioSession.Category { get }
     func usarAmbient() throws
+    func usarPlayback() throws
     func activar() throws
     func desactivarAvisandoAOtros() throws
 }
@@ -351,15 +357,21 @@ protocol SesionAudio {
 extension AVAudioSession: SesionAudio {
     var categoriaActual: AVAudioSession.Category { category }
     func usarAmbient() throws { try setCategory(.ambient, mode: .default, options: []) }
+    func usarPlayback() throws { try setCategory(.playback, mode: .default, options: []) }
     func activar() throws { try setActive(true, options: []) }
     func desactivarAvisandoAOtros() throws { try setActive(false, options: .notifyOthersOnDeactivation) }
 }
 
+/// Para otros módulos (el narrador): prepara la sesión compartida sin cambiarla si ya está lista.
+public enum PreparacionSesionPublica {
+    public static func preparar() throws { try PreparacionSesion.preparar(AVAudioSession.sharedInstance()) }
+}
+
 enum PreparacionSesion {
-    /// Pone la sesión lista para el motor. Si ya está en `.playback` (el narrador habla) NO toca la categoría:
-    /// solo la activa. Si no, usa `.ambient`.
+    /// Pone la sesión lista: `.playback` (sigue con la pantalla bloqueada: noche de cuentos) y activa.
+    /// Si ya está en `.playback` no toca la categoría (cambiarla con el motor andando corta la música).
     static func preparar(_ sesion: SesionAudio) throws {
-        if sesion.categoriaActual != .playback { try sesion.usarAmbient() }
+        if sesion.categoriaActual != .playback { try sesion.usarPlayback() }
         try sesion.activar()
     }
 

@@ -132,9 +132,12 @@ extension View {
 
     /// Destino del lector: se abre con zoom desde la portada.
     func destinoLector(nombre: String, espacio: Namespace.ID) -> some View {
-        navigationDestination(for: String.self) { id in
+        navigationDestination(for: String.self) { ruta in
+            // "noche:<id>" abre la Noche de cuentos desde ese cuento.
+            let noche = ruta.hasPrefix(LectorDestino.prefijoNoche)
+            let id = noche ? String(ruta.dropFirst(LectorDestino.prefijoNoche.count)) : ruta
             if let cuento = Biblioteca.cuento(id: id) {
-                LectorDestino(cuento: cuento, nombre: nombre, espacio: espacio)
+                LectorDestino(cuento: cuento, nombre: nombre, espacio: espacio, noche: noche)
             }
         }
     }
@@ -146,9 +149,13 @@ struct LectorDestino: View {
     let cuento: Cuento
     let nombre: String
     let espacio: Namespace.ID
+    var noche = false
+
+    static let prefijoNoche = "noche:"
 
     var body: some View {
-        LectorView(cuento: cuento, nombre: nombre, paginaInicial: AlmacenProgreso().pagina(de: cuento.id) ?? 0)
+        LectorView(cuento: cuento, nombre: nombre, paginaInicial: noche ? 0 : (AlmacenProgreso().pagina(de: cuento.id) ?? 0),
+                   nocheInicial: noche)
             .navigationTransition(.zoom(sourceID: cuento.id, in: espacio))
             .toolbar(.hidden, for: .navigationBar)
             .toolbar(.hidden, for: .tabBar)

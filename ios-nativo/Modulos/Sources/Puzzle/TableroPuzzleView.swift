@@ -177,37 +177,21 @@ struct TableroPuzzleView: View {
             modelo: modelo, indice: i, imagen: imagen, geometria: modelo.geometria,
             fila: estado.fila(de: i), columna: estado.columna(de: i), total: estado.total,
             posicion: estado.posiciones[i], encajada: estado.encajadas[i], resaltada: modelo.pista == i,
-            lado: lado, ox: ox, oy: oy, reducir: reducir
+            lado: lado, ox: ox, oy: oy, reducir: reducir, celebrando: modelo.celebrando
         )
     }
 
     // MARK: Celebración
 
     private var celebracion: some View {
-        ZStack {
-            Color.black.opacity(0.35).ignoresSafeArea()
-            Confeti().ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text(verbatim: L("puzzle.lograste"))
-                    .font(.baloo(30, .negrita, relativoA: .title))
-                    .foregroundStyle(Paleta.ink)
-                    .multilineTextAlignment(.center)
-                BotonPildora(L("puzzle.otraVez")) { withAnimation(movimiento) { modelo.reiniciar() } }
-                Button { cerrar() } label: {
-                    Text(verbatim: L("puzzle.elegirOtra"))
-                        .font(.nunito(16, .negrita, relativoA: .body))
-                        .foregroundStyle(Paleta.violetInk)
-                        .frame(minHeight: 48)
-                        .padding(.horizontal, 12)
-                }
-            }
-            .padding(28)
-            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Paleta.surface))
-            .shadow(color: Paleta.ink.opacity(0.25), radius: 20, y: 10)
-            .padding(32)
-        }
-        .transition(reducir ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
-        .accessibilityAddTraits(.isModal)
+        TrofeoView(nombre: Self.nombreNino, otraVez: { withAnimation(movimiento) { modelo.reiniciar() } }, volver: { cerrar() })
+            .transition(.opacity)
+    }
+
+    /// Nombre del niño (el que se guarda en el Inicio) o el de por defecto.
+    static var nombreNino: String {
+        let guardado = UserDefaults.standard.string(forKey: "nombre")?.trimmingCharacters(in: .whitespaces) ?? ""
+        return guardado.isEmpty ? Biblioteca.catalogo.nombrePorDefecto[Idioma.actual] : guardado
     }
 }
 
@@ -228,7 +212,10 @@ private struct PiezaArrastrable: View {
     let ox: CGFloat
     let oy: CGFloat
     let reducir: Bool
+    /// Al ganar, las piezas del puzzle terminado dan un saltito escalonado.
+    var celebrando = false
 
+    @State private var salto = 0
     @State private var mano: CGSize = .zero
     @State private var activa = false
     @State private var encajes = 0
@@ -241,6 +228,11 @@ private struct PiezaArrastrable: View {
             .rebotar(disparo: encajes, fuerza: 0.12)
             .overlay { RafagaEstrellas(disparo: encajes).frame(width: cuadro * 1.6, height: cuadro * 1.6) }
             .onChange(of: encajada) { _, ahora in if ahora { encajes += 1 } }
+            .saltito(disparo: salto, altura: 10)
+            .onChange(of: celebrando) { _, ahora in
+                guard ahora else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15 + Double(indice) * 0.06) { salto += 1 }
+            }
             .position(x: ox + posicion.x * lado - m + cuadro / 2, y: oy + posicion.y * lado - m + cuadro / 2)
             .offset(mano)
             .zIndex(encajada ? 0 : (activa ? 2 : 1))

@@ -34,6 +34,7 @@ targets:
       path: Lunacuento/Info.plist
       properties:
         CFBundleDisplayName: Lunacuento
+        UIBackgroundModes: [audio]
         CFBundleLocalizations: [es, en]
         LSApplicationCategoryType: public.app-category.education
         ITSAppUsesNonExemptEncryption: false

@@ -239,6 +239,9 @@ public enum MusicaFondo {
         public var nivel: Float
         public var reintentos: Int
         public var fallo: Bool
+        /// Veces que la música se reprogramó desde cero y si está pausada.
+        public var reinicios: Int = 0
+        public var pausada: Bool = false
     }
 
     public static var estado: Estado { MotorMusica.compartido.estado }
@@ -258,6 +261,19 @@ public enum MusicaFondo {
     public static func lector(_ activo: Bool) {
         guard !sinMotor else { return }
         MotorMusica.compartido.lector = activo
+    }
+
+    /// Noche de cuentos: la música sigue con la pantalla bloqueada (no se pausa en segundo plano).
+    public static func mantenerEnFondo(_ activo: Bool) {
+        guard !sinMotor else { return }
+        MotorMusica.compartido.mantenerEnFondo = activo
+    }
+
+    /// Atenuación extra (0…1): el final del temporizador y la celebración del trofeo.
+    public static func atenuar(_ factor: Float, duracion: Double = 0.4) {
+        guard !sinMotor else { return }
+        MotorMusica.compartido.atenuacion = max(0, min(1, factor))
+        MotorMusica.compartido.aplicarNivel(duracion: duracion)
     }
 
     /// Modo dormir del Lector: más lenta y más baja.
@@ -305,6 +321,7 @@ final class MotorMusica {
     var dormir = false { didSet { if dormir != oldValue { cambiarFuente() } } }
     var lector = false { didSet { if lector != oldValue { cambiarFuente() } } }
     var narrando = false
+    var atenuacion: Float = 1
 
     private let motor = AVAudioEngine()
     private let nodo = AVAudioPlayerNode()
@@ -317,6 +334,11 @@ final class MotorMusica {
     private let semillaBase = UInt64.random(in: 1 ... UInt64.max)
 
     private var quiere = false
+    private var pausado = false
+    /// Verdadero durante la noche de cuentos: la música sigue en segundo plano.
+    var mantenerEnFondo = false
+    /// Veces que se (re)programaron los nodos desde cero (prueba: pasar página no reinicia la música).
+    private(set) var reinicios = 0
     private var generacion = 0
     private var indice = 0
     private var pendientes = 0
@@ -337,7 +359,8 @@ final class MotorMusica {
 
     var estado: MusicaFondo.Estado {
         MusicaFondo.Estado(corriendo: motor.isRunning, buffersProgramados: buffersProgramados,
-                           nivel: niveles[fuente] ?? 0, reintentos: reintentos, fallo: fallo)
+                           nivel: niveles[fuente] ?? 0, reintentos: reintentos, fallo: fallo,
+                           reinicios: reinicios, pausada: pausado)
     }
 
     private init() {
@@ -357,16 +380,25 @@ final class MotorMusica {
         }
         fuente = elegirFuente()
         let centro = NotificationCenter.default
-        centro.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
-            self?.pausarSuave()
+        // En segundo plano solo se pausa si no hay noche de cuentos (ahí sigue con la pantalla bloqueada).
+        centro.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self, !self.mantenerEnFondo else { return }
+            self.pausarSuave()
         }
         centro.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             guard let self, self.quiere else { return }
             self.reintentos = 0 // volver a la app da otra tanda de reintentos
-            self.reanudar()
+            if self.pausado || !self.motor.isRunning { self.reanudar() } // si siguió sonando, no se toca
         }
         centro.addObserver(forName: .AVAudioEngineConfigurationChange, object: motor, queue: .main) { [weak self] _ in
-            guard let self, self.quiere else { return }
+            guard let self, self.quiere, !self.motor.isRunning else { return }
+            self.reanudar()
+        }
+        // Llamada, Siri…: al terminar la interrupción, la música vuelve.
+        centro.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] aviso in
+            guard let self, self.quiere,
+                  let n = aviso.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: n) == .ended else { return }
             self.reanudar()
         }
     }
@@ -411,6 +443,8 @@ final class MotorMusica {
         if fallo { registro.info("La música arrancó tras \(self.reintentos, privacy: .public) reintento(s)") }
         fallo = false
         reintentos = 0
+        pausado = false
+        reinicios += 1
         // Tras pausa o cambio de ruta los nodos se paran: todo vuelve a programarse.
         generacion += 1
         pendientes = 0
@@ -500,6 +534,7 @@ final class MotorMusica {
         fundirTodo(a: nil, duracion: 0.5) { [weak self] in
             guard let self else { return }
             self.generacion += 1
+            self.pausado = true
             self.nodo.pause()
             for n in self.nodosBucle.values { n.pause() }
         }
@@ -528,7 +563,7 @@ final class MotorMusica {
     /// Funde todas las fuentes: `activa` al nivel de la música (nunca menos de 0,01), el resto a 0.
     private func fundirTodo(a activa: FuenteMusica?, duracion: Double, alTerminar: (() -> Void)? = nil) {
         temporizador?.invalidate()
-        let meta = max(0.01, MusicaFondo.nivel(dormir: dormir, narrando: narrando))
+        let meta = max(0.01 * atenuacion, MusicaFondo.nivel(dormir: dormir, narrando: narrando) * atenuacion)
         let inicio = niveles
         let pasos = max(1, Int(duracion / 0.03))
         var k = 0

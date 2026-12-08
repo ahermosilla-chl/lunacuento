@@ -1,6 +1,7 @@
 import SwiftUI
 import Contenido
 import Diseno
+import Lector
 
 /// Estante: cielo con título y filtros, y filas de libros parados sobre tablones de madera
 /// (el título y la edad van debajo de la madera).
@@ -114,6 +115,7 @@ struct EstanteView: View {
         }
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 8) {
+                botonNoche
                 BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
                 BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
             }
@@ -261,4 +263,31 @@ struct EstanteView: View {
         guard let min = libro.minutos else { return libro.edad }
         return libro.edad + " · " + String(min) + " min"
     }
+
 }
+
+extension EstanteView {
+    private func abrirNoche(_ id: String) { ruta.append(LectorDestino.prefijoNoche + id) }
+
+    /// "Noche de cuentos": playlist en modo dormir desde el último cuento leído (o el primero desbloqueado).
+    var botonNoche: some View {
+        Button {
+            Sonidos.tocar(.click)
+            let ultimo = AlmacenProgreso().ultimo().flatMap { Biblioteca.cuento(id: $0.cuentoId) }
+            let inicio = ultimo.flatMap { $0.premium ? nil : $0 } ?? ColaNoche.disponibles(Biblioteca.catalogo.cuentos).first
+            if let c = inicio { abrirNoche(c.id) }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "moon.stars.fill").font(.system(size: 15, weight: .bold))
+                Text(verbatim: L("reader.storyNight")).font(.nunito(15, .extra, relativoA: .callout)).lineLimit(1)
+            }
+            .foregroundStyle(Paleta.sunInk)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
+            .background(Capsule().fill(Paleta.sun))
+        }
+        .buttonStyle(PulsarEscala(sonido: nil))
+        .accessibilityLabel(L("reader.storyNight"))
+    }
+}
+
