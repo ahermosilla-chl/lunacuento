@@ -69,6 +69,12 @@ for (const lang of ["es", "en"]) {
       "diseno.titulo": "Sistema de diseño", "diseno.colores": "Colores", "diseno.tipografia": "Tipografía", "diseno.botones": "Botones",
       "diseno.muestra": "Cuentos con su nombre", "diseno.boton": "Leer un cuento",
       "inicio.puzzle": "Puzzle", "inicio.dibujo": "Dibujo", "sonido.activado": "Sonido activado", "sonido.apagado": "Sonido apagado", "musica.activada": "Música activada", "musica.apagada": "Música apagada",
+      "puzzle.nav": "Puzzle", "puzzle.titulo": "Puzzle", "puzzle.subtitulo": "Arma la imagen pieza por pieza", "puzzle.elige": "Elige una imagen",
+      "puzzle.piezasEdad": "{n} piezas, {e} años", "puzzle.paginaDe": "{t}, página {n}", "puzzle.bloqueado": "Este puzzle está en la Biblioteca completa", "puzzle.bloqueadoCorto": "En la Biblioteca completa",
+      "puzzle.hecho": "Terminado", "puzzle.enCurso": "En curso", "puzzle.tablero": "Puzzle de {t}", "puzzle.cerrar": "Volver", "puzzle.progreso": "{c} de {n} piezas",
+      "puzzle.pista": "Pista", "puzzle.pistaAyuda": "Resalta una pieza y su hueco", "puzzle.pistaAviso": "La pieza {i} va en la fila {f}, columna {c}", "puzzle.guia": "Guía", "puzzle.bordes": "Bordes primero", "puzzle.reiniciar": "Empezar de nuevo", "puzzle.reiniciarPregunta": "¿Empezar de nuevo?", "puzzle.cancelar": "Cancelar",
+      "puzzle.pieza": "Pieza {i} de {n}", "puzzle.piezaAyuda": "Arrástrala hasta su lugar", "puzzle.colocarAccion": "Colocar en su lugar",
+      "puzzle.lograste": "¡Lo lograste!", "puzzle.otraVez": "Jugar otra vez", "puzzle.elegirOtra": "Elegir otra imagen",
     },
     en: {
       "app.nombre": "Lunacuento", "app.lema": "Stories with their name",
@@ -79,6 +85,12 @@ for (const lang of ["es", "en"]) {
       "diseno.titulo": "Design system", "diseno.colores": "Colors", "diseno.tipografia": "Typography", "diseno.botones": "Buttons",
       "diseno.muestra": "Stories with their name", "diseno.boton": "Read a story",
       "inicio.puzzle": "Puzzle", "inicio.dibujo": "Draw", "sonido.activado": "Sound on", "sonido.apagado": "Sound off", "musica.activada": "Music on", "musica.apagada": "Music off",
+      "puzzle.nav": "Puzzle", "puzzle.titulo": "Puzzle", "puzzle.subtitulo": "Build the picture piece by piece", "puzzle.elige": "Pick a picture",
+      "puzzle.piezasEdad": "{n} pieces, ages {e}", "puzzle.paginaDe": "{t}, page {n}", "puzzle.bloqueado": "This puzzle is in the Full library", "puzzle.bloqueadoCorto": "In the Full library",
+      "puzzle.hecho": "Finished", "puzzle.enCurso": "In progress", "puzzle.tablero": "Puzzle of {t}", "puzzle.cerrar": "Back", "puzzle.progreso": "{c} of {n} pieces",
+      "puzzle.pista": "Hint", "puzzle.pistaAyuda": "Highlights a piece and its spot", "puzzle.pistaAviso": "Piece {i} goes in row {f}, column {c}", "puzzle.guia": "Guide", "puzzle.bordes": "Edges first", "puzzle.reiniciar": "Start over", "puzzle.reiniciarPregunta": "Start over?", "puzzle.cancelar": "Cancel",
+      "puzzle.pieza": "Piece {i} of {n}", "puzzle.piezaAyuda": "Drag it to its place", "puzzle.colocarAccion": "Put in place",
+      "puzzle.lograste": "You did it!", "puzzle.otraVez": "Play again", "puzzle.elegirOtra": "Pick another picture",
     },
   }[lang]);
   for (const [k, v] of Object.entries(plano)) (claves[k] ??= {})[lang] = v;
