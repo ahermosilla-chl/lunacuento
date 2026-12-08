@@ -1,16 +1,18 @@
 import SwiftUI
 import Contenido
 import Diseno
+import Juegos
 
-/// Las tres zonas de la app a las que lleva el Inicio (el número es la pestaña).
+/// Las cuatro zonas de la app a las que lleva el Inicio (el número es la pestaña).
 enum Acceso: Int, CaseIterable {
-    case cuentos = 1, puzzle = 2, dibujo = 3
+    case cuentos = 1, puzzle = 2, dibujo = 3, mates = 4
 
     var imagen: String {
         switch self {
         case .cuentos: return "acceso-leer"
         case .puzzle: return "acceso-puzzle"
         case .dibujo: return "acceso-pintar"
+        case .mates: return "" // sin ilustración: se dibuja con SwiftUI (IlustracionMates)
         }
     }
 
@@ -19,6 +21,7 @@ enum Acceso: Int, CaseIterable {
         case .cuentos: return "play.fill"
         case .puzzle: return "puzzlepiece.extension.fill"
         case .dibujo: return "paintbrush.pointed.fill"
+        case .mates: return "plus.forwardslash.minus"
         }
     }
 
@@ -27,6 +30,7 @@ enum Acceso: Int, CaseIterable {
         case .cuentos: return "nav.stories"
         case .puzzle: return "inicio.puzzle"
         case .dibujo: return "inicio.dibujo"
+        case .mates: return "inicio.mates"
         }
     }
 
@@ -36,6 +40,7 @@ enum Acceso: Int, CaseIterable {
         case .cuentos: return Paleta.violet
         case .puzzle: return Paleta.sun
         case .dibujo: return Paleta.mint
+        case .mates: return Paleta.sky
         }
     }
 
@@ -44,6 +49,7 @@ enum Acceso: Int, CaseIterable {
         case .cuentos: return Paleta.violetSoft
         case .puzzle: return Paleta.sunSoft
         case .dibujo: return Paleta.mintSoft
+        case .mates: return Paleta.violetSoft
         }
     }
 }
@@ -101,7 +107,7 @@ struct InicioView: View {
         if regular && tam.width > tam.height {
             // iPad horizontal: cielo a la izquierda, tarjetas a la derecha.
             let alturaExtras = (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
-            let altura = min(max((tam.height - 200 - CGFloat(alturaExtras)) / 3, 136), 290)
+            let altura = min(max((tam.height - 200 - CGFloat(alturaExtras)) / CGFloat(Acceso.allCases.count), 120), 290)
             // El cielo va de fondo (llega hasta el borde inferior, sin franja blanca); a la derecha, las tarjetas.
             HStack(spacing: 0) {
                 Color.clear.frame(width: tam.width * 0.48)
@@ -150,6 +156,7 @@ struct InicioView: View {
                             tarjetaCuadrada(.puzzle)
                             tarjetaCuadrada(.dibujo)
                         }
+                        tarjetaAncha(.mates, altura: 112)
                         extras
                     }
                     .padding(.horizontal, 20)
@@ -255,7 +262,9 @@ struct InicioView: View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                if let ui = Ilustraciones.imagen(acceso.imagen) {
+                if acceso == .mates {
+                    IlustracionMates()
+                } else if let ui = Ilustraciones.imagen(acceso.imagen) {
                     Image(uiImage: ui).resizable().scaledToFill()
                 } else {
                     Paleta.violetSoft
@@ -423,5 +432,28 @@ struct InicioView: View {
             L("continue.title") + ": " + cuento.titulo[idioma] + ". "
                 + L("continue.page").replacingOccurrences(of: "{a}", with: String(pagina + 1)).replacingOccurrences(of: "{b}", with: String(total))
         )
+    }
+}
+
+/// Ilustración del acceso a Mates, dibujada con los mismos objetos del juego (no hay imagen generada).
+struct IlustracionMates: View {
+    var body: some View {
+        GeometryReader { g in
+            let s = min(g.size.width, g.size.height)
+            ZStack {
+                Paleta.sunSoft
+                VStack(spacing: s * 0.04) {
+                    HStack(spacing: s * 0.02) {
+                        ObjetoMatesView(.manzana).frame(width: s * 0.28)
+                        ObjetoMatesView(.estrella).frame(width: s * 0.28)
+                        ObjetoMatesView(.globo).frame(width: s * 0.28)
+                    }
+                    Text(verbatim: "1 2 3")
+                        .font(.balooFija(s * 0.26, .negrita))
+                        .foregroundStyle(Paleta.violetInk)
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

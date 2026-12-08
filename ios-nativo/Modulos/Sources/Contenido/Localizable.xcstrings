@@ -1803,6 +1803,23 @@
         }
       }
     },
+    "inicio.mates": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mates"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Math"
+          }
+        }
+      }
+    },
     "inicio.puzzle": {
       "extractionState": "manual",
       "localizations": {

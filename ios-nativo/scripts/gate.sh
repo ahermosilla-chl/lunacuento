@@ -9,6 +9,7 @@
 # lector     | pruebas LectorTests (páginas, umbral del gesto, temporizador)   [F1]
 # dibujo     | pruebas DibujoTests (relleno por píxeles, herramientas)         [F2]
 # puzzle     | pruebas PuzzleTests (piezas, encaje, progreso)                  [F3]
+# juegos     | pruebas JuegosTests (sesión de preguntas, estrellas, generador de Mates)
 # compras    | pruebas ComprasTests (StoreKit Testing, restaurar, bloqueo)     [F4]
 # app        | compila la app para simulador
 # web        | npm run lint y npm run build (solo si se tocó código web)
@@ -38,6 +39,7 @@ quiere diseno && probar diseno DisenoTests
 quiere lector && probar lector LectorTests
 quiere dibujo && probar dibujo DibujoTests
 quiere puzzle && probar puzzle PuzzleTests
+quiere juegos && probar juegos JuegosTests
 quiere compras && probar compras ComprasTests
 if quiere app; then
   echo "== app (compilación)"

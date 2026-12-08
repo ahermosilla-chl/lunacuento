@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "Lector", targets: ["Lector"]),
         .library(name: "Puzzle", targets: ["Puzzle"]),
         .library(name: "Dibujo", targets: ["Dibujo"]),
+        .library(name: "Juegos", targets: ["Juegos"]),
         .library(name: "Compras", targets: ["Compras"]),
     ],
     targets: [
@@ -25,6 +26,7 @@ let package = Package(
         .target(name: "Lector", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Puzzle", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Dibujo", dependencies: ["Diseno", "Contenido"], resources: [.process("Resources")]),
+        .target(name: "Juegos", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Compras"),
     ],
     swiftLanguageModes: [.v5]

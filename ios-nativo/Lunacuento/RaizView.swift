@@ -4,10 +4,11 @@ import Diseno
 import Puzzle
 import Dibujo
 import Lector
+import Juegos
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
-    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo
+    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates
 
     static var inicial: Pantalla {
         UserDefaults.standard.string(forKey: "pantalla").flatMap(Pantalla.init(rawValue:)) ?? .inicio
@@ -64,10 +65,10 @@ struct RaizView: View {
     }
     #endif
 
-    /// Inicio y Cuentos: cálida. Puzzle: juguetona. Dibujo: tranquila.
+    /// Inicio y Cuentos: cálida. Puzzle y Mates: juguetona. Dibujo: tranquila.
     static func seccionMusical(pestana: Int) -> SeccionMusical {
         switch pestana {
-        case 2: return .juguetona
+        case 2, 4: return .juguetona
         case 3: return .tranquila
         default: return .calida
         }
@@ -99,6 +100,9 @@ struct RaizView: View {
                 DibujoRaizView()
                     .tabItem { etiqueta(L("inicio.dibujo"), "paintbrush.pointed.fill", 3) }
                     .tag(3)
+                MatesRaizView()
+                    .tabItem { etiqueta(L("inicio.mates"), "plus.forwardslash.minus", 4) }
+                    .tag(4)
             }
             .tint(Paleta.violetInk)
             .environment(\.entradaVisible, entradaVisible)
@@ -133,6 +137,8 @@ struct RaizView: View {
             lectorDirecto
         case .diseno:
             DisenoView()
+        case .mates:
+            MatesRaizView()
         }
     }
 

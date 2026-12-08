@@ -65,3 +65,15 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - El módulo `Compras` queda vacío: no se implementa StoreKit ni portón de compra.
 - **F4 pasa a ser solo ajustes, portón para adultos si aplica, y preparación de TestFlight/App Store.**
 - Precio: **por definir por el dueño**. La web no cambia (sigue como vitrina).
+
+## Juegos: base de sesiones de preguntas y Mates (diciembre 2026)
+
+- **Módulo `Juegos` genérico**: `Pregunta<Escena>` y `Sesion<Escena>` no saben de Mates; la escena es un tipo propio de cada juego (Mates: `EscenaMates`; Comprensión usará otro). `SesionPreguntasView` recibe la sesión y un `@ViewBuilder` para dibujar la escena.
+- **Puntaje = preguntas resueltas al primer intento.** Estrellas: 5/5 = 3, ≥ 60 % = 2, si no 1 (nunca 0: siempre hay premio). Se guarda la mejor por juego y nivel en UserDefaults (`lc_juegos_estrellas_<juego>_<nivel>`), solo en el dispositivo.
+- **Error sin castigo**: la opción se apaga y no cuenta de nuevo; tras 2 errores se resalta la correcta con borde `sun`. Tocar una opción apagada se ignora.
+- **Voz**: `VozJuegos.lector` (protocolo `LectorEnunciados`). Hoy `VozSistema` con AVSpeechSynthesizer (es-MX / en-US, como el narrador); `Pregunta.idAudio` queda para audio grabado. El enunciado se lee solo al aparecer y con el botón de altavoz; con el sonido apagado no habla.
+- **Generador con semilla** (`Azar`, SplitMix64) para pruebas reproducibles. Distractores: primero ±1 y ±2 al azar, luego ±3…; en contar nunca 0, en el resto ≥ 0. "¿Cuál es mayor?" usa números menores cercanos como distractores. Series con paso 1, 2 o 5 y respuesta ≤ 20. "No repetir seguida" = mismo enunciado y misma escena.
+- **Suma**: dos grupos con "+" que viajan a un solo grupo (`matchedGeometryEffect`). **Resta**: los que se van suben, se achican y quedan apagados (no desaparecen del todo, para poder contar). Con "Reducir movimiento": aparición directa, la suma queda en dos grupos con "+" y la resta aparece ya con los apagados.
+- **Cuadrícula de objetos**: el mayor lado que quepa (≤ 72 pt), prefiriendo formas cuadradas (una columna de 6 cuesta contarla).
+- **Entrada**: Mates es la quinta pestaña (iPhone y iPad, al lado de Dibujo) y una tarjeta ancha en Inicio. Esa tarjeta no tiene ilustración generada: se dibuja con los mismos objetos del juego y "1 2 3" (`IlustracionMates`). La sesión se abre a pantalla completa (sin barra de pestañas), como un juego.
+- La clave `inicio.mates` se agregó a mano en `Localizable.xcstrings` (no se usó `exportar-contenido-ios.mjs`). Los textos del módulo usan `T("es", "en")`.

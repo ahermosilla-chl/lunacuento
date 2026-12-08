@@ -30,6 +30,8 @@ targets:
         product: Puzzle
       - package: Modulos
         product: Dibujo
+      - package: Modulos
+        product: Juegos
     info:
       path: Lunacuento/Info.plist
       properties:
@@ -77,6 +79,8 @@ targets:
         product: Puzzle
       - package: Modulos
         product: Dibujo
+      - package: Modulos
+        product: Juegos
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
