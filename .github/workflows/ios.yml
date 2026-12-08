@@ -159,6 +159,7 @@ jobs:
               ]);
               if (disp === "ipad") {
                 cuerpo += tabla(disp, [
+                  [["light","inicio-horizontal","Claro · inicio horizontal"], ["dark","inicio-horizontal","Noche · inicio horizontal"]],
                   [["light","estante-horizontal","Claro · estante horizontal"], ["dark","estante-horizontal","Noche · estante horizontal"]],
                   [["light","lector-horizontal","Claro · doble página"], ["dark","lector-horizontal","Noche · doble página"]],
                   [["light","dormir-horizontal","Claro · dormir horizontal"], ["dark","dormir-horizontal","Noche · dormir horizontal"]],

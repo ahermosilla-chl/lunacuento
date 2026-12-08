@@ -1684,6 +1684,23 @@
         }
       }
     },
+    "inicio.dibujo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw"
+          }
+        }
+      }
+    },
     "inicio.elige": {
       "extractionState": "manual",
       "localizations": {
@@ -1782,6 +1799,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Soon"
+          }
+        }
+      }
+    },
+    "inicio.puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
           }
         }
       }
@@ -2088,6 +2122,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hi!"
+          }
+        }
+      }
+    },
+    "musica.activada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música activada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music on"
+          }
+        }
+      }
+    },
+    "musica.apagada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música apagada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music off"
           }
         }
       }
@@ -3142,6 +3210,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pick a story!"
+          }
+        }
+      }
+    },
+    "sonido.activado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido activado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound on"
+          }
+        }
+      }
+    },
+    "sonido.apagado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido apagado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound off"
           }
         }
       }

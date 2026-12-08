@@ -20,3 +20,12 @@ Todos los sonidos están **sintetizados en el dispositivo con Web Audio** (`src/
 
 ## Si más adelante se quieren archivos reales
 Usar solo audio **CC0** (por ejemplo los paquetes de Kenney, https://kenney.nl/assets, dominio público) y anotar aquí el paquete, el archivo y su licencia. No usar ElevenLabs sin autorización del dueño.
+
+## Música de fondo y clics dinámicos (iOS)
+
+- `Diseno/MusicaFondo.swift`: música generativa (caja de música / nana) sintetizada en el dispositivo con `AVAudioEngine`. Pentatónica mayor, tempo lento, eco, colchón suave; la semilla cambia cada 4 compases. Generación y síntesis son funciones puras (misma semilla, misma secuencia).
+- Interruptor propio `lc_music` (activada por defecto), separado de `lc_sound`; `BotonMusica` va junto a `BotonSonido`. Categoría `.ambient`.
+- Color por sección: Inicio/Cuentos cálida (62 bpm), Puzzle juguetona (84), Dibujo tranquila (52). Cambia en el siguiente compás.
+- Ducking: baja a ~12 % mientras habla el narrador (`NarradorVoz`) y se restaura al terminar o detener. Modo dormir del Lector: tempo ×0,7, menos notas y volumen ×0,5. Fundido de 0,5 s al pasar a segundo plano.
+- Clics: `CurvaClic` sube un paso de la pentatónica si se toca en menos de 0,6 s, vuelve a la base tras 1 s y nunca repite el mismo paso dos veces seguidas.
+- Movimiento reutilizable (`VidaMovimiento.swift`): `flotar`, `temblar`, `rebotar`, `saltitoSimbolo`, `destelloOcasional`, `OndaColor`, `ConfetiView` (todo se apaga con Reducir movimiento).

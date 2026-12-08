@@ -1,5 +1,6 @@
 import AVFoundation
 import Contenido
+import Diseno
 
 /// Lectura en voz alta con la voz del sistema (AVSpeechSynthesizer). `rango` es la palabra que suena ahora
 /// (willSpeakRange), para iluminarla. Cuando exista la narración de ElevenLabs se cambia esta fuente.
@@ -19,7 +20,7 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
     }
 
     public func hablar(_ texto: String, idioma: Idioma, lento: Bool) {
-        detener()
+        parar()
         let sesion = AVAudioSession.sharedInstance()
         try? sesion.setCategory(.playback, mode: .spokenAudio)
         try? sesion.setActive(true)
@@ -31,10 +32,18 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
         actual = frase
         hablando = true
         rango = nil
+        MusicaFondo.ducking(true) // la música baja a casi nada mientras habla el narrador
         sintetizador.speak(frase)
     }
 
     public func detener() {
+        let hablabaAntes = hablando
+        parar()
+        if hablabaAntes { Sonidos.restaurarSesionAmbiente() }
+        MusicaFondo.ducking(false)
+    }
+
+    private func parar() {
         actual = nil
         if sintetizador.isSpeaking { sintetizador.stopSpeaking(at: .immediate) }
         hablando = false
@@ -50,6 +59,8 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
         actual = nil
         hablando = false
         rango = nil
+        Sonidos.restaurarSesionAmbiente()
+        MusicaFondo.ducking(false)
         alTerminar?()
     }
 
@@ -58,6 +69,8 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
             actual = nil
             hablando = false
             rango = nil
+            Sonidos.restaurarSesionAmbiente()
+            MusicaFondo.ducking(false)
         }
     }
 }

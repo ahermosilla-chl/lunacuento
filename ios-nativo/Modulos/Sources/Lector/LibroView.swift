@@ -57,8 +57,10 @@ struct LibroView: View {
             guard !abierto else { return }
             if reducir {
                 abierto = true
+                Sonidos.reproducir(.open)
             } else {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+                    Sonidos.reproducir(.open)
                     withAnimation(.easeInOut(duration: 1.3)) { abierto = true }
                 }
             }
@@ -349,6 +351,7 @@ struct LibroView: View {
     private func completar(_ d: Direccion) {
         guard estado.puede(d) else { return }
         direccion = d
+        Sonidos.reproducir(.page)
         if reducir {
             confirmar(d)
             return

@@ -26,21 +26,28 @@ public struct BotonPildora: View {
 /// Se encoge un poco al tocarlo, con resorte. Con "Reducir movimiento" no hay escala ni resorte:
 /// solo baja la opacidad mientras se presiona.
 public struct PulsarEscala: ButtonStyle {
-    public init() {}
+    private let sonido: Sonido?
+
+    /// `sonido`: suena (con háptica ligera) al presionar; `nil` para botones que ya suenan de otra forma.
+    public init(sonido: Sonido? = .click) { self.sonido = sonido }
 
     public func makeBody(configuration: Configuration) -> some View {
-        Cuerpo(configuracion: configuration)
+        Cuerpo(configuracion: configuration, sonido: sonido)
     }
 
     private struct Cuerpo: View {
         let configuracion: ButtonStyleConfiguration
+        let sonido: Sonido?
         @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
 
         var body: some View {
             configuracion.label
                 .scaleEffect(configuracion.isPressed && !reducirMovimiento ? 0.96 : 1)
                 .opacity(configuracion.isPressed && reducirMovimiento ? 0.7 : 1)
-                .animation(reducirMovimiento ? nil : .spring(response: 0.28, dampingFraction: 0.6), value: configuracion.isPressed)
+                .animation(reducirMovimiento ? nil : .spring(response: 0.28, dampingFraction: 0.5, blendDuration: 0), value: configuracion.isPressed)
+                .onChange(of: configuracion.isPressed) { _, presionado in
+                    if presionado, let sonido { Sonidos.tocar(sonido) }
+                }
         }
     }
 }

@@ -24,10 +24,23 @@ struct RaizView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "forzarHorizontal") {
+            // Solo CI: el simulador no gira, así que se dibuja la app en un lienzo horizontal (alto×ancho)
+            // girado 90°; capturas.sh endereza luego el PNG. Así se ve la disposición horizontal real.
+            GeometryReader { geo in
+                contenido
+                    .frame(width: geo.size.height, height: geo.size.width)
+                    .rotationEffect(.degrees(90))
+                    .frame(width: geo.size.width, height: geo.size.height)
+            }
+            .ignoresSafeArea()
+        } else {
+            contenido.onAppear(perform: girarSiPiden)
+        }
+        #else
         contenido
-            #if DEBUG
-            .onAppear(perform: girarSiPiden)
-            #endif
+        #endif
     }
 
     #if DEBUG
@@ -45,20 +58,52 @@ struct RaizView: View {
     }
     #endif
 
+    /// Inicio y Cuentos: cálida. Puzzle: juguetona. Dibujo: tranquila.
+    static func seccionMusical(pestana: Int) -> SeccionMusical {
+        switch pestana {
+        case 2: return .juguetona
+        case 3: return .tranquila
+        default: return .calida
+        }
+    }
+
+    /// Etiqueta de pestaña: el ícono de la activa da un saltito al cambiar.
+    private func etiqueta(_ titulo: String, _ simbolo: String, _ tag: Int) -> some View {
+        Label {
+            Text(verbatim: titulo)
+        } icon: {
+            Image(systemName: simbolo).saltitoSimbolo(activo: pestana == tag)
+        }
+    }
+
     @ViewBuilder
     private var contenido: some View {
         switch Pantalla.inicial {
         case .inicio, .estante:
             TabView(selection: $pestana) {
                 InicioView(pestana: $pestana, nombre: nombre)
-                    .tabItem { Label(L("nav.home"), systemImage: "house.fill") }
+                    .tabItem { etiqueta(L("nav.home"), "house.fill", 0) }
                     .tag(0)
                 EstanteView(nombre: nombre)
-                    .tabItem { Label(L("nav.stories"), systemImage: "books.vertical.fill") }
+                    .tabItem { etiqueta(L("nav.stories"), "books.vertical.fill", 1) }
                     .tag(1)
+                PestanaPronto(acceso: .puzzle)
+                    .tabItem { etiqueta(L("inicio.puzzle"), "puzzlepiece.extension.fill", 2) }
+                    .tag(2)
+                PestanaPronto(acceso: .dibujo)
+                    .tabItem { etiqueta(L("inicio.dibujo"), "paintbrush.pointed.fill", 3) }
+                    .tag(3)
             }
             .tint(Paleta.violetInk)
-            .onAppear { if Pantalla.inicial == .estante { pestana = 1 } }
+            .onChange(of: pestana) { _, nueva in
+                Sonidos.tocar(.click)
+                MusicaFondo.seccion(Self.seccionMusical(pestana: nueva)) // el color cambia suave en el próximo compás
+            }
+            .onAppear {
+                if Pantalla.inicial == .estante { pestana = 1 }
+                MusicaFondo.seccion(Self.seccionMusical(pestana: pestana))
+                MusicaFondo.iniciar()
+            }
         case .lector, .dormir, .final:
             lectorDirecto
         case .diseno:
@@ -75,5 +120,28 @@ struct RaizView: View {
             cuento: cuento, nombre: nombre, paginaInicial: pagina,
             dormirInicial: Pantalla.inicial == .dormir, conApertura: false
         )
+    }
+}
+
+/// Marcador de las pestañas Puzzle y Dibujo hasta que lleguen sus módulos (F3 y F2).
+struct PestanaPronto: View {
+    let acceso: Acceso
+
+    var body: some View {
+        VStack(spacing: 18) {
+            if let ui = Ilustraciones.imagen(acceso.imagen) {
+                Image(uiImage: ui)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 260)
+                    .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+            }
+            Text(verbatim: L(acceso.clave))
+                .font(.baloo(34, .negrita, relativoA: .largeTitle))
+                .foregroundStyle(Paleta.ink)
+            CintaPronto(L("inicio.pronto"))
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Paleta.bg)
     }
 }

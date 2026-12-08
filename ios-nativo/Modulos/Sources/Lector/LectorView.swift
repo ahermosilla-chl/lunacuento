@@ -14,6 +14,7 @@ public struct LectorView: View {
     @State private var estado: EstadoLibro
     @State private var solicitud: Direccion?
     @State private var escuchando = false
+    @State private var rafaga = 0
     @State private var dormir: Bool
     @State private var temporizador: TemporizadorDormir?
     @State private var buenasNoches: Bool
@@ -56,6 +57,7 @@ public struct LectorView: View {
                     .transition(.opacity)
             }
         }
+        .overlay { RafagaEstrellas(disparo: rafaga) }
         .focusable()
         .focused($foco)
         .focusEffectDisabled()
@@ -69,12 +71,15 @@ public struct LectorView: View {
         }
         .onChange(of: dormir) { _, activo in
             UIApplication.shared.isIdleTimerDisabled = activo
+            MusicaFondo.modoDormir(activo) // más lenta y más baja
             if !activo { temporizador = nil }
             if escuchando { leer() }
         }
         .onChange(of: estado.indice) { _, nuevo in
             let almacen = AlmacenProgreso()
             if nuevo >= cuento.paginas.count {
+                Sonidos.reproducir(.celebrate)
+                rafaga += 1
                 almacen.terminar(cuento: cuento.id)
             } else {
                 almacen.guardar(cuento: cuento.id, pagina: nuevo)
@@ -83,6 +88,7 @@ public struct LectorView: View {
         .onAppear {
             foco = true
             UIApplication.shared.isIdleTimerDisabled = dormir
+            MusicaFondo.modoDormir(dormir)
             if estado.indice < cuento.paginas.count {
                 AlmacenProgreso().guardar(cuento: cuento.id, pagina: estado.indice)
             }
@@ -94,6 +100,8 @@ public struct LectorView: View {
         }
         .onDisappear {
             narrador.detener()
+            MusicaFondo.modoDormir(false)
+            MusicaFondo.ducking(false)
             UIApplication.shared.isIdleTimerDisabled = false
         }
     }
@@ -138,6 +146,8 @@ public struct LectorView: View {
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
 
+            BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
+            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
             menuDormir
         }
         .padding(.horizontal, 16)
@@ -290,6 +300,7 @@ public struct LectorView: View {
     }
 
     private func activarDormir(_ opcion: OpcionTemporizador) {
+        Sonidos.reproducir(.whoosh)
         temporizador = TemporizadorDormir(opcion: opcion)
         dormir = true
     }
