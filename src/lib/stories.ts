@@ -305,7 +305,7 @@ export type SoonBook = { id: string; title: Record<Lang, string>; color: string;
 export const COMING_SOON: SoonBook[] = [];
 
 /** Temas que aparecen como filtros en el estante. */
-export const FILTERS: ValueKey[] = ["dark", "share", "sleep"];
+export const FILTERS: ValueKey[] = ["dark", "share", "sleep", "school", "sibling"];
 
 export function getStory(id: string) {
   return STORIES.find((s) => s.id === id);
