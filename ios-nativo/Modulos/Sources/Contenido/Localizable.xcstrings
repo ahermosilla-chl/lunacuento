@@ -2619,6 +2619,57 @@
         }
       }
     },
+    "puzzle.pista": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        }
+      }
+    },
+    "puzzle.pistaAviso": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pieza {i} va en la fila {f}, columna {c}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piece {i} goes in row {f}, column {c}"
+          }
+        }
+      }
+    },
+    "puzzle.pistaAyuda": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resalta una pieza y su hueco"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlights a piece and its spot"
+          }
+        }
+      }
+    },
     "puzzle.progreso": {
       "extractionState": "manual",
       "localizations": {

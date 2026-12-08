@@ -298,6 +298,49 @@ final class PuzzleTests: XCTestCase {
         XCTAssertNotEqual(a, EstadoPuzzle.semilla(imagen: "y-portada", dificultad: .piezas9))
     }
 
+    // MARK: Pista
+
+    func testEsquinasYBordesDeLaPista() {
+        let e = EstadoPuzzle(dificultad: .piezas16, semilla: 1)
+        XCTAssertEqual((0 ..< 16).filter { e.esEsquina($0) }, [0, 3, 12, 15])
+        XCTAssertEqual((0 ..< 16).filter { e.esBorde($0) && !e.esEsquina($0) }, [1, 2, 4, 7, 8, 11, 13, 14])
+        XCTAssertEqual((0 ..< 4).filter { EstadoPuzzle(dificultad: .piezas4, semilla: 1).esEsquina($0) }.count, 4)
+    }
+
+    func testLaPistaVaDeEsquinaABordeAInterior() {
+        for d in [Dificultad.piezas9, .piezas16, .piezas24] {
+            var e = EstadoPuzzle(dificultad: d, semilla: 3)
+            var rangos: [Int] = []
+            while let p = e.siguientePista() {
+                rangos.append(e.esEsquina(p) ? 0 : (e.esBorde(p) ? 1 : 2))
+                e.encajar(p)
+            }
+            XCTAssertEqual(rangos.count, d.piezas, "\(d): una pista por pieza")
+            XCTAssertEqual(rangos, rangos.sorted(), "\(d): esquinas, luego bordes, luego interior")
+            XCTAssertEqual(rangos.filter { $0 == 0 }.count, 4)
+        }
+    }
+
+    func testLaPistaSoloEligePiezasSueltas() {
+        var e = EstadoPuzzle(dificultad: .piezas9, semilla: 2)
+        e.encajar(0)
+        e.encajar(2)
+        let p = e.siguientePista()
+        XCTAssertNotNil(p)
+        XCTAssertFalse(e.encajadas[p!])
+        XCTAssertEqual(p, 6, "queda una esquina suelta (la de menor número)")
+        for i in 0 ..< 9 { e.encajar(i) }
+        XCTAssertNil(e.siguientePista(), "completo: sin pista")
+    }
+
+    func testLaPistaEsDeterminista() {
+        let a = EstadoPuzzle(dificultad: .piezas16, semilla: 5)
+        let b = EstadoPuzzle(dificultad: .piezas16, semilla: 99)
+        XCTAssertEqual(a.siguientePista(), a.siguientePista(), "misma pista hasta colocar la pieza")
+        XCTAssertEqual(a.siguientePista(), b.siguientePista(), "no depende de cómo se repartió la bandeja")
+        XCTAssertEqual(a.siguientePista(), 0)
+    }
+
     // MARK: Progreso
 
     private func almacenAislado() -> (AlmacenPuzzle, UserDefaults) {

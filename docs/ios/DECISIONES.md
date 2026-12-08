@@ -44,3 +44,4 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Progreso**: `lc_puzzle.<imagen>.<piezas>` (JSON de `EstadoPuzzle`) y `lc_puzzle_hechos`. Al terminar se borra el avance y se anota como hecho.
 - **Argumentos de depuración**: `-pantalla puzzle|puzzlejuego`, `-puzzleImagen id`, `-dificultad N`, `-piezasColocadas N` (solo DEBUG).
 - **Arrastre sin reescribir el estado**: la posición de la pieza que se mueve vive en el `@State` de su propia vista (`PiezaArrastrable`); `EstadoPuzzle` se escribe una sola vez al soltar. Medición con 24 piezas en simulador de iPad: pendiente (ver PR).
+- **Ayuda visual**: "Guía" muestra la imagen al 35 % y el contorno sólido de las piezas sin colocar (con lengüetas). "Pista" elige siempre una pieza suelta: esquinas, luego bordes, luego interior (menor número primero, determinista), la resalta con su hueco ~3 s con pulso (quieto con Reducir movimiento) y la anuncia con VoiceOver. Sin límite ni puntaje.

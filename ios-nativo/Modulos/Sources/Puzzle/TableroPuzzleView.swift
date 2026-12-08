@@ -67,7 +67,9 @@ struct TableroPuzzleView: View {
     }
 
     private var barraInferior: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
+            boton(L("puzzle.pista"), icono: "lightbulb", activo: modelo.pista != nil) { modelo.pedirPista() }
+                .accessibilityHint(L("puzzle.pistaAyuda"))
             boton(L("puzzle.guia"), icono: guia ? "eye.fill" : "eye", activo: guia) { guia.toggle() }
                 .accessibilityAddTraits(guia ? .isSelected : [])
             boton(L("puzzle.bordes"), icono: "square.dashed", activo: modelo.bordesPrimero) {
@@ -82,16 +84,16 @@ struct TableroPuzzleView: View {
 
     private func boton(_ titulo: String, icono: String, activo: Bool, accion: @escaping () -> Void) -> some View {
         Button(action: accion) {
-            HStack(spacing: 6) {
-                Image(systemName: icono).font(.system(size: 15, weight: .bold))
+            VStack(spacing: 2) {
+                Image(systemName: icono).font(.system(size: 17, weight: .bold))
                 Text(verbatim: titulo)
-                    .font(.nunito(14, .negrita, relativoA: .footnote))
+                    .font(.nunito(12, .negrita, relativoA: .caption))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.7)
             }
-            .padding(.horizontal, 14)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Capsule().fill(activo ? Paleta.violet : Paleta.violetSoft))
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(activo ? Paleta.violet : Paleta.violetSoft))
             .foregroundStyle(activo ? Color.white : Paleta.violetInk)
         }
         .buttonStyle(PulsarEscala())
@@ -135,7 +137,7 @@ struct TableroPuzzleView: View {
                     .aspectRatio(contentMode: .fill)
                     .frame(width: columnas * lado, height: filas * lado)
                     .clipped()
-                    .opacity(0.2)
+                    .opacity(0.35)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .offset(x: ox, y: oy)
                 ForEach(0 ..< modelo.estado.total, id: \.self) { i in
@@ -143,20 +145,38 @@ struct TableroPuzzleView: View {
                         modelo.geometria
                             .camino(fila: modelo.estado.fila(de: i), columna: modelo.estado.columna(de: i),
                                     lado: lado, origen: CGPoint(x: ox, y: oy))
-                            .stroke(Paleta.violetInk.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                            .stroke(Paleta.violetInk.opacity(0.75), lineWidth: 1.8)
                     }
                 }
+            }
+            if let p = modelo.pista, !modelo.estado.encajadas[p] {
+                huecoDePista(p, lado: lado, ox: ox, oy: oy)
             }
         }
         .accessibilityHidden(true)
     }
 
-    private func pieza(_ i: Int, imagen: UIImage, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
+    /// Hueco de la pieza de la pista: relleno y contorno amarillos con pulso.
+    private func huecoDePista(_ i: Int, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
+        let camino = modelo.geometria.camino(fila: modelo.estado.fila(de: i), columna: modelo.estado.columna(de: i),
+                                             lado: lado, origen: CGPoint(x: ox, y: oy))
+        return TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reducir)) { linea in
+            let t = reducir ? 0 : linea.date.timeIntervalSinceReferenceDate
+            let nivel = reducir ? 1 : 0.55 + 0.45 * sin(t * 5)
+            ZStack {
+                camino.fill(Paleta.sun.opacity(0.35 * nivel))
+                camino.stroke(Paleta.sun, lineWidth: 4).opacity(nivel)
+                camino.stroke(Paleta.sunInk.opacity(0.6), lineWidth: 1.2)
+            }
+        }
+    }
+
+    private func pieza(_ i, imagen: UIImage, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
         let estado = modelo.estado
         return PiezaArrastrable(
             modelo: modelo, indice: i, imagen: imagen, geometria: modelo.geometria,
             fila: estado.fila(de: i), columna: estado.columna(de: i), total: estado.total,
-            posicion: estado.posiciones[i], encajada: estado.encajadas[i],
+            posicion: estado.posiciones[i], encajada: estado.encajadas[i], resaltada: modelo.pista == i,
             lado: lado, ox: ox, oy: oy, reducir: reducir
         )
     }
@@ -203,6 +223,7 @@ private struct PiezaArrastrable: View {
     let total: Int
     let posicion: CGPoint
     let encajada: Bool
+    let resaltada: Bool
     let lado: CGFloat
     let ox: CGFloat
     let oy: CGFloat
@@ -214,7 +235,7 @@ private struct PiezaArrastrable: View {
     var body: some View {
         let m = GeometriaPuzzle.margen * lado
         let cuadro = PiezaView.cuadro(lado: lado)
-        PiezaView(imagen: imagen, geometria: geometria, fila: fila, columna: columna, lado: lado, elevada: activa)
+        PiezaView(imagen: imagen, geometria: geometria, fila: fila, columna: columna, lado: lado, elevada: activa, resaltada: resaltada)
             .position(x: ox + posicion.x * lado - m + cuadro / 2, y: oy + posicion.y * lado - m + cuadro / 2)
             .offset(mano)
             .zIndex(encajada ? 0 : (activa ? 2 : 1))

@@ -22,6 +22,9 @@ struct PiezaView: View {
     let columna: Int
     let lado: CGFloat
     var elevada = false
+    var resaltada = false
+
+    @Environment(\.accessibilityReduceMotion) private var reducir
 
     /// Lado del cuadro de la pieza (con margen).
     static func cuadro(lado: CGFloat) -> CGFloat { lado * (1 + 2 * GeometriaPuzzle.margen) }
@@ -44,6 +47,21 @@ struct PiezaView: View {
         .overlay(forma.stroke(Color.white.opacity(0.55), lineWidth: max(1, lado * 0.018)))
         .overlay(forma.stroke(Paleta.ink.opacity(0.28), lineWidth: max(0.5, lado * 0.008)))
         .shadow(color: Paleta.ink.opacity(elevada ? 0.4 : 0.2), radius: elevada ? 10 : 3, x: 0, y: elevada ? 8 : 2)
+        .overlay { if resaltada { resaltado(forma) } }
         .contentShape(forma)
+    }
+
+    /// Contorno amarillo con pulso suave (quieto con Reducir movimiento).
+    @ViewBuilder
+    private func resaltado(_ forma: PiezaShape) -> some View {
+        if reducir {
+            forma.stroke(Paleta.sun, lineWidth: max(3, lado * 0.06))
+        } else {
+            TimelineView(.animation(minimumInterval: 1.0 / 30)) { linea in
+                let t = linea.date.timeIntervalSinceReferenceDate
+                forma.stroke(Paleta.sun, lineWidth: max(3, lado * 0.06))
+                    .opacity(0.55 + 0.45 * sin(t * 5))
+            }
+        }
     }
 }

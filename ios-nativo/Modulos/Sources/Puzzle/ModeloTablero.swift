@@ -10,6 +10,8 @@ final class ModeloTablero: ObservableObject {
 
     @Published private(set) var estado: EstadoPuzzle
     @Published private(set) var celebrando = false
+    @Published private(set) var pista: Int?
+    private var tareaPista: Task<Void, Never>?
 
     private(set) var geometria: GeometriaPuzzle
     private let almacen: AlmacenPuzzle
@@ -40,6 +42,26 @@ final class ModeloTablero: ObservableObject {
     func limitar(_ p: CGPoint) -> CGPoint {
         let mundo = tamanoMundo
         return CGPoint(x: min(max(p.x, -0.3), mundo.width - 0.7), y: min(max(p.y, -0.3), mundo.height - 0.7))
+    }
+
+    /// Resalta una pieza suelta y su hueco unos 3 s, y la anuncia con VoiceOver. Sin límite ni puntaje.
+    func pedirPista() {
+        guard let i = estado.siguientePista() else { return }
+        pista = i
+        let texto = sustituir(L("puzzle.pistaAviso"), [
+            "i": "\(i + 1)", "f": "\(estado.fila(de: i) + 1)", "c": "\(estado.columna(de: i) + 1)",
+        ])
+        UIAccessibility.post(notification: .announcement, argument: texto)
+        tareaPista?.cancel()
+        tareaPista = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.pista = nil
+        }
+    }
+
+    private func olvidarPistaSiSeColoco() {
+        if let p = pista, estado.encajadas[p] { pista = nil }
     }
 
     func levantar() { efectos.levantar() }
@@ -75,12 +97,14 @@ final class ModeloTablero: ObservableObject {
     func reiniciar() {
         estado.reiniciar()
         celebrando = false
+        pista = nil
         almacen.borrar(imagen: imagen.id, dificultad: dificultad)
     }
 
     func guardar() { almacen.guardar(estado, imagen: imagen.id) }
 
     private func cerrarJugada() {
+        olvidarPistaSiSeColoco()
         if estado.completo {
             guard !celebrando else { return }
             celebrando = true

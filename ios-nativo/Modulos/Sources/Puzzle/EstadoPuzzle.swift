@@ -91,6 +91,22 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
 
     private var indices: Range<Int> { 0 ..< total }
 
+    // MARK: Pista
+
+    /// Esquina del tablero: toca dos lados a la vez.
+    public func esEsquina(_ indice: Int) -> Bool {
+        let f = fila(de: indice), c = columna(de: indice)
+        return (f == 0 || f == filas - 1) && (c == 0 || c == columnas - 1)
+    }
+
+    /// Pieza que conviene mostrar como pista: siempre una suelta; primero esquinas, luego bordes y al final
+    /// el interior. Dentro de cada grupo, la de menor número (determinista: la misma pista hasta que se coloque).
+    public func siguientePista() -> Int? {
+        let sueltas = (0 ..< total).filter { !encajadas[$0] }
+        func rango(_ i: Int) -> Int { esEsquina(i) ? 0 : (esBorde(i) ? 1 : 2) }
+        return sueltas.min { (rango($0), $0) < (rango($1), $1) }
+    }
+
     // MARK: Bandeja
 
     /// Huecos por fila de la bandeja: uno por columna del tablero, a paso de 1,0 lado (sin solape).
