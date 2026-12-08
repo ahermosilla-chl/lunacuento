@@ -16,11 +16,17 @@ public final class EfectosPuzzle {
 
     public func levantar() {
         suave.impactOccurred(intensity: 0.5)
+        if conSonido { Sonidos.reproducir(.piezaTomar) }
+    }
+
+    /// La pieza se soltó fuera de su lugar.
+    public func soltar() {
+        if conSonido { Sonidos.reproducir(.piezaSoltar) }
     }
 
     public func encajar() {
         firme.impactOccurred()
-        if conSonido { Sonidos.reproducir(.magia) }
+        if conSonido { Sonidos.reproducir(.piezaEncaja) }
         firme.prepare()
     }
 

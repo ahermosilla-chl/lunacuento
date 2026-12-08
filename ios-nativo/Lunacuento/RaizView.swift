@@ -17,6 +17,10 @@ enum Pantalla: String {
 struct RaizView: View {
     @AppStorage("nombre") private var nombreGuardado = ""
     @State private var pestana = 0
+    /// Pantalla de arranque: solo al abrir la app (no al volver de segundo plano) y no en capturas de CI.
+    @State private var arrancando = UserDefaults.standard.string(forKey: "pantalla") == nil
+    @State private var entradaVisible = UserDefaults.standard.string(forKey: "pantalla") != nil
+    @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
 
     private let catalogo = Biblioteca.catalogo
     private let idioma = Idioma.actual
@@ -97,6 +101,18 @@ struct RaizView: View {
                     .tag(3)
             }
             .tint(Paleta.violetInk)
+            .environment(\.entradaVisible, entradaVisible)
+            .overlay {
+                if arrancando {
+                    ArranqueView {
+                        withAnimation(reducirMovimiento ? nil : .easeOut(duration: 0.45)) { arrancando = false }
+                        entradaVisible = true // el Inicio entra en cascada
+                        MusicaFondo.iniciar()
+                    }
+                    .transition(.opacity)
+                    .zIndex(1)
+                }
+            }
             .onChange(of: pestana) { _, nueva in
                 Sonidos.tocar(.click)
                 MusicaFondo.seccion(Self.seccionMusical(pestana: nueva)) // el color cambia suave en el próximo compás
@@ -104,7 +120,7 @@ struct RaizView: View {
             .onAppear {
                 if Pantalla.inicial == .estante { pestana = 1 }
                 MusicaFondo.seccion(Self.seccionMusical(pestana: pestana))
-                MusicaFondo.iniciar()
+                if !arrancando { MusicaFondo.iniciar() } // con arranque, la música entra al terminar el logo
             }
         case .puzzle:
             PuzzleRaizView()

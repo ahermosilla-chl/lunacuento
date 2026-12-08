@@ -166,10 +166,11 @@ struct InicioView: View {
     private var extras: some View {
         if let u = ultimo {
             tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
+                .entradaEnCascada(orden: 4)
                 .frame(maxWidth: 640)
         }
         if !dibujos.isEmpty {
-            filaDibujos
+            filaDibujos.entradaEnCascada(orden: 5)
         }
     }
 
@@ -190,7 +191,7 @@ struct InicioView: View {
     private func cielo(enfoqueX: CGFloat, fraccion: CGFloat?, margenSuperior: CGFloat = 0) -> some View {
         ZStack(alignment: .topLeading) {
             CieloNocturno(enfoqueX: enfoqueX, fraccionSuperior: fraccion, paralaje: 10, margenSuperior: margenSuperior)
-            saludo
+            saludo.entradaEnCascada(orden: 0)
         }
         .clipped()
     }
@@ -300,6 +301,7 @@ struct InicioView: View {
         .buttonStyle(PulsarEscala())
         .rebotar(disparo: toques[acceso.rawValue, default: 0], fuerza: 0.06)
         .accessibilityLabel(L(acceso.clave))
+        .entradaEnCascada(orden: acceso.rawValue + 1)
     }
 
     /// Tarjeta cuadrada: ilustración arriba, título y botón de acción abajo.
@@ -327,6 +329,7 @@ struct InicioView: View {
         .buttonStyle(PulsarEscala())
         .rebotar(disparo: toques[acceso.rawValue, default: 0], fuerza: 0.06)
         .accessibilityLabel(L(acceso.clave))
+        .entradaEnCascada(orden: acceso.rawValue + 1)
     }
 
     // MARK: Mis dibujos

@@ -70,7 +70,7 @@ final class ModeloTablero: ObservableObject {
     /// `@State`; el estado entero solo se reescribe aquí, una vez por gesto.
     func soltar(_ i: Int, en punto: CGPoint) {
         estado.mover(i, a: limitar(punto))
-        if estado.soltar(i) == .encajo { efectos.encajar() }
+        if estado.soltar(i) == .encajo { efectos.encajar() } else { efectos.soltar() }
         cerrarJugada()
     }
 

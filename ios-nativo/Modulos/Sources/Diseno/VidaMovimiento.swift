@@ -229,3 +229,44 @@ public struct ConfetiView: View {
         }
     }
 }
+
+// MARK: Entrada en cascada del Inicio (tras la pantalla de arranque)
+
+private struct EntradaVisibleClave: EnvironmentKey {
+    static let defaultValue = true
+}
+
+public extension EnvironmentValues {
+    /// Falso mientras está la pantalla de arranque; al pasar a verdadero, los elementos entran en cascada.
+    var entradaVisible: Bool {
+        get { self[EntradaVisibleClave.self] }
+        set { self[EntradaVisibleClave.self] = newValue }
+    }
+}
+
+/// Entra con rebote cuando `entradaVisible` pasa a verdadero, con un retraso según `orden`.
+/// Con "Reducir movimiento" aparece directo, sin cascada.
+struct EntradaCascada: ViewModifier {
+    let orden: Int
+    @Environment(\.entradaVisible) private var visible
+    @Environment(\.accessibilityReduceMotion) private var reducir
+    @State private var mostrado = false
+
+    func body(content: Content) -> some View {
+        let ver = mostrado || reducir
+        content
+            .opacity(ver ? 1 : 0)
+            .offset(y: ver ? 0 : 30)
+            .scaleEffect(ver ? 1 : 0.85)
+            .onAppear { if visible { mostrado = true } }
+            .onChange(of: visible) { _, ahora in
+                guard ahora, !mostrado else { return }
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.55).delay(Double(orden) * 0.1)) { mostrado = true }
+            }
+    }
+}
+
+public extension View {
+    /// Entra en cascada (saludo, tarjetas, portadas) al terminar el arranque. `orden` escalona la entrada.
+    func entradaEnCascada(orden: Int) -> some View { modifier(EntradaCascada(orden: orden)) }
+}

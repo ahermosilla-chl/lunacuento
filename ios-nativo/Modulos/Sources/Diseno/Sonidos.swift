@@ -26,6 +26,16 @@ public enum Sonido: String, CaseIterable, Sendable {
     case whoosh
     /// Toque en estrellas.
     case chispa
+    /// Tomar una pieza (empezar a arrastrarla).
+    case piezaTomar = "pieza_tomar"
+    /// Soltar una pieza fuera de su lugar.
+    case piezaSoltar = "pieza_soltar"
+    /// Una pieza encaja.
+    case piezaEncaja = "pieza_encaja"
+    /// Pantalla de arranque con el logo (~4 s).
+    case introMagia = "intro_magia"
+    /// El Inicio entra en cascada (~1,5 s).
+    case entradaInicio = "entrada_inicio"
 }
 
 /// Síntesis pura de las muestras (mono, Float32): sin audio de sistema, así se puede probar.
@@ -115,6 +125,15 @@ public enum SintesisSonidos {
 
     /// Muestras de un sonido, con volumen maestro y limitador suave: nunca pasan de ±1.
     public static func muestras(_ sonido: Sonido) -> [Float] {
+        // Respaldo sintetizado de los sonidos que normalmente vienen grabados.
+        switch sonido {
+        case .piezaTomar: return muestras(.pop)
+        case .piezaSoltar: return muestras(.click)
+        case .piezaEncaja: return muestras(.magia)
+        case .introMagia: return muestras(.open)
+        case .entradaInicio: return muestras(.whoosh)
+        default: break
+        }
         var m: Mezcla
         switch sonido {
         case .click:
@@ -157,6 +176,8 @@ public enum SintesisSonidos {
             m = Mezcla(duracion: 0.7)
             for (i, f) in [G6, C7, E7].enumerated() { m.tono(Double(i) * 0.06, f, 0.35, 0.07, campana: true) }
             m.ruido(0, 0.2, 0.04, 5000, 9000, q: 0.8)
+        case .piezaTomar, .piezaSoltar, .piezaEncaja, .introMagia, .entradaInicio:
+            return [] // ya resueltos arriba
         }
         return limitar(m.datos)
     }
@@ -229,6 +250,11 @@ public enum ArchivosSonido {
     /// URL del archivo grabado de un sonido, si está en el paquete.
     public static func url(_ sonido: Sonido, bundle: Bundle? = nil) -> URL? {
         (bundle ?? .module).url(forResource: sonido.rawValue, withExtension: extension_, subdirectory: carpeta)
+    }
+
+    /// URL de cualquier archivo de la carpeta de sonidos (bucles, efectos sin enum).
+    public static func urlArchivo(_ nombre: String) -> URL? {
+        Bundle.module.url(forResource: nombre, withExtension: extension_, subdirectory: carpeta)
     }
 
     /// Muestras del sonido: las del archivo grabado (mono, 44,1 kHz) o, si falta, las sintetizadas.

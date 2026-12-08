@@ -206,7 +206,7 @@ public enum MusicaFondo {
     }
 
     /// Volumen base (0…1) y factores de modo dormir y de ducking mientras habla el narrador.
-    public static let nivelBase: Float = 0.22
+    public static let nivelBase: Float = 0.3
     public static let factorDormir: Float = 0.5
     public static let factorDucking: Float = 0.12
 
@@ -254,6 +254,12 @@ public enum MusicaFondo {
         MotorMusica.compartido.seccion = s
     }
 
+    /// En el lector suenan los bucles de cuentos; fuera, los juguetones (con fundido entre ambos).
+    public static func lector(_ activo: Bool) {
+        guard !sinMotor else { return }
+        MotorMusica.compartido.lector = activo
+    }
+
     /// Modo dormir del Lector: más lenta y más baja.
     public static func modoDormir(_ activo: Bool) {
         guard !sinMotor else { return }
@@ -269,16 +275,43 @@ public enum MusicaFondo {
     }
 }
 
-/// Motor de la música: un AVAudioEngine propio con un nodo que recibe un compás tras otro.
+/// Qué suena: los bucles grabados (alegres) o la música sintetizada suave (modo dormir o si falta el archivo).
+enum FuenteMusica: CaseIterable {
+    case sintetica, juguetona, cuentos
+
+    /// Archivo del bucle en `Resources/Sonidos`.
+    var archivo: String? {
+        switch self {
+        case .sintetica: return nil
+        case .juguetona: return "musica_juguetona"
+        case .cuentos: return "musica_cuentos"
+        }
+    }
+
+    /// Puro: dormir → sintetizada; lector → cuentos; resto → juguetona (si su bucle existe).
+    static func elegir(dormir: Bool, lector: Bool, hay: (FuenteMusica) -> Bool) -> FuenteMusica {
+        if dormir { return .sintetica }
+        let deseada: FuenteMusica = lector ? .cuentos : .juguetona
+        return hay(deseada) ? deseada : .sintetica
+    }
+}
+
+/// Motor de la música: un AVAudioEngine propio. Un nodo recibe compases sintetizados y otros dos repiten
+/// los bucles grabados sin corte (`.loops`). Al cambiar de fuente se funden.
 final class MotorMusica {
     static let compartido = MotorMusica()
 
     var seccion: SeccionMusical = .calida
-    var dormir = false
+    var dormir = false { didSet { if dormir != oldValue { cambiarFuente() } } }
+    var lector = false { didSet { if lector != oldValue { cambiarFuente() } } }
     var narrando = false
 
     private let motor = AVAudioEngine()
     private let nodo = AVAudioPlayerNode()
+    private var nodosBucle: [FuenteMusica: AVAudioPlayerNode] = [:]
+    private var archivosBucle: [FuenteMusica: AVAudioFile] = [:]
+    private var buffersBucle: [FuenteMusica: AVAudioPCMBuffer] = [:]
+    private var buclesSonando: Set<FuenteMusica> = []
     private let formato = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: SintesisMusica.tasa, channels: 1, interleaved: false)!
     private let cola = DispatchQueue(label: "lunacuento.musica", qos: .utility)
     private let semillaBase = UInt64.random(in: 1 ... UInt64.max)
@@ -289,26 +322,40 @@ final class MotorMusica {
     private var pendientes = 0
     private var colaRender: [Float] = [] // solo se toca en `cola`
     private var temporizador: Timer?
-    private var nivelActual: Float = 0
+    /// Volumen actual de cada fuente (el de la activa sube al nivel; las demás bajan a 0).
+    private var niveles: [FuenteMusica: Float] = [:]
+    private(set) var fuente: FuenteMusica = .sintetica
 
     /// Reintentos tras un fallo de arranque: al primer toque, al volver a estar activa y 1 s después.
     static let maxReintentos = 3
     private var fallo = false
     private var reintentos = 0
     private var reintentoProgramado = false
-    /// Cuántos compases se han entregado al nodo (contador de DEBUG y pruebas).
+    /// Cuántos buffers (compases o bucles) se han entregado a los nodos (contador de DEBUG y pruebas).
     private(set) var buffersProgramados = 0
     private let registro = Logger(subsystem: "com.lunacuento.app", category: "musica")
 
     var estado: MusicaFondo.Estado {
         MusicaFondo.Estado(corriendo: motor.isRunning, buffersProgramados: buffersProgramados,
-                           nivel: nivelActual, reintentos: reintentos, fallo: fallo)
+                           nivel: niveles[fuente] ?? 0, reintentos: reintentos, fallo: fallo)
     }
 
     private init() {
         motor.attach(nodo)
         motor.connect(nodo, to: motor.mainMixerNode, format: formato)
         nodo.volume = 0
+        for f in FuenteMusica.allCases {
+            guard let nombre = f.archivo,
+                  let url = Bundle.module.url(forResource: nombre, withExtension: "m4a", subdirectory: ArchivosSonido.carpeta),
+                  let archivo = try? AVAudioFile(forReading: url) else { continue }
+            let n = AVAudioPlayerNode()
+            motor.attach(n)
+            motor.connect(n, to: motor.mainMixerNode, format: archivo.processingFormat)
+            n.volume = 0
+            nodosBucle[f] = n
+            archivosBucle[f] = archivo
+        }
+        fuente = elegirFuente()
         let centro = NotificationCenter.default
         centro.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
             self?.pausarSuave()
@@ -324,6 +371,10 @@ final class MotorMusica {
         }
     }
 
+    private func elegirFuente() -> FuenteMusica {
+        FuenteMusica.elegir(dormir: dormir, lector: lector) { archivosBucle[$0] != nil }
+    }
+
     func iniciar() {
         quiere = true
         reanudar()
@@ -331,16 +382,18 @@ final class MotorMusica {
 
     func detener() {
         quiere = false
-        fundir(a: 0, duracion: 0.5) { [weak self] in
+        fundirTodo(a: nil, duracion: 0.5) { [weak self] in
             guard let self, !self.quiere else { return }
             self.generacion += 1
             self.nodo.stop()
+            for n in self.nodosBucle.values { n.stop() }
+            self.buclesSonando.removeAll()
             self.motor.pause()
         }
     }
 
-    /// (Re)arranca el motor y vuelve a llenar la cola de compases. Orden: sesión `.ambient` activa →
-    /// motor corriendo → `nodo.play()` → compases → fundido al nivel (nunca se queda en 0).
+    /// (Re)arranca el motor. Orden: sesión `.ambient` activa → motor corriendo → `play()` de la fuente →
+    /// fundido al nivel (nunca se queda en 0).
     private func reanudar() {
         do {
             try PreparacionSesion.preparar(AVAudioSession.sharedInstance())
@@ -358,12 +411,67 @@ final class MotorMusica {
         if fallo { registro.info("La música arrancó tras \(self.reintentos, privacy: .public) reintento(s)") }
         fallo = false
         reintentos = 0
+        // Tras pausa o cambio de ruta los nodos se paran: todo vuelve a programarse.
         generacion += 1
         pendientes = 0
         nodo.stop()
-        nodo.play()
-        rellenar()
-        fundir(a: max(0.01, MusicaFondo.nivel(dormir: dormir, narrando: narrando)), duracion: 0.5)
+        for n in nodosBucle.values { n.stop() }
+        buclesSonando.removeAll()
+        fuente = elegirFuente()
+        arrancar(fuente)
+        aplicarNivel(duracion: 0.5)
+    }
+
+    /// Cambio de sección (lector ↔ resto) o de modo dormir: funde a la nueva fuente.
+    private func cambiarFuente() {
+        let nueva = elegirFuente()
+        guard nueva != fuente else { return }
+        fuente = nueva
+        guard quiere, motor.isRunning else { return }
+        arrancar(nueva)
+        aplicarNivel(duracion: 1.2)
+    }
+
+    private func arrancar(_ f: FuenteMusica) {
+        if f == .sintetica {
+            generacion += 1
+            pendientes = 0
+            nodo.stop()
+            nodo.play()
+            rellenar()
+        } else {
+            sonarBucle(f)
+        }
+    }
+
+    /// Repite el bucle grabado sin corte. El archivo se decodifica una vez (en segundo plano).
+    private func sonarBucle(_ f: FuenteMusica) {
+        guard let n = nodosBucle[f], !buclesSonando.contains(f) else { return }
+        buclesSonando.insert(f)
+        if let b = buffersBucle[f] {
+            programarBucle(b, en: n)
+            return
+        }
+        guard let archivo = archivosBucle[f] else { return }
+        cola.async { [weak self] in
+            guard let b = AVAudioPCMBuffer(pcmFormat: archivo.processingFormat, frameCapacity: AVAudioFrameCount(archivo.length)) else { return }
+            archivo.framePosition = 0
+            do { try archivo.read(into: b) } catch { return }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.buffersBucle[f] = b
+                guard self.buclesSonando.contains(f) else { return }
+                self.programarBucle(b, en: n)
+            }
+        }
+    }
+
+    private func programarBucle(_ b: AVAudioPCMBuffer, en n: AVAudioPlayerNode) {
+        guard motor.isRunning else { return }
+        n.stop()
+        n.scheduleBuffer(b, at: nil, options: .loops, completionHandler: nil)
+        n.play()
+        buffersProgramados += 1
     }
 
     private enum ErrorMusica: Error { case motorDetenido }
@@ -389,28 +497,50 @@ final class MotorMusica {
 
     private func pausarSuave() {
         guard quiere else { return }
-        fundir(a: 0, duracion: 0.5) { [weak self] in
+        fundirTodo(a: nil, duracion: 0.5) { [weak self] in
             guard let self else { return }
             self.generacion += 1
             self.nodo.pause()
+            for n in self.nodosBucle.values { n.pause() }
         }
     }
 
+    /// Sube la fuente activa a su nivel (ducking y dormir incluidos) y baja las demás a 0.
     func aplicarNivel(duracion: Double) {
         guard quiere else { return }
-        fundir(a: MusicaFondo.nivel(dormir: dormir, narrando: narrando), duracion: duracion)
+        let activa = fuente
+        fundirTodo(a: activa, duracion: duracion) { [weak self] in
+            guard let self, self.quiere, self.fuente == activa else { return }
+            // Las fuentes ya calladas dejan de sonar (la sintetizada deja de generar compases).
+            for (f, n) in self.nodosBucle where f != activa {
+                n.stop()
+                self.buclesSonando.remove(f)
+            }
+            if activa != .sintetica { self.generacion += 1; self.nodo.stop() }
+        }
     }
 
-    private func fundir(a meta: Float, duracion: Double, alTerminar: (() -> Void)? = nil) {
+    private func volumen(_ f: FuenteMusica, _ v: Float) {
+        niveles[f] = v
+        if f == .sintetica { nodo.volume = v } else { nodosBucle[f]?.volume = v }
+    }
+
+    /// Funde todas las fuentes: `activa` al nivel de la música (nunca menos de 0,01), el resto a 0.
+    private func fundirTodo(a activa: FuenteMusica?, duracion: Double, alTerminar: (() -> Void)? = nil) {
         temporizador?.invalidate()
+        let meta = max(0.01, MusicaFondo.nivel(dormir: dormir, narrando: narrando))
+        let inicio = niveles
         let pasos = max(1, Int(duracion / 0.03))
-        let inicio = nivelActual
         var k = 0
         temporizador = Timer.scheduledTimer(withTimeInterval: duracion / Double(pasos), repeats: true) { [weak self] t in
             guard let self else { t.invalidate(); return }
             k += 1
-            self.nivelActual = inicio + (meta - inicio) * Float(k) / Float(pasos)
-            self.nodo.volume = self.nivelActual
+            let x = Float(k) / Float(pasos)
+            for f in FuenteMusica.allCases {
+                let desde = inicio[f] ?? 0
+                let hasta: Float = f == activa ? meta : 0
+                self.volumen(f, desde + (hasta - desde) * x)
+            }
             if k >= pasos {
                 t.invalidate()
                 alTerminar?()
@@ -449,7 +579,7 @@ final class MotorMusica {
                     DispatchQueue.main.async {
                         guard gen == self.generacion else { return }
                         self.pendientes = max(0, self.pendientes - 1)
-                        if self.quiere { self.rellenar() }
+                        if self.quiere, self.fuente == .sintetica { self.rellenar() }
                     }
                 }
             }

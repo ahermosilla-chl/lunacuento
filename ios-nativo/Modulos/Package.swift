@@ -19,6 +19,7 @@ let package = Package(
         .target(name: "Contenido", resources: [
             .copy("Ilustraciones"),
             .copy("cuentos.json"),
+            .copy("Narracion"),
             .process("Localizable.xcstrings"),
         ]),
         .target(name: "Lector", dependencies: ["Diseno", "Contenido"]),

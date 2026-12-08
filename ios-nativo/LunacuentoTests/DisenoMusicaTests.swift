@@ -214,3 +214,21 @@ extension DisenoTests {
         XCTAssertGreaterThan(e.nivel, 0)
     }
 }
+
+/// Bucles grabados: qué fuente suena según la sección y el modo dormir.
+extension DisenoTests {
+    func testFuenteDeMusicaSegunSeccionYDormir() {
+        let todas: (FuenteMusica) -> Bool = { _ in true }
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: false, hay: todas), .juguetona)
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: todas), .cuentos)
+        XCTAssertEqual(FuenteMusica.elegir(dormir: true, lector: true, hay: todas), .sintetica)
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: { $0 != .cuentos }), .sintetica)
+    }
+
+    func testLosBuclesDeMusicaEstanEnElPaquete() {
+        for f in FuenteMusica.allCases {
+            guard let nombre = f.archivo else { continue }
+            XCTAssertNotNil(ArchivosSonido.urlArchivo(nombre), nombre)
+        }
+    }
+}

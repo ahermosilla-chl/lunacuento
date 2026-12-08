@@ -89,6 +89,7 @@ public struct LectorView: View {
         .onAppear {
             foco = true
             UIApplication.shared.isIdleTimerDisabled = dormir
+            MusicaFondo.lector(true) // bucle de cuentos (en modo dormir, la sintetizada suave)
             MusicaFondo.modoDormir(dormir)
             if estado.indice < cuento.paginas.count {
                 AlmacenProgreso().guardar(cuento: cuento.id, pagina: estado.indice)
@@ -101,6 +102,7 @@ public struct LectorView: View {
         }
         .onDisappear {
             narrador.detener()
+            MusicaFondo.lector(false)
             MusicaFondo.modoDormir(false)
             MusicaFondo.ducking(false)
             UIApplication.shared.isIdleTimerDisabled = false
@@ -326,7 +328,9 @@ public struct LectorView: View {
     private func leer() {
         guard estado.indice < cuento.paginas.count else { return }
         let texto = personalizar(cuento.paginas[estado.indice].texto[idioma], nombre: nombre)
-        narrador.hablar(texto, idioma: idioma, lento: dormir)
+        // Voz grabada si existe para este cuento, idioma y página y el nombre es el de la grabación.
+        let grabacion = Narraciones.pagina(cuento: cuento.id, idioma: idioma, indice: estado.indice, nombre: nombre)
+        narrador.hablar(texto, idioma: idioma, lento: dormir, grabacion: grabacion)
     }
 
     private func alCambiarPagina() {
