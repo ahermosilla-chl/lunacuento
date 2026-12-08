@@ -514,5 +514,190 @@
     "width": 1536,
     "height": 1024,
     "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-6-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-6-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-6-1536.webp 1536w"
+  },
+  "animal-conejo": {
+    "src": "/ilustraciones/animal-conejo-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-perro": {
+    "src": "/ilustraciones/animal-perro-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-gato": {
+    "src": "/ilustraciones/animal-gato-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-oso": {
+    "src": "/ilustraciones/animal-oso-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-vaca": {
+    "src": "/ilustraciones/animal-vaca-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-mono": {
+    "src": "/ilustraciones/animal-mono-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-pajaro": {
+    "src": "/ilustraciones/animal-pajaro-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-tortuga": {
+    "src": "/ilustraciones/animal-tortuga-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-raton": {
+    "src": "/ilustraciones/animal-raton-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-pez": {
+    "src": "/ilustraciones/animal-pez-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "animal-abeja": {
+    "src": "/ilustraciones/animal-abeja-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-zanahoria": {
+    "src": "/ilustraciones/item-zanahoria-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-hueso": {
+    "src": "/ilustraciones/item-hueso-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-pescado": {
+    "src": "/ilustraciones/item-pescado-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-miel": {
+    "src": "/ilustraciones/item-miel-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-pasto": {
+    "src": "/ilustraciones/item-pasto-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-banana": {
+    "src": "/ilustraciones/item-banana-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-semillas": {
+    "src": "/ilustraciones/item-semillas-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-lechuga": {
+    "src": "/ilustraciones/item-lechuga-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-queso": {
+    "src": "/ilustraciones/item-queso-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-manzana": {
+    "src": "/ilustraciones/item-manzana-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-pecera": {
+    "src": "/ilustraciones/item-pecera-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-nido": {
+    "src": "/ilustraciones/item-nido-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-casita-perro": {
+    "src": "/ilustraciones/item-casita-perro-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-colmena": {
+    "src": "/ilustraciones/item-colmena-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-cueva": {
+    "src": "/ilustraciones/item-cueva-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-granja": {
+    "src": "/ilustraciones/item-granja-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-paraguas": {
+    "src": "/ilustraciones/item-paraguas-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-botas-lluvia": {
+    "src": "/ilustraciones/item-botas-lluvia-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-lentes-sol": {
+    "src": "/ilustraciones/item-lentes-sol-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-cepillo-dientes": {
+    "src": "/ilustraciones/item-cepillo-dientes-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-cama": {
+    "src": "/ilustraciones/item-cama-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-bufanda": {
+    "src": "/ilustraciones/item-bufanda-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-jabon": {
+    "src": "/ilustraciones/item-jabon-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-zapatillas": {
+    "src": "/ilustraciones/item-zapatillas-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-gorro-lana": {
+    "src": "/ilustraciones/item-gorro-lana-512.webp",
+    "width": 512,
+    "height": 512
+  },
+  "item-pelota": {
+    "src": "/ilustraciones/item-pelota-512.webp",
+    "width": 512,
+    "height": 512
   }
 }
