@@ -13,13 +13,31 @@ public struct CieloNocturno: View {
 
     /// Amplitud (pt) del paralaje con la inclinación del dispositivo. 0 = sin paralaje.
     private let paralaje: CGFloat
+    /// Franja superior (pt) que la ilustración no ocupa: se rellena con el color del cielo de arriba.
+    /// Sirve para que la luna no quede bajo los íconos de la barra de estado.
+    private let margenSuperior: CGFloat
     @StateObject private var movimiento = MovimientoSuave()
 
-    public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil, paralaje: CGFloat = 0) {
+    public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil, paralaje: CGFloat = 0, margenSuperior: CGFloat = 0) {
         self.enfoqueX = enfoqueX
         self.fraccionSuperior = fraccionSuperior
         self.paralaje = paralaje
+        self.margenSuperior = margenSuperior
     }
+
+    /// Color medio de las filas más altas de la ilustración (cielo nocturno casi liso).
+    static let colorSuperior: Color = {
+        guard let cg = hero?.cgImage else { return Paleta.night }
+        let filas = max(1, cg.height / 40)
+        guard let recorte = cg.cropping(to: CGRect(x: 0, y: 0, width: cg.width, height: filas)) else { return Paleta.night }
+        var px = [UInt8](repeating: 0, count: 4)
+        guard let ctx = CGContext(data: &px, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                  space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return Paleta.night }
+        ctx.interpolationQuality = .medium
+        ctx.draw(recorte, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return Color(.sRGB, red: Double(px[0]) / 255, green: Double(px[1]) / 255, blue: Double(px[2]) / 255)
+    }()
 
     static let hero: UIImage? = {
         guard let url = Bundle.module.url(forResource: "hero-inicio", withExtension: "jpg", subdirectory: "Imagenes") else { return nil }
@@ -27,8 +45,10 @@ public struct CieloNocturno: View {
     }()
 
     public var body: some View {
-        ZStack {
+        ZStack(alignment: .top) {
+            if margenSuperior > 0 { Self.colorSuperior }
             ilustracion
+                .padding(.top, margenSuperior)
             TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reducirMovimiento)) { linea in
                 Canvas { contexto, tamano in
                     let t = linea.date.timeIntervalSinceReferenceDate

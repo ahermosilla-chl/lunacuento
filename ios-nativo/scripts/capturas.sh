@@ -33,6 +33,9 @@ for TIPO in iphone ipad; do
     lanzar "$UDID" "$P-final" -pantalla final
     lanzar "$UDID" "$P-diseno" -pantalla diseno
     if [ "$TIPO" = "ipad" ]; then
+      # Inicio horizontal real: la app dibuja un lienzo apaisado girado 90° y aquí se endereza el PNG.
+      lanzar "$UDID" "$P-inicio-horizontal" -pantalla inicio -progresoDemo "la-lampara-de-la-luna:2" -forzarHorizontal YES
+      sips -r 270 "$SALIDA/$P-inicio-horizontal.png" >/dev/null
       lanzar "$UDID" "$P-estante-horizontal" -pantalla estante -orientacion landscape
       lanzar "$UDID" "$P-lector-horizontal" -pantalla lector -pagina 1 -orientacion landscape
       lanzar "$UDID" "$P-dormir-horizontal" -pantalla dormir -pagina 1 -orientacion landscape

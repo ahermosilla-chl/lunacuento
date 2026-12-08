@@ -24,10 +24,23 @@ struct RaizView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "forzarHorizontal") {
+            // Solo CI: el simulador no gira, así que se dibuja la app en un lienzo horizontal (alto×ancho)
+            // girado 90°; capturas.sh endereza luego el PNG. Así se ve la disposición horizontal real.
+            GeometryReader { geo in
+                contenido
+                    .frame(width: geo.size.height, height: geo.size.width)
+                    .rotationEffect(.degrees(90))
+                    .frame(width: geo.size.width, height: geo.size.height)
+            }
+            .ignoresSafeArea()
+        } else {
+            contenido.onAppear(perform: girarSiPiden)
+        }
+        #else
         contenido
-            #if DEBUG
-            .onAppear(perform: girarSiPiden)
-            #endif
+        #endif
     }
 
     #if DEBUG

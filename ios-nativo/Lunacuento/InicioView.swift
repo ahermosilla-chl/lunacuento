@@ -30,6 +30,15 @@ enum Acceso: Int, CaseIterable {
         }
     }
 
+    /// Color de acento (borde fino en modo noche).
+    var acento: Color {
+        switch self {
+        case .cuentos: return Paleta.violet
+        case .puzzle: return Paleta.sun
+        case .dibujo: return Paleta.mint
+        }
+    }
+
     var fondo: Color {
         switch self {
         case .cuentos: return Paleta.violetSoft
@@ -53,6 +62,7 @@ struct InicioView: View {
     @State private var borrador = ""
     @State private var aviso: String?
     @State private var dibujos: [URL] = []
+    @Environment(\.colorScheme) private var esquema
     @Namespace private var espacio
 
     private let idioma = Idioma.actual
@@ -122,8 +132,10 @@ struct InicioView: View {
             // iPhone vertical.
             ScrollView {
                 VStack(spacing: 0) {
-                    cielo(enfoqueX: 0.55, fraccion: nil)
-                        .frame(height: 300)
+                    // La luna queda entera bajo la barra de estado: el cielo parte debajo del recorte
+                    // y la franja de arriba toma el color del cielo.
+                    cielo(enfoqueX: 0.9, fraccion: nil, margenSuperior: Self.margenSuperior)
+                        .frame(height: 300 + Self.margenSuperior)
                     VStack(alignment: .leading, spacing: 16) {
                         tarjetaAncha(.cuentos)
                         HStack(alignment: .top, spacing: 14) {
@@ -155,9 +167,15 @@ struct InicioView: View {
 
     // MARK: Cielo con saludo
 
-    private func cielo(enfoqueX: CGFloat, fraccion: CGFloat?) -> some View {
+    /// Alto del recorte/barra de estado (la vista ignora el área segura superior).
+    private static var margenSuperior: CGFloat {
+        let ventana = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+        return ventana?.safeAreaInsets.top ?? 59
+    }
+
+    private func cielo(enfoqueX: CGFloat, fraccion: CGFloat?, margenSuperior: CGFloat = 0) -> some View {
         ZStack(alignment: .topLeading) {
-            CieloNocturno(enfoqueX: enfoqueX, fraccionSuperior: fraccion, paralaje: 10)
+            CieloNocturno(enfoqueX: enfoqueX, fraccionSuperior: fraccion, paralaje: 10, margenSuperior: margenSuperior)
             saludo
         }
         .clipped()
@@ -226,6 +244,19 @@ struct InicioView: View {
             .respirar(fase: Double(acceso.rawValue) * 0.7)
     }
 
+    /// Claro: color propio de cada acceso. Noche: el mismo tinte violeta para las tres y el color
+    /// del acceso solo en el borde fino.
+    @ViewBuilder
+    private func fondoTarjeta(_ acceso: Acceso, radio: CGFloat) -> some View {
+        let forma = RoundedRectangle(cornerRadius: radio, style: .continuous)
+        if esquema == .dark {
+            forma.fill(Paleta.night2.opacity(0.35))
+                .overlay(forma.strokeBorder(acceso.acento.opacity(0.8), lineWidth: 1))
+        } else {
+            forma.fill(acceso.fondo)
+        }
+    }
+
     /// Tarjeta ancha: ilustración a la izquierda, título y botón de acción.
     private func tarjetaAncha(_ acceso: Acceso, altura: CGFloat = 136) -> some View {
         Button { ir(acceso) } label: {
@@ -241,7 +272,7 @@ struct InicioView: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(acceso.fondo))
+            .background(fondoTarjeta(acceso, radio: 30))
             .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
         }
         .buttonStyle(PulsarEscala())
@@ -266,7 +297,7 @@ struct InicioView: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(acceso.fondo))
+            .background(fondoTarjeta(acceso, radio: 28))
             .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
         }
         .buttonStyle(PulsarEscala())
