@@ -196,5 +196,323 @@
     "width": 1536,
     "height": 1024,
     "srcset": "/ilustraciones/pagina-el-dragon-que-no-podia-dormir-6-768.webp 768w, /ilustraciones/pagina-el-dragon-que-no-podia-dormir-6-1152.webp 1152w, /ilustraciones/pagina-el-dragon-que-no-podia-dormir-6-1536.webp 1536w"
+  },
+  "portada-el-doctor-de-peluche": {
+    "src": "/ilustraciones/portada-el-doctor-de-peluche-672.webp",
+    "width": 672,
+    "height": 1008,
+    "srcset": "/ilustraciones/portada-el-doctor-de-peluche-336.webp 336w, /ilustraciones/portada-el-doctor-de-peluche-672.webp 672w"
+  },
+  "portada-un-dia-gris": {
+    "src": "/ilustraciones/portada-un-dia-gris-672.webp",
+    "width": 672,
+    "height": 1008,
+    "srcset": "/ilustraciones/portada-un-dia-gris-336.webp 336w, /ilustraciones/portada-un-dia-gris-672.webp 672w"
+  },
+  "portada-el-columpio-de-dos": {
+    "src": "/ilustraciones/portada-el-columpio-de-dos-672.webp",
+    "width": 672,
+    "height": 1008,
+    "srcset": "/ilustraciones/portada-el-columpio-de-dos-336.webp 336w, /ilustraciones/portada-el-columpio-de-dos-672.webp 672w"
+  },
+  "portada-la-sonrisa-de-la-luna": {
+    "src": "/ilustraciones/portada-la-sonrisa-de-la-luna-672.webp",
+    "width": 672,
+    "height": 1008,
+    "srcset": "/ilustraciones/portada-la-sonrisa-de-la-luna-336.webp 336w, /ilustraciones/portada-la-sonrisa-de-la-luna-672.webp 672w"
+  },
+  "colorear-jardin": {
+    "src": "/ilustraciones/colorear-jardin-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-jardin-600.webp 600w, /ilustraciones/colorear-jardin-1200.webp 1200w"
+  },
+  "colorear-hermanito": {
+    "src": "/ilustraciones/colorear-hermanito-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-hermanito-600.webp 600w, /ilustraciones/colorear-hermanito-1200.webp 1200w"
+  },
+  "colorear-chupete": {
+    "src": "/ilustraciones/colorear-chupete-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-chupete-600.webp 600w, /ilustraciones/colorear-chupete-1200.webp 1200w"
+  },
+  "colorear-doctor": {
+    "src": "/ilustraciones/colorear-doctor-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-doctor-600.webp 600w, /ilustraciones/colorear-doctor-1200.webp 1200w"
+  },
+  "colorear-lluvia": {
+    "src": "/ilustraciones/colorear-lluvia-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-lluvia-600.webp 600w, /ilustraciones/colorear-lluvia-1200.webp 1200w"
+  },
+  "colorear-columpio": {
+    "src": "/ilustraciones/colorear-columpio-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-columpio-600.webp 600w, /ilustraciones/colorear-columpio-1200.webp 1200w"
+  },
+  "colorear-sonrisa": {
+    "src": "/ilustraciones/colorear-sonrisa-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "srcset": "/ilustraciones/colorear-sonrisa-600.webp 600w, /ilustraciones/colorear-sonrisa-1200.webp 1200w"
+  },
+  "pagina-primer-dia-de-jardin-1": {
+    "src": "/ilustraciones/pagina-primer-dia-de-jardin-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-primer-dia-de-jardin-1-768.webp 768w, /ilustraciones/pagina-primer-dia-de-jardin-1-1152.webp 1152w, /ilustraciones/pagina-primer-dia-de-jardin-1-1536.webp 1536w"
+  },
+  "pagina-primer-dia-de-jardin-2": {
+    "src": "/ilustraciones/pagina-primer-dia-de-jardin-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-primer-dia-de-jardin-2-768.webp 768w, /ilustraciones/pagina-primer-dia-de-jardin-2-1152.webp 1152w, /ilustraciones/pagina-primer-dia-de-jardin-2-1536.webp 1536w"
+  },
+  "pagina-primer-dia-de-jardin-3": {
+    "src": "/ilustraciones/pagina-primer-dia-de-jardin-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-primer-dia-de-jardin-3-768.webp 768w, /ilustraciones/pagina-primer-dia-de-jardin-3-1152.webp 1152w, /ilustraciones/pagina-primer-dia-de-jardin-3-1536.webp 1536w"
+  },
+  "pagina-primer-dia-de-jardin-4": {
+    "src": "/ilustraciones/pagina-primer-dia-de-jardin-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-primer-dia-de-jardin-4-768.webp 768w, /ilustraciones/pagina-primer-dia-de-jardin-4-1152.webp 1152w, /ilustraciones/pagina-primer-dia-de-jardin-4-1536.webp 1536w"
+  },
+  "pagina-primer-dia-de-jardin-5": {
+    "src": "/ilustraciones/pagina-primer-dia-de-jardin-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-primer-dia-de-jardin-5-768.webp 768w, /ilustraciones/pagina-primer-dia-de-jardin-5-1152.webp 1152w, /ilustraciones/pagina-primer-dia-de-jardin-5-1536.webp 1536w"
+  },
+  "pagina-primer-dia-de-jardin-6": {
+    "src": "/ilustraciones/pagina-primer-dia-de-jardin-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-primer-dia-de-jardin-6-768.webp 768w, /ilustraciones/pagina-primer-dia-de-jardin-6-1152.webp 1152w, /ilustraciones/pagina-primer-dia-de-jardin-6-1536.webp 1536w"
+  },
+  "pagina-un-hermanito-en-casa-1": {
+    "src": "/ilustraciones/pagina-un-hermanito-en-casa-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-hermanito-en-casa-1-768.webp 768w, /ilustraciones/pagina-un-hermanito-en-casa-1-1152.webp 1152w, /ilustraciones/pagina-un-hermanito-en-casa-1-1536.webp 1536w"
+  },
+  "pagina-un-hermanito-en-casa-2": {
+    "src": "/ilustraciones/pagina-un-hermanito-en-casa-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-hermanito-en-casa-2-768.webp 768w, /ilustraciones/pagina-un-hermanito-en-casa-2-1152.webp 1152w, /ilustraciones/pagina-un-hermanito-en-casa-2-1536.webp 1536w"
+  },
+  "pagina-un-hermanito-en-casa-3": {
+    "src": "/ilustraciones/pagina-un-hermanito-en-casa-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-hermanito-en-casa-3-768.webp 768w, /ilustraciones/pagina-un-hermanito-en-casa-3-1152.webp 1152w, /ilustraciones/pagina-un-hermanito-en-casa-3-1536.webp 1536w"
+  },
+  "pagina-un-hermanito-en-casa-4": {
+    "src": "/ilustraciones/pagina-un-hermanito-en-casa-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-hermanito-en-casa-4-768.webp 768w, /ilustraciones/pagina-un-hermanito-en-casa-4-1152.webp 1152w, /ilustraciones/pagina-un-hermanito-en-casa-4-1536.webp 1536w"
+  },
+  "pagina-un-hermanito-en-casa-5": {
+    "src": "/ilustraciones/pagina-un-hermanito-en-casa-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-hermanito-en-casa-5-768.webp 768w, /ilustraciones/pagina-un-hermanito-en-casa-5-1152.webp 1152w, /ilustraciones/pagina-un-hermanito-en-casa-5-1536.webp 1536w"
+  },
+  "pagina-un-hermanito-en-casa-6": {
+    "src": "/ilustraciones/pagina-un-hermanito-en-casa-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-hermanito-en-casa-6-768.webp 768w, /ilustraciones/pagina-un-hermanito-en-casa-6-1152.webp 1152w, /ilustraciones/pagina-un-hermanito-en-casa-6-1536.webp 1536w"
+  },
+  "pagina-adios-chupete-1": {
+    "src": "/ilustraciones/pagina-adios-chupete-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-adios-chupete-1-768.webp 768w, /ilustraciones/pagina-adios-chupete-1-1152.webp 1152w, /ilustraciones/pagina-adios-chupete-1-1536.webp 1536w"
+  },
+  "pagina-adios-chupete-2": {
+    "src": "/ilustraciones/pagina-adios-chupete-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-adios-chupete-2-768.webp 768w, /ilustraciones/pagina-adios-chupete-2-1152.webp 1152w, /ilustraciones/pagina-adios-chupete-2-1536.webp 1536w"
+  },
+  "pagina-adios-chupete-3": {
+    "src": "/ilustraciones/pagina-adios-chupete-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-adios-chupete-3-768.webp 768w, /ilustraciones/pagina-adios-chupete-3-1152.webp 1152w, /ilustraciones/pagina-adios-chupete-3-1536.webp 1536w"
+  },
+  "pagina-adios-chupete-4": {
+    "src": "/ilustraciones/pagina-adios-chupete-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-adios-chupete-4-768.webp 768w, /ilustraciones/pagina-adios-chupete-4-1152.webp 1152w, /ilustraciones/pagina-adios-chupete-4-1536.webp 1536w"
+  },
+  "pagina-adios-chupete-5": {
+    "src": "/ilustraciones/pagina-adios-chupete-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-adios-chupete-5-768.webp 768w, /ilustraciones/pagina-adios-chupete-5-1152.webp 1152w, /ilustraciones/pagina-adios-chupete-5-1536.webp 1536w"
+  },
+  "pagina-adios-chupete-6": {
+    "src": "/ilustraciones/pagina-adios-chupete-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-adios-chupete-6-768.webp 768w, /ilustraciones/pagina-adios-chupete-6-1152.webp 1152w, /ilustraciones/pagina-adios-chupete-6-1536.webp 1536w"
+  },
+  "pagina-el-doctor-de-peluche-1": {
+    "src": "/ilustraciones/pagina-el-doctor-de-peluche-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-doctor-de-peluche-1-768.webp 768w, /ilustraciones/pagina-el-doctor-de-peluche-1-1152.webp 1152w, /ilustraciones/pagina-el-doctor-de-peluche-1-1536.webp 1536w"
+  },
+  "pagina-el-doctor-de-peluche-2": {
+    "src": "/ilustraciones/pagina-el-doctor-de-peluche-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-doctor-de-peluche-2-768.webp 768w, /ilustraciones/pagina-el-doctor-de-peluche-2-1152.webp 1152w, /ilustraciones/pagina-el-doctor-de-peluche-2-1536.webp 1536w"
+  },
+  "pagina-el-doctor-de-peluche-3": {
+    "src": "/ilustraciones/pagina-el-doctor-de-peluche-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-doctor-de-peluche-3-768.webp 768w, /ilustraciones/pagina-el-doctor-de-peluche-3-1152.webp 1152w, /ilustraciones/pagina-el-doctor-de-peluche-3-1536.webp 1536w"
+  },
+  "pagina-el-doctor-de-peluche-4": {
+    "src": "/ilustraciones/pagina-el-doctor-de-peluche-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-doctor-de-peluche-4-768.webp 768w, /ilustraciones/pagina-el-doctor-de-peluche-4-1152.webp 1152w, /ilustraciones/pagina-el-doctor-de-peluche-4-1536.webp 1536w"
+  },
+  "pagina-el-doctor-de-peluche-5": {
+    "src": "/ilustraciones/pagina-el-doctor-de-peluche-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-doctor-de-peluche-5-768.webp 768w, /ilustraciones/pagina-el-doctor-de-peluche-5-1152.webp 1152w, /ilustraciones/pagina-el-doctor-de-peluche-5-1536.webp 1536w"
+  },
+  "pagina-el-doctor-de-peluche-6": {
+    "src": "/ilustraciones/pagina-el-doctor-de-peluche-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-doctor-de-peluche-6-768.webp 768w, /ilustraciones/pagina-el-doctor-de-peluche-6-1152.webp 1152w, /ilustraciones/pagina-el-doctor-de-peluche-6-1536.webp 1536w"
+  },
+  "pagina-un-dia-gris-1": {
+    "src": "/ilustraciones/pagina-un-dia-gris-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-dia-gris-1-768.webp 768w, /ilustraciones/pagina-un-dia-gris-1-1152.webp 1152w, /ilustraciones/pagina-un-dia-gris-1-1536.webp 1536w"
+  },
+  "pagina-un-dia-gris-2": {
+    "src": "/ilustraciones/pagina-un-dia-gris-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-dia-gris-2-768.webp 768w, /ilustraciones/pagina-un-dia-gris-2-1152.webp 1152w, /ilustraciones/pagina-un-dia-gris-2-1536.webp 1536w"
+  },
+  "pagina-un-dia-gris-3": {
+    "src": "/ilustraciones/pagina-un-dia-gris-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-dia-gris-3-768.webp 768w, /ilustraciones/pagina-un-dia-gris-3-1152.webp 1152w, /ilustraciones/pagina-un-dia-gris-3-1536.webp 1536w"
+  },
+  "pagina-un-dia-gris-4": {
+    "src": "/ilustraciones/pagina-un-dia-gris-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-dia-gris-4-768.webp 768w, /ilustraciones/pagina-un-dia-gris-4-1152.webp 1152w, /ilustraciones/pagina-un-dia-gris-4-1536.webp 1536w"
+  },
+  "pagina-un-dia-gris-5": {
+    "src": "/ilustraciones/pagina-un-dia-gris-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-dia-gris-5-768.webp 768w, /ilustraciones/pagina-un-dia-gris-5-1152.webp 1152w, /ilustraciones/pagina-un-dia-gris-5-1536.webp 1536w"
+  },
+  "pagina-un-dia-gris-6": {
+    "src": "/ilustraciones/pagina-un-dia-gris-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-un-dia-gris-6-768.webp 768w, /ilustraciones/pagina-un-dia-gris-6-1152.webp 1152w, /ilustraciones/pagina-un-dia-gris-6-1536.webp 1536w"
+  },
+  "pagina-el-columpio-de-dos-1": {
+    "src": "/ilustraciones/pagina-el-columpio-de-dos-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-columpio-de-dos-1-768.webp 768w, /ilustraciones/pagina-el-columpio-de-dos-1-1152.webp 1152w, /ilustraciones/pagina-el-columpio-de-dos-1-1536.webp 1536w"
+  },
+  "pagina-el-columpio-de-dos-2": {
+    "src": "/ilustraciones/pagina-el-columpio-de-dos-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-columpio-de-dos-2-768.webp 768w, /ilustraciones/pagina-el-columpio-de-dos-2-1152.webp 1152w, /ilustraciones/pagina-el-columpio-de-dos-2-1536.webp 1536w"
+  },
+  "pagina-el-columpio-de-dos-3": {
+    "src": "/ilustraciones/pagina-el-columpio-de-dos-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-columpio-de-dos-3-768.webp 768w, /ilustraciones/pagina-el-columpio-de-dos-3-1152.webp 1152w, /ilustraciones/pagina-el-columpio-de-dos-3-1536.webp 1536w"
+  },
+  "pagina-el-columpio-de-dos-4": {
+    "src": "/ilustraciones/pagina-el-columpio-de-dos-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-columpio-de-dos-4-768.webp 768w, /ilustraciones/pagina-el-columpio-de-dos-4-1152.webp 1152w, /ilustraciones/pagina-el-columpio-de-dos-4-1536.webp 1536w"
+  },
+  "pagina-el-columpio-de-dos-5": {
+    "src": "/ilustraciones/pagina-el-columpio-de-dos-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-columpio-de-dos-5-768.webp 768w, /ilustraciones/pagina-el-columpio-de-dos-5-1152.webp 1152w, /ilustraciones/pagina-el-columpio-de-dos-5-1536.webp 1536w"
+  },
+  "pagina-el-columpio-de-dos-6": {
+    "src": "/ilustraciones/pagina-el-columpio-de-dos-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-el-columpio-de-dos-6-768.webp 768w, /ilustraciones/pagina-el-columpio-de-dos-6-1152.webp 1152w, /ilustraciones/pagina-el-columpio-de-dos-6-1536.webp 1536w"
+  },
+  "pagina-la-sonrisa-de-la-luna-1": {
+    "src": "/ilustraciones/pagina-la-sonrisa-de-la-luna-1-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-1-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-1-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-1-1536.webp 1536w"
+  },
+  "pagina-la-sonrisa-de-la-luna-2": {
+    "src": "/ilustraciones/pagina-la-sonrisa-de-la-luna-2-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-2-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-2-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-2-1536.webp 1536w"
+  },
+  "pagina-la-sonrisa-de-la-luna-3": {
+    "src": "/ilustraciones/pagina-la-sonrisa-de-la-luna-3-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-3-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-3-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-3-1536.webp 1536w"
+  },
+  "pagina-la-sonrisa-de-la-luna-4": {
+    "src": "/ilustraciones/pagina-la-sonrisa-de-la-luna-4-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-4-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-4-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-4-1536.webp 1536w"
+  },
+  "pagina-la-sonrisa-de-la-luna-5": {
+    "src": "/ilustraciones/pagina-la-sonrisa-de-la-luna-5-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-5-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-5-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-5-1536.webp 1536w"
+  },
+  "pagina-la-sonrisa-de-la-luna-6": {
+    "src": "/ilustraciones/pagina-la-sonrisa-de-la-luna-6-1536.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/ilustraciones/pagina-la-sonrisa-de-la-luna-6-768.webp 768w, /ilustraciones/pagina-la-sonrisa-de-la-luna-6-1152.webp 1152w, /ilustraciones/pagina-la-sonrisa-de-la-luna-6-1536.webp 1536w"
   }
 }
