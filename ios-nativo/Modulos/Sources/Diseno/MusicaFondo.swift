@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 import SwiftUI
 import UIKit
 
@@ -225,6 +226,23 @@ public enum MusicaFondo {
         MotorMusica.compartido.detener()
     }
 
+    /// Si el arranque falló, vuelve a intentarlo (lo llama cada toque del usuario, vía `Sonidos`).
+    public static func reintentarSiFallo() {
+        guard activada, !sinMotor else { return }
+        MotorMusica.compartido.reintentarSiFallo(motivo: "toque")
+    }
+
+    /// Estado del motor, para el contador de DEBUG y las pruebas.
+    public struct Estado: Equatable, Sendable {
+        public var corriendo: Bool
+        public var buffersProgramados: Int
+        public var nivel: Float
+        public var reintentos: Int
+        public var fallo: Bool
+    }
+
+    public static var estado: Estado { MotorMusica.compartido.estado }
+
     /// Para llamar tras cambiar el interruptor.
     public static func sincronizar() {
         if activada { iniciar() } else { detener() }
@@ -273,6 +291,20 @@ final class MotorMusica {
     private var temporizador: Timer?
     private var nivelActual: Float = 0
 
+    /// Reintentos tras un fallo de arranque: al primer toque, al volver a estar activa y 1 s después.
+    static let maxReintentos = 3
+    private var fallo = false
+    private var reintentos = 0
+    private var reintentoProgramado = false
+    /// Cuántos compases se han entregado al nodo (contador de DEBUG y pruebas).
+    private(set) var buffersProgramados = 0
+    private let registro = Logger(subsystem: "com.lunacuento.app", category: "musica")
+
+    var estado: MusicaFondo.Estado {
+        MusicaFondo.Estado(corriendo: motor.isRunning, buffersProgramados: buffersProgramados,
+                           nivel: nivelActual, reintentos: reintentos, fallo: fallo)
+    }
+
     private init() {
         motor.attach(nodo)
         motor.connect(nodo, to: motor.mainMixerNode, format: formato)
@@ -283,6 +315,7 @@ final class MotorMusica {
         }
         centro.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             guard let self, self.quiere else { return }
+            self.reintentos = 0 // volver a la app da otra tanda de reintentos
             self.reanudar()
         }
         centro.addObserver(forName: .AVAudioEngineConfigurationChange, object: motor, queue: .main) { [weak self] _ in
@@ -306,18 +339,52 @@ final class MotorMusica {
         }
     }
 
-    /// (Re)arranca el motor y vuelve a llenar la cola de compases.
+    /// (Re)arranca el motor y vuelve a llenar la cola de compases. Orden: sesión `.ambient` activa →
+    /// motor corriendo → `nodo.play()` → compases → fundido al nivel (nunca se queda en 0).
     private func reanudar() {
         do {
             try PreparacionSesion.preparar(AVAudioSession.sharedInstance())
-            if !motor.isRunning { try motor.start() }
-        } catch { return }
+            if !motor.isRunning {
+                motor.prepare()
+                try motor.start()
+            }
+            guard motor.isRunning else { throw ErrorMusica.motorDetenido }
+        } catch {
+            registro.error("No arrancó la música (reintento \(self.reintentos, privacy: .public)): \(error.localizedDescription, privacy: .public)")
+            fallo = true
+            programarReintento()
+            return
+        }
+        if fallo { registro.info("La música arrancó tras \(self.reintentos, privacy: .public) reintento(s)") }
+        fallo = false
+        reintentos = 0
         generacion += 1
         pendientes = 0
         nodo.stop()
         nodo.play()
         rellenar()
-        fundir(a: MusicaFondo.nivel(dormir: dormir, narrando: narrando), duracion: 0.5)
+        fundir(a: max(0.01, MusicaFondo.nivel(dormir: dormir, narrando: narrando)), duracion: 0.5)
+    }
+
+    private enum ErrorMusica: Error { case motorDetenido }
+
+    /// Reintento automático 1 s después de un fallo.
+    private func programarReintento() {
+        guard !reintentoProgramado, reintentos < Self.maxReintentos else { return }
+        reintentoProgramado = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+            guard let self else { return }
+            self.reintentoProgramado = false
+            self.reintentarSiFallo(motivo: "1 s")
+        }
+    }
+
+    /// Reintenta solo si el último arranque falló (o el motor se cayó) y quedan reintentos.
+    func reintentarSiFallo(motivo: String) {
+        guard quiere, fallo || !motor.isRunning, reintentos < Self.maxReintentos else { return }
+        reintentos += 1
+        registro.info("Reintento \(self.reintentos, privacy: .public) de la música (\(motivo, privacy: .public))")
+        reanudar()
     }
 
     private func pausarSuave() {
@@ -377,6 +444,7 @@ final class MotorMusica {
             for (k, v) in muestras.enumerated() { canal[k] = v }
             DispatchQueue.main.async {
                 guard gen == self.generacion else { return }
+                self.buffersProgramados += 1
                 self.nodo.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { _ in
                     DispatchQueue.main.async {
                         guard gen == self.generacion else { return }

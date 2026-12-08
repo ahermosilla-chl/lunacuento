@@ -106,3 +106,21 @@ extension DisenoTests {
         XCTAssertTrue(ambiente.llamadas.isEmpty, "no toca la sesión si ya está en ambient")
     }
 }
+
+/// Sonidos grabados opcionales: sin archivo se usa la síntesis.
+extension DisenoTests {
+    func testSinArchivoGrabadoSeUsaLaSintesis() {
+        let sinArchivos = Bundle(for: DisenoTests.self)
+        for s in Sonido.allCases {
+            XCTAssertNil(ArchivosSonido.url(s, bundle: sinArchivos))
+            XCTAssertEqual(ArchivosSonido.muestras(s, bundle: sinArchivos), SintesisSonidos.muestras(s))
+        }
+    }
+
+    func testLaCarpetaDeSonidosDelModuloCompilaVaciaYCaeALaSintesis() {
+        // Hoy la carpeta no trae .m4a: todos caen a la síntesis.
+        for s in Sonido.allCases where ArchivosSonido.url(s) == nil {
+            XCTAssertEqual(ArchivosSonido.muestras(s), SintesisSonidos.muestras(s))
+        }
+    }
+}

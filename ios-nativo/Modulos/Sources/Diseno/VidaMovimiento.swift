@@ -25,13 +25,14 @@ struct Flotar: ViewModifier {
 /// Temblor casi imperceptible (piezas de la bandeja del Puzzle).
 struct Temblor: ViewModifier {
     let fase: Double
+    var activo = true
     @Environment(\.accessibilityReduceMotion) private var reducir
     @State private var lado = false
 
     func body(content: Content) -> some View {
         content
-            .rotationEffect(.degrees(reducir ? 0 : (lado ? 0.8 : -0.8)))
-            .offset(x: reducir ? 0 : (lado ? 0.5 : -0.5))
+            .rotationEffect(.degrees(reducir || !activo ? 0 : (lado ? 0.8 : -0.8)))
+            .offset(x: reducir || !activo ? 0 : (lado ? 0.5 : -0.5))
             .onAppear {
                 guard !reducir else { return }
                 withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true).delay(fase)) { lado = true }
@@ -54,6 +55,26 @@ struct Rebote: ViewModifier {
                 withAnimation(.easeOut(duration: 0.08)) { escala = 1 - fuerza }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.32)) { escala = 1 }
+                }
+            }
+    }
+}
+
+/// Saltito hacia arriba (unos puntos) cada vez que cambia `disparo`.
+struct Saltito: ViewModifier {
+    let disparo: Int
+    let altura: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reducir
+    @State private var arriba = false
+
+    func body(content: Content) -> some View {
+        content
+            .offset(y: arriba ? -altura : 0)
+            .onChange(of: disparo) { _, _ in
+                guard !reducir else { return }
+                withAnimation(.easeOut(duration: 0.12)) { arriba = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.45)) { arriba = false }
                 }
             }
     }
@@ -109,10 +130,14 @@ public extension View {
     }
 
     /// Tiembla apenas (piezas sueltas del Puzzle).
-    func temblar(fase: Double = 0) -> some View { modifier(Temblor(fase: fase)) }
+    /// Con `activo` en falso queda quieta (p. ej. la pieza ya encajada).
+    func temblar(fase: Double = 0, activo: Bool = true) -> some View { modifier(Temblor(fase: fase, activo: activo)) }
 
     /// Rebota con resorte cada vez que `disparo` cambia.
     func rebotar(disparo: Int, fuerza: CGFloat = 0.18) -> some View { modifier(Rebote(disparo: disparo, fuerza: fuerza)) }
+
+    /// Da un saltito de `altura` puntos cada vez que `disparo` cambia.
+    func saltito(disparo: Int, altura: CGFloat = 8) -> some View { modifier(Saltito(disparo: disparo, altura: altura)) }
 
     /// Saltito del ícono de la pestaña activa.
     func saltitoSimbolo(activo: Bool) -> some View { modifier(SaltitoSimbolo(valor: activo)) }

@@ -18,6 +18,8 @@ public struct CieloNocturno: View {
     private let margenSuperior: CGFloat
     @StateObject private var movimiento = MovimientoSuave()
     @State private var respira = false
+    /// Toques sobre el niño y el zorro: saltito, estrellitas y `.chispa`.
+    @State private var toquesHero = 0
 
     public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil, paralaje: CGFloat = 0, margenSuperior: CGFloat = 0) {
         self.enfoqueX = enfoqueX
@@ -57,6 +59,7 @@ public struct CieloNocturno: View {
                     Self.dibujarLuciernagas(&contexto, tamano, t)
                 }
             }
+            .allowsHitTesting(false)
         }
         .clipped()
         .accessibilityHidden(true)
@@ -64,6 +67,8 @@ public struct CieloNocturno: View {
 
     /// Posición de la luna en la ilustración (fracción del ancho y del alto) y su radio (fracción del ancho).
     private static let luna = (x: 0.861, y: 0.169, radio: 0.069)
+    /// Zona del niño y el zorro en la ilustración (fracciones del ancho y del alto).
+    static let zonaHero = CGRect(x: 0.05, y: 0.40, width: 0.41, height: 0.52)
 
     /// scaledToFill a mano: cubre todo el marco, pegada abajo (el niño y el zorro) y con el enfoque horizontal elegido.
     /// Con paralaje, la ilustración crece lo justo para que el movimiento nunca deje ver el borde.
@@ -84,6 +89,8 @@ public struct CieloNocturno: View {
                     brilloLuna(centro: CGPoint(x: ancho * Self.luna.x, y: alto * Self.luna.y), radio: ancho * Self.luna.radio)
                 }
                 .frame(width: ancho, height: alto)
+                .saltito(disparo: toquesHero, altura: 6)
+                .overlay(alignment: .topLeading) { zonaTocable(ancho: ancho, alto: alto) }
                 // Respiración muy leve del niño y el zorro (la ilustración entera crece ~1 % desde abajo).
                 .scaleEffect(respira && !reducirMovimiento ? 1.012 : 1, anchor: .bottom)
                 .offset(x: ox, y: oy)
@@ -97,6 +104,20 @@ public struct CieloNocturno: View {
             withAnimation(.easeInOut(duration: 4.2).repeatForever(autoreverses: true)) { respira = true }
         }
         .onDisappear { movimiento.detener() }
+    }
+
+    /// Tocar al niño y al zorro: el conjunto da un saltito, salen estrellitas y suena `.chispa`.
+    private func zonaTocable(ancho: CGFloat, alto: CGFloat) -> some View {
+        let z = Self.zonaHero
+        return Color.clear
+            .contentShape(Rectangle())
+            .overlay { RafagaEstrellas(disparo: toquesHero).frame(width: ancho * z.width * 1.2, height: alto * z.height * 1.2) }
+            .frame(width: ancho * z.width, height: alto * z.height)
+            .offset(x: ancho * z.minX, y: alto * z.minY)
+            .onTapGesture {
+                toquesHero += 1
+                Sonidos.tocar(.chispa)
+            }
     }
 
     /// Brillo de la luna que respira (planos translúcidos, sin degradados). Quieto con "Reducir movimiento".

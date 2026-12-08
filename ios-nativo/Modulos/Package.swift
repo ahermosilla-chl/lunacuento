@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "Compras", targets: ["Compras"]),
     ],
     targets: [
-        .target(name: "Diseno", resources: [.copy("Fuentes"), .copy("Imagenes")]),
+        .target(name: "Diseno", resources: [.copy("Fuentes"), .copy("Imagenes"), .copy("Resources/Sonidos")]),
         .target(name: "Contenido", resources: [
             .copy("Ilustraciones"),
             .copy("cuentos.json"),

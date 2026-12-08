@@ -1,0 +1,3 @@
+Sonidos grabados opcionales. Si aquí hay un <nombre>.m4a, se reproduce en lugar del sonido sintetizado.
+Nombres: click, pop, page, open, paint, brush, celebrate, magia, whoosh, chispa.
+Sin archivo, se usa la síntesis de Sonidos.swift.

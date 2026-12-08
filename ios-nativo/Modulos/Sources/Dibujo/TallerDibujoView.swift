@@ -39,6 +39,11 @@ private struct ContenidoTaller: View {
     private let galeria: GaleriaDibujos
     @State private var confirmarReinicio = false
     @State private var aviso: String?
+    /// Vida: rebote del color elegido, saltito de la herramienta y onda del balde.
+    @State private var rebotesColor: [String: Int] = [:]
+    @State private var saltosHerramienta: [String: Int] = [:]
+    @State private var onda = 0
+    @State private var puntoOnda: CGPoint = .zero
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var claseAncho
 
@@ -119,7 +124,12 @@ private struct ContenidoTaller: View {
                 if modelo.esBalde {
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture(coordinateSpace: .local) { punto in modelo.rellenar(en: punto) }
+                        .onTapGesture(coordinateSpace: .local) { punto in
+                            puntoOnda = punto
+                            onda += 1
+                            modelo.rellenar(en: punto)
+                        }
+                    OndaColor(disparo: onda, centro: puntoOnda, color: Color(uiColor: modelo.color.ui))
                 }
             }
             .frame(width: tam.width, height: tam.height)
@@ -142,6 +152,7 @@ private struct ContenidoTaller: View {
                 ForEach(ColorDibujo.paleta) { c in
                     let activo = modelo.color == c
                     Button {
+                        rebotesColor["\(c.hex)", default: 0] += 1
                         modelo.elegir(c)
                     } label: {
                         Circle()
@@ -152,6 +163,7 @@ private struct ContenidoTaller: View {
                             .overlay(Circle().stroke(activo ? Paleta.violetInk : .clear, lineWidth: 3))
                             .scaleEffect(activo && !reducir ? 1.08 : 1)
                             .animation(reducir ? nil : .easeOut(duration: 0.18), value: activo)
+                            .rebotar(disparo: rebotesColor["\(c.hex)", default: 0])
                     }
                     .buttonStyle(PulsarEscala())
                     .accessibilityLabel(c.nombre)
@@ -179,12 +191,16 @@ private struct ContenidoTaller: View {
         HStack(spacing: claseAncho == .regular ? 14 : 6) {
             ForEach(herramientas) { h in
                 let activa = modelo.herramienta == h
-                Button { modelo.elegir(h) } label: {
+                Button {
+                    saltosHerramienta[h.id, default: 0] += 1
+                    modelo.elegir(h)
+                } label: {
                     Image(systemName: h.icono)
                         .font(.system(size: 22, weight: .bold))
                         .foregroundStyle(activa ? .white : Paleta.violetInk)
                         .frame(width: 48, height: 48)
                         .background(Circle().fill(activa ? Paleta.violet : Paleta.violetSoft))
+                        .saltito(disparo: saltosHerramienta[h.id, default: 0])
                 }
                 .buttonStyle(PulsarEscala())
                 .accessibilityLabel(h.nombre)

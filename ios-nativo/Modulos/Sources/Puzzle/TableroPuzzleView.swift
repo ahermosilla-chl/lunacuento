@@ -231,11 +231,16 @@ private struct PiezaArrastrable: View {
 
     @State private var mano: CGSize = .zero
     @State private var activa = false
+    @State private var encajes = 0
 
     var body: some View {
         let m = GeometriaPuzzle.margen * lado
         let cuadro = PiezaView.cuadro(lado: lado)
         PiezaView(imagen: imagen, geometria: geometria, fila: fila, columna: columna, lado: lado, elevada: activa, resaltada: resaltada)
+            .temblar(fase: Double(indice % 7) * 0.13, activo: !encajada && !activa) // en la bandeja, casi imperceptible
+            .rebotar(disparo: encajes, fuerza: 0.12)
+            .overlay { RafagaEstrellas(disparo: encajes).frame(width: cuadro * 1.6, height: cuadro * 1.6) }
+            .onChange(of: encajada) { _, ahora in if ahora { encajes += 1 } }
             .position(x: ox + posicion.x * lado - m + cuadro / 2, y: oy + posicion.y * lado - m + cuadro / 2)
             .offset(mano)
             .zIndex(encajada ? 0 : (activa ? 2 : 1))

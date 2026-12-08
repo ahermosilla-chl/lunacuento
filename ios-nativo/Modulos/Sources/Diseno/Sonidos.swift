@@ -3,7 +3,8 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
-/// Los sonidos de Lunacuento. Todos se sintetizan en el dispositivo (sin archivos de audio ni servicios).
+/// Los sonidos de Lunacuento. Se sintetizan en el dispositivo; un `.m4a` opcional con el mismo nombre en
+/// `Resources/Sonidos` lo reemplaza (ver `ArchivosSonido`).
 public enum Sonido: String, CaseIterable, Sendable {
     /// Botones, chips, íconos.
     case click
@@ -219,6 +220,45 @@ public struct CurvaClic: Equatable {
     }
 }
 
+/// Sonidos grabados opcionales: si existe `Resources/Sonidos/<nombre>.m4a` en el módulo Diseno se usa ese
+/// archivo; si no (o no se puede leer), la síntesis de siempre.
+public enum ArchivosSonido {
+    public static let carpeta = "Sonidos"
+    public static let extension_ = "m4a"
+
+    /// URL del archivo grabado de un sonido, si está en el paquete.
+    public static func url(_ sonido: Sonido, bundle: Bundle? = nil) -> URL? {
+        (bundle ?? .module).url(forResource: sonido.rawValue, withExtension: extension_, subdirectory: carpeta)
+    }
+
+    /// Muestras del sonido: las del archivo grabado (mono, 44,1 kHz) o, si falta, las sintetizadas.
+    public static func muestras(_ sonido: Sonido, bundle: Bundle? = nil) -> [Float] {
+        if let url = url(sonido, bundle: bundle), let grabadas = leer(url), !grabadas.isEmpty { return grabadas }
+        return SintesisSonidos.muestras(sonido)
+    }
+
+    /// Lee y convierte un archivo de audio a mono Float32 a la tasa de la síntesis.
+    static func leer(_ url: URL) -> [Float]? {
+        guard let archivo = try? AVAudioFile(forReading: url),
+              let destino = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: SintesisSonidos.tasa, channels: 1, interleaved: false),
+              let conversor = AVAudioConverter(from: archivo.processingFormat, to: destino),
+              let entrada = AVAudioPCMBuffer(pcmFormat: archivo.processingFormat, frameCapacity: AVAudioFrameCount(archivo.length)),
+              (try? archivo.read(into: entrada)) != nil else { return nil }
+        let capacidad = AVAudioFrameCount(Double(entrada.frameLength) * destino.sampleRate / archivo.processingFormat.sampleRate) + 1024
+        guard let salida = AVAudioPCMBuffer(pcmFormat: destino, frameCapacity: capacidad) else { return nil }
+        var entregado = false
+        var error: NSError?
+        conversor.convert(to: salida, error: &error) { _, estado in
+            if entregado { estado.pointee = .endOfStream; return nil }
+            entregado = true
+            estado.pointee = .haveData
+            return entrada
+        }
+        guard error == nil, let canal = salida.floatChannelData?[0] else { return nil }
+        return Array(UnsafeBufferPointer(start: canal, count: Int(salida.frameLength))).map { max(-1, min(1, $0)) }
+    }
+}
+
 /// Háptica ligera para los toques.
 public enum Haptica {
     private static let ligero = UIImpactFeedbackGenerator(style: .light)
@@ -239,6 +279,8 @@ public enum Sonidos {
     static var sinMotor = false
     public private(set) static var reproducciones = 0
     private static var curvaClic = CurvaClic()
+    /// Con `click.m4a` se usa el archivo tal cual (sin la curva de tonos del clic sintetizado).
+    private static let hayClicGrabado = ArchivosSonido.url(.click) != nil
 
     public static var activado: Bool {
         get { defaults.object(forKey: claveAjuste) as? Bool ?? true }
@@ -247,10 +289,11 @@ public enum Sonidos {
 
     /// Suena si el sonido está activo (también con "Reducir movimiento").
     public static func reproducir(_ sonido: Sonido) {
+        if !sinMotor { MusicaFondo.reintentarSiFallo() } // el primer toque reanima la música si no arrancó
         guard activado else { return }
         reproducciones += 1
         guard !sinMotor else { return }
-        if sonido == .click {
+        if sonido == .click, !hayClicGrabado {
             MotorSonidos.compartido.reproducirClic(paso: curvaClic.siguiente(ahora: CACurrentMediaTime()))
         } else {
             MotorSonidos.compartido.reproducir(sonido)
@@ -345,7 +388,7 @@ final class MotorSonidos {
 
     private func buffer(_ sonido: Sonido) -> AVAudioPCMBuffer? {
         if let guardado = buffers[sonido] { return guardado }
-        let muestras = SintesisSonidos.muestras(sonido)
+        let muestras = ArchivosSonido.muestras(sonido) // grabado si existe; si no, sintetizado
         guard let b = AVAudioPCMBuffer(pcmFormat: formato, frameCapacity: AVAudioFrameCount(muestras.count)),
               let canal = b.floatChannelData?[0] else { return nil }
         b.frameLength = AVAudioFrameCount(muestras.count)

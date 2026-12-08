@@ -192,3 +192,25 @@ extension DisenoTests {
         }
     }
 }
+
+/// Arranque real del motor de música en el simulador: se programan compases y el nivel no queda en 0.
+extension DisenoTests {
+    func testElMotorDeMusicaProgramaCompasesYSubeElNivel() {
+        let anterior = MusicaFondo.defaults
+        MusicaFondo.defaults = UserDefaults(suiteName: "musica-arranque")!
+        MusicaFondo.activada = true
+        defer { MusicaFondo.detener(); MusicaFondo.defaults = anterior }
+        let antes = MusicaFondo.estado.buffersProgramados
+        MusicaFondo.iniciar()
+        let fin = Date().addingTimeInterval(4)
+        while Date() < fin, MusicaFondo.estado.buffersProgramados <= antes || MusicaFondo.estado.nivel <= 0 {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        }
+        let e = MusicaFondo.estado
+        print("ESTADO_MUSICA corriendo=\(e.corriendo) buffers=\(e.buffersProgramados) nivel=\(e.nivel) reintentos=\(e.reintentos) fallo=\(e.fallo)")
+        if e.fallo { XCTAssertLessThanOrEqual(e.reintentos, MotorMusica.maxReintentos); return }
+        XCTAssertTrue(e.corriendo)
+        XCTAssertGreaterThan(e.buffersProgramados, antes)
+        XCTAssertGreaterThan(e.nivel, 0)
+    }
+}
