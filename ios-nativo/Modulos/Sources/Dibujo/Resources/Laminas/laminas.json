@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "nota": "Láminas de línea para colorear (grises 8 bit, 1280x720 o 1536x1024). 6 de los cuentos + 12 de animales/aventuras generadas con ElevenLabs gpt-image-2.5-sunburst. 'gratis' = incluidas sin compra.",
+  "laminas": [
+    {"id":"luna","es":"La luna","en":"The moon","gratis":true},
+    {"id":"conejo","es":"Conejito","en":"Bunny","gratis":true},
+    {"id":"osito","es":"Osito","en":"Teddy bear","gratis":true},
+    {"id":"tilo","es":"Tilo","en":"Tilo","gratis":false},
+    {"id":"dragon","es":"Dragón","en":"Dragon","gratis":false},
+    {"id":"leon","es":"León","en":"Lion","gratis":false},
+    {"id":"castillo","es":"Castillo","en":"Castle","gratis":false},
+    {"id":"zorro","es":"Zorro","en":"Fox","gratis":false},
+    {"id":"buho","es":"Búho","en":"Owl","gratis":false},
+    {"id":"tortuga","es":"Tortuga","en":"Turtle","gratis":false},
+    {"id":"elefante","es":"Elefante","en":"Elephant","gratis":false},
+    {"id":"jirafa","es":"Jirafa","en":"Giraffe","gratis":false},
+    {"id":"ballena","es":"Ballena","en":"Whale","gratis":false},
+    {"id":"mariposa","es":"Mariposa","en":"Butterfly","gratis":false},
+    {"id":"cohete","es":"Cohete","en":"Rocket","gratis":false},
+    {"id":"tren","es":"Tren","en":"Train","gratis":false},
+    {"id":"gatito","es":"Gatito","en":"Kitten","gratis":false},
+    {"id":"globo","es":"Globo aerostático","en":"Hot-air balloon","gratis":false}
+  ]
+}
