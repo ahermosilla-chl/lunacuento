@@ -46,6 +46,8 @@ struct EstanteView: View {
     }
 
     private var regular: Bool { claseAncho == .regular }
+    /// Alto de la barra de estado / isla (la cabecera ignora el área segura para que el cielo llegue arriba).
+    @State private var margenSuperior: CGFloat = 50
     private var porFila: Int { regular ? 3 : 2 }
     /// Ancho de cada portada: reparte el ancho disponible (con tope) para que el estante llene la pantalla.
     private var anchoPortada: CGFloat {
@@ -65,6 +67,7 @@ struct EstanteView: View {
             .ignoresSafeArea(edges: .top)
             .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { anchoVista = $0 }
             .toolbar(.hidden, for: .navigationBar)
+            .onGeometryChange(for: CGFloat.self, of: { $0.safeAreaInsets.top }) { margenSuperior = $0 }
             .destinoLector(nombre: nombre, espacio: espacio)
             .task { await asomarLibros() }
         }
@@ -84,45 +87,58 @@ struct EstanteView: View {
 
     // MARK: Cabecera con filtros
 
+    /// Los botones (Noche de cuentos, pistas, música, sonido) van en una fila propia ARRIBA del título:
+    /// nunca lo pisan. Con letra grande, si no caben en una fila, la Noche baja a una segunda.
     private var cabecera: some View {
-        ZStack(alignment: .bottomLeading) {
-            // En iPhone el enfoque va a la derecha (castillo y luna): el título no cae sobre la cara del niño.
-            CieloNocturno(enfoqueX: regular ? 0 : 1, fraccionSuperior: regular ? 0.33 : nil)
+        VStack(alignment: regular ? .trailing : .leading, spacing: 10) {
+            botonera
             if regular {
                 // iPad: el bloque va abajo a la derecha, sobre la colina (no tapa la cara del niño ni el castillo).
+                Spacer(minLength: 0)
                 VStack(alignment: .trailing, spacing: 10) {
                     titulo
                     chipsTema
                     menuEdad
                 }
-                .frame(maxWidth: 600)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                .padding(.horizontal, margen)
-                .padding(.bottom, 22)
+                .frame(maxWidth: 600, alignment: .trailing)
             } else {
-                VStack(alignment: .leading, spacing: 10) {
-                    titulo
-                    Spacer(minLength: 0)
-                    chipsTema
-                    menuEdad
-                }
-                .padding(.horizontal, margen)
-                .padding(.top, 64)
-                .padding(.bottom, 18)
+                titulo
+                Spacer(minLength: 0)
+                chipsTema
+                menuEdad
             }
         }
-        .overlay(alignment: .topTrailing) {
-            HStack(spacing: 8) {
-                botonNoche
-                MenuPistas(enLector: false)
-                BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
-                BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
-            }
-            .padding(.top, regular ? 16 : 56)
-                .padding(.trailing, margen)
-        }
-        .frame(height: regular ? min(max(anchoVista * 0.37, 340), 520) : 330)
+        .frame(maxWidth: .infinity, alignment: regular ? .trailing : .leading)
+        .padding(.horizontal, margen)
+        .padding(.top, margenSuperior + (regular ? 16 : 6))
+        .padding(.bottom, regular ? 22 : 18)
+        .frame(minHeight: regular ? min(max(anchoVista * 0.37, 340), 520) : 330)
+        // En iPhone el enfoque va a la derecha (castillo y luna): el título no cae sobre la cara del niño.
+        .background { CieloNocturno(enfoqueX: regular ? 0 : 1, fraccionSuperior: regular ? 0.33 : nil) }
         .clipped()
+    }
+
+    private var iconosAudio: some View {
+        HStack(spacing: 8) {
+            MenuPistas(enLector: false)
+            BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
+            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
+        }
+    }
+
+    private var botonera: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                Spacer(minLength: 0)
+                botonNoche
+                iconosAudio
+            }
+            VStack(alignment: .trailing, spacing: 8) {
+                iconosAudio
+                botonNoche
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
     }
 
     private var titulo: some View {
@@ -150,6 +166,7 @@ struct EstanteView: View {
                 }
             }
         }
+        .scrollClipDisabled() // los chips llegan al borde de la pantalla en vez de cortarse en el margen
     }
 
     /// Edad como selector secundario compacto.

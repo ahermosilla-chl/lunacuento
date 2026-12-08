@@ -153,40 +153,80 @@ public struct LectorView: View {
 
     // MARK: Barra superior
 
+    /// iPad: una fila. iPhone: botones arriba y el título debajo, para que nada se aplaste.
+    /// Si los botones no caben con texto (iPhone chico o letra grande), quedan solo con ícono.
     private var barraSuperior: some View {
-        HStack(spacing: 12) {
-            Button {
-                cerrar()
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "chevron.left").font(.system(size: 15, weight: .bold))
-                    Text(verbatim: L("nav.stories")).font(.nunito(16, .extra, relativoA: .callout))
+        Group {
+            if compacto {
+                VStack(spacing: 6) {
+                    ViewThatFits(in: .horizontal) {
+                        filaBotones(conTexto: true)
+                        filaBotones(conTexto: false)
+                    }
+                    tituloCuento
                 }
-                .foregroundStyle(Paleta.violetInk)
-                .padding(.horizontal, 16)
-                .frame(minHeight: 48)
-                .background(Capsule().fill(Color.white))
+            } else {
+                HStack(spacing: 12) {
+                    botonVolver(conTexto: true)
+                    tituloCuento
+                    iconosBarra
+                    menuDormir(conTexto: true)
+                }
             }
-            .buttonStyle(PulsarEscala())
-            .accessibilityLabel(L("reader.toLibrary"))
-
-            Text(verbatim: cuento.titulo[idioma])
-                .font(.baloo(compacto ? 18 : 24, .semi, relativoA: .title3))
-                .foregroundStyle(Paleta.moonText)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .frame(maxWidth: .infinity)
-
-            BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
-            MenuPistas(enLector: true) // elegir pista (también en la noche de cuentos)
-            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
-            menuDormir
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
     }
 
-    private var menuDormir: some View {
+    private func filaBotones(conTexto: Bool) -> some View {
+        HStack(spacing: 10) {
+            botonVolver(conTexto: conTexto)
+            Spacer(minLength: 0)
+            iconosBarra
+            menuDormir(conTexto: conTexto)
+        }
+    }
+
+    private var iconosBarra: some View {
+        HStack(spacing: 10) {
+            BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
+            MenuPistas(enLector: true) // elegir pista (también en la noche de cuentos)
+            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
+        }
+    }
+
+    private var tituloCuento: some View {
+        Text(verbatim: cuento.titulo[idioma])
+            .font(.baloo(compacto ? 20 : 24, .semi, relativoA: .title3))
+            .foregroundStyle(Paleta.moonText)
+            .lineLimit(compacto ? 2 : 1)
+            .multilineTextAlignment(.center)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func botonVolver(conTexto: Bool) -> some View {
+        Button {
+            cerrar()
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "chevron.left").font(.system(size: 15, weight: .bold))
+                if conTexto {
+                    Text(verbatim: L("nav.stories")).font(.nunito(16, .extra, relativoA: .callout))
+                        .lineLimit(1).fixedSize()
+                }
+            }
+            .foregroundStyle(Paleta.violetInk)
+            .padding(.horizontal, conTexto ? 16 : 0)
+            .frame(minWidth: 48, minHeight: 48)
+            .background(Capsule().fill(Color.white))
+        }
+        .buttonStyle(PulsarEscala())
+        .accessibilityLabel(L("reader.toLibrary"))
+    }
+
+    private func menuDormir(conTexto: Bool) -> some View {
         Menu {
             Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "10")) { activarDormir(.minutos10) }
             Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "20")) { activarDormir(.minutos20) }
@@ -204,11 +244,14 @@ public struct LectorView: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: dormir ? "moon.zzz.fill" : "moon.fill").font(.system(size: 15, weight: .bold))
-                Text(verbatim: L("reader.sleepShort")).font(.nunito(16, .extra, relativoA: .callout))
+                if conTexto {
+                    Text(verbatim: L("reader.sleepShort")).font(.nunito(16, .extra, relativoA: .callout))
+                        .lineLimit(1).fixedSize()
+                }
             }
             .foregroundStyle(dormir ? Paleta.sunInk : Paleta.moonText)
-            .padding(.horizontal, 16)
-            .frame(minHeight: 48)
+            .padding(.horizontal, conTexto ? 16 : 0)
+            .frame(minWidth: 48, minHeight: 48)
             .background(Capsule().fill(dormir ? Paleta.sun : Paleta.night2))
         }
         .accessibilityLabel(L("reader.sleep"))
