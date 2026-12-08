@@ -5,3 +5,5 @@ Sin archivo, se usa la síntesis de Sonidos.swift.
 Sonidos y música generados con ElevenLabs (dic. 2026):
 pieza_tomar, pieza_soltar, pieza_encaja (puzzle y piezas arrastrables), intro_magia (4 s, logo de arranque),
 entrada_inicio (1,5 s, entrada del Inicio), chispa, celebrate, musica_juguetona y musica_cuentos (bucles de 60 s, sin voz).
+
+trofeo_arma (3 s, el trofeo se arma), trofeo_fanfarria (3 s, victoria), trofeo_vivas (3 s, niños celebrando): premio al terminar el Puzzle.
