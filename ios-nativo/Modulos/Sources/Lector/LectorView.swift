@@ -71,6 +71,7 @@ public struct LectorView: View {
         }
         .onChange(of: dormir) { _, activo in
             UIApplication.shared.isIdleTimerDisabled = activo
+            MusicaFondo.modoDormir(activo) // más lenta y más baja
             if !activo { temporizador = nil }
             if escuchando { leer() }
         }
@@ -87,6 +88,7 @@ public struct LectorView: View {
         .onAppear {
             foco = true
             UIApplication.shared.isIdleTimerDisabled = dormir
+            MusicaFondo.modoDormir(dormir)
             if estado.indice < cuento.paginas.count {
                 AlmacenProgreso().guardar(cuento: cuento.id, pagina: estado.indice)
             }
@@ -98,6 +100,8 @@ public struct LectorView: View {
         }
         .onDisappear {
             narrador.detener()
+            MusicaFondo.modoDormir(false)
+            MusicaFondo.ducking(false)
             UIApplication.shared.isIdleTimerDisabled = false
         }
     }
@@ -142,6 +146,7 @@ public struct LectorView: View {
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
 
+            BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
             BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
             menuDormir
         }

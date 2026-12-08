@@ -58,27 +58,52 @@ struct RaizView: View {
     }
     #endif
 
+    /// Inicio y Cuentos: cálida. Puzzle: juguetona. Dibujo: tranquila.
+    static func seccionMusical(pestana: Int) -> SeccionMusical {
+        switch pestana {
+        case 2: return .juguetona
+        case 3: return .tranquila
+        default: return .calida
+        }
+    }
+
+    /// Etiqueta de pestaña: el ícono de la activa da un saltito al cambiar.
+    private func etiqueta(_ titulo: String, _ simbolo: String, _ tag: Int) -> some View {
+        Label {
+            Text(verbatim: titulo)
+        } icon: {
+            Image(systemName: simbolo).saltitoSimbolo(activo: pestana == tag)
+        }
+    }
+
     @ViewBuilder
     private var contenido: some View {
         switch Pantalla.inicial {
         case .inicio, .estante:
             TabView(selection: $pestana) {
                 InicioView(pestana: $pestana, nombre: nombre)
-                    .tabItem { Label(L("nav.home"), systemImage: "house.fill") }
+                    .tabItem { etiqueta(L("nav.home"), "house.fill", 0) }
                     .tag(0)
                 EstanteView(nombre: nombre)
-                    .tabItem { Label(L("nav.stories"), systemImage: "books.vertical.fill") }
+                    .tabItem { etiqueta(L("nav.stories"), "books.vertical.fill", 1) }
                     .tag(1)
                 PestanaPronto(acceso: .puzzle)
-                    .tabItem { Label(L("inicio.puzzle"), systemImage: "puzzlepiece.extension.fill") }
+                    .tabItem { etiqueta(L("inicio.puzzle"), "puzzlepiece.extension.fill", 2) }
                     .tag(2)
                 PestanaPronto(acceso: .dibujo)
-                    .tabItem { Label(L("inicio.dibujo"), systemImage: "paintbrush.pointed.fill") }
+                    .tabItem { etiqueta(L("inicio.dibujo"), "paintbrush.pointed.fill", 3) }
                     .tag(3)
             }
             .tint(Paleta.violetInk)
-            .onChange(of: pestana) { _, _ in Sonidos.tocar(.click) }
-            .onAppear { if Pantalla.inicial == .estante { pestana = 1 } }
+            .onChange(of: pestana) { _, nueva in
+                Sonidos.tocar(.click)
+                MusicaFondo.seccion(Self.seccionMusical(pestana: nueva)) // el color cambia suave en el próximo compás
+            }
+            .onAppear {
+                if Pantalla.inicial == .estante { pestana = 1 }
+                MusicaFondo.seccion(Self.seccionMusical(pestana: pestana))
+                MusicaFondo.iniciar()
+            }
         case .lector, .dormir, .final:
             lectorDirecto
         case .diseno:

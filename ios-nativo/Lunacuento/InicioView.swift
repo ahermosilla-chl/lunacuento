@@ -63,6 +63,8 @@ struct InicioView: View {
     @State private var aviso: String?
     @State private var dibujos: [URL] = []
     @Environment(\.colorScheme) private var esquema
+    @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
+    @State private var toques: [Int: Int] = [:]
     @Namespace private var espacio
 
     private let idioma = Idioma.actual
@@ -100,9 +102,9 @@ struct InicioView: View {
             // iPad horizontal: cielo a la izquierda, tarjetas a la derecha.
             let alturaExtras = (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
             let altura = min(max((tam.height - 200 - CGFloat(alturaExtras)) / 3, 136), 290)
+            // El cielo va de fondo (llega hasta el borde inferior, sin franja blanca); a la derecha, las tarjetas.
             HStack(spacing: 0) {
-                cielo(enfoqueX: 0.2, fraccion: nil)
-                    .frame(width: tam.width * 0.48, height: tam.height)
+                Color.clear.frame(width: tam.width * 0.48)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         VStack(spacing: 16) { ForEach(Acceso.allCases, id: \.self) { tarjetaAncha($0, altura: altura) } }
@@ -114,6 +116,11 @@ struct InicioView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(maxWidth: .infinity)
+            }
+            .frame(width: tam.width, height: tam.height)
+            .background(alignment: .topLeading) {
+                cielo(enfoqueX: 0.2, fraccion: nil)
+                    .frame(width: tam.width * 0.48, height: tam.height + Self.margenInferior)
             }
         } else if regular {
             // iPad vertical: cielo y tarjetas en fila, repartidos por toda la altura (sin mitad vacía).
@@ -174,6 +181,12 @@ struct InicioView: View {
         return ventana?.safeAreaInsets.top ?? 59
     }
 
+    /// Alto del área segura inferior (la vista ignora solo la superior; el cielo del iPad apaisado llega al borde).
+    private static var margenInferior: CGFloat {
+        let ventana = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+        return ventana?.safeAreaInsets.bottom ?? 0
+    }
+
     private func cielo(enfoqueX: CGFloat, fraccion: CGFloat?, margenSuperior: CGFloat = 0) -> some View {
         ZStack(alignment: .topLeading) {
             CieloNocturno(enfoqueX: enfoqueX, fraccionSuperior: fraccion, paralaje: 10, margenSuperior: margenSuperior)
@@ -207,6 +220,7 @@ struct InicioView: View {
                         .background(Circle().fill(Paleta.sun))
                 }
                 .buttonStyle(PulsarEscala())
+                .destelloOcasional()
                 .accessibilityLabel(L("mobile.change"))
             }
         }
@@ -218,8 +232,13 @@ struct InicioView: View {
 
     // MARK: Tarjetas de acceso
 
+    /// Rebote elástico + chispas + sonido; después abre la sección (con Reducir movimiento, directo).
     private func ir(_ acceso: Acceso) {
-        pestana = acceso.rawValue
+        toques[acceso.rawValue, default: 0] += 1
+        Sonidos.reproducir(.chispa)
+        let destino = acceso.rawValue
+        if reducirMovimiento { pestana = destino; return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { pestana = destino }
     }
 
     private func circuloAccion(_ acceso: Acceso, medida: CGFloat) -> some View {
@@ -243,6 +262,7 @@ struct InicioView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .respirar(fase: Double(acceso.rawValue) * 0.7)
+            .flotar(amplitud: 4, grados: 1.5, periodo: 2.6 + Double(acceso.rawValue) * 0.3, fase: Double(acceso.rawValue) * 0.4)
     }
 
     /// Claro: color propio de cada acceso. Noche: el mismo tinte violeta para las tres y el color
@@ -274,9 +294,11 @@ struct InicioView: View {
             .padding(12)
             .frame(maxWidth: .infinity)
             .background(fondoTarjeta(acceso, radio: 30))
+            .overlay { RafagaEstrellas(disparo: toques[acceso.rawValue, default: 0]).frame(width: 220, height: 220) }
             .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
         }
         .buttonStyle(PulsarEscala())
+        .rebotar(disparo: toques[acceso.rawValue, default: 0], fuerza: 0.06)
         .accessibilityLabel(L(acceso.clave))
     }
 
@@ -299,9 +321,11 @@ struct InicioView: View {
             .padding(10)
             .frame(maxWidth: .infinity)
             .background(fondoTarjeta(acceso, radio: 28))
+            .overlay { RafagaEstrellas(disparo: toques[acceso.rawValue, default: 0]).frame(width: 220, height: 220) }
             .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
         }
         .buttonStyle(PulsarEscala())
+        .rebotar(disparo: toques[acceso.rawValue, default: 0], fuerza: 0.06)
         .accessibilityLabel(L(acceso.clave))
     }
 

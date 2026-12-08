@@ -1,4 +1,5 @@
 import AVFoundation
+import QuartzCore
 import SwiftUI
 import UIKit
 
@@ -156,7 +157,12 @@ public enum SintesisSonidos {
             for (i, f) in [G6, C7, E7].enumerated() { m.tono(Double(i) * 0.06, f, 0.35, 0.07, campana: true) }
             m.ruido(0, 0.2, 0.04, 5000, 9000, q: 0.8)
         }
-        var salida = m.datos
+        return limitar(m.datos)
+    }
+
+    /// Limitador suave y salida con fundido corto: nunca pasa de ±1.
+    private static func limitar(_ datos: [Float]) -> [Float] {
+        var salida = datos
         let cola = min(salida.count, 220)
         for i in 0 ..< salida.count {
             var v = tanh(salida[i] * volumenMaestro * 2) // limitador suave (el "compresor")
@@ -164,6 +170,52 @@ public enum SintesisSonidos {
             salida[i] = v
         }
         return salida
+    }
+
+    /// Semitonos de cada paso del clic: pentatónica mayor en dos octavas (sube al encadenar toques).
+    public static let semitonosClic = [0, 2, 4, 7, 9, 12, 14, 16]
+
+    public static func frecuenciaClic(paso: Int) -> Double {
+        let p = max(0, min(paso, semitonosClic.count - 1))
+        return 540 * pow(2, Double(semitonosClic[p]) / 12)
+    }
+
+    /// El clic de siempre, con el tono del paso elegido (paso 0 = el clic base de 540 Hz).
+    public static func muestrasClic(paso: Int) -> [Float] {
+        var m = Mezcla(duracion: 0.15)
+        m.tono(0, frecuenciaClic(paso: paso), 0.07, 0.07, onda: .triangulo)
+        return limitar(m.datos)
+    }
+}
+
+/// Curva del tono de los clics: sube un paso si se toca de nuevo en menos de 0,6 s, vuelve a la base tras
+/// 1 s sin tocar y nunca repite exactamente el mismo paso dos veces seguidas. Pura (el tiempo se pasa).
+public struct CurvaClic: Equatable {
+    public static let subeSiMenosDe = 0.6
+    public static let reiniciaTras = 1.0
+    public static let ultimoPaso = SintesisSonidos.semitonosClic.count - 1
+
+    private var paso = 0
+    private var ultimoTiempo: Double?
+    private var ultimoDevuelto: Int?
+
+    public init() {}
+
+    public mutating func siguiente(ahora: Double) -> Int {
+        var candidato = paso
+        if let t = ultimoTiempo {
+            let dt = ahora - t
+            if dt > Self.reiniciaTras {
+                candidato = 0
+            } else if dt < Self.subeSiMenosDe {
+                candidato = paso >= Self.ultimoPaso ? Self.ultimoPaso - 2 : paso + 1
+            }
+        }
+        if candidato == ultimoDevuelto { candidato = candidato == 0 ? 1 : candidato - 1 }
+        paso = candidato
+        ultimoTiempo = ahora
+        ultimoDevuelto = candidato
+        return candidato
     }
 }
 
@@ -186,6 +238,7 @@ public enum Sonidos {
     static var defaults: UserDefaults = .standard
     static var sinMotor = false
     public private(set) static var reproducciones = 0
+    private static var curvaClic = CurvaClic()
 
     public static var activado: Bool {
         get { defaults.object(forKey: claveAjuste) as? Bool ?? true }
@@ -197,7 +250,11 @@ public enum Sonidos {
         guard activado else { return }
         reproducciones += 1
         guard !sinMotor else { return }
-        MotorSonidos.compartido.reproducir(sonido)
+        if sonido == .click {
+            MotorSonidos.compartido.reproducirClic(paso: curvaClic.siguiente(ahora: CACurrentMediaTime()))
+        } else {
+            MotorSonidos.compartido.reproducir(sonido)
+        }
     }
 
     /// Devuelve la sesión a `.ambient` (lo llama el narrador al terminar) para que los clicks vuelvan a
@@ -254,6 +311,7 @@ final class MotorSonidos {
     private var nodos: [AVAudioPlayerNode] = []
     private var siguiente = 0
     private var buffers: [Sonido: AVAudioPCMBuffer] = [:]
+    private var clics: [Int: AVAudioPCMBuffer] = [:]
     private var listo = false
     private let formato = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: SintesisSonidos.tasa, channels: 1, interleaved: false)!
 
@@ -296,8 +354,30 @@ final class MotorSonidos {
         return b
     }
 
+    private func crear(_ muestras: [Float]) -> AVAudioPCMBuffer? {
+        guard let b = AVAudioPCMBuffer(pcmFormat: formato, frameCapacity: AVAudioFrameCount(muestras.count)),
+              let canal = b.floatChannelData?[0] else { return nil }
+        b.frameLength = AVAudioFrameCount(muestras.count)
+        for (i, v) in muestras.enumerated() { canal[i] = v }
+        return b
+    }
+
+    func reproducirClic(paso: Int) {
+        guard preparar() else { return }
+        let b: AVAudioPCMBuffer
+        if let guardado = clics[paso] { b = guardado } else if let nuevo = crear(SintesisSonidos.muestrasClic(paso: paso)) {
+            clics[paso] = nuevo
+            b = nuevo
+        } else { return }
+        tocar(b)
+    }
+
     func reproducir(_ sonido: Sonido) {
         guard preparar(), let b = buffer(sonido) else { return }
+        tocar(b)
+    }
+
+    private func tocar(_ b: AVAudioPCMBuffer) {
         let nodo = nodos[siguiente]
         siguiente = (siguiente + 1) % nodos.count
         nodo.scheduleBuffer(b, at: nil, options: [], completionHandler: nil)

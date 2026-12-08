@@ -2126,6 +2126,40 @@
         }
       }
     },
+    "musica.activada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música activada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music on"
+          }
+        }
+      }
+    },
+    "musica.apagada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música apagada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music off"
+          }
+        }
+      }
+    },
     "nav.app": {
       "extractionState": "manual",
       "localizations": {

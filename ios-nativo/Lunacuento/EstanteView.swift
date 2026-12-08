@@ -13,6 +13,8 @@ struct EstanteView: View {
     @State private var aviso: String?
     @State private var chispas: [String: Int] = [:]
     @State private var anchoVista: CGFloat = 390
+    @State private var asomado: String?
+    @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
     @Namespace private var espacio
 
     private let catalogo = Biblioteca.catalogo
@@ -64,8 +66,21 @@ struct EstanteView: View {
             .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { anchoVista = $0 }
             .toolbar(.hidden, for: .navigationBar)
             .destinoLector(nombre: nombre, espacio: espacio)
+            .task { await asomarLibros() }
         }
         .avisoCorto($aviso)
+    }
+
+    /// Cada pocos segundos un libro al azar se asoma un poco y vuelve. Quieto con "Reducir movimiento".
+    private func asomarLibros() async {
+        guard !reducirMovimiento else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(nanoseconds: 3_500_000_000)
+            guard let id = visibles.filter({ !$0.pronto }).randomElement()?.id else { continue }
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.6)) { asomado = id }
+            try? await Task.sleep(nanoseconds: 1_100_000_000)
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.7)) { asomado = nil }
+        }
     }
 
     // MARK: Cabecera con filtros
@@ -98,8 +113,11 @@ struct EstanteView: View {
             }
         }
         .overlay(alignment: .topTrailing) {
-            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
-                .padding(.top, regular ? 16 : 56)
+            HStack(spacing: 8) {
+                BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
+                BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
+            }
+            .padding(.top, regular ? 16 : 56)
                 .padding(.trailing, margen)
         }
         .frame(height: regular ? min(max(anchoVista * 0.37, 340), 520) : 330)
@@ -213,6 +231,8 @@ struct EstanteView: View {
                 imagen
                     .overlay { RafagaEstrellas(disparo: chispas[libro.id, default: 0]).frame(width: anchoPortada * 1.4, height: anchoPortada * 1.4) }
                     .respirar(fase: Double(libro.id.utf8.reduce(0) { $0 + Int($1) } % 30) / 10)
+                    .flotar(amplitud: 0, grados: 1.0, periodo: 3.6, fase: Double(libro.id.utf8.reduce(0) { $0 + Int($1) } % 20) / 10)
+                    .offset(y: asomado == libro.id ? -8 : 0)
                     .matchedTransitionSource(id: libro.id, in: espacio)
             }
             .buttonStyle(LevantarLibro())

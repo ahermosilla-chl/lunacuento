@@ -32,6 +32,7 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
         actual = frase
         hablando = true
         rango = nil
+        MusicaFondo.ducking(true) // la música baja a casi nada mientras habla el narrador
         sintetizador.speak(frase)
     }
 
@@ -39,6 +40,7 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
         let hablabaAntes = hablando
         parar()
         if hablabaAntes { Sonidos.restaurarSesionAmbiente() }
+        MusicaFondo.ducking(false)
     }
 
     private func parar() {
@@ -58,6 +60,7 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
         hablando = false
         rango = nil
         Sonidos.restaurarSesionAmbiente()
+        MusicaFondo.ducking(false)
         alTerminar?()
     }
 
@@ -67,6 +70,7 @@ public final class NarradorVoz: NSObject, ObservableObject, AVSpeechSynthesizerD
             hablando = false
             rango = nil
             Sonidos.restaurarSesionAmbiente()
+            MusicaFondo.ducking(false)
         }
     }
 }

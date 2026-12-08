@@ -17,6 +17,7 @@ public struct CieloNocturno: View {
     /// Sirve para que la luna no quede bajo los íconos de la barra de estado.
     private let margenSuperior: CGFloat
     @StateObject private var movimiento = MovimientoSuave()
+    @State private var respira = false
 
     public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil, paralaje: CGFloat = 0, margenSuperior: CGFloat = 0) {
         self.enfoqueX = enfoqueX
@@ -83,12 +84,18 @@ public struct CieloNocturno: View {
                     brilloLuna(centro: CGPoint(x: ancho * Self.luna.x, y: alto * Self.luna.y), radio: ancho * Self.luna.radio)
                 }
                 .frame(width: ancho, height: alto)
+                // Respiración muy leve del niño y el zorro (la ilustración entera crece ~1 % desde abajo).
+                .scaleEffect(respira && !reducirMovimiento ? 1.012 : 1, anchor: .bottom)
                 .offset(x: ox, y: oy)
             } else {
                 Paleta.night
             }
         }
-        .onAppear { if paralaje > 0, !reducirMovimiento { movimiento.iniciar() } }
+        .onAppear {
+            guard !reducirMovimiento else { return }
+            if paralaje > 0 { movimiento.iniciar() }
+            withAnimation(.easeInOut(duration: 4.2).repeatForever(autoreverses: true)) { respira = true }
+        }
         .onDisappear { movimiento.detener() }
     }
 
