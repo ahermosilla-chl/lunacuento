@@ -32,6 +32,9 @@ for TIPO in iphone ipad; do
     lanzar "$UDID" "$P-dormir" -pantalla dormir -pagina 1
     lanzar "$UDID" "$P-final" -pantalla final
     lanzar "$UDID" "$P-diseno" -pantalla diseno
+    lanzar "$UDID" "$P-puzzle-selector" -pantalla puzzle
+    lanzar "$UDID" "$P-puzzle-tablero" -pantalla puzzlejuego -dificultad 9 -piezasColocadas 4
+    lanzar "$UDID" "$P-puzzle-24" -pantalla puzzlejuego -dificultad 24 -piezasColocadas 10
     if [ "$TIPO" = "ipad" ]; then
       # Inicio horizontal real: la app dibuja un lienzo apaisado girado 90° y aquí se endereza el PNG.
       lanzar "$UDID" "$P-inicio-horizontal" -pantalla inicio -progresoDemo "la-lampara-de-la-luna:2" -forzarHorizontal YES
