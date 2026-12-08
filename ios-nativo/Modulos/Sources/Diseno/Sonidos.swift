@@ -1,0 +1,270 @@
+import AVFoundation
+import UIKit
+
+/// Los sonidos de Lunacuento. Todos se sintetizan en el dispositivo (sin archivos de audio ni servicios).
+public enum Sonido: String, CaseIterable, Sendable {
+    /// Botones, chips, íconos.
+    case click
+    /// Tocar un libro.
+    case pop
+    /// Pasar página (papel).
+    case page
+    /// La tapa del libro se abre (campanitas).
+    case open
+    /// Rellenar una zona al pintar.
+    case paint
+    /// Soltar una pincelada.
+    case brush
+    /// Terminar un cuento.
+    case celebrate
+    /// Arpegio brillante con destello: encajar una pieza, abrir algo especial.
+    case magia
+    /// Transiciones.
+    case whoosh
+    /// Toque en estrellas.
+    case chispa
+}
+
+/// Síntesis pura de las muestras (mono, Float32): sin audio de sistema, así se puede probar.
+/// Port de `src/lib/sound.ts` (ver `docs/sonidos.md`).
+public enum SintesisSonidos {
+    public static let tasa: Double = 44_100
+    /// Volumen maestro suave (como en la web: 0,22; algo más en el iPhone por sus altavoces pequeños).
+    public static let volumenMaestro: Float = 0.35
+
+    private enum Onda { case seno, triangulo }
+
+    private struct Mezcla {
+        var datos: [Float]
+
+        init(duracion: Double) {
+            datos = Array(repeating: 0, count: max(1, Int(duracion * SintesisSonidos.tasa)))
+        }
+
+        /// Una voz con ataque y caída exponenciales (como las rampas de Web Audio).
+        mutating func voz(_ t0: Double, dur: Double, ganancia: Double, ataque: Double, onda: Onda,
+                          frecuencia: (Double) -> Double) {
+            let inicio = Int(t0 * SintesisSonidos.tasa)
+            let n = Int(dur * SintesisSonidos.tasa)
+            let nA = max(1, Int(ataque * SintesisSonidos.tasa))
+            guard n > nA, inicio < datos.count else { return }
+            let piso = 0.0001
+            let subida = pow(ganancia / piso, 1 / Double(nA))
+            let bajada = pow(piso / ganancia, 1 / Double(n - nA))
+            var env = piso
+            var fase = 0.0
+            for i in 0 ..< n where inicio + i < datos.count {
+                env *= i < nA ? subida : bajada
+                fase += frecuencia(Double(i) / SintesisSonidos.tasa) / SintesisSonidos.tasa
+                let v: Double
+                switch onda {
+                case .seno: v = sin(2 * .pi * fase)
+                case .triangulo: v = 4 * abs(fase - floor(fase + 0.5)) - 1
+                }
+                datos[inicio + i] += Float(v * env)
+            }
+        }
+
+        /// Nota suave; con `campana`, suma un parcial inarmónico (×2,76).
+        mutating func tono(_ t0: Double, _ f: Double, _ dur: Double, _ ganancia: Double, onda: Onda = .seno,
+                           hasta: Double? = nil, campana: Bool = false) {
+            voz(t0, dur: dur, ganancia: ganancia, ataque: 0.012, onda: onda) { t in
+                guard let meta = hasta else { return f }
+                return f * pow(meta / f, min(t / (dur * 0.8), 1))
+            }
+            if campana {
+                voz(t0, dur: dur * 0.55, ganancia: ganancia * 0.35, ataque: 0.01, onda: .seno) { _ in f * 2.76 }
+            }
+        }
+
+        /// Ruido filtrado (papel, pincelada, destello). Determinista: mismo sonido cada vez.
+        mutating func ruido(_ t0: Double, _ dur: Double, _ ganancia: Double, _ f0: Double, _ f1: Double, q: Double = 1.2) {
+            let tasa = SintesisSonidos.tasa
+            let inicio = Int(t0 * tasa)
+            let n = Int(dur * tasa)
+            guard n > 0, inicio < datos.count else { return }
+            let bajada = pow(0.0001 / ganancia, 1 / Double(n))
+            var env = ganancia
+            var azar = UInt64(truncatingIfNeeded: inicio) &* 0x9E37_79B9_7F4A_7C15 &+ 12345
+            var x1 = 0.0, x2 = 0.0, y1 = 0.0, y2 = 0.0
+            var b0 = 0.0, b2 = 0.0, a1 = 0.0, a2 = 0.0
+            for i in 0 ..< n where inicio + i < datos.count {
+                if i % 32 == 0 {
+                    let f = min(f0 * pow(f1 / f0, Double(i) / Double(n)), tasa * 0.45)
+                    let w0 = 2 * Double.pi * f / tasa
+                    let alfa = sin(w0) / (2 * q)
+                    let a0 = 1 + alfa
+                    b0 = alfa / a0; b2 = -alfa / a0
+                    a1 = -2 * cos(w0) / a0; a2 = (1 - alfa) / a0
+                }
+                azar = azar &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+                let blanco = Double(Int64(bitPattern: azar) >> 11) / Double(1 << 52) // -1…1
+                let x = blanco * (1 - Double(i) / Double(n))
+                let y = b0 * x + b2 * x2 - a1 * y1 - a2 * y2
+                x2 = x1; x1 = x; y2 = y1; y1 = y
+                datos[inicio + i] += Float(y * env)
+                env *= bajada
+            }
+        }
+    }
+
+    private static let C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5, E6 = 1318.5, G6 = 1568.0, C7 = 2093.0, E7 = 2637.0
+
+    /// Muestras de un sonido, con volumen maestro y limitador suave: nunca pasan de ±1.
+    public static func muestras(_ sonido: Sonido) -> [Float] {
+        var m: Mezcla
+        switch sonido {
+        case .click:
+            m = Mezcla(duracion: 0.15)
+            m.tono(0, 540, 0.07, 0.07, onda: .triangulo)
+        case .pop:
+            m = Mezcla(duracion: 0.25)
+            m.tono(0, 340, 0.12, 0.16, hasta: 640)
+            m.tono(0.05, 900, 0.1, 0.05)
+        case .page:
+            m = Mezcla(duracion: 0.35)
+            m.ruido(0, 0.24, 0.16, 1500, 3800, q: 0.9)
+            m.tono(0, 150, 0.09, 0.05, hasta: 90)
+        case .open:
+            m = Mezcla(duracion: 2.3)
+            for (i, f) in [C6, E6, G6, C7, E6 * 2].enumerated() { m.tono(0.18 + Double(i) * 0.16, f, 1.1, 0.09, campana: true) }
+            m.ruido(0.1, 1.2, 0.05, 2500, 7000, q: 0.6)
+            m.tono(0, 196, 0.5, 0.05, onda: .triangulo)
+        case .paint:
+            m = Mezcla(duracion: 0.3)
+            m.tono(0, 280, 0.16, 0.12, hasta: 880)
+            m.tono(0.05, 1100, 0.08, 0.04)
+        case .brush:
+            m = Mezcla(duracion: 0.25)
+            m.ruido(0, 0.14, 0.09, 900, 1700, q: 1.5)
+        case .celebrate:
+            m = Mezcla(duracion: 2.0)
+            for (i, f) in [C5, E5, G5, C6].enumerated() { m.tono(Double(i) * 0.16, f, 0.5, 0.1, onda: .triangulo, campana: true) }
+            for (i, f) in [E6, G6, C7].enumerated() { m.tono(0.7 + Double(i) * 0.12, f, 0.9, 0.07, campana: true) }
+            m.ruido(0.65, 0.9, 0.04, 3000, 8000, q: 0.7)
+        case .magia:
+            m = Mezcla(duracion: 1.3)
+            for (i, f) in [C6, E6, G6, C7, E7].enumerated() { m.tono(Double(i) * 0.07, f, 0.7, 0.085, campana: true) }
+            m.ruido(0.05, 0.6, 0.05, 3000, 9000, q: 0.7)
+        case .whoosh:
+            m = Mezcla(duracion: 0.5)
+            m.ruido(0, 0.35, 0.14, 400, 3000, q: 0.6)
+            m.ruido(0.05, 0.3, 0.06, 2500, 800, q: 0.8)
+        case .chispa:
+            m = Mezcla(duracion: 0.7)
+            for (i, f) in [G6, C7, E7].enumerated() { m.tono(Double(i) * 0.06, f, 0.35, 0.07, campana: true) }
+            m.ruido(0, 0.2, 0.04, 5000, 9000, q: 0.8)
+        }
+        var salida = m.datos
+        let cola = min(salida.count, 220)
+        for i in 0 ..< salida.count {
+            var v = tanh(salida[i] * volumenMaestro * 2) // limitador suave (el "compresor")
+            if i >= salida.count - cola { v *= Float(salida.count - i) / Float(cola) }
+            salida[i] = v
+        }
+        return salida
+    }
+}
+
+/// Háptica ligera para los toques.
+public enum Haptica {
+    private static let ligero = UIImpactFeedbackGenerator(style: .light)
+
+    public static func toque() {
+        ligero.impactOccurred(intensity: 0.6)
+        ligero.prepare()
+    }
+}
+
+/// Reproduce los sonidos. Respeta el interruptor de silencio y no corta la música (`.ambient`).
+/// Se usa desde el hilo principal. El ajuste se guarda en `lc_sound`; apagado, no se crea ningún sonido.
+public enum Sonidos {
+    public static let claveAjuste = "lc_sound"
+
+    /// Solo para pruebas.
+    static var defaults: UserDefaults = .standard
+    static var sinMotor = false
+    public private(set) static var reproducciones = 0
+
+    public static var activado: Bool {
+        get { defaults.object(forKey: claveAjuste) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: claveAjuste) }
+    }
+
+    /// Suena si el sonido está activo (también con "Reducir movimiento").
+    public static func reproducir(_ sonido: Sonido) {
+        guard activado else { return }
+        reproducciones += 1
+        guard !sinMotor else { return }
+        MotorSonidos.compartido.reproducir(sonido)
+    }
+
+    /// Sonido más háptica ligera (los toques de botones).
+    public static func tocar(_ sonido: Sonido, haptica: Bool = true) {
+        reproducir(sonido)
+        if haptica, !sinMotor { Haptica.toque() }
+    }
+}
+
+final class MotorSonidos {
+    static let compartido = MotorSonidos()
+
+    private let motor = AVAudioEngine()
+    private var nodos: [AVAudioPlayerNode] = []
+    private var siguiente = 0
+    private var buffers: [Sonido: AVAudioPCMBuffer] = [:]
+    private var listo = false
+    private let formato = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: SintesisSonidos.tasa, channels: 1, interleaved: false)!
+
+    private init() {
+        for _ in 0 ..< 4 {
+            let nodo = AVAudioPlayerNode()
+            motor.attach(nodo)
+            motor.connect(nodo, to: motor.mainMixerNode, format: formato)
+            nodos.append(nodo)
+        }
+        let centro = NotificationCenter.default
+        centro.addObserver(forName: .AVAudioEngineConfigurationChange, object: motor, queue: .main) { [weak self] _ in self?.listo = false }
+        centro.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] _ in self?.listo = false }
+    }
+
+    private func preparar() -> Bool {
+        if listo, motor.isRunning { return true }
+        do {
+            let sesion = AVAudioSession.sharedInstance()
+            try sesion.setCategory(.ambient, mode: .default, options: [])
+            try sesion.setActive(true, options: [])
+            try motor.start()
+            listo = true
+        } catch {
+            listo = false
+        }
+        return listo
+    }
+
+    private func buffer(_ sonido: Sonido) -> AVAudioPCMBuffer? {
+        if let guardado = buffers[sonido] { return guardado }
+        let muestras = SintesisSonidos.muestras(sonido)
+        guard let b = AVAudioPCMBuffer(pcmFormat: formato, frameCapacity: AVAudioFrameCount(muestras.count)),
+              let canal = b.floatChannelData?[0] else { return nil }
+        b.frameLength = AVAudioFrameCount(muestras.count)
+        for (i, v) in muestras.enumerated() { canal[i] = v }
+        buffers[sonido] = b
+        return b
+    }
+
+    func reproducir(_ sonido: Sonido) {
+        guard preparar(), let b = buffer(sonido) else { return }
+        let nodo = nodos[siguiente]
+        siguiente = (siguiente + 1) % nodos.count
+        nodo.scheduleBuffer(b, at: nil, options: [], completionHandler: nil)
+        if !nodo.isPlaying { nodo.play() }
+    }
+}
+
+public extension View {
+    /// Suena (y vibra suave) al tocar este elemento.
+    func sonido(_ sonido: Sonido, haptica: Bool = true) -> some View {
+        simultaneousGesture(TapGesture().onEnded { Sonidos.tocar(sonido, haptica: haptica) })
+    }
+}

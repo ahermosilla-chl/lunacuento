@@ -53,6 +53,9 @@ struct LevantarLibro: ButtonStyle {
         var body: some View {
             let arriba = (configuracion.isPressed || encima) && !reducir
             configuracion.label
+                .onChange(of: configuracion.isPressed) { _, presionado in
+                    if presionado { Sonidos.tocar(.pop) }
+                }
                 .offset(y: arriba ? -8 : 0)
                 .scaleEffect(arriba ? 1.03 : 1)
                 .animation(reducir ? nil : .spring(response: 0.3, dampingFraction: 0.65), value: arriba)

@@ -11,6 +11,7 @@ struct EstanteView: View {
     @State private var ruta: [String] = []
     @State private var filtro = FiltroEstante()
     @State private var aviso: String?
+    @State private var chispas: [String: Int] = [:]
     @State private var anchoVista: CGFloat = 390
     @Namespace private var espacio
 
@@ -95,6 +96,11 @@ struct EstanteView: View {
                 .padding(.top, 64)
                 .padding(.bottom, 18)
             }
+        }
+        .overlay(alignment: .topTrailing) {
+            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
+                .padding(.top, regular ? 16 : 56)
+                .padding(.trailing, margen)
         }
         .frame(height: regular ? min(max(anchoVista * 0.37, 340), 520) : 330)
         .clipped()
@@ -199,9 +205,15 @@ struct EstanteView: View {
                 .accessibilityLabel(libro.titulo + ". " + L("shelf.soon"))
         } else {
             Button {
-                if libro.premium { aviso = L("cuento.bloqueadoAviso") } else { ruta.append(libro.id) }
+                if libro.premium { aviso = L("cuento.bloqueadoAviso") } else {
+                    chispas[libro.id, default: 0] += 1
+                    ruta.append(libro.id)
+                }
             } label: {
-                imagen.matchedTransitionSource(id: libro.id, in: espacio)
+                imagen
+                    .overlay { RafagaEstrellas(disparo: chispas[libro.id, default: 0]).frame(width: anchoPortada * 1.4, height: anchoPortada * 1.4) }
+                    .respirar(fase: Double(libro.id.utf8.reduce(0) { $0 + Int($1) } % 30) / 10)
+                    .matchedTransitionSource(id: libro.id, in: espacio)
             }
             .buttonStyle(LevantarLibro())
             .accessibilityLabel(libro.titulo + ", " + etiquetaEdad(libro) + (libro.premium ? ". " + L("cuento.premium") : ""))

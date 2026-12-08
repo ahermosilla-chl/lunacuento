@@ -14,6 +14,7 @@ public struct LectorView: View {
     @State private var estado: EstadoLibro
     @State private var solicitud: Direccion?
     @State private var escuchando = false
+    @State private var rafaga = 0
     @State private var dormir: Bool
     @State private var temporizador: TemporizadorDormir?
     @State private var buenasNoches: Bool
@@ -56,6 +57,7 @@ public struct LectorView: View {
                     .transition(.opacity)
             }
         }
+        .overlay { RafagaEstrellas(disparo: rafaga) }
         .focusable()
         .focused($foco)
         .focusEffectDisabled()
@@ -75,6 +77,8 @@ public struct LectorView: View {
         .onChange(of: estado.indice) { _, nuevo in
             let almacen = AlmacenProgreso()
             if nuevo >= cuento.paginas.count {
+                Sonidos.reproducir(.celebrate)
+                rafaga += 1
                 almacen.terminar(cuento: cuento.id)
             } else {
                 almacen.guardar(cuento: cuento.id, pagina: nuevo)
@@ -138,6 +142,7 @@ public struct LectorView: View {
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
 
+            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
             menuDormir
         }
         .padding(.horizontal, 16)
@@ -290,6 +295,7 @@ public struct LectorView: View {
     }
 
     private func activarDormir(_ opcion: OpcionTemporizador) {
+        Sonidos.reproducir(.whoosh)
         temporizador = TemporizadorDormir(opcion: opcion)
         dormir = true
     }

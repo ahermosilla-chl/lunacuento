@@ -58,6 +58,7 @@ struct RaizView: View {
                     .tag(1)
             }
             .tint(Paleta.violetInk)
+            .onChange(of: pestana) { _, _ in Sonidos.tocar(.click) }
             .onAppear { if Pantalla.inicial == .estante { pestana = 1 } }
         case .lector, .dormir, .final:
             lectorDirecto

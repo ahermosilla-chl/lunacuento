@@ -68,6 +68,7 @@ for (const lang of ["es", "en"]) {
       "cuento.vistaPrevia": "Primera página", "cuento.portada": "Portada de {t}",
       "diseno.titulo": "Sistema de diseño", "diseno.colores": "Colores", "diseno.tipografia": "Tipografía", "diseno.botones": "Botones",
       "diseno.muestra": "Cuentos con su nombre", "diseno.boton": "Leer un cuento",
+      "sonido.activado": "Sonido activado", "sonido.apagado": "Sonido apagado",
     },
     en: {
       "app.nombre": "Lunacuento", "app.lema": "Stories with their name",
@@ -77,6 +78,7 @@ for (const lang of ["es", "en"]) {
       "cuento.vistaPrevia": "First page", "cuento.portada": "Cover of {t}",
       "diseno.titulo": "Design system", "diseno.colores": "Colors", "diseno.tipografia": "Typography", "diseno.botones": "Buttons",
       "diseno.muestra": "Stories with their name", "diseno.boton": "Read a story",
+      "sonido.activado": "Sound on", "sonido.apagado": "Sound off",
     },
   }[lang]);
   for (const [k, v] of Object.entries(plano)) (claves[k] ??= {})[lang] = v;
