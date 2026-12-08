@@ -67,3 +67,7 @@ node --env-file=.env.local scripts/generar-ilustraciones.mjs --solo paginas
 ```
 
 (En una sesión de Claude Code con la clave como network secret: añade `--clave-por-proxy`.) Salen a `public/ilustraciones/pagina-<cuento>-<n>.webp` + manifiesto. El lector ya usa estas imágenes en cuanto existen y, mientras tanto, muestra la escena vectorial provisoria.
+
+## Ronda 2 (autorizada por el dueño el 2026-12-08; saldo disponible US$8)
+
+42 páginas (7 cuentos × 6, calidad `medium`, página 1 como referencia de personajes), 4 portadas (`high`) y 7 dibujos para colorear (`medium`). Estimado con precios no verificados: 42 × 0,041 + 4 × 0,165 + 7 × 0,041 ≈ **US$2,67** (US$4,0 con factor 1,5). Se ejecuta con `scripts/ronda2-ilustraciones.sh` (tope 6 US$). Modelo: `gpt-image-2`.

@@ -119,3 +119,119 @@ export const PRECIOS = {
   cuadrada: { low: 0.006, medium: 0.053, high: 0.211 },
   apaisada: { low: 0.005, medium: 0.041, high: 0.165 },
 };
+
+// =====================================================================================================
+// Ronda 2 (autorizada por el dueño el 2026-12-08, saldo disponible US$8): páginas de 7 cuentos, 4 portadas
+// y 7 dibujos para colorear. Páginas en calidad "medium" para dejar margen de reintentos dentro del tope.
+// Las páginas 2–6 de cada cuento llevan como referencia la página 1 (personajes idénticos).
+// =====================================================================================================
+const CUIDADO = "no text or lettering anywhere. Wide calm composition with the main subject clear and the corners calm.";
+const PAG = "LANDSCAPE storybook page illustration (3:2) for the interior of a bedtime book.";
+const REF = "Use the reference image ONLY to keep the characters identical (same faces, hair, colors, clothes, proportions and felt-wool style); the scene, pose and background are NEW as described.";
+
+function paginasDe(id, personajes, escenas) {
+  return escenas.map((escena, i) => {
+    const n = i + 1;
+    const conRef = n > 1;
+    return {
+      ...COLOR, name: `pagina-${id}-${n}`, group: "paginas", size: "1536x1024", w: 1536, h: 1024, quality: "medium", widths: [768, 1152, 1536],
+      ...(conRef ? { ref: [`pagina-${id}-1`] } : {}),
+      prompt: `${conRef ? REF + " " : ""}CHARACTER CONSISTENCY: ${personajes} ${PAG} ${escena} ${CUIDADO}`,
+    };
+  });
+}
+const portada = (id, prompt) => ({
+  ...COLOR, name: `portada-${id}`, group: "portadas", size: "1024x1536", w: 1024, h: 1536, quality: "high", widths: [336, 672],
+  prompt: `PORTRAIT book-cover illustration (2:3). ${prompt} Keep the bottom 30% calm and low-detail (soft ground) because a title will be placed there later.`,
+});
+const colorear = (name, prompt) => ({ ...LINEA, name, group: "colorear", size: "1536x1024", w: 1536, h: 1024, quality: "medium", widths: [1200, 600], prompt });
+
+const NINO = "The child is about five, a gentle gender-neutral look, short dark-brown curly hair, big kind eyes.";
+
+IMAGENES.push(
+  portada("el-doctor-de-peluche", "Story: a checkup at the doctor with a teddy bear. A cute honey-yellow teddy bear named Miel wearing a tiny bandage on its paw sits on a doctor's exam table holding a golden star, a friendly stethoscope and a small bag with a heart on it beside it, soft teal walls with a round window, warm friendly light. Teal and cream tones."),
+  portada("un-dia-gris", "Story: a rainy gray day that ends in a rainbow. A small child seen from behind in bright red rain boots holding a big yellow umbrella on a balcony, soft gray-blue rain clouds with gentle raindrops, and a faint pastel rainbow appearing in the distance, cozy and calm, blue-gray tones with a pop of red and yellow."),
+  portada("el-columpio-de-dos", "Story: two new friends share a swing. A bright red swing hanging from a big tree in a sunny park at golden hour, two small children (one with short dark-brown curly hair, one with black curly hair) laughing, one on the swing and one pushing, golden-orange tones, soft clouds."),
+  portada("la-sonrisa-de-la-luna", "Story: brushing teeth with the moon. A big friendly smiling crescent moon peeking through a bathroom window at night, a blue toothbrush with a little foam on a round tiled sink, tiny stars and soft foam bubbles floating, deep violet-indigo night with a warm light. Calm and magical."),
+
+  colorear("colorear-jardin", "Subject: a cute little preschool house with a round door and big windows, a small backpack with a cloud keychain on the path, a smiling turtle in an apron at the door, and a few flowers."),
+  colorear("colorear-hermanito", "Subject: a simple wooden crib with a star mobile, a sleeping baby wrapped in a blanket, a small teddy bear sitting next to it, and a big round moon in a window."),
+  colorear("colorear-chupete", "Subject: a big round balloon floating up with a pacifier tied to it, a small star-covered box, a moon, three stars and a few simple clouds."),
+  colorear("colorear-doctor", "Subject: a cute teddy bear sitting with a bandage on its paw, a friendly stethoscope, a large star and a simple doctor's bag with a heart."),
+  colorear("colorear-lluvia", "Subject: a big open umbrella with raindrops, a pair of rain boots, a cheerful rain cloud and a simple rainbow."),
+  colorear("colorear-columpio", "Subject: a park swing hanging from a big tree, two happy children, a slide, a few flowers and a sun."),
+  colorear("colorear-sonrisa", "Subject: a big smiling crescent moon with a face, a toothbrush with foam bubbles, a round sink and three stars."),
+);
+
+IMAGENES.push(
+  ...paginasDe("primer-dia-de-jardin",
+    `${NINO} Wears a mint-green hoodie and carries a small orange backpack with a little cloud keychain. Lola is a gentle green TURTLE wearing a rainbow-striped apron. Beto is a small round brown BEAR cub, shy, holding his backpack with both hands. Everything happens in warm daylight.`,
+    [
+      "Front steps of a cozy home in bright morning light: the child about to leave with the new backpack, a tiny cloud keychain swinging, an excited but slightly nervous smile, a hand of a parent partly visible holding the child's hand.",
+      "A cheerful little preschool with a violet roof and a round red door in the morning; Lola the turtle in the rainbow apron waits at the door and welcomes the child with a wave.",
+      "Inside the preschool classroom: soft cushions, easels with paints, and in a corner Beto the little brown bear sitting alone clutching his backpack with both hands.",
+      "The child sits down beside Beto on a cushion near easels with paints, both looking at a jar of colorful paints, a gentle friendly conversation.",
+      "The child and Beto painting together a huge sun with rays of every color on a big paper, both smiling, other tiny friends painting in the background.",
+      "Golden late afternoon at the preschool door: the child running out happily to tell a parent, Beto and Lola waving goodbye behind, warm dusk light.",
+    ]),
+  ...paginasDe("un-hermanito-en-casa",
+    `${NINO} Wears light-pink pajamas. Miel is a honey-yellow TEDDY BEAR with a small red ribbon. The baby brother is a tiny baby wrapped in a cream blanket. Adults appear only as soft hands and shoulders, faces never shown.`,
+    [
+      "A warm living room in daytime: relatives' soft shapes gathered gently around a new baby in the background, while the child sits apart on the rug hugging Miel the teddy bear, unsure, looking thoughtful.",
+      "Dusk in the child's bedroom: the child whispering to Miel the teddy bear on the bed and hugging it tight, window with warm sunset light.",
+      "A dim, cozy nursery at night with a soft moon outside: the child tiptoeing in pajamas toward a wooden crib with a star mobile.",
+      "Close view at the crib at night: the baby opening his eyes and squeezing the child's finger with a tiny hand, soft lamp glow, moon in the window.",
+      "The child smiling gently at the baby, tiny glowing golden hearts floating softly, Miel the teddy bear sitting on the crib edge, warm night light.",
+      "Night, the child singing to the baby beside the crib with the moon in the window; sparkling stars outside; a big warm feeling of family, Miel nearby.",
+    ]),
+  ...paginasDe("adios-chupete",
+    `${NINO} Wears light-blue pajamas with small stars at night and a yellow T-shirt by day. The pacifier is a soft BLUE pacifier. The star box is a small wooden box covered in golden stars. The cloth bunny is a soft gray-blue floppy-eared bunny.`,
+    [
+      "Late afternoon in a cozy room: the child sitting with the blue pacifier in hand, happy and cuddly, warm golden light from the window.",
+      "Dusk: the child standing next to a growth-height chart on the wall with bigger shoes beside, looking thoughtfully at the pacifier in hand, soft pink light.",
+      "Night in the child's room: the child gently placing the blue pacifier inside a small star-covered box on the windowsill, stars visible outside.",
+      "The moon peeking through the window shining a bit brighter on the star box, the child smiling proud and brave in pajamas.",
+      "The child in bed hugging the soft gray-blue cloth bunny, cozy blanket, soft moonlight.",
+      "Night: the child asleep peacefully hugging the bunny, the star box on the windowsill softly glowing under the stars and moon.",
+    ]),
+  ...paginasDe("el-doctor-de-peluche",
+    `${NINO} Wears a yellow T-shirt. Miel is a honey-yellow TEDDY BEAR with a small red ribbon. Doctor Ana is a kind woman with short dark hair, round glasses, a white coat and a stethoscope, big warm smile. Everything is warm and friendly.`,
+    [
+      "Morning at home: the child at the kitchen table holding the tummy with a tickly worried face, butterflies drawn as soft glowing little shapes around the tummy, Miel on the chair.",
+      "A bright waiting room with toys, a colorful fish tank and a small bookshelf: the child sitting hugging Miel the teddy bear.",
+      "Doctor Ana in her white coat smiling and examining Miel the teddy bear on the exam table while the child watches curiously.",
+      "Doctor Ana holding a stethoscope to the teddy bear's chest, then to the child's chest, both listening, soft heartbeat shapes in the air.",
+      "The child opening wide the mouth to say aaah while Doctor Ana gently checks with a wooden stick, Miel sitting nearby.",
+      "At the clinic exit: Doctor Ana giving the child a golden star sticker, both smiling, the teddy bear holding a tiny star too, late afternoon light.",
+    ]),
+  ...paginasDe("un-dia-gris",
+    `${NINO} Wears a yellow raincoat or a cozy sweater indoors, and bright RED rain boots outside. The umbrella is a big YELLOW umbrella. The gentle mood is calm gray-blue with warm interior light.`,
+    [
+      "Interior daytime, rain pouring outside: the child standing at a big window with arms crossed, looking at the gray rainy sky, a quiet unhappy mood, soft gray-blue light.",
+      "The child sitting by the window hugging the knees, a little sad, a sad gray cloud outside seen as a gentle friend, soft light.",
+      "Close view of the window glass with raindrops sliding down in a race, the child pointing a finger at one drop with a curious smile.",
+      "The child in red boots on a balcony under a big yellow umbrella, the rain falling with musical splashes drawn as soft ripples, happy.",
+      "Inside a blanket-and-pillow fort lit by a warm lamp, the child with cookies and a storybook, cozy.",
+      "Dusk: the rain stops and a big pastel rainbow appears over the rooftops, the child smiling at the window with a happy face.",
+    ]),
+  ...paginasDe("el-columpio-de-dos",
+    `${NINO} Wears a coral T-shirt. Teo is another child of the same age, with short black curly hair, olive skin and a green T-shirt. The swing is a bright RED swing hanging from a big oak tree in a sunny park.`,
+    [
+      "A sunny park: the child running joyfully toward the red swing, while at the same moment Teo arrives from the other side, both about to reach it.",
+      "Both children standing still facing each other next to the red swing, each with a hand on a chain, cheeks warm, a tense but gentle moment.",
+      "The two children smiling shyly at each other next to the swing, introducing themselves, little speech-less friendly gestures.",
+      "The two children laughing together with a bright idea above, one pointing to the swing and the other nodding.",
+      "Teo swinging high toward the clouds with a joyful smile while the child counts with fingers waiting for the turn.",
+      "Golden sunset in the park: the two children waving goodbye next to the red swing, new friends, long warm shadows.",
+    ]),
+  ...paginasDe("la-sonrisa-de-la-luna",
+    `${NINO} Wears light-blue pajamas with tiny yellow stars. The toothbrush is BLUE. The moon is a big friendly crescent with a gentle face. Everything is a warm bedtime scene.`,
+    [
+      "Child's bedroom at night: the child in pajamas with sleepy eyes rubbing an eye, a small lamp glowing, the bed behind, calm warm light.",
+      "Bathroom at night: the child standing on a small stool at the sink, picking up a blue toothbrush and putting a tiny dab of toothpaste on it, warm lamp light.",
+      "Through the bathroom window a big friendly smiling crescent moon watches the child, curious expression on the moon, stars outside, the child looks back.",
+      "Close view of the child brushing the teeth up and down with a happy focused face, little foam bubbles, moon peeking from the window.",
+      "The child rinsing with a cup of water, floating shiny bubbles, then smiling with every tooth at the mirror.",
+      "The child tucked in bed under a quilt, smiling, the big smiling moon shining even brighter through the window, soft sparkles.",
+    ]),
+);
