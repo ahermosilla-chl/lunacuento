@@ -1,0 +1,413 @@
+{
+ "voces": {
+  "es": "Lizy (rrErIO88ehxTnspOjKvf)",
+  "en": "Deena (AxzMVtV7pDlw0UUh7wLx)"
+ },
+ "modelo": "eleven_v4",
+ "clips": {
+  "m-num-0": {
+   "es": "Cero,",
+   "en": "Zero,"
+  },
+  "m-fin-0": {
+   "es": "Cero?",
+   "en": "Zero?"
+  },
+  "m-num-1": {
+   "es": "Uno,",
+   "en": "One,"
+  },
+  "m-fin-1": {
+   "es": "Uno?",
+   "en": "One?"
+  },
+  "m-num-2": {
+   "es": "Dos,",
+   "en": "Two,"
+  },
+  "m-fin-2": {
+   "es": "Dos?",
+   "en": "Two?"
+  },
+  "m-num-3": {
+   "es": "Tres,",
+   "en": "Three,"
+  },
+  "m-fin-3": {
+   "es": "Tres?",
+   "en": "Three?"
+  },
+  "m-num-4": {
+   "es": "Cuatro,",
+   "en": "Four,"
+  },
+  "m-fin-4": {
+   "es": "Cuatro?",
+   "en": "Four?"
+  },
+  "m-num-5": {
+   "es": "Cinco,",
+   "en": "Five,"
+  },
+  "m-fin-5": {
+   "es": "Cinco?",
+   "en": "Five?"
+  },
+  "m-num-6": {
+   "es": "Seis,",
+   "en": "Six,"
+  },
+  "m-fin-6": {
+   "es": "Seis?",
+   "en": "Six?"
+  },
+  "m-num-7": {
+   "es": "Siete,",
+   "en": "Seven,"
+  },
+  "m-fin-7": {
+   "es": "Siete?",
+   "en": "Seven?"
+  },
+  "m-num-8": {
+   "es": "Ocho,",
+   "en": "Eight,"
+  },
+  "m-fin-8": {
+   "es": "Ocho?",
+   "en": "Eight?"
+  },
+  "m-num-9": {
+   "es": "Nueve,",
+   "en": "Nine,"
+  },
+  "m-fin-9": {
+   "es": "Nueve?",
+   "en": "Nine?"
+  },
+  "m-num-10": {
+   "es": "Diez,",
+   "en": "Ten,"
+  },
+  "m-fin-10": {
+   "es": "Diez?",
+   "en": "Ten?"
+  },
+  "m-num-11": {
+   "es": "Once,",
+   "en": "Eleven,"
+  },
+  "m-fin-11": {
+   "es": "Once?",
+   "en": "Eleven?"
+  },
+  "m-num-12": {
+   "es": "Doce,",
+   "en": "Twelve,"
+  },
+  "m-fin-12": {
+   "es": "Doce?",
+   "en": "Twelve?"
+  },
+  "m-num-13": {
+   "es": "Trece,",
+   "en": "Thirteen,"
+  },
+  "m-fin-13": {
+   "es": "Trece?",
+   "en": "Thirteen?"
+  },
+  "m-num-14": {
+   "es": "Catorce,",
+   "en": "Fourteen,"
+  },
+  "m-fin-14": {
+   "es": "Catorce?",
+   "en": "Fourteen?"
+  },
+  "m-num-15": {
+   "es": "Quince,",
+   "en": "Fifteen,"
+  },
+  "m-fin-15": {
+   "es": "Quince?",
+   "en": "Fifteen?"
+  },
+  "m-num-16": {
+   "es": "Dieciséis,",
+   "en": "Sixteen,"
+  },
+  "m-fin-16": {
+   "es": "Dieciséis?",
+   "en": "Sixteen?"
+  },
+  "m-num-17": {
+   "es": "Diecisiete,",
+   "en": "Seventeen,"
+  },
+  "m-fin-17": {
+   "es": "Diecisiete?",
+   "en": "Seventeen?"
+  },
+  "m-num-18": {
+   "es": "Dieciocho,",
+   "en": "Eighteen,"
+  },
+  "m-fin-18": {
+   "es": "Dieciocho?",
+   "en": "Eighteen?"
+  },
+  "m-num-19": {
+   "es": "Diecinueve,",
+   "en": "Nineteen,"
+  },
+  "m-fin-19": {
+   "es": "Diecinueve?",
+   "en": "Nineteen?"
+  },
+  "m-num-20": {
+   "es": "Veinte,",
+   "en": "Twenty,"
+  },
+  "m-fin-20": {
+   "es": "Veinte?",
+   "en": "Twenty?"
+  },
+  "m-cuanto-es": {
+   "es": "¿Cuánto es",
+   "en": "What is"
+  },
+  "m-mas": {
+   "es": "más",
+   "en": "plus"
+  },
+  "m-menos": {
+   "es": "menos",
+   "en": "minus"
+  },
+  "m-contar-estrella": {
+   "es": "¿Cuántas estrellas hay?",
+   "en": "How many stars are there?"
+  },
+  "m-contar-manzana": {
+   "es": "¿Cuántas manzanas hay?",
+   "en": "How many apples are there?"
+  },
+  "m-contar-globo": {
+   "es": "¿Cuántos globos hay?",
+   "en": "How many balloons are there?"
+  },
+  "m-contar-flor": {
+   "es": "¿Cuántas flores hay?",
+   "en": "How many flowers are there?"
+  },
+  "m-mayor": {
+   "es": "¿Cuál número es mayor?",
+   "en": "Which number is bigger?"
+  },
+  "m-sigue": {
+   "es": "¿Qué número sigue?",
+   "en": "What number comes next?"
+  },
+  "comp-come-1": {
+   "es": "¿Qué come el conejo?",
+   "en": "What does the rabbit eat?"
+  },
+  "comp-come-2": {
+   "es": "¿Qué come el perro?",
+   "en": "What does the dog eat?"
+  },
+  "comp-come-3": {
+   "es": "¿Qué come el gato?",
+   "en": "What does the cat eat?"
+  },
+  "comp-come-4": {
+   "es": "¿Qué come el oso?",
+   "en": "What does the bear eat?"
+  },
+  "comp-come-5": {
+   "es": "¿Qué come la vaca?",
+   "en": "What does the cow eat?"
+  },
+  "comp-come-6": {
+   "es": "¿Qué come el mono?",
+   "en": "What does the monkey eat?"
+  },
+  "comp-come-7": {
+   "es": "¿Qué come el pájaro?",
+   "en": "What does the bird eat?"
+  },
+  "comp-come-8": {
+   "es": "¿Qué come la tortuga?",
+   "en": "What does the turtle eat?"
+  },
+  "comp-come-9": {
+   "es": "¿Qué come el ratón?",
+   "en": "What does the mouse eat?"
+  },
+  "comp-come-10": {
+   "es": "¿Qué come el conejo?",
+   "en": "What does the rabbit eat?"
+  },
+  "comp-vive-1": {
+   "es": "¿Dónde vive el pez?",
+   "en": "Where does the fish live?"
+  },
+  "comp-vive-2": {
+   "es": "¿Dónde vive el pájaro?",
+   "en": "Where does the bird live?"
+  },
+  "comp-vive-3": {
+   "es": "¿Dónde vive el perro?",
+   "en": "Where does the dog live?"
+  },
+  "comp-vive-4": {
+   "es": "¿Dónde vive la abeja?",
+   "en": "Where does the bee live?"
+  },
+  "comp-vive-5": {
+   "es": "¿Dónde vive el oso?",
+   "en": "Where does the bear live?"
+  },
+  "comp-vive-6": {
+   "es": "¿Dónde vive la vaca?",
+   "en": "Where does the cow live?"
+  },
+  "comp-usa-1": {
+   "es": "¿Qué usas cuando llueve?",
+   "en": "What do you use when it rains?"
+  },
+  "comp-usa-2": {
+   "es": "¿Qué te pones en los pies cuando llueve?",
+   "en": "What do you wear on your feet when it rains?"
+  },
+  "comp-usa-3": {
+   "es": "¿Qué usas para cuidar tus dientes?",
+   "en": "What do you use to take care of your teeth?"
+  },
+  "comp-usa-4": {
+   "es": "¿Qué usas cuando hace mucho sol?",
+   "en": "What do you use when it's very sunny?"
+  },
+  "comp-usa-5": {
+   "es": "¿Dónde duermes?",
+   "en": "Where do you sleep?"
+  },
+  "comp-usa-6": {
+   "es": "¿Qué usas cuando hace frío?",
+   "en": "What do you use when it's cold?"
+  },
+  "comp-usa-7": {
+   "es": "¿Qué usas para lavarte las manos?",
+   "en": "What do you use to wash your hands?"
+  },
+  "comp-usa-8": {
+   "es": "¿Con qué juegas en el parque?",
+   "en": "What do you play with at the park?"
+  },
+  "comp-cuento-1": {
+   "es": "¿Quién llegó a la ventana?",
+   "en": "Who came to the window?"
+  },
+  "comp-cuento-2": {
+   "es": "¿Qué encendió su lámpara redonda?",
+   "en": "What lit up its round lamp?"
+  },
+  "comp-cuento-3": {
+   "es": "¿Quién tenía una canasta de moras?",
+   "en": "Who had a basket of blackberries?"
+  },
+  "comp-cuento-4": {
+   "es": "¿Dónde hicieron el picnic?",
+   "en": "Where did they have the picnic?"
+  },
+  "comp-cuento-5": {
+   "es": "¿Quién no podía dormir?",
+   "en": "Who couldn't sleep?"
+  },
+  "comp-cuento-6": {
+   "es": "¿Qué salió de Brasa cuando respiró hondo?",
+   "en": "What came out of Brasa when it took a deep breath?"
+  },
+  "comp-cuento-7": {
+   "es": "¿Quién esperaba en la puerta del jardín?",
+   "en": "Who was waiting at the preschool door?"
+  },
+  "comp-cuento-8": {
+   "es": "¿Qué pintaron juntos?",
+   "en": "What did they paint together?"
+  },
+  "comp-cuento-9": {
+   "es": "¿Quién llegó un día a casa?",
+   "en": "Who came home one day?"
+  },
+  "comp-cuento-10": {
+   "es": "¿Qué hizo el bebé al escuchar la canción?",
+   "en": "What did the baby do when it heard the song?"
+  },
+  "comp-cuento-11": {
+   "es": "¿Dónde se guardó el chupete?",
+   "en": "Where was the pacifier put away?"
+  },
+  "comp-cuento-12": {
+   "es": "¿Qué abrazó para dormir?",
+   "en": "What did they hug to fall asleep?"
+  },
+  "comp-cuento-13": {
+   "es": "¿A quién revisó primero la doctora Ana?",
+   "en": "Who did Doctor Ana check first?"
+  },
+  "comp-cuento-14": {
+   "es": "¿Qué regaló la doctora al salir?",
+   "en": "What did the doctor give at the end of the visit?"
+  },
+  "comp-cuento-15": {
+   "es": "¿Qué se veía en el vidrio?",
+   "en": "What could be seen on the glass?"
+  },
+  "comp-cuento-16": {
+   "es": "¿Qué apareció cuando se fue la lluvia?",
+   "en": "What appeared when the rain left?"
+  },
+  "comp-cuento-17": {
+   "es": "¿Quién más llegó al columpio?",
+   "en": "Who else came to the swing?"
+  },
+  "comp-cuento-18": {
+   "es": "¿Quién se columpió casi hasta las nubes?",
+   "en": "Who swung almost up to the clouds?"
+  },
+  "comp-cuento-19": {
+   "es": "¿Qué se cepilló antes de dormir?",
+   "en": "What was brushed before bed?"
+  },
+  "comp-cuento-20": {
+   "es": "¿Quién miraba por la ventana?",
+   "en": "Who was watching through the window?"
+  },
+  "fb-ok-1": {
+   "es": "¡Muy bien!",
+   "en": "Very good!"
+  },
+  "fb-ok-2": {
+   "es": "¡Eso es!",
+   "en": "That's it!"
+  },
+  "fb-ok-3": {
+   "es": "¡Excelente!",
+   "en": "Excellent!"
+  },
+  "fb-ok-4": {
+   "es": "¡Lo lograste!",
+   "en": "You did it!"
+  },
+  "fb-reintento-1": {
+   "es": "Inténtalo otra vez.",
+   "en": "Try again."
+  },
+  "fb-reintento-2": {
+   "es": "¡Casi! Prueba de nuevo.",
+   "en": "Almost! Try once more."
+  }
+ }
+}

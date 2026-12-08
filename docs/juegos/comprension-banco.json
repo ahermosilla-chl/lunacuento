@@ -1,6 +1,6 @@
 {
  "version": 1,
- "nota": "Opciones tipo 'dibujo' usan ilustraciones de ítems (por generar). Tipo 'cuento' reutiliza páginas ya ilustradas. {n} = nombre del niño. Ids de ítems y animales: ver 'items' y 'animales'.",
+ "nota": "Opciones tipo 'dibujo' usan ilustraciones de ítems (por generar). Tipo 'cuento' reutiliza páginas ya ilustradas. Ids de ítems y animales: ver 'items' y 'animales'. Sin {n}: la voz grabada (ElevenLabs) no puede decir nombres arbitrarios.",
  "items": {
   "zanahoria": {
    "es": "zanahoria",
@@ -606,8 +606,8 @@
    "nivel": 3,
    "cuento": "la-lampara-de-la-luna",
    "enunciado": {
-    "es": "¿Quién llegó a la ventana de {n}?",
-    "en": "Who came to {n}'s window?"
+    "es": "¿Quién llegó a la ventana?",
+    "en": "Who came to the window?"
    },
    "correcta": "pagina-la-lampara-de-la-luna-2",
    "distractores": [
@@ -750,8 +750,8 @@
    "nivel": 3,
    "cuento": "un-hermanito-en-casa",
    "enunciado": {
-    "es": "¿Qué hizo el bebé cuando {n} cantó?",
-    "en": "What did the baby do when {n} sang?"
+    "es": "¿Qué hizo el bebé al escuchar la canción?",
+    "en": "What did the baby do when it heard the song?"
    },
    "correcta": "pagina-un-hermanito-en-casa-4",
    "distractores": [
@@ -766,8 +766,8 @@
    "nivel": 3,
    "cuento": "adios-chupete",
    "enunciado": {
-    "es": "¿Dónde guardó {n} el chupete?",
-    "en": "Where did {n} put the pacifier?"
+    "es": "¿Dónde se guardó el chupete?",
+    "en": "Where was the pacifier put away?"
    },
    "correcta": "pagina-adios-chupete-3",
    "distractores": [
@@ -782,8 +782,8 @@
    "nivel": 3,
    "cuento": "adios-chupete",
    "enunciado": {
-    "es": "¿A quién abrazó {n} para dormir?",
-    "en": "Who did {n} hug to sleep?"
+    "es": "¿Qué abrazó para dormir?",
+    "en": "What did they hug to fall asleep?"
    },
    "correcta": "pagina-adios-chupete-5",
    "distractores": [
@@ -814,8 +814,8 @@
    "nivel": 3,
    "cuento": "el-doctor-de-peluche",
    "enunciado": {
-    "es": "¿Qué le dio la doctora a {n} al salir?",
-    "en": "What did the doctor give {n} on the way out?"
+    "es": "¿Qué regaló la doctora al salir?",
+    "en": "What did the doctor give at the end of the visit?"
    },
    "correcta": "pagina-el-doctor-de-peluche-6",
    "distractores": [
@@ -830,8 +830,8 @@
    "nivel": 3,
    "cuento": "un-dia-gris",
    "enunciado": {
-    "es": "¿Qué miraba {n} en el vidrio?",
-    "en": "What was {n} watching on the glass?"
+    "es": "¿Qué se veía en el vidrio?",
+    "en": "What could be seen on the glass?"
    },
    "correcta": "pagina-un-dia-gris-3",
    "distractores": [
@@ -862,8 +862,8 @@
    "nivel": 3,
    "cuento": "el-columpio-de-dos",
    "enunciado": {
-    "es": "¿Quién llegó al columpio al mismo tiempo que {n}?",
-    "en": "Who got to the swing at the same time as {n}?"
+    "es": "¿Quién más llegó al columpio?",
+    "en": "Who else came to the swing?"
    },
    "correcta": "pagina-el-columpio-de-dos-1",
    "distractores": [
@@ -894,8 +894,8 @@
    "nivel": 3,
    "cuento": "la-sonrisa-de-la-luna",
    "enunciado": {
-    "es": "¿Qué se cepilló {n}?",
-    "en": "What did {n} brush?"
+    "es": "¿Qué se cepilló antes de dormir?",
+    "en": "What was brushed before bed?"
    },
    "correcta": "pagina-la-sonrisa-de-la-luna-4",
    "distractores": [
