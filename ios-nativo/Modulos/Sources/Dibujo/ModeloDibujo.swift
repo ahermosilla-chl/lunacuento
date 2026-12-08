@@ -105,7 +105,11 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
         if let pk = herramienta.herramientaPK(color.ui) { lienzo.tool = pk }
     }
 
+    private var analisisIniciado = false
+
     private func analizar(_ imagen: UIImage) {
+        guard !analisisIniciado else { return }
+        analisisIniciado = true
         guard let g = CatalogoLaminas.gris(imagen) else { return }
         Task.detached(priority: .userInitiated) {
             let r = RegionesRaster.analizar(gris: g.datos, ancho: g.ancho, alto: g.alto)
@@ -197,7 +201,11 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
         formato.scale = 1
         formato.opaque = true
         let vista = tamanoVista.width > 0 ? tamanoVista : tamanoFinal
-        let trazos = lienzo.drawing.image(from: CGRect(origin: .zero, size: vista), scale: tamanoFinal.width / vista.width)
+        // El PNG guardado debe verse igual de noche que de día: los trazos se renderizan siempre con el tema claro.
+        var trazos = UIImage()
+        UITraitCollection(userInterfaceStyle: .light).performAsCurrent {
+            trazos = lienzo.drawing.image(from: CGRect(origin: .zero, size: vista), scale: tamanoFinal.width / vista.width)
+        }
         return UIGraphicsImageRenderer(size: tamanoFinal, format: formato).image { ctx in
             UIColor.white.setFill()
             ctx.fill(rect)

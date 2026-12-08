@@ -46,9 +46,13 @@ public struct PortonAdultos: View {
     @State private var desafio = DesafioPorton.nuevo()
     @State private var fallo = false
 
-    private let ingles = (Bundle.main.preferredLocalizations.first ?? "es").hasPrefix("en")
+    private let ingles: Bool
 
-    public init(alPasar: @escaping () -> Void) { self.alPasar = alPasar }
+    /// `ingles`: lo decide quien lo abre (`Idioma.actual == .en`); Diseno no depende de Contenido.
+    public init(ingles: Bool, alPasar: @escaping () -> Void) {
+        self.ingles = ingles
+        self.alPasar = alPasar
+    }
 
     public var body: some View {
         VStack(spacing: 22) {

@@ -1,3 +1,4 @@
+import Contenido
 import Diseno
 import SwiftUI
 import UIKit
@@ -122,7 +123,7 @@ struct DetalleDibujoView: View {
                 Button(T("Cancelar", "Cancel"), role: .cancel) {}
             }
             .sheet(isPresented: $porton) {
-                PortonAdultos {
+                PortonAdultos(ingles: Idioma.actual == .en) {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { compartir = true }
                 }
             }

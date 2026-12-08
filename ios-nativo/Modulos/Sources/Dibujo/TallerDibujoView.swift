@@ -14,17 +14,36 @@ struct LienzoPencil: UIViewRepresentable {
     }
 }
 
-/// Taller: papel libre o lámina para colorear. Lienzo grande, paleta de círculos y herramientas.
+/// Destino de navegación del taller: crea el modelo UNA sola vez (en `.task`) y no en el `init`,
+/// que SwiftUI vuelve a ejecutar en cada redibujo del padre (cada uno lanzaría otro análisis de la lámina).
 struct TallerDibujoView: View {
-    @State private var modelo: ModeloDibujo
+    let lamina: Lamina?
+    let galeria: GaleriaDibujos
+    @State private var modelo: ModeloDibujo?
+
+    var body: some View {
+        Group {
+            if let modelo {
+                ContenidoTaller(modelo: modelo, galeria: galeria)
+            } else {
+                Paleta.bg.ignoresSafeArea()
+            }
+        }
+        .task { if modelo == nil { modelo = ModeloDibujo(lamina: lamina) } }
+    }
+}
+
+/// Taller: papel libre o lámina para colorear. Lienzo grande, paleta de círculos y herramientas.
+private struct ContenidoTaller: View {
+    let modelo: ModeloDibujo
     private let galeria: GaleriaDibujos
     @State private var confirmarReinicio = false
     @State private var aviso: String?
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var claseAncho
 
-    init(lamina: Lamina?, galeria: GaleriaDibujos) {
-        _modelo = State(initialValue: ModeloDibujo(lamina: lamina))
+    init(modelo: ModeloDibujo, galeria: GaleriaDibujos) {
+        self.modelo = modelo
         self.galeria = galeria
     }
 
