@@ -14,6 +14,10 @@ const PORTADAS = {
   "primer-dia-de-jardin": "portada-primer-dia-de-jardin",
   "un-hermanito-en-casa": "portada-un-hermanito-en-casa",
   "adios-chupete": "portada-adios-chupete",
+  "el-doctor-de-peluche": "portada-el-doctor-de-peluche",
+  "un-dia-gris": "portada-un-dia-gris",
+  "el-columpio-de-dos": "portada-el-columpio-de-dos",
+  "la-sonrisa-de-la-luna": "portada-la-sonrisa-de-la-luna",
 };
 const bi = (o) => ({ es: o.es, en: o.en });
 

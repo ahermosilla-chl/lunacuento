@@ -49,7 +49,7 @@ export type StoryPage = {
   text: Record<Lang, string>;
 };
 
-export type ValueKey = "dark" | "share" | "sleep" | "school" | "sibling";
+export type ValueKey = "dark" | "share" | "sleep" | "school" | "sibling" | "brave" | "feelings" | "friend" | "habits";
 
 export type Story = {
   id: string;
@@ -75,6 +75,10 @@ export const VALUES_SHORT: Record<ValueKey, Record<Lang, string>> = {
   sleep: { es: "Dormir", en: "Bedtime" },
   school: { es: "Jardín", en: "Preschool" },
   sibling: { es: "Hermanito", en: "Sibling" },
+  brave: { es: "Valentía", en: "Bravery" },
+  feelings: { es: "Emociones", en: "Feelings" },
+  friend: { es: "Amistad", en: "Friendship" },
+  habits: { es: "Hábitos", en: "Healthy habits" },
 };
 
 export const VALUES: Record<ValueKey, Record<Lang, string>> = {
@@ -83,6 +87,10 @@ export const VALUES: Record<ValueKey, Record<Lang, string>> = {
   sleep: { es: "Hora de dormir", en: "Bedtime" },
   school: { es: "Primer día de jardín", en: "First day of preschool" },
   sibling: { es: "Un hermanito", en: "A new sibling" },
+  brave: { es: "Ser valiente", en: "Being brave" },
+  feelings: { es: "Entender lo que siento", en: "Understanding feelings" },
+  friend: { es: "Hacer amigos", en: "Making friends" },
+  habits: { es: "Cuidarme", en: "Taking care of myself" },
 };
 
 /** {n} se reemplaza por el nombre del niño o niña. */
@@ -297,6 +305,146 @@ export const STORIES: Story[] = [
         en: "{n} closed both eyes slowly. Outside, the stars watched over the little box. And {n} fell asleep with a calm heart and arms full of hug." } },
     ],
   },
+  {
+    id: "el-doctor-de-peluche",
+    title: { es: "El doctor de peluche", en: "The Teddy Doctor" },
+    blurb: {
+      es: "{n} tiene control con el doctor. Con su osito y mucha valentía, descubre que no hay nada que temer.",
+      en: "{n} has a checkup at the doctor's. With a teddy bear and lots of courage, {n} finds there is nothing to fear.",
+    },
+    values: ["brave"],
+    age: "3–6",
+    minutes: 3,
+    color: "#38A3A5",
+    coverPage: 4,
+    coloring: "doctor",
+    premium: true,
+    pages: [
+      { scene: { t: "day" }, text: {
+        es: "Hoy {n} tenía control con el doctor. Su estómago hacía cosquillas, como si tuviera mariposas adentro.",
+        en: "Today {n} had a checkup at the doctor's. {n}'s tummy felt tickly, like it had butterflies inside." } },
+      { scene: { t: "day" }, text: {
+        es: "En la sala de espera había juguetes y una pecera. {n} abrazó a su osito Miel. —Tú vienes conmigo —le susurró.",
+        en: "In the waiting room there were toys and a fish tank. {n} hugged Miel the teddy bear. \"You're coming with me,\" {n} whispered." } },
+      { scene: { t: "day" }, text: {
+        es: "La doctora Ana tenía una bata blanca y una sonrisa grande. —Primero revisamos a Miel —dijo—. Así ves cómo es.",
+        en: "Doctor Ana wore a white coat and a big smile. \"First we check Miel,\" she said. \"That way you can see how it works.\"" } },
+      { scene: { t: "day" }, text: {
+        es: "Con el estetoscopio, escucharon el corazón de Miel. Pum, pum, pum. Luego escucharon el de {n}. ¡Pum, pum, pum! Sonaba igual de fuerte.",
+        en: "With the stethoscope, they listened to Miel's heart. Boom, boom, boom. Then they listened to {n}'s. Boom, boom, boom! It sounded just as strong." } },
+      { scene: { t: "day", friends: true }, text: {
+        es: "{n} abrió grande la boca y dijo «aaah». Respiró hondo, y todo terminó rapidito.",
+        en: "{n} opened wide and said \"aaah.\" One deep breath, and it was all over, quick as a wink." } },
+      { scene: { t: "dusk", friends: true }, text: {
+        es: "Al salir, la doctora le dio una estrella dorada. —Fuiste muy valiente —dijo. {n} sonrió: los dos habían sido valientes, {n} y Miel.",
+        en: "On the way out, the doctor gave {n} a golden star. \"You were so brave,\" she said. {n} smiled. Both of them had been brave, {n} and Miel." } },
+    ],
+  },
+  {
+    id: "un-dia-gris",
+    title: { es: "Un día gris", en: "A Gray Day" },
+    blurb: {
+      es: "Llueve y {n} no puede salir. A veces los días grises también tienen su magia.",
+      en: "It's raining and {n} can't go out. Sometimes gray days have their own magic.",
+    },
+    values: ["feelings"],
+    age: "2–5",
+    minutes: 3,
+    color: "#6B7FA3",
+    coverPage: 4,
+    coloring: "lluvia",
+    premium: true,
+    pages: [
+      { scene: { t: "day" }, text: {
+        es: "Afuera llovía y llovía. {n} miraba por la ventana con los brazos cruzados. Hoy no había parque.",
+        en: "Outside it rained and rained. {n} watched from the window with arms crossed. No park today." } },
+      { scene: { t: "day", win: true }, text: {
+        es: "—Estoy un poquito triste —dijo {n}. Y no pasaba nada por estar así. Las nubes también se ponen tristes a veces.",
+        en: "\"I'm a little sad,\" said {n}. And that was okay. Clouds get sad sometimes too." } },
+      { scene: { t: "day", win: true }, text: {
+        es: "Las gotas bajaban por el vidrio, una carrera de gotitas. —Esa va a ganar —dijo {n}—. ¡No, esa otra!",
+        en: "Raindrops slid down the glass, a race of tiny drops. \"That one will win,\" said {n}. \"No, that one!\"" } },
+      { scene: { t: "day" }, text: {
+        es: "Entonces {n} se puso las botas rojas y salió al balcón con un paraguas grande. ¡Plic, plic, ploc! La lluvia cantaba una canción.",
+        en: "Then {n} put on red boots and stepped onto the balcony under a big umbrella. Plink, plink, plop! The rain was singing a song." } },
+      { scene: { t: "dusk" }, text: {
+        es: "Más tarde, {n} construyó un fuerte con mantas y almohadas. Adentro había luz, galletitas y un cuento.",
+        en: "Later, {n} built a fort with blankets and pillows. Inside there was light, cookies and a story." } },
+      { scene: { t: "dusk" }, text: {
+        es: "Al caer la tarde, la lluvia se fue y apareció un arcoíris. {n} sonrió. El día gris había terminado con colores.",
+        en: "As evening came, the rain left and a rainbow appeared. {n} smiled. The gray day had ended in color." } },
+    ],
+  },
+  {
+    id: "el-columpio-de-dos",
+    title: { es: "El columpio de dos", en: "The Swing for Two" },
+    blurb: {
+      es: "En el parque queda un solo columpio libre y otro niño lo quiere también. {n} descubre cómo hacer un amigo.",
+      en: "At the park there is one free swing and another child wants it too. {n} finds out how to make a friend.",
+    },
+    values: ["friend", "share"],
+    age: "3–6",
+    minutes: 3,
+    color: "#E8A93C",
+    coverPage: 4,
+    coloring: "columpio",
+    premium: true,
+    pages: [
+      { scene: { t: "day" }, text: {
+        es: "En el parque, {n} corrió hacia el columpio rojo. ¡Ya casi llegaba! Pero otro niño llegó al mismo tiempo.",
+        en: "At the park, {n} ran to the red swing. Almost there! But another child arrived at the same time." } },
+      { scene: { t: "day" }, text: {
+        es: "Los dos se quedaron quietos. Los dos querían el mismo columpio. {n} sintió un calorcito en la cara.",
+        en: "They both stood still. They both wanted the same swing. {n}'s cheeks felt warm." } },
+      { scene: { t: "day" }, text: {
+        es: "—Yo me llamo Teo —dijo el niño, bajito. —Yo me llamo {n}. ¿Cuál es tu juego favorito?",
+        en: "\"My name is Teo,\" said the child, softly. \"I'm {n}. What's your favorite game?\"" } },
+      { scene: { t: "day" }, text: {
+        es: "—Subirme muy alto —dijeron los dos a la vez. Y se rieron. —¡Tengo una idea! —dijo {n}—. Primero tú, después yo.",
+        en: "\"Going really high,\" they both said at once. And they laughed. \"I have an idea!\" said {n}. \"You first, then me.\"" } },
+      { scene: { t: "day", friends: true }, text: {
+        es: "Teo se columpió hasta casi tocar las nubes. Después le tocó a {n}. Contaron juntos: uno, dos, tres… ¡arriba!",
+        en: "Teo swung until he almost touched the clouds. Then it was {n}'s turn. They counted together: one, two, three… up!" } },
+      { scene: { t: "dusk", friends: true }, text: {
+        es: "Cuando el sol se fue a dormir, Teo y {n} se despidieron. —Mañana nos vemos en el columpio —dijeron. Y los dos tenían un amigo nuevo.",
+        en: "When the sun went to sleep, Teo and {n} said goodbye. \"See you tomorrow at the swing,\" they said. And each had a new friend." } },
+    ],
+  },
+  {
+    id: "la-sonrisa-de-la-luna",
+    title: { es: "La sonrisa de la luna", en: "The Moon's Smile" },
+    blurb: {
+      es: "Antes de dormir, {n} se cepilla los dientes mientras la luna mira. Una sonrisa brillante para soñar.",
+      en: "Before bed, {n} brushes teeth while the moon watches. A bright smile to dream with.",
+    },
+    values: ["sleep", "habits"],
+    age: "1–4",
+    minutes: 3,
+    color: "#A15DC8",
+    coverPage: 4,
+    coloring: "sonrisa",
+    premium: true,
+    pages: [
+      { scene: { t: "night" }, text: {
+        es: "Era hora de dormir. {n} tenía el pijama puesto y los ojitos medio cerrados. Pero faltaba algo muy importante.",
+        en: "It was bedtime. {n} had pajamas on and sleepy eyes. But something important was still missing." } },
+      { scene: { t: "night" }, text: {
+        es: "—¡Los dientes! —dijo {n}. Fue al baño, tomó su cepillo azul y le puso una gotita de pasta.",
+        en: "\"My teeth!\" said {n}. In the bathroom, {n} picked up the blue brush and put on a tiny dab of toothpaste." } },
+      { scene: { t: "night", moon: true, win: true }, text: {
+        es: "Por la ventana, la luna miraba. —¿Me enseñas cómo? —parecía preguntar. La luna no tenía dientes, pero tenía una sonrisa enorme.",
+        en: "Through the window, the moon was watching. \"Will you show me how?\" it seemed to ask. The moon had no teeth, but it had a huge smile." } },
+      { scene: { t: "night" }, text: {
+        es: "Arriba, abajo, arriba, abajo. {n} cepilló despacito cada diente, adelante y atrás, y también la lengua.",
+        en: "Up, down, up, down. {n} brushed every tooth slowly, front and back, and the tongue too." } },
+      { scene: { t: "night" }, text: {
+        es: "Después tomó un sorbito de agua y se enjuagó. ¡Burbujas! Frente al espejo, {n} sonrió con todos los dientes.",
+        en: "Then {n} took a sip of water and rinsed. Bubbles! In the mirror, {n} smiled with every tooth." } },
+      { scene: { t: "night", moon: true, win: true }, text: {
+        es: "La luna brilló aún más, como si dijera «¡qué linda sonrisa!». {n} se metió en la cama y soñó con una sonrisa de luna.",
+        en: "The moon shone even brighter, as if saying \"what a lovely smile!\" {n} climbed into bed and dreamed of a moon-shaped smile." } },
+    ],
+  },
 ];
 
 /** Títulos que se muestran en el estante como "Pronto". */
@@ -305,7 +453,7 @@ export type SoonBook = { id: string; title: Record<Lang, string>; color: string;
 export const COMING_SOON: SoonBook[] = [];
 
 /** Temas que aparecen como filtros en el estante. */
-export const FILTERS: ValueKey[] = ["dark", "share", "sleep", "school", "sibling"];
+export const FILTERS: ValueKey[] = ["dark", "share", "sleep", "school", "sibling", "brave", "feelings", "friend", "habits"];
 
 export function getStory(id: string) {
   return STORIES.find((s) => s.id === id);

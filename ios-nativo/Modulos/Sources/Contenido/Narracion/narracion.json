@@ -8820,5 +8820,5158 @@
     ]
    }
   }
+ },
+ "el-doctor-de-peluche": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/el-doctor-de-peluche/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 7.76,
+    "palabras": [
+     {
+      "palabra": "Hoy",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 0.48,
+      "fin": 0.96
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 1.04,
+      "fin": 1.36
+     },
+     {
+      "palabra": "control",
+      "inicio": 1.64,
+      "fin": 1.92
+     },
+     {
+      "palabra": "con",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "doctor.",
+      "inicio": 2.48,
+      "fin": 3.2
+     },
+     {
+      "palabra": "Su",
+      "inicio": 3.28,
+      "fin": 3.36
+     },
+     {
+      "palabra": "estómago",
+      "inicio": 3.48,
+      "fin": 3.92
+     },
+     {
+      "palabra": "hacía",
+      "inicio": 3.96,
+      "fin": 4.32
+     },
+     {
+      "palabra": "cosquillas,",
+      "inicio": 4.48,
+      "fin": 5.44
+     },
+     {
+      "palabra": "como",
+      "inicio": 5.52,
+      "fin": 5.6
+     },
+     {
+      "palabra": "si",
+      "inicio": 5.68,
+      "fin": 5.76
+     },
+     {
+      "palabra": "tuviera",
+      "inicio": 5.84,
+      "fin": 6.24
+     },
+     {
+      "palabra": "mariposas",
+      "inicio": 6.32,
+      "fin": 7.04
+     },
+     {
+      "palabra": "adentro.",
+      "inicio": 7.12,
+      "fin": 7.84
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/el-doctor-de-peluche/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.52,
+    "palabras": [
+     {
+      "palabra": "En",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "sala",
+      "inicio": 0.32,
+      "fin": 0.56
+     },
+     {
+      "palabra": "de",
+      "inicio": 0.64,
+      "fin": 0.72
+     },
+     {
+      "palabra": "espera",
+      "inicio": 0.92,
+      "fin": 1.36
+     },
+     {
+      "palabra": "había",
+      "inicio": 1.44,
+      "fin": 1.68
+     },
+     {
+      "palabra": "juguetes",
+      "inicio": 1.76,
+      "fin": 2.48
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.72,
+      "fin": 2.88
+     },
+     {
+      "palabra": "pecera.",
+      "inicio": 2.96,
+      "fin": 3.52
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 4.0,
+      "fin": 4.56
+     },
+     {
+      "palabra": "abrazó",
+      "inicio": 4.64,
+      "fin": 5.2
+     },
+     {
+      "palabra": "a",
+      "inicio": 5.28,
+      "fin": 5.32
+     },
+     {
+      "palabra": "su",
+      "inicio": 5.36,
+      "fin": 5.52
+     },
+     {
+      "palabra": "osito",
+      "inicio": 5.6,
+      "fin": 5.92
+     },
+     {
+      "palabra": "Miel.",
+      "inicio": 6.0,
+      "fin": 6.56
+     },
+     {
+      "palabra": "—Tú",
+      "inicio": 6.8,
+      "fin": 6.96
+     },
+     {
+      "palabra": "vienes",
+      "inicio": 7.2,
+      "fin": 7.52
+     },
+     {
+      "palabra": "conmigo",
+      "inicio": 7.6,
+      "fin": 8.16
+     },
+     {
+      "palabra": "—le",
+      "inicio": 8.48,
+      "fin": 8.72
+     },
+     {
+      "palabra": "susurró.",
+      "inicio": 8.84,
+      "fin": 9.6
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/el-doctor-de-peluche/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.2,
+    "palabras": [
+     {
+      "palabra": "La",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "doctora",
+      "inicio": 0.36,
+      "fin": 0.64
+     },
+     {
+      "palabra": "Ana",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 1.12,
+      "fin": 1.44
+     },
+     {
+      "palabra": "una",
+      "inicio": 1.56,
+      "fin": 1.68
+     },
+     {
+      "palabra": "bata",
+      "inicio": 1.72,
+      "fin": 2.0
+     },
+     {
+      "palabra": "blanca",
+      "inicio": 2.08,
+      "fin": 2.56
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.72,
+      "fin": 2.8
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.92,
+      "fin": 3.04
+     },
+     {
+      "palabra": "sonrisa",
+      "inicio": 3.12,
+      "fin": 3.76
+     },
+     {
+      "palabra": "grande.",
+      "inicio": 3.92,
+      "fin": 4.56
+     },
+     {
+      "palabra": "—Primero",
+      "inicio": 4.96,
+      "fin": 5.44
+     },
+     {
+      "palabra": "revisamos",
+      "inicio": 5.52,
+      "fin": 6.08
+     },
+     {
+      "palabra": "a",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "Miel",
+      "inicio": 6.28,
+      "fin": 6.56
+     },
+     {
+      "palabra": "—dijo—.",
+      "inicio": 6.96,
+      "fin": 7.68
+     },
+     {
+      "palabra": "Así",
+      "inicio": 7.76,
+      "fin": 8.0
+     },
+     {
+      "palabra": "ves",
+      "inicio": 8.08,
+      "fin": 8.32
+     },
+     {
+      "palabra": "cómo",
+      "inicio": 8.4,
+      "fin": 8.64
+     },
+     {
+      "palabra": "es.",
+      "inicio": 8.72,
+      "fin": 9.28
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/el-doctor-de-peluche/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 12.16,
+    "palabras": [
+     {
+      "palabra": "Con",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "el",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "estetoscopio,",
+      "inicio": 0.32,
+      "fin": 1.44
+     },
+     {
+      "palabra": "escucharon",
+      "inicio": 1.56,
+      "fin": 2.08
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.12,
+      "fin": 2.16
+     },
+     {
+      "palabra": "corazón",
+      "inicio": 2.24,
+      "fin": 2.72
+     },
+     {
+      "palabra": "de",
+      "inicio": 2.8,
+      "fin": 2.88
+     },
+     {
+      "palabra": "Miel.",
+      "inicio": 2.96,
+      "fin": 3.36
+     },
+     {
+      "palabra": "Pum,",
+      "inicio": 3.84,
+      "fin": 4.32
+     },
+     {
+      "palabra": "pum,",
+      "inicio": 4.4,
+      "fin": 4.88
+     },
+     {
+      "palabra": "pum.",
+      "inicio": 4.96,
+      "fin": 5.28
+     },
+     {
+      "palabra": "Luego",
+      "inicio": 5.76,
+      "fin": 6.16
+     },
+     {
+      "palabra": "escucharon",
+      "inicio": 6.32,
+      "fin": 6.96
+     },
+     {
+      "palabra": "el",
+      "inicio": 7.0,
+      "fin": 7.04
+     },
+     {
+      "palabra": "de",
+      "inicio": 7.12,
+      "fin": 7.2
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 7.28,
+      "fin": 7.84
+     },
+     {
+      "palabra": "¡Pum,",
+      "inicio": 8.24,
+      "fin": 8.72
+     },
+     {
+      "palabra": "pum,",
+      "inicio": 8.76,
+      "fin": 9.2
+     },
+     {
+      "palabra": "pum!",
+      "inicio": 9.24,
+      "fin": 9.6
+     },
+     {
+      "palabra": "Sonaba",
+      "inicio": 10.08,
+      "fin": 10.56
+     },
+     {
+      "palabra": "igual",
+      "inicio": 10.72,
+      "fin": 11.2
+     },
+     {
+      "palabra": "de",
+      "inicio": 11.28,
+      "fin": 11.36
+     },
+     {
+      "palabra": "fuerte.",
+      "inicio": 11.44,
+      "fin": 12.24
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/el-doctor-de-peluche/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.0,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "abrió",
+      "inicio": 0.64,
+      "fin": 1.04
+     },
+     {
+      "palabra": "grande",
+      "inicio": 1.12,
+      "fin": 1.6
+     },
+     {
+      "palabra": "la",
+      "inicio": 1.68,
+      "fin": 1.76
+     },
+     {
+      "palabra": "boca",
+      "inicio": 1.84,
+      "fin": 2.24
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.4,
+      "fin": 2.44
+     },
+     {
+      "palabra": "dijo",
+      "inicio": 2.48,
+      "fin": 2.88
+     },
+     {
+      "palabra": "«aaah».",
+      "inicio": 3.36,
+      "fin": 4.32
+     },
+     {
+      "palabra": "Respiró",
+      "inicio": 4.72,
+      "fin": 5.2
+     },
+     {
+      "palabra": "hondo,",
+      "inicio": 5.28,
+      "fin": 5.76
+     },
+     {
+      "palabra": "y",
+      "inicio": 6.16,
+      "fin": 6.28
+     },
+     {
+      "palabra": "todo",
+      "inicio": 6.4,
+      "fin": 6.64
+     },
+     {
+      "palabra": "terminó",
+      "inicio": 6.72,
+      "fin": 7.12
+     },
+     {
+      "palabra": "rapidito.",
+      "inicio": 7.2,
+      "fin": 8.08
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/el-doctor-de-peluche/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 12.16,
+    "palabras": [
+     {
+      "palabra": "Al",
+      "inicio": 0.0,
+      "fin": 0.12
+     },
+     {
+      "palabra": "salir,",
+      "inicio": 0.16,
+      "fin": 0.64
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.88,
+      "fin": 1.0
+     },
+     {
+      "palabra": "doctora",
+      "inicio": 1.04,
+      "fin": 1.44
+     },
+     {
+      "palabra": "le",
+      "inicio": 1.52,
+      "fin": 1.64
+     },
+     {
+      "palabra": "dio",
+      "inicio": 1.68,
+      "fin": 1.867
+     },
+     {
+      "palabra": "una",
+      "inicio": 1.92,
+      "fin": 2.16
+     },
+     {
+      "palabra": "estrella",
+      "inicio": 2.28,
+      "fin": 2.72
+     },
+     {
+      "palabra": "dorada.",
+      "inicio": 2.76,
+      "fin": 3.28
+     },
+     {
+      "palabra": "—Fuiste",
+      "inicio": 3.68,
+      "fin": 4.16
+     },
+     {
+      "palabra": "muy",
+      "inicio": 4.4,
+      "fin": 4.64
+     },
+     {
+      "palabra": "valiente",
+      "inicio": 4.72,
+      "fin": 5.36
+     },
+     {
+      "palabra": "—dijo.",
+      "inicio": 5.76,
+      "fin": 6.24
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 6.64,
+      "fin": 7.12
+     },
+     {
+      "palabra": "sonrió:",
+      "inicio": 7.2,
+      "fin": 8.08
+     },
+     {
+      "palabra": "los",
+      "inicio": 8.24,
+      "fin": 8.48
+     },
+     {
+      "palabra": "dos",
+      "inicio": 8.56,
+      "fin": 8.8
+     },
+     {
+      "palabra": "habían",
+      "inicio": 8.88,
+      "fin": 9.2
+     },
+     {
+      "palabra": "sido",
+      "inicio": 9.28,
+      "fin": 9.44
+     },
+     {
+      "palabra": "valientes,",
+      "inicio": 9.52,
+      "fin": 10.56
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 10.68,
+      "fin": 11.2
+     },
+     {
+      "palabra": "y",
+      "inicio": 11.36,
+      "fin": 11.44
+     },
+     {
+      "palabra": "Miel.",
+      "inicio": 11.52,
+      "fin": 12.24
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/el-doctor-de-peluche/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.44,
+    "palabras": [
+     {
+      "palabra": "Today",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.8,
+      "fin": 1.04
+     },
+     {
+      "palabra": "had",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.28,
+      "fin": 1.36
+     },
+     {
+      "palabra": "checkup",
+      "inicio": 1.44,
+      "fin": 1.84
+     },
+     {
+      "palabra": "at",
+      "inicio": 1.88,
+      "fin": 1.92
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.0,
+      "fin": 2.04
+     },
+     {
+      "palabra": "doctor's.",
+      "inicio": 2.08,
+      "fin": 3.08
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 3.36,
+      "fin": 3.76
+     },
+     {
+      "palabra": "tummy",
+      "inicio": 3.8,
+      "fin": 4.16
+     },
+     {
+      "palabra": "felt",
+      "inicio": 4.24,
+      "fin": 4.48
+     },
+     {
+      "palabra": "tickly,",
+      "inicio": 4.56,
+      "fin": 5.44
+     },
+     {
+      "palabra": "like",
+      "inicio": 5.52,
+      "fin": 5.6
+     },
+     {
+      "palabra": "it",
+      "inicio": 5.68,
+      "fin": 5.76
+     },
+     {
+      "palabra": "had",
+      "inicio": 5.88,
+      "fin": 6.0
+     },
+     {
+      "palabra": "butterflies",
+      "inicio": 6.04,
+      "fin": 6.64
+     },
+     {
+      "palabra": "inside.",
+      "inicio": 6.72,
+      "fin": 7.52
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/el-doctor-de-peluche/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.96,
+    "palabras": [
+     {
+      "palabra": "In",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "waiting",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "room",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "there",
+      "inicio": 1.2,
+      "fin": 1.28
+     },
+     {
+      "palabra": "were",
+      "inicio": 1.4,
+      "fin": 1.52
+     },
+     {
+      "palabra": "toys",
+      "inicio": 1.64,
+      "fin": 2.08
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.32,
+      "fin": 2.4
+     },
+     {
+      "palabra": "fish",
+      "inicio": 2.48,
+      "fin": 2.64
+     },
+     {
+      "palabra": "tank.",
+      "inicio": 2.72,
+      "fin": 3.44
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 3.76,
+      "fin": 4.08
+     },
+     {
+      "palabra": "hugged",
+      "inicio": 4.16,
+      "fin": 4.48
+     },
+     {
+      "palabra": "Miel",
+      "inicio": 4.56,
+      "fin": 4.96
+     },
+     {
+      "palabra": "the",
+      "inicio": 5.0,
+      "fin": 5.04
+     },
+     {
+      "palabra": "teddy",
+      "inicio": 5.12,
+      "fin": 5.36
+     },
+     {
+      "palabra": "bear.",
+      "inicio": 5.44,
+      "fin": 6.0
+     },
+     {
+      "palabra": "\"You're",
+      "inicio": 6.24,
+      "fin": 6.48
+     },
+     {
+      "palabra": "coming",
+      "inicio": 6.64,
+      "fin": 6.8
+     },
+     {
+      "palabra": "with",
+      "inicio": 6.92,
+      "fin": 7.04
+     },
+     {
+      "palabra": "me,\"",
+      "inicio": 7.12,
+      "fin": 7.76
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.84,
+      "fin": 8.08
+     },
+     {
+      "palabra": "whispered.",
+      "inicio": 8.16,
+      "fin": 9.04
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/el-doctor-de-peluche/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.72,
+    "palabras": [
+     {
+      "palabra": "Doctor",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "Ana",
+      "inicio": 0.48,
+      "fin": 0.8
+     },
+     {
+      "palabra": "wore",
+      "inicio": 0.88,
+      "fin": 1.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "white",
+      "inicio": 1.28,
+      "fin": 1.52
+     },
+     {
+      "palabra": "coat",
+      "inicio": 1.6,
+      "fin": 1.92
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.16,
+      "fin": 2.28
+     },
+     {
+      "palabra": "big",
+      "inicio": 2.4,
+      "fin": 2.64
+     },
+     {
+      "palabra": "smile.",
+      "inicio": 2.72,
+      "fin": 3.28
+     },
+     {
+      "palabra": "\"First",
+      "inicio": 3.84,
+      "fin": 4.16
+     },
+     {
+      "palabra": "we",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "check",
+      "inicio": 4.4,
+      "fin": 4.56
+     },
+     {
+      "palabra": "Miel,\"",
+      "inicio": 4.64,
+      "fin": 5.28
+     },
+     {
+      "palabra": "she",
+      "inicio": 5.36,
+      "fin": 5.52
+     },
+     {
+      "palabra": "said.",
+      "inicio": 5.6,
+      "fin": 6.0
+     },
+     {
+      "palabra": "\"That",
+      "inicio": 6.48,
+      "fin": 6.72
+     },
+     {
+      "palabra": "way",
+      "inicio": 6.8,
+      "fin": 7.04
+     },
+     {
+      "palabra": "you",
+      "inicio": 7.2,
+      "fin": 7.28
+     },
+     {
+      "palabra": "can",
+      "inicio": 7.36,
+      "fin": 7.44
+     },
+     {
+      "palabra": "see",
+      "inicio": 7.52,
+      "fin": 7.6
+     },
+     {
+      "palabra": "how",
+      "inicio": 7.68,
+      "fin": 7.76
+     },
+     {
+      "palabra": "it",
+      "inicio": 7.84,
+      "fin": 7.92
+     },
+     {
+      "palabra": "works.\"",
+      "inicio": 8.0,
+      "fin": 8.8
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/el-doctor-de-peluche/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 11.68,
+    "palabras": [
+     {
+      "palabra": "With",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "stethoscope,",
+      "inicio": 0.32,
+      "fin": 1.28
+     },
+     {
+      "palabra": "they",
+      "inicio": 1.36,
+      "fin": 1.44
+     },
+     {
+      "palabra": "listened",
+      "inicio": 1.52,
+      "fin": 1.84
+     },
+     {
+      "palabra": "to",
+      "inicio": 1.88,
+      "fin": 1.92
+     },
+     {
+      "palabra": "Miel's",
+      "inicio": 2.0,
+      "fin": 2.4
+     },
+     {
+      "palabra": "heart.",
+      "inicio": 2.48,
+      "fin": 2.96
+     },
+     {
+      "palabra": "Boom,",
+      "inicio": 3.52,
+      "fin": 4.08
+     },
+     {
+      "palabra": "boom,",
+      "inicio": 4.28,
+      "fin": 4.72
+     },
+     {
+      "palabra": "boom.",
+      "inicio": 4.88,
+      "fin": 5.2
+     },
+     {
+      "palabra": "Then",
+      "inicio": 5.76,
+      "fin": 6.08
+     },
+     {
+      "palabra": "they",
+      "inicio": 6.24,
+      "fin": 6.32
+     },
+     {
+      "palabra": "listened",
+      "inicio": 6.4,
+      "fin": 6.72
+     },
+     {
+      "palabra": "to",
+      "inicio": 6.76,
+      "fin": 6.8
+     },
+     {
+      "palabra": "Emma's.",
+      "inicio": 6.88,
+      "fin": 7.44
+     },
+     {
+      "palabra": "Boom,",
+      "inicio": 7.92,
+      "fin": 8.32
+     },
+     {
+      "palabra": "boom,",
+      "inicio": 8.4,
+      "fin": 8.8
+     },
+     {
+      "palabra": "boom!",
+      "inicio": 9.0,
+      "fin": 9.36
+     },
+     {
+      "palabra": "It",
+      "inicio": 9.76,
+      "fin": 9.84
+     },
+     {
+      "palabra": "sounded",
+      "inicio": 9.92,
+      "fin": 10.32
+     },
+     {
+      "palabra": "just",
+      "inicio": 10.48,
+      "fin": 10.72
+     },
+     {
+      "palabra": "as",
+      "inicio": 10.8,
+      "fin": 10.88
+     },
+     {
+      "palabra": "strong.",
+      "inicio": 11.16,
+      "fin": 11.76
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/el-doctor-de-peluche/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.6,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "opened",
+      "inicio": 0.4,
+      "fin": 0.8
+     },
+     {
+      "palabra": "wide",
+      "inicio": 0.96,
+      "fin": 1.44
+     },
+     {
+      "palabra": "and",
+      "inicio": 1.52,
+      "fin": 1.6
+     },
+     {
+      "palabra": "said",
+      "inicio": 1.68,
+      "fin": 1.92
+     },
+     {
+      "palabra": "\"aaah.\"",
+      "inicio": 2.32,
+      "fin": 3.36
+     },
+     {
+      "palabra": "One",
+      "inicio": 4.0,
+      "fin": 4.16
+     },
+     {
+      "palabra": "deep",
+      "inicio": 4.24,
+      "fin": 4.48
+     },
+     {
+      "palabra": "breath,",
+      "inicio": 4.56,
+      "fin": 5.12
+     },
+     {
+      "palabra": "and",
+      "inicio": 5.16,
+      "fin": 5.2
+     },
+     {
+      "palabra": "it",
+      "inicio": 5.28,
+      "fin": 5.36
+     },
+     {
+      "palabra": "was",
+      "inicio": 5.48,
+      "fin": 5.6
+     },
+     {
+      "palabra": "all",
+      "inicio": 5.68,
+      "fin": 5.84
+     },
+     {
+      "palabra": "over,",
+      "inicio": 5.92,
+      "fin": 6.56
+     },
+     {
+      "palabra": "quick",
+      "inicio": 6.64,
+      "fin": 6.8
+     },
+     {
+      "palabra": "as",
+      "inicio": 6.88,
+      "fin": 6.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 7.0,
+      "fin": 7.04
+     },
+     {
+      "palabra": "wink.",
+      "inicio": 7.08,
+      "fin": 7.68
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/el-doctor-de-peluche/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 12.32,
+    "palabras": [
+     {
+      "palabra": "On",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "way",
+      "inicio": 0.32,
+      "fin": 0.48
+     },
+     {
+      "palabra": "out,",
+      "inicio": 0.56,
+      "fin": 1.12
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.16,
+      "fin": 1.2
+     },
+     {
+      "palabra": "doctor",
+      "inicio": 1.28,
+      "fin": 1.6
+     },
+     {
+      "palabra": "gave",
+      "inicio": 1.68,
+      "fin": 1.84
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 2.0,
+      "fin": 2.24
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.32,
+      "fin": 2.4
+     },
+     {
+      "palabra": "golden",
+      "inicio": 2.56,
+      "fin": 2.96
+     },
+     {
+      "palabra": "star.",
+      "inicio": 3.12,
+      "fin": 3.68
+     },
+     {
+      "palabra": "\"You",
+      "inicio": 4.16,
+      "fin": 4.32
+     },
+     {
+      "palabra": "were",
+      "inicio": 4.48,
+      "fin": 4.64
+     },
+     {
+      "palabra": "so",
+      "inicio": 4.72,
+      "fin": 5.04
+     },
+     {
+      "palabra": "brave,\"",
+      "inicio": 5.2,
+      "fin": 6.08
+     },
+     {
+      "palabra": "she",
+      "inicio": 6.16,
+      "fin": 6.4
+     },
+     {
+      "palabra": "said.",
+      "inicio": 6.56,
+      "fin": 6.8
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.28,
+      "fin": 7.52
+     },
+     {
+      "palabra": "smiled.",
+      "inicio": 7.6,
+      "fin": 8.24
+     },
+     {
+      "palabra": "Both",
+      "inicio": 8.72,
+      "fin": 8.96
+     },
+     {
+      "palabra": "of",
+      "inicio": 9.04,
+      "fin": 9.12
+     },
+     {
+      "palabra": "them",
+      "inicio": 9.24,
+      "fin": 9.36
+     },
+     {
+      "palabra": "had",
+      "inicio": 9.44,
+      "fin": 9.52
+     },
+     {
+      "palabra": "been",
+      "inicio": 9.6,
+      "fin": 9.68
+     },
+     {
+      "palabra": "brave,",
+      "inicio": 9.76,
+      "fin": 10.72
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 10.8,
+      "fin": 11.12
+     },
+     {
+      "palabra": "and",
+      "inicio": 11.36,
+      "fin": 11.6
+     },
+     {
+      "palabra": "Miel.",
+      "inicio": 11.68,
+      "fin": 12.4
+     }
+    ]
+   }
+  }
+ },
+ "un-dia-gris": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/un-dia-gris/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.4,
+    "palabras": [
+     {
+      "palabra": "Afuera",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "llovía",
+      "inicio": 0.6,
+      "fin": 1.36
+     },
+     {
+      "palabra": "y",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "llovía.",
+      "inicio": 1.6,
+      "fin": 2.52
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 2.8,
+      "fin": 3.28
+     },
+     {
+      "palabra": "miraba",
+      "inicio": 3.36,
+      "fin": 3.68
+     },
+     {
+      "palabra": "por",
+      "inicio": 3.76,
+      "fin": 3.84
+     },
+     {
+      "palabra": "la",
+      "inicio": 3.92,
+      "fin": 4.0
+     },
+     {
+      "palabra": "ventana",
+      "inicio": 4.16,
+      "fin": 4.56
+     },
+     {
+      "palabra": "con",
+      "inicio": 4.64,
+      "fin": 4.72
+     },
+     {
+      "palabra": "los",
+      "inicio": 4.8,
+      "fin": 4.88
+     },
+     {
+      "palabra": "brazos",
+      "inicio": 4.96,
+      "fin": 5.36
+     },
+     {
+      "palabra": "cruzados.",
+      "inicio": 5.44,
+      "fin": 6.24
+     },
+     {
+      "palabra": "Hoy",
+      "inicio": 6.72,
+      "fin": 7.04
+     },
+     {
+      "palabra": "no",
+      "inicio": 7.2,
+      "fin": 7.28
+     },
+     {
+      "palabra": "había",
+      "inicio": 7.36,
+      "fin": 7.6
+     },
+     {
+      "palabra": "parque.",
+      "inicio": 7.68,
+      "fin": 8.48
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/un-dia-gris/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.2,
+    "palabras": [
+     {
+      "palabra": "—Estoy",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "un",
+      "inicio": 0.56,
+      "fin": 0.64
+     },
+     {
+      "palabra": "poquito",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "triste",
+      "inicio": 1.2,
+      "fin": 1.76
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 2.24,
+      "fin": 2.64
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 2.72,
+      "fin": 3.28
+     },
+     {
+      "palabra": "Y",
+      "inicio": 3.68,
+      "fin": 3.76
+     },
+     {
+      "palabra": "no",
+      "inicio": 3.84,
+      "fin": 3.92
+     },
+     {
+      "palabra": "pasaba",
+      "inicio": 4.0,
+      "fin": 4.4
+     },
+     {
+      "palabra": "nada",
+      "inicio": 4.48,
+      "fin": 4.8
+     },
+     {
+      "palabra": "por",
+      "inicio": 4.88,
+      "fin": 4.96
+     },
+     {
+      "palabra": "estar",
+      "inicio": 5.04,
+      "fin": 5.28
+     },
+     {
+      "palabra": "así.",
+      "inicio": 5.36,
+      "fin": 5.76
+     },
+     {
+      "palabra": "Las",
+      "inicio": 6.24,
+      "fin": 6.4
+     },
+     {
+      "palabra": "nubes",
+      "inicio": 6.48,
+      "fin": 6.88
+     },
+     {
+      "palabra": "también",
+      "inicio": 6.92,
+      "fin": 7.36
+     },
+     {
+      "palabra": "se",
+      "inicio": 7.44,
+      "fin": 7.6
+     },
+     {
+      "palabra": "ponen",
+      "inicio": 7.68,
+      "fin": 7.84
+     },
+     {
+      "palabra": "tristes",
+      "inicio": 7.92,
+      "fin": 8.4
+     },
+     {
+      "palabra": "a",
+      "inicio": 8.44,
+      "fin": 8.48
+     },
+     {
+      "palabra": "veces.",
+      "inicio": 8.56,
+      "fin": 9.28
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/un-dia-gris/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.72,
+    "palabras": [
+     {
+      "palabra": "Las",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "gotas",
+      "inicio": 0.32,
+      "fin": 0.72
+     },
+     {
+      "palabra": "bajaban",
+      "inicio": 0.8,
+      "fin": 1.36
+     },
+     {
+      "palabra": "por",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "el",
+      "inicio": 1.56,
+      "fin": 1.6
+     },
+     {
+      "palabra": "vidrio,",
+      "inicio": 1.68,
+      "fin": 2.4
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.48,
+      "fin": 2.64
+     },
+     {
+      "palabra": "carrera",
+      "inicio": 2.8,
+      "fin": 3.28
+     },
+     {
+      "palabra": "de",
+      "inicio": 3.32,
+      "fin": 3.36
+     },
+     {
+      "palabra": "gotitas.",
+      "inicio": 3.44,
+      "fin": 4.16
+     },
+     {
+      "palabra": "—Esa",
+      "inicio": 4.56,
+      "fin": 4.88
+     },
+     {
+      "palabra": "va",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 5.08,
+      "fin": 5.12
+     },
+     {
+      "palabra": "ganar",
+      "inicio": 5.2,
+      "fin": 5.6
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 5.92,
+      "fin": 6.24
+     },
+     {
+      "palabra": "Emilia—.",
+      "inicio": 6.32,
+      "fin": 7.04
+     },
+     {
+      "palabra": "¡No,",
+      "inicio": 7.12,
+      "fin": 7.68
+     },
+     {
+      "palabra": "esa",
+      "inicio": 7.84,
+      "fin": 8.0
+     },
+     {
+      "palabra": "otra!",
+      "inicio": 8.08,
+      "fin": 8.8
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/un-dia-gris/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.32,
+    "palabras": [
+     {
+      "palabra": "Entonces",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 0.72,
+      "fin": 1.2
+     },
+     {
+      "palabra": "se",
+      "inicio": 1.36,
+      "fin": 1.52
+     },
+     {
+      "palabra": "puso",
+      "inicio": 1.64,
+      "fin": 1.84
+     },
+     {
+      "palabra": "las",
+      "inicio": 1.92,
+      "fin": 2.0
+     },
+     {
+      "palabra": "botas",
+      "inicio": 2.08,
+      "fin": 2.4
+     },
+     {
+      "palabra": "rojas",
+      "inicio": 2.48,
+      "fin": 3.04
+     },
+     {
+      "palabra": "y",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "salió",
+      "inicio": 3.28,
+      "fin": 3.6
+     },
+     {
+      "palabra": "al",
+      "inicio": 3.68,
+      "fin": 3.76
+     },
+     {
+      "palabra": "balcón",
+      "inicio": 3.84,
+      "fin": 4.32
+     },
+     {
+      "palabra": "con",
+      "inicio": 4.4,
+      "fin": 4.56
+     },
+     {
+      "palabra": "un",
+      "inicio": 4.64,
+      "fin": 4.72
+     },
+     {
+      "palabra": "paraguas",
+      "inicio": 4.8,
+      "fin": 5.28
+     },
+     {
+      "palabra": "grande.",
+      "inicio": 5.36,
+      "fin": 6.08
+     },
+     {
+      "palabra": "¡Plic,",
+      "inicio": 6.32,
+      "fin": 6.64
+     },
+     {
+      "palabra": "plic,",
+      "inicio": 6.68,
+      "fin": 7.04
+     },
+     {
+      "palabra": "ploc!",
+      "inicio": 7.173,
+      "fin": 7.52
+     },
+     {
+      "palabra": "La",
+      "inicio": 7.92,
+      "fin": 8.08
+     },
+     {
+      "palabra": "lluvia",
+      "inicio": 8.16,
+      "fin": 8.56
+     },
+     {
+      "palabra": "cantaba",
+      "inicio": 8.64,
+      "fin": 9.2
+     },
+     {
+      "palabra": "una",
+      "inicio": 9.28,
+      "fin": 9.44
+     },
+     {
+      "palabra": "canción.",
+      "inicio": 9.52,
+      "fin": 10.4
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/un-dia-gris/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.64,
+    "palabras": [
+     {
+      "palabra": "Más",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "tarde,",
+      "inicio": 0.32,
+      "fin": 1.04
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 1.12,
+      "fin": 1.52
+     },
+     {
+      "palabra": "construyó",
+      "inicio": 1.6,
+      "fin": 2.08
+     },
+     {
+      "palabra": "un",
+      "inicio": 2.2,
+      "fin": 2.32
+     },
+     {
+      "palabra": "fuerte",
+      "inicio": 2.4,
+      "fin": 2.8
+     },
+     {
+      "palabra": "con",
+      "inicio": 2.88,
+      "fin": 3.04
+     },
+     {
+      "palabra": "mantas",
+      "inicio": 3.12,
+      "fin": 3.6
+     },
+     {
+      "palabra": "y",
+      "inicio": 3.68,
+      "fin": 3.76
+     },
+     {
+      "palabra": "almohadas.",
+      "inicio": 3.84,
+      "fin": 4.64
+     },
+     {
+      "palabra": "Adentro",
+      "inicio": 4.88,
+      "fin": 5.52
+     },
+     {
+      "palabra": "había",
+      "inicio": 5.6,
+      "fin": 5.92
+     },
+     {
+      "palabra": "luz,",
+      "inicio": 6.0,
+      "fin": 6.56
+     },
+     {
+      "palabra": "galletitas",
+      "inicio": 6.6,
+      "fin": 7.44
+     },
+     {
+      "palabra": "y",
+      "inicio": 7.6,
+      "fin": 7.68
+     },
+     {
+      "palabra": "un",
+      "inicio": 7.76,
+      "fin": 7.84
+     },
+     {
+      "palabra": "cuento.",
+      "inicio": 7.92,
+      "fin": 8.72
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/un-dia-gris/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.76,
+    "palabras": [
+     {
+      "palabra": "Al",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "caer",
+      "inicio": 0.24,
+      "fin": 0.48
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.56,
+      "fin": 0.64
+     },
+     {
+      "palabra": "tarde,",
+      "inicio": 0.72,
+      "fin": 1.36
+     },
+     {
+      "palabra": "la",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "lluvia",
+      "inicio": 1.6,
+      "fin": 1.92
+     },
+     {
+      "palabra": "se",
+      "inicio": 2.04,
+      "fin": 2.16
+     },
+     {
+      "palabra": "fue",
+      "inicio": 2.2,
+      "fin": 2.4
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.72,
+      "fin": 2.8
+     },
+     {
+      "palabra": "apareció",
+      "inicio": 2.88,
+      "fin": 3.44
+     },
+     {
+      "palabra": "un",
+      "inicio": 3.52,
+      "fin": 3.6
+     },
+     {
+      "palabra": "arcoíris.",
+      "inicio": 3.68,
+      "fin": 4.68
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 4.88,
+      "fin": 5.44
+     },
+     {
+      "palabra": "sonrió.",
+      "inicio": 5.52,
+      "fin": 6.32
+     },
+     {
+      "palabra": "El",
+      "inicio": 6.56,
+      "fin": 6.72
+     },
+     {
+      "palabra": "día",
+      "inicio": 6.84,
+      "fin": 6.96
+     },
+     {
+      "palabra": "gris",
+      "inicio": 7.04,
+      "fin": 7.52
+     },
+     {
+      "palabra": "había",
+      "inicio": 7.6,
+      "fin": 7.92
+     },
+     {
+      "palabra": "terminado",
+      "inicio": 8.0,
+      "fin": 8.64
+     },
+     {
+      "palabra": "con",
+      "inicio": 8.76,
+      "fin": 8.88
+     },
+     {
+      "palabra": "colores.",
+      "inicio": 9.0,
+      "fin": 9.84
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/un-dia-gris/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.84,
+    "palabras": [
+     {
+      "palabra": "Outside",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "it",
+      "inicio": 0.72,
+      "fin": 0.88
+     },
+     {
+      "palabra": "rained",
+      "inicio": 1.04,
+      "fin": 1.6
+     },
+     {
+      "palabra": "and",
+      "inicio": 1.72,
+      "fin": 1.84
+     },
+     {
+      "palabra": "rained.",
+      "inicio": 1.92,
+      "fin": 2.56
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 3.2,
+      "fin": 3.44
+     },
+     {
+      "palabra": "watched",
+      "inicio": 3.52,
+      "fin": 3.84
+     },
+     {
+      "palabra": "from",
+      "inicio": 3.92,
+      "fin": 4.08
+     },
+     {
+      "palabra": "the",
+      "inicio": 4.12,
+      "fin": 4.16
+     },
+     {
+      "palabra": "window",
+      "inicio": 4.24,
+      "fin": 4.64
+     },
+     {
+      "palabra": "with",
+      "inicio": 4.72,
+      "fin": 4.96
+     },
+     {
+      "palabra": "arms",
+      "inicio": 5.04,
+      "fin": 5.36
+     },
+     {
+      "palabra": "crossed.",
+      "inicio": 5.44,
+      "fin": 6.0
+     },
+     {
+      "palabra": "No",
+      "inicio": 6.56,
+      "fin": 6.72
+     },
+     {
+      "palabra": "park",
+      "inicio": 6.8,
+      "fin": 7.04
+     },
+     {
+      "palabra": "today.",
+      "inicio": 7.12,
+      "fin": 7.84
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/un-dia-gris/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 6.8,
+    "palabras": [
+     {
+      "palabra": "\"I'm",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.32,
+      "fin": 0.36
+     },
+     {
+      "palabra": "little",
+      "inicio": 0.4,
+      "fin": 0.64
+     },
+     {
+      "palabra": "sad,\"",
+      "inicio": 0.8,
+      "fin": 1.6
+     },
+     {
+      "palabra": "said",
+      "inicio": 1.84,
+      "fin": 2.0
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 2.08,
+      "fin": 2.56
+     },
+     {
+      "palabra": "And",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "that",
+      "inicio": 3.28,
+      "fin": 3.36
+     },
+     {
+      "palabra": "was",
+      "inicio": 3.44,
+      "fin": 3.52
+     },
+     {
+      "palabra": "okay.",
+      "inicio": 3.6,
+      "fin": 4.24
+     },
+     {
+      "palabra": "Clouds",
+      "inicio": 4.72,
+      "fin": 5.08
+     },
+     {
+      "palabra": "get",
+      "inicio": 5.12,
+      "fin": 5.28
+     },
+     {
+      "palabra": "sad",
+      "inicio": 5.36,
+      "fin": 5.6
+     },
+     {
+      "palabra": "sometimes",
+      "inicio": 5.88,
+      "fin": 6.16
+     },
+     {
+      "palabra": "too.",
+      "inicio": 6.24,
+      "fin": 6.88
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/un-dia-gris/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.32,
+    "palabras": [
+     {
+      "palabra": "Raindrops",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "slid",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "down",
+      "inicio": 1.16,
+      "fin": 1.28
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.32,
+      "fin": 1.36
+     },
+     {
+      "palabra": "glass,",
+      "inicio": 1.44,
+      "fin": 2.32
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.4,
+      "fin": 2.48
+     },
+     {
+      "palabra": "race",
+      "inicio": 2.56,
+      "fin": 2.96
+     },
+     {
+      "palabra": "of",
+      "inicio": 3.04,
+      "fin": 3.12
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 3.28,
+      "fin": 3.6
+     },
+     {
+      "palabra": "drops.",
+      "inicio": 3.68,
+      "fin": 4.52
+     },
+     {
+      "palabra": "\"That",
+      "inicio": 4.8,
+      "fin": 4.96
+     },
+     {
+      "palabra": "one",
+      "inicio": 5.04,
+      "fin": 5.12
+     },
+     {
+      "palabra": "will",
+      "inicio": 5.2,
+      "fin": 5.28
+     },
+     {
+      "palabra": "win,\"",
+      "inicio": 5.36,
+      "fin": 6.0
+     },
+     {
+      "palabra": "said",
+      "inicio": 6.08,
+      "fin": 6.24
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 6.32,
+      "fin": 6.72
+     },
+     {
+      "palabra": "\"No,",
+      "inicio": 7.04,
+      "fin": 7.44
+     },
+     {
+      "palabra": "that",
+      "inicio": 7.52,
+      "fin": 7.68
+     },
+     {
+      "palabra": "one!\"",
+      "inicio": 7.76,
+      "fin": 8.4
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/un-dia-gris/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.84,
+    "palabras": [
+     {
+      "palabra": "Then",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.56,
+      "fin": 0.8
+     },
+     {
+      "palabra": "put",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "on",
+      "inicio": 1.04,
+      "fin": 1.2
+     },
+     {
+      "palabra": "red",
+      "inicio": 1.28,
+      "fin": 1.52
+     },
+     {
+      "palabra": "boots",
+      "inicio": 1.6,
+      "fin": 2.08
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.16,
+      "fin": 2.32
+     },
+     {
+      "palabra": "stepped",
+      "inicio": 2.4,
+      "fin": 2.72
+     },
+     {
+      "palabra": "onto",
+      "inicio": 2.8,
+      "fin": 3.04
+     },
+     {
+      "palabra": "the",
+      "inicio": 3.08,
+      "fin": 3.12
+     },
+     {
+      "palabra": "balcony",
+      "inicio": 3.2,
+      "fin": 3.76
+     },
+     {
+      "palabra": "under",
+      "inicio": 3.84,
+      "fin": 4.08
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.16,
+      "fin": 4.24
+     },
+     {
+      "palabra": "big",
+      "inicio": 4.4,
+      "fin": 4.64
+     },
+     {
+      "palabra": "umbrella.",
+      "inicio": 4.8,
+      "fin": 5.68
+     },
+     {
+      "palabra": "Plink,",
+      "inicio": 6.0,
+      "fin": 6.48
+     },
+     {
+      "palabra": "plink,",
+      "inicio": 6.52,
+      "fin": 6.96
+     },
+     {
+      "palabra": "plop!",
+      "inicio": 7.0,
+      "fin": 7.52
+     },
+     {
+      "palabra": "The",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "rain",
+      "inicio": 8.08,
+      "fin": 8.4
+     },
+     {
+      "palabra": "was",
+      "inicio": 8.48,
+      "fin": 8.64
+     },
+     {
+      "palabra": "singing",
+      "inicio": 8.68,
+      "fin": 8.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 9.0,
+      "fin": 9.04
+     },
+     {
+      "palabra": "song.",
+      "inicio": 9.12,
+      "fin": 9.92
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/un-dia-gris/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.84,
+    "palabras": [
+     {
+      "palabra": "Later,",
+      "inicio": 0.0,
+      "fin": 0.8
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.88,
+      "fin": 1.12
+     },
+     {
+      "palabra": "built",
+      "inicio": 1.2,
+      "fin": 1.36
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "fort",
+      "inicio": 1.6,
+      "fin": 1.92
+     },
+     {
+      "palabra": "with",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "blankets",
+      "inicio": 2.24,
+      "fin": 2.8
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.88,
+      "fin": 2.96
+     },
+     {
+      "palabra": "pillows.",
+      "inicio": 3.04,
+      "fin": 4.0
+     },
+     {
+      "palabra": "Inside",
+      "inicio": 4.32,
+      "fin": 4.88
+     },
+     {
+      "palabra": "there",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "was",
+      "inicio": 5.12,
+      "fin": 5.28
+     },
+     {
+      "palabra": "light,",
+      "inicio": 5.36,
+      "fin": 6.08
+     },
+     {
+      "palabra": "cookies",
+      "inicio": 6.4,
+      "fin": 6.72
+     },
+     {
+      "palabra": "and",
+      "inicio": 6.8,
+      "fin": 6.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 7.0,
+      "fin": 7.04
+     },
+     {
+      "palabra": "story.",
+      "inicio": 7.12,
+      "fin": 7.84
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/un-dia-gris/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.72,
+    "palabras": [
+     {
+      "palabra": "As",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "evening",
+      "inicio": 0.32,
+      "fin": 0.72
+     },
+     {
+      "palabra": "came,",
+      "inicio": 0.8,
+      "fin": 1.44
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.52,
+      "fin": 1.6
+     },
+     {
+      "palabra": "rain",
+      "inicio": 1.68,
+      "fin": 1.92
+     },
+     {
+      "palabra": "left",
+      "inicio": 2.0,
+      "fin": 2.48
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.64,
+      "fin": 2.72
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.8,
+      "fin": 2.88
+     },
+     {
+      "palabra": "rainbow",
+      "inicio": 2.96,
+      "fin": 3.36
+     },
+     {
+      "palabra": "appeared.",
+      "inicio": 3.64,
+      "fin": 4.0
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 4.64,
+      "fin": 4.88
+     },
+     {
+      "palabra": "smiled.",
+      "inicio": 4.96,
+      "fin": 5.68
+     },
+     {
+      "palabra": "The",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "gray",
+      "inicio": 6.32,
+      "fin": 6.56
+     },
+     {
+      "palabra": "day",
+      "inicio": 6.64,
+      "fin": 6.96
+     },
+     {
+      "palabra": "had",
+      "inicio": 7.04,
+      "fin": 7.28
+     },
+     {
+      "palabra": "ended",
+      "inicio": 7.36,
+      "fin": 7.68
+     },
+     {
+      "palabra": "in",
+      "inicio": 7.76,
+      "fin": 8.0
+     },
+     {
+      "palabra": "color.",
+      "inicio": 8.08,
+      "fin": 8.8
+     }
+    ]
+   }
+  }
+ },
+ "el-columpio-de-dos": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/el-columpio-de-dos/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.64,
+    "palabras": [
+     {
+      "palabra": "En",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "el",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "parque,",
+      "inicio": 0.4,
+      "fin": 1.04
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 1.12,
+      "fin": 1.52
+     },
+     {
+      "palabra": "corrió",
+      "inicio": 1.6,
+      "fin": 2.08
+     },
+     {
+      "palabra": "hacia",
+      "inicio": 2.12,
+      "fin": 2.32
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.36,
+      "fin": 2.4
+     },
+     {
+      "palabra": "columpio",
+      "inicio": 2.48,
+      "fin": 2.88
+     },
+     {
+      "palabra": "rojo.",
+      "inicio": 3.04,
+      "fin": 3.44
+     },
+     {
+      "palabra": "¡Ya",
+      "inicio": 3.84,
+      "fin": 4.08
+     },
+     {
+      "palabra": "casi",
+      "inicio": 4.16,
+      "fin": 4.48
+     },
+     {
+      "palabra": "llegaba!",
+      "inicio": 4.56,
+      "fin": 5.2
+     },
+     {
+      "palabra": "Pero",
+      "inicio": 5.68,
+      "fin": 6.0
+     },
+     {
+      "palabra": "otro",
+      "inicio": 6.24,
+      "fin": 6.56
+     },
+     {
+      "palabra": "niño",
+      "inicio": 6.64,
+      "fin": 6.96
+     },
+     {
+      "palabra": "llegó",
+      "inicio": 7.0,
+      "fin": 7.28
+     },
+     {
+      "palabra": "al",
+      "inicio": 7.4,
+      "fin": 7.52
+     },
+     {
+      "palabra": "mismo",
+      "inicio": 7.627,
+      "fin": 7.84
+     },
+     {
+      "palabra": "tiempo.",
+      "inicio": 8.0,
+      "fin": 8.72
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/el-columpio-de-dos/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.48,
+    "palabras": [
+     {
+      "palabra": "Los",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "dos",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "se",
+      "inicio": 0.8,
+      "fin": 0.96
+     },
+     {
+      "palabra": "quedaron",
+      "inicio": 1.0,
+      "fin": 1.44
+     },
+     {
+      "palabra": "quietos.",
+      "inicio": 1.52,
+      "fin": 2.44
+     },
+     {
+      "palabra": "Los",
+      "inicio": 2.72,
+      "fin": 2.96
+     },
+     {
+      "palabra": "dos",
+      "inicio": 3.04,
+      "fin": 3.36
+     },
+     {
+      "palabra": "querían",
+      "inicio": 3.48,
+      "fin": 3.84
+     },
+     {
+      "palabra": "el",
+      "inicio": 3.96,
+      "fin": 4.08
+     },
+     {
+      "palabra": "mismo",
+      "inicio": 4.12,
+      "fin": 4.48
+     },
+     {
+      "palabra": "columpio.",
+      "inicio": 4.56,
+      "fin": 5.48
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 5.76,
+      "fin": 6.32
+     },
+     {
+      "palabra": "sintió",
+      "inicio": 6.36,
+      "fin": 6.72
+     },
+     {
+      "palabra": "un",
+      "inicio": 6.8,
+      "fin": 6.88
+     },
+     {
+      "palabra": "calorcito",
+      "inicio": 7.0,
+      "fin": 7.68
+     },
+     {
+      "palabra": "en",
+      "inicio": 7.72,
+      "fin": 7.76
+     },
+     {
+      "palabra": "la",
+      "inicio": 7.84,
+      "fin": 7.92
+     },
+     {
+      "palabra": "cara.",
+      "inicio": 8.0,
+      "fin": 8.56
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/el-columpio-de-dos/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 7.12,
+    "palabras": [
+     {
+      "palabra": "—Yo",
+      "inicio": 0.0,
+      "fin": 0.2
+     },
+     {
+      "palabra": "me",
+      "inicio": 0.24,
+      "fin": 0.36
+     },
+     {
+      "palabra": "llamo",
+      "inicio": 0.4,
+      "fin": 0.667
+     },
+     {
+      "palabra": "Teo",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 1.68,
+      "fin": 2.0
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.04,
+      "fin": 2.08
+     },
+     {
+      "palabra": "niño,",
+      "inicio": 2.16,
+      "fin": 2.8
+     },
+     {
+      "palabra": "bajito.",
+      "inicio": 2.88,
+      "fin": 3.52
+     },
+     {
+      "palabra": "—Yo",
+      "inicio": 4.0,
+      "fin": 4.16
+     },
+     {
+      "palabra": "me",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "llamo",
+      "inicio": 4.36,
+      "fin": 4.56
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 4.64,
+      "fin": 5.32
+     },
+     {
+      "palabra": "¿Cuál",
+      "inicio": 5.52,
+      "fin": 5.68
+     },
+     {
+      "palabra": "es",
+      "inicio": 5.72,
+      "fin": 5.76
+     },
+     {
+      "palabra": "tu",
+      "inicio": 5.84,
+      "fin": 5.92
+     },
+     {
+      "palabra": "juego",
+      "inicio": 6.0,
+      "fin": 6.16
+     },
+     {
+      "palabra": "favorito?",
+      "inicio": 6.24,
+      "fin": 7.2
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/el-columpio-de-dos/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.76,
+    "palabras": [
+     {
+      "palabra": "—Subirme",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "muy",
+      "inicio": 0.8,
+      "fin": 1.12
+     },
+     {
+      "palabra": "alto",
+      "inicio": 1.2,
+      "fin": 1.6
+     },
+     {
+      "palabra": "—dijeron",
+      "inicio": 2.0,
+      "fin": 2.48
+     },
+     {
+      "palabra": "los",
+      "inicio": 2.6,
+      "fin": 2.72
+     },
+     {
+      "palabra": "dos",
+      "inicio": 2.84,
+      "fin": 2.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.0,
+      "fin": 3.04
+     },
+     {
+      "palabra": "la",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "vez.",
+      "inicio": 3.28,
+      "fin": 3.72
+     },
+     {
+      "palabra": "Y",
+      "inicio": 3.84,
+      "fin": 3.92
+     },
+     {
+      "palabra": "se",
+      "inicio": 4.0,
+      "fin": 4.16
+     },
+     {
+      "palabra": "rieron.",
+      "inicio": 4.36,
+      "fin": 4.8
+     },
+     {
+      "palabra": "—¡Tengo",
+      "inicio": 5.28,
+      "fin": 5.52
+     },
+     {
+      "palabra": "una",
+      "inicio": 5.6,
+      "fin": 5.76
+     },
+     {
+      "palabra": "idea!",
+      "inicio": 5.96,
+      "fin": 6.48
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 6.56,
+      "fin": 6.8
+     },
+     {
+      "palabra": "Emilia—.",
+      "inicio": 6.88,
+      "fin": 7.72
+     },
+     {
+      "palabra": "Primero",
+      "inicio": 7.76,
+      "fin": 8.16
+     },
+     {
+      "palabra": "tú,",
+      "inicio": 8.24,
+      "fin": 8.8
+     },
+     {
+      "palabra": "después",
+      "inicio": 8.92,
+      "fin": 9.28
+     },
+     {
+      "palabra": "yo.",
+      "inicio": 9.4,
+      "fin": 9.84
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/el-columpio-de-dos/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.72,
+    "palabras": [
+     {
+      "palabra": "Teo",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "se",
+      "inicio": 0.4,
+      "fin": 0.48
+     },
+     {
+      "palabra": "columpió",
+      "inicio": 0.52,
+      "fin": 1.04
+     },
+     {
+      "palabra": "hasta",
+      "inicio": 1.08,
+      "fin": 1.44
+     },
+     {
+      "palabra": "casi",
+      "inicio": 1.6,
+      "fin": 1.92
+     },
+     {
+      "palabra": "tocar",
+      "inicio": 2.0,
+      "fin": 2.32
+     },
+     {
+      "palabra": "las",
+      "inicio": 2.44,
+      "fin": 2.56
+     },
+     {
+      "palabra": "nubes.",
+      "inicio": 2.64,
+      "fin": 3.12
+     },
+     {
+      "palabra": "Después",
+      "inicio": 3.52,
+      "fin": 4.08
+     },
+     {
+      "palabra": "le",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "tocó",
+      "inicio": 4.4,
+      "fin": 4.64
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.68,
+      "fin": 4.72
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 4.8,
+      "fin": 5.28
+     },
+     {
+      "palabra": "Contaron",
+      "inicio": 5.68,
+      "fin": 6.16
+     },
+     {
+      "palabra": "juntos:",
+      "inicio": 6.24,
+      "fin": 6.8
+     },
+     {
+      "palabra": "uno,",
+      "inicio": 7.28,
+      "fin": 8.08
+     },
+     {
+      "palabra": "dos,",
+      "inicio": 8.36,
+      "fin": 8.96
+     },
+     {
+      "palabra": "tres…",
+      "inicio": 9.2,
+      "fin": 9.84
+     },
+     {
+      "palabra": "¡arriba!",
+      "inicio": 9.92,
+      "fin": 10.8
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/el-columpio-de-dos/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.56,
+    "palabras": [
+     {
+      "palabra": "Cuando",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "el",
+      "inicio": 0.28,
+      "fin": 0.32
+     },
+     {
+      "palabra": "sol",
+      "inicio": 0.48,
+      "fin": 0.64
+     },
+     {
+      "palabra": "se",
+      "inicio": 0.72,
+      "fin": 0.88
+     },
+     {
+      "palabra": "fue",
+      "inicio": 0.92,
+      "fin": 1.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.08,
+      "fin": 1.12
+     },
+     {
+      "palabra": "dormir,",
+      "inicio": 1.16,
+      "fin": 2.0
+     },
+     {
+      "palabra": "Teo",
+      "inicio": 2.08,
+      "fin": 2.32
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.4,
+      "fin": 2.44
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 2.48,
+      "fin": 2.96
+     },
+     {
+      "palabra": "se",
+      "inicio": 3.04,
+      "fin": 3.12
+     },
+     {
+      "palabra": "despidieron.",
+      "inicio": 3.2,
+      "fin": 4.0
+     },
+     {
+      "palabra": "—Mañana",
+      "inicio": 4.4,
+      "fin": 4.8
+     },
+     {
+      "palabra": "nos",
+      "inicio": 4.88,
+      "fin": 5.04
+     },
+     {
+      "palabra": "vemos",
+      "inicio": 5.08,
+      "fin": 5.36
+     },
+     {
+      "palabra": "en",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "el",
+      "inicio": 5.56,
+      "fin": 5.6
+     },
+     {
+      "palabra": "columpio",
+      "inicio": 5.68,
+      "fin": 6.24
+     },
+     {
+      "palabra": "—dijeron.",
+      "inicio": 6.56,
+      "fin": 7.28
+     },
+     {
+      "palabra": "Y",
+      "inicio": 7.6,
+      "fin": 7.68
+     },
+     {
+      "palabra": "los",
+      "inicio": 7.8,
+      "fin": 7.92
+     },
+     {
+      "palabra": "dos",
+      "inicio": 8.0,
+      "fin": 8.32
+     },
+     {
+      "palabra": "tenían",
+      "inicio": 8.48,
+      "fin": 9.04
+     },
+     {
+      "palabra": "un",
+      "inicio": 9.2,
+      "fin": 9.36
+     },
+     {
+      "palabra": "amigo",
+      "inicio": 9.44,
+      "fin": 9.84
+     },
+     {
+      "palabra": "nuevo.",
+      "inicio": 9.92,
+      "fin": 10.64
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/el-columpio-de-dos/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.44,
+    "palabras": [
+     {
+      "palabra": "At",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.24,
+      "fin": 0.32
+     },
+     {
+      "palabra": "park,",
+      "inicio": 0.4,
+      "fin": 1.04
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.2,
+      "fin": 1.36
+     },
+     {
+      "palabra": "ran",
+      "inicio": 1.52,
+      "fin": 1.84
+     },
+     {
+      "palabra": "to",
+      "inicio": 1.88,
+      "fin": 1.92
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "red",
+      "inicio": 2.16,
+      "fin": 2.4
+     },
+     {
+      "palabra": "swing.",
+      "inicio": 2.48,
+      "fin": 3.28
+     },
+     {
+      "palabra": "Almost",
+      "inicio": 3.36,
+      "fin": 3.76
+     },
+     {
+      "palabra": "there!",
+      "inicio": 3.96,
+      "fin": 4.56
+     },
+     {
+      "palabra": "But",
+      "inicio": 4.68,
+      "fin": 4.8
+     },
+     {
+      "palabra": "another",
+      "inicio": 4.88,
+      "fin": 5.28
+     },
+     {
+      "palabra": "child",
+      "inicio": 5.36,
+      "fin": 5.68
+     },
+     {
+      "palabra": "arrived",
+      "inicio": 5.76,
+      "fin": 6.08
+     },
+     {
+      "palabra": "at",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "the",
+      "inicio": 6.32,
+      "fin": 6.4
+     },
+     {
+      "palabra": "same",
+      "inicio": 6.52,
+      "fin": 6.64
+     },
+     {
+      "palabra": "time.",
+      "inicio": 6.72,
+      "fin": 7.52
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/el-columpio-de-dos/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 6.88,
+    "palabras": [
+     {
+      "palabra": "They",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "both",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "stood",
+      "inicio": 0.72,
+      "fin": 0.96
+     },
+     {
+      "palabra": "still.",
+      "inicio": 1.12,
+      "fin": 1.6
+     },
+     {
+      "palabra": "They",
+      "inicio": 2.24,
+      "fin": 2.4
+     },
+     {
+      "palabra": "both",
+      "inicio": 2.48,
+      "fin": 2.72
+     },
+     {
+      "palabra": "wanted",
+      "inicio": 2.8,
+      "fin": 3.12
+     },
+     {
+      "palabra": "the",
+      "inicio": 3.2,
+      "fin": 3.28
+     },
+     {
+      "palabra": "same",
+      "inicio": 3.36,
+      "fin": 3.6
+     },
+     {
+      "palabra": "swing.",
+      "inicio": 3.76,
+      "fin": 4.56
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 4.88,
+      "fin": 5.28
+     },
+     {
+      "palabra": "cheeks",
+      "inicio": 5.36,
+      "fin": 5.76
+     },
+     {
+      "palabra": "felt",
+      "inicio": 5.84,
+      "fin": 6.08
+     },
+     {
+      "palabra": "warm.",
+      "inicio": 6.24,
+      "fin": 6.96
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/el-columpio-de-dos/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 6.88,
+    "palabras": [
+     {
+      "palabra": "\"My",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "name",
+      "inicio": 0.4,
+      "fin": 0.48
+     },
+     {
+      "palabra": "is",
+      "inicio": 0.56,
+      "fin": 0.72
+     },
+     {
+      "palabra": "Teo,\"",
+      "inicio": 0.8,
+      "fin": 1.68
+     },
+     {
+      "palabra": "said",
+      "inicio": 1.84,
+      "fin": 2.0
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.04,
+      "fin": 2.08
+     },
+     {
+      "palabra": "child,",
+      "inicio": 2.16,
+      "fin": 2.88
+     },
+     {
+      "palabra": "softly.",
+      "inicio": 2.96,
+      "fin": 3.6
+     },
+     {
+      "palabra": "\"I'm",
+      "inicio": 4.24,
+      "fin": 4.48
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 4.56,
+      "fin": 4.96
+     },
+     {
+      "palabra": "What's",
+      "inicio": 5.44,
+      "fin": 5.68
+     },
+     {
+      "palabra": "your",
+      "inicio": 5.76,
+      "fin": 5.84
+     },
+     {
+      "palabra": "favorite",
+      "inicio": 6.0,
+      "fin": 6.16
+     },
+     {
+      "palabra": "game?\"",
+      "inicio": 6.36,
+      "fin": 6.96
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/el-columpio-de-dos/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.36,
+    "palabras": [
+     {
+      "palabra": "\"Going",
+      "inicio": 0.0,
+      "fin": 0.4
+     },
+     {
+      "palabra": "really",
+      "inicio": 0.64,
+      "fin": 1.04
+     },
+     {
+      "palabra": "high,\"",
+      "inicio": 1.12,
+      "fin": 1.92
+     },
+     {
+      "palabra": "they",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "both",
+      "inicio": 2.32,
+      "fin": 2.48
+     },
+     {
+      "palabra": "said",
+      "inicio": 2.56,
+      "fin": 2.72
+     },
+     {
+      "palabra": "at",
+      "inicio": 2.8,
+      "fin": 2.88
+     },
+     {
+      "palabra": "once.",
+      "inicio": 2.96,
+      "fin": 3.52
+     },
+     {
+      "palabra": "And",
+      "inicio": 3.68,
+      "fin": 3.84
+     },
+     {
+      "palabra": "they",
+      "inicio": 3.96,
+      "fin": 4.08
+     },
+     {
+      "palabra": "laughed.",
+      "inicio": 4.16,
+      "fin": 4.92
+     },
+     {
+      "palabra": "\"I",
+      "inicio": 5.2,
+      "fin": 5.36
+     },
+     {
+      "palabra": "have",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "an",
+      "inicio": 5.56,
+      "fin": 5.6
+     },
+     {
+      "palabra": "idea!\"",
+      "inicio": 5.68,
+      "fin": 6.4
+     },
+     {
+      "palabra": "said",
+      "inicio": 6.48,
+      "fin": 6.72
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 6.8,
+      "fin": 7.36
+     },
+     {
+      "palabra": "\"You",
+      "inicio": 7.6,
+      "fin": 7.84
+     },
+     {
+      "palabra": "first,",
+      "inicio": 8.04,
+      "fin": 8.48
+     },
+     {
+      "palabra": "then",
+      "inicio": 8.6,
+      "fin": 8.72
+     },
+     {
+      "palabra": "me.\"",
+      "inicio": 8.84,
+      "fin": 9.36
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/el-columpio-de-dos/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.8,
+    "palabras": [
+     {
+      "palabra": "Teo",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "swung",
+      "inicio": 0.4,
+      "fin": 0.88
+     },
+     {
+      "palabra": "until",
+      "inicio": 0.96,
+      "fin": 1.28
+     },
+     {
+      "palabra": "he",
+      "inicio": 1.36,
+      "fin": 1.6
+     },
+     {
+      "palabra": "almost",
+      "inicio": 1.68,
+      "fin": 2.16
+     },
+     {
+      "palabra": "touched",
+      "inicio": 2.2,
+      "fin": 2.48
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "clouds.",
+      "inicio": 2.92,
+      "fin": 3.68
+     },
+     {
+      "palabra": "Then",
+      "inicio": 4.0,
+      "fin": 4.24
+     },
+     {
+      "palabra": "it",
+      "inicio": 4.4,
+      "fin": 4.48
+     },
+     {
+      "palabra": "was",
+      "inicio": 4.56,
+      "fin": 4.64
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 4.72,
+      "fin": 5.04
+     },
+     {
+      "palabra": "turn.",
+      "inicio": 5.12,
+      "fin": 5.52
+     },
+     {
+      "palabra": "They",
+      "inicio": 6.0,
+      "fin": 6.08
+     },
+     {
+      "palabra": "counted",
+      "inicio": 6.16,
+      "fin": 6.48
+     },
+     {
+      "palabra": "together:",
+      "inicio": 6.56,
+      "fin": 7.6
+     },
+     {
+      "palabra": "one,",
+      "inicio": 7.76,
+      "fin": 8.48
+     },
+     {
+      "palabra": "two,",
+      "inicio": 8.56,
+      "fin": 9.28
+     },
+     {
+      "palabra": "three…",
+      "inicio": 9.48,
+      "fin": 10.16
+     },
+     {
+      "palabra": "up!",
+      "inicio": 10.32,
+      "fin": 10.8
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/el-columpio-de-dos/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.2,
+    "palabras": [
+     {
+      "palabra": "When",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "sun",
+      "inicio": 0.32,
+      "fin": 0.56
+     },
+     {
+      "palabra": "went",
+      "inicio": 0.64,
+      "fin": 0.8
+     },
+     {
+      "palabra": "to",
+      "inicio": 0.84,
+      "fin": 0.88
+     },
+     {
+      "palabra": "sleep,",
+      "inicio": 1.04,
+      "fin": 1.76
+     },
+     {
+      "palabra": "Teo",
+      "inicio": 1.84,
+      "fin": 2.16
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.24,
+      "fin": 2.32
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 2.4,
+      "fin": 2.72
+     },
+     {
+      "palabra": "said",
+      "inicio": 2.8,
+      "fin": 2.96
+     },
+     {
+      "palabra": "goodbye.",
+      "inicio": 3.04,
+      "fin": 3.6
+     },
+     {
+      "palabra": "\"See",
+      "inicio": 4.24,
+      "fin": 4.4
+     },
+     {
+      "palabra": "you",
+      "inicio": 4.44,
+      "fin": 4.48
+     },
+     {
+      "palabra": "tomorrow",
+      "inicio": 4.56,
+      "fin": 4.88
+     },
+     {
+      "palabra": "at",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "the",
+      "inicio": 5.08,
+      "fin": 5.12
+     },
+     {
+      "palabra": "swing,\"",
+      "inicio": 5.2,
+      "fin": 5.92
+     },
+     {
+      "palabra": "they",
+      "inicio": 6.04,
+      "fin": 6.16
+     },
+     {
+      "palabra": "said.",
+      "inicio": 6.32,
+      "fin": 6.64
+     },
+     {
+      "palabra": "And",
+      "inicio": 7.04,
+      "fin": 7.28
+     },
+     {
+      "palabra": "each",
+      "inicio": 7.36,
+      "fin": 7.68
+     },
+     {
+      "palabra": "had",
+      "inicio": 7.84,
+      "fin": 8.0
+     },
+     {
+      "palabra": "a",
+      "inicio": 8.04,
+      "fin": 8.08
+     },
+     {
+      "palabra": "new",
+      "inicio": 8.24,
+      "fin": 8.4
+     },
+     {
+      "palabra": "friend.",
+      "inicio": 8.48,
+      "fin": 9.28
+     }
+    ]
+   }
+  }
+ },
+ "la-sonrisa-de-la-luna": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.6,
+    "palabras": [
+     {
+      "palabra": "Era",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "hora",
+      "inicio": 0.4,
+      "fin": 0.64
+     },
+     {
+      "palabra": "de",
+      "inicio": 0.68,
+      "fin": 0.72
+     },
+     {
+      "palabra": "dormir.",
+      "inicio": 0.8,
+      "fin": 1.64
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 1.92,
+      "fin": 2.4
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 2.48,
+      "fin": 2.72
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.8,
+      "fin": 2.88
+     },
+     {
+      "palabra": "pijama",
+      "inicio": 2.96,
+      "fin": 3.28
+     },
+     {
+      "palabra": "puesto",
+      "inicio": 3.36,
+      "fin": 3.84
+     },
+     {
+      "palabra": "y",
+      "inicio": 4.0,
+      "fin": 4.08
+     },
+     {
+      "palabra": "los",
+      "inicio": 4.2,
+      "fin": 4.32
+     },
+     {
+      "palabra": "ojitos",
+      "inicio": 4.44,
+      "fin": 4.96
+     },
+     {
+      "palabra": "medio",
+      "inicio": 5.12,
+      "fin": 5.44
+     },
+     {
+      "palabra": "cerrados.",
+      "inicio": 5.52,
+      "fin": 6.48
+     },
+     {
+      "palabra": "Pero",
+      "inicio": 6.72,
+      "fin": 7.04
+     },
+     {
+      "palabra": "faltaba",
+      "inicio": 7.28,
+      "fin": 7.76
+     },
+     {
+      "palabra": "algo",
+      "inicio": 7.92,
+      "fin": 8.08
+     },
+     {
+      "palabra": "muy",
+      "inicio": 8.32,
+      "fin": 8.56
+     },
+     {
+      "palabra": "importante.",
+      "inicio": 8.76,
+      "fin": 9.68
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 7.68,
+    "palabras": [
+     {
+      "palabra": "—¡Los",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "dientes!",
+      "inicio": 0.32,
+      "fin": 1.12
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 1.44,
+      "fin": 1.76
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 1.84,
+      "fin": 2.56
+     },
+     {
+      "palabra": "Fue",
+      "inicio": 2.8,
+      "fin": 2.96
+     },
+     {
+      "palabra": "al",
+      "inicio": 3.04,
+      "fin": 3.12
+     },
+     {
+      "palabra": "baño,",
+      "inicio": 3.2,
+      "fin": 3.84
+     },
+     {
+      "palabra": "tomó",
+      "inicio": 3.92,
+      "fin": 4.16
+     },
+     {
+      "palabra": "su",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "cepillo",
+      "inicio": 4.44,
+      "fin": 4.72
+     },
+     {
+      "palabra": "azul",
+      "inicio": 4.8,
+      "fin": 5.2
+     },
+     {
+      "palabra": "y",
+      "inicio": 5.36,
+      "fin": 5.44
+     },
+     {
+      "palabra": "le",
+      "inicio": 5.48,
+      "fin": 5.52
+     },
+     {
+      "palabra": "puso",
+      "inicio": 5.68,
+      "fin": 5.92
+     },
+     {
+      "palabra": "una",
+      "inicio": 6.16,
+      "fin": 6.32
+     },
+     {
+      "palabra": "gotita",
+      "inicio": 6.4,
+      "fin": 6.8
+     },
+     {
+      "palabra": "de",
+      "inicio": 6.88,
+      "fin": 6.96
+     },
+     {
+      "palabra": "pasta.",
+      "inicio": 7.04,
+      "fin": 7.76
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 11.44,
+    "palabras": [
+     {
+      "palabra": "Por",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "ventana,",
+      "inicio": 0.32,
+      "fin": 1.2
+     },
+     {
+      "palabra": "la",
+      "inicio": 1.28,
+      "fin": 1.36
+     },
+     {
+      "palabra": "luna",
+      "inicio": 1.52,
+      "fin": 1.76
+     },
+     {
+      "palabra": "miraba.",
+      "inicio": 1.84,
+      "fin": 2.4
+     },
+     {
+      "palabra": "—¿Me",
+      "inicio": 2.88,
+      "fin": 3.04
+     },
+     {
+      "palabra": "enseñas",
+      "inicio": 3.12,
+      "fin": 3.68
+     },
+     {
+      "palabra": "cómo?",
+      "inicio": 3.72,
+      "fin": 4.4
+     },
+     {
+      "palabra": "—parecía",
+      "inicio": 4.44,
+      "fin": 4.96
+     },
+     {
+      "palabra": "preguntar.",
+      "inicio": 5.04,
+      "fin": 5.68
+     },
+     {
+      "palabra": "La",
+      "inicio": 6.24,
+      "fin": 6.32
+     },
+     {
+      "palabra": "luna",
+      "inicio": 6.4,
+      "fin": 6.72
+     },
+     {
+      "palabra": "no",
+      "inicio": 6.88,
+      "fin": 6.96
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 7.04,
+      "fin": 7.36
+     },
+     {
+      "palabra": "dientes,",
+      "inicio": 7.44,
+      "fin": 8.32
+     },
+     {
+      "palabra": "pero",
+      "inicio": 8.4,
+      "fin": 8.56
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 8.64,
+      "fin": 9.04
+     },
+     {
+      "palabra": "una",
+      "inicio": 9.2,
+      "fin": 9.44
+     },
+     {
+      "palabra": "sonrisa",
+      "inicio": 9.52,
+      "fin": 10.24
+     },
+     {
+      "palabra": "enorme.",
+      "inicio": 10.4,
+      "fin": 11.52
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.16,
+    "palabras": [
+     {
+      "palabra": "Arriba,",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "abajo,",
+      "inicio": 0.88,
+      "fin": 1.52
+     },
+     {
+      "palabra": "arriba,",
+      "inicio": 1.76,
+      "fin": 2.64
+     },
+     {
+      "palabra": "abajo.",
+      "inicio": 2.92,
+      "fin": 3.28
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 3.76,
+      "fin": 4.24
+     },
+     {
+      "palabra": "cepilló",
+      "inicio": 4.32,
+      "fin": 4.72
+     },
+     {
+      "palabra": "despacito",
+      "inicio": 4.84,
+      "fin": 5.52
+     },
+     {
+      "palabra": "cada",
+      "inicio": 5.68,
+      "fin": 6.0
+     },
+     {
+      "palabra": "diente,",
+      "inicio": 6.08,
+      "fin": 6.88
+     },
+     {
+      "palabra": "adelante",
+      "inicio": 6.96,
+      "fin": 7.68
+     },
+     {
+      "palabra": "y",
+      "inicio": 7.84,
+      "fin": 7.88
+     },
+     {
+      "palabra": "atrás,",
+      "inicio": 7.92,
+      "fin": 8.72
+     },
+     {
+      "palabra": "y",
+      "inicio": 8.76,
+      "fin": 8.8
+     },
+     {
+      "palabra": "también",
+      "inicio": 8.88,
+      "fin": 9.28
+     },
+     {
+      "palabra": "la",
+      "inicio": 9.36,
+      "fin": 9.44
+     },
+     {
+      "palabra": "lengua.",
+      "inicio": 9.52,
+      "fin": 10.24
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.36,
+    "palabras": [
+     {
+      "palabra": "Después",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "tomó",
+      "inicio": 0.8,
+      "fin": 1.04
+     },
+     {
+      "palabra": "un",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "sorbito",
+      "inicio": 1.24,
+      "fin": 1.68
+     },
+     {
+      "palabra": "de",
+      "inicio": 1.76,
+      "fin": 1.84
+     },
+     {
+      "palabra": "agua",
+      "inicio": 1.92,
+      "fin": 2.24
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.4,
+      "fin": 2.44
+     },
+     {
+      "palabra": "se",
+      "inicio": 2.48,
+      "fin": 2.64
+     },
+     {
+      "palabra": "enjuagó.",
+      "inicio": 2.72,
+      "fin": 3.2
+     },
+     {
+      "palabra": "¡Burbujas!",
+      "inicio": 3.68,
+      "fin": 4.72
+     },
+     {
+      "palabra": "Frente",
+      "inicio": 5.2,
+      "fin": 5.44
+     },
+     {
+      "palabra": "al",
+      "inicio": 5.52,
+      "fin": 5.6
+     },
+     {
+      "palabra": "espejo,",
+      "inicio": 5.72,
+      "fin": 6.4
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 6.52,
+      "fin": 6.88
+     },
+     {
+      "palabra": "sonrió",
+      "inicio": 6.96,
+      "fin": 7.44
+     },
+     {
+      "palabra": "con",
+      "inicio": 7.52,
+      "fin": 7.76
+     },
+     {
+      "palabra": "todos",
+      "inicio": 7.92,
+      "fin": 8.32
+     },
+     {
+      "palabra": "los",
+      "inicio": 8.4,
+      "fin": 8.48
+     },
+     {
+      "palabra": "dientes.",
+      "inicio": 8.56,
+      "fin": 9.44
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.0,
+    "palabras": [
+     {
+      "palabra": "La",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "luna",
+      "inicio": 0.24,
+      "fin": 0.56
+     },
+     {
+      "palabra": "brilló",
+      "inicio": 0.6,
+      "fin": 0.96
+     },
+     {
+      "palabra": "aún",
+      "inicio": 1.12,
+      "fin": 1.52
+     },
+     {
+      "palabra": "más,",
+      "inicio": 1.6,
+      "fin": 2.32
+     },
+     {
+      "palabra": "como",
+      "inicio": 2.4,
+      "fin": 2.56
+     },
+     {
+      "palabra": "si",
+      "inicio": 2.64,
+      "fin": 2.72
+     },
+     {
+      "palabra": "dijera",
+      "inicio": 2.8,
+      "fin": 3.28
+     },
+     {
+      "palabra": "«¡qué",
+      "inicio": 3.68,
+      "fin": 3.84
+     },
+     {
+      "palabra": "linda",
+      "inicio": 4.0,
+      "fin": 4.4
+     },
+     {
+      "palabra": "sonrisa!».",
+      "inicio": 4.48,
+      "fin": 5.68
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 5.8,
+      "fin": 6.16
+     },
+     {
+      "palabra": "se",
+      "inicio": 6.24,
+      "fin": 6.32
+     },
+     {
+      "palabra": "metió",
+      "inicio": 6.44,
+      "fin": 6.64
+     },
+     {
+      "palabra": "en",
+      "inicio": 6.68,
+      "fin": 6.72
+     },
+     {
+      "palabra": "la",
+      "inicio": 6.8,
+      "fin": 6.88
+     },
+     {
+      "palabra": "cama",
+      "inicio": 6.96,
+      "fin": 7.28
+     },
+     {
+      "palabra": "y",
+      "inicio": 7.44,
+      "fin": 7.52
+     },
+     {
+      "palabra": "soñó",
+      "inicio": 7.6,
+      "fin": 8.0
+     },
+     {
+      "palabra": "con",
+      "inicio": 8.08,
+      "fin": 8.24
+     },
+     {
+      "palabra": "una",
+      "inicio": 8.32,
+      "fin": 8.48
+     },
+     {
+      "palabra": "sonrisa",
+      "inicio": 8.56,
+      "fin": 9.2
+     },
+     {
+      "palabra": "de",
+      "inicio": 9.28,
+      "fin": 9.36
+     },
+     {
+      "palabra": "luna.",
+      "inicio": 9.44,
+      "fin": 10.08
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.76,
+    "palabras": [
+     {
+      "palabra": "It",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "was",
+      "inicio": 0.28,
+      "fin": 0.4
+     },
+     {
+      "palabra": "bedtime.",
+      "inicio": 0.52,
+      "fin": 1.12
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.68,
+      "fin": 1.92
+     },
+     {
+      "palabra": "had",
+      "inicio": 2.04,
+      "fin": 2.16
+     },
+     {
+      "palabra": "pajamas",
+      "inicio": 2.24,
+      "fin": 2.72
+     },
+     {
+      "palabra": "on",
+      "inicio": 2.8,
+      "fin": 3.04
+     },
+     {
+      "palabra": "and",
+      "inicio": 3.2,
+      "fin": 3.36
+     },
+     {
+      "palabra": "sleepy",
+      "inicio": 3.52,
+      "fin": 3.92
+     },
+     {
+      "palabra": "eyes.",
+      "inicio": 4.0,
+      "fin": 4.84
+     },
+     {
+      "palabra": "But",
+      "inicio": 5.12,
+      "fin": 5.28
+     },
+     {
+      "palabra": "something",
+      "inicio": 5.36,
+      "fin": 5.68
+     },
+     {
+      "palabra": "important",
+      "inicio": 5.76,
+      "fin": 6.32
+     },
+     {
+      "palabra": "was",
+      "inicio": 6.4,
+      "fin": 6.64
+     },
+     {
+      "palabra": "still",
+      "inicio": 6.8,
+      "fin": 6.96
+     },
+     {
+      "palabra": "missing.",
+      "inicio": 7.04,
+      "fin": 7.84
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.4,
+    "palabras": [
+     {
+      "palabra": "\"My",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "teeth!\"",
+      "inicio": 0.4,
+      "fin": 1.28
+     },
+     {
+      "palabra": "said",
+      "inicio": 1.36,
+      "fin": 1.52
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 1.68,
+      "fin": 2.08
+     },
+     {
+      "palabra": "In",
+      "inicio": 2.72,
+      "fin": 2.8
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.84,
+      "fin": 2.88
+     },
+     {
+      "palabra": "bathroom,",
+      "inicio": 2.96,
+      "fin": 3.84
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 4.0,
+      "fin": 4.16
+     },
+     {
+      "palabra": "picked",
+      "inicio": 4.28,
+      "fin": 4.4
+     },
+     {
+      "palabra": "up",
+      "inicio": 4.48,
+      "fin": 4.56
+     },
+     {
+      "palabra": "the",
+      "inicio": 4.64,
+      "fin": 4.72
+     },
+     {
+      "palabra": "blue",
+      "inicio": 4.84,
+      "fin": 4.96
+     },
+     {
+      "palabra": "brush",
+      "inicio": 5.04,
+      "fin": 5.52
+     },
+     {
+      "palabra": "and",
+      "inicio": 5.6,
+      "fin": 5.76
+     },
+     {
+      "palabra": "put",
+      "inicio": 5.84,
+      "fin": 5.92
+     },
+     {
+      "palabra": "on",
+      "inicio": 6.0,
+      "fin": 6.16
+     },
+     {
+      "palabra": "a",
+      "inicio": 6.24,
+      "fin": 6.4
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 6.6,
+      "fin": 6.8
+     },
+     {
+      "palabra": "dab",
+      "inicio": 6.88,
+      "fin": 7.2
+     },
+     {
+      "palabra": "of",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "toothpaste.",
+      "inicio": 7.44,
+      "fin": 8.48
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.56,
+    "palabras": [
+     {
+      "palabra": "Through",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.32,
+      "fin": 0.4
+     },
+     {
+      "palabra": "window,",
+      "inicio": 0.48,
+      "fin": 1.28
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.36,
+      "fin": 1.44
+     },
+     {
+      "palabra": "moon",
+      "inicio": 1.52,
+      "fin": 1.76
+     },
+     {
+      "palabra": "was",
+      "inicio": 1.84,
+      "fin": 2.0
+     },
+     {
+      "palabra": "watching.",
+      "inicio": 2.16,
+      "fin": 2.64
+     },
+     {
+      "palabra": "\"Will",
+      "inicio": 3.36,
+      "fin": 3.52
+     },
+     {
+      "palabra": "you",
+      "inicio": 3.6,
+      "fin": 3.68
+     },
+     {
+      "palabra": "show",
+      "inicio": 3.76,
+      "fin": 3.92
+     },
+     {
+      "palabra": "me",
+      "inicio": 4.0,
+      "fin": 4.08
+     },
+     {
+      "palabra": "how?\"",
+      "inicio": 4.16,
+      "fin": 4.88
+     },
+     {
+      "palabra": "it",
+      "inicio": 4.96,
+      "fin": 5.12
+     },
+     {
+      "palabra": "seemed",
+      "inicio": 5.16,
+      "fin": 5.36
+     },
+     {
+      "palabra": "to",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "ask.",
+      "inicio": 5.6,
+      "fin": 6.32
+     },
+     {
+      "palabra": "The",
+      "inicio": 6.64,
+      "fin": 6.72
+     },
+     {
+      "palabra": "moon",
+      "inicio": 6.8,
+      "fin": 7.04
+     },
+     {
+      "palabra": "had",
+      "inicio": 7.12,
+      "fin": 7.36
+     },
+     {
+      "palabra": "no",
+      "inicio": 7.44,
+      "fin": 7.6
+     },
+     {
+      "palabra": "teeth,",
+      "inicio": 7.68,
+      "fin": 8.48
+     },
+     {
+      "palabra": "but",
+      "inicio": 8.56,
+      "fin": 8.64
+     },
+     {
+      "palabra": "it",
+      "inicio": 8.72,
+      "fin": 8.8
+     },
+     {
+      "palabra": "had",
+      "inicio": 8.88,
+      "fin": 8.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 9.04,
+      "fin": 9.2
+     },
+     {
+      "palabra": "huge",
+      "inicio": 9.28,
+      "fin": 9.68
+     },
+     {
+      "palabra": "smile.",
+      "inicio": 9.76,
+      "fin": 10.64
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.48,
+    "palabras": [
+     {
+      "palabra": "Up,",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "down,",
+      "inicio": 0.48,
+      "fin": 1.12
+     },
+     {
+      "palabra": "up,",
+      "inicio": 1.36,
+      "fin": 1.76
+     },
+     {
+      "palabra": "down.",
+      "inicio": 1.92,
+      "fin": 2.8
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 3.12,
+      "fin": 3.36
+     },
+     {
+      "palabra": "brushed",
+      "inicio": 3.44,
+      "fin": 3.92
+     },
+     {
+      "palabra": "every",
+      "inicio": 4.0,
+      "fin": 4.32
+     },
+     {
+      "palabra": "tooth",
+      "inicio": 4.4,
+      "fin": 4.72
+     },
+     {
+      "palabra": "slowly,",
+      "inicio": 4.8,
+      "fin": 5.76
+     },
+     {
+      "palabra": "front",
+      "inicio": 5.84,
+      "fin": 6.24
+     },
+     {
+      "palabra": "and",
+      "inicio": 6.32,
+      "fin": 6.48
+     },
+     {
+      "palabra": "back,",
+      "inicio": 6.68,
+      "fin": 7.2
+     },
+     {
+      "palabra": "and",
+      "inicio": 7.24,
+      "fin": 7.28
+     },
+     {
+      "palabra": "the",
+      "inicio": 7.36,
+      "fin": 7.44
+     },
+     {
+      "palabra": "tongue",
+      "inicio": 7.52,
+      "fin": 7.84
+     },
+     {
+      "palabra": "too.",
+      "inicio": 7.92,
+      "fin": 8.56
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.76,
+    "palabras": [
+     {
+      "palabra": "Then",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.56,
+      "fin": 0.8
+     },
+     {
+      "palabra": "took",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.04,
+      "fin": 1.12
+     },
+     {
+      "palabra": "sip",
+      "inicio": 1.2,
+      "fin": 1.36
+     },
+     {
+      "palabra": "of",
+      "inicio": 1.4,
+      "fin": 1.44
+     },
+     {
+      "palabra": "water",
+      "inicio": 1.52,
+      "fin": 2.0
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.08,
+      "fin": 2.24
+     },
+     {
+      "palabra": "rinsed.",
+      "inicio": 2.28,
+      "fin": 2.8
+     },
+     {
+      "palabra": "Bubbles!",
+      "inicio": 3.28,
+      "fin": 4.0
+     },
+     {
+      "palabra": "In",
+      "inicio": 4.48,
+      "fin": 4.56
+     },
+     {
+      "palabra": "the",
+      "inicio": 4.64,
+      "fin": 4.72
+     },
+     {
+      "palabra": "mirror,",
+      "inicio": 4.8,
+      "fin": 5.36
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 5.44,
+      "fin": 5.68
+     },
+     {
+      "palabra": "smiled",
+      "inicio": 5.76,
+      "fin": 6.24
+     },
+     {
+      "palabra": "with",
+      "inicio": 6.32,
+      "fin": 6.64
+     },
+     {
+      "palabra": "every",
+      "inicio": 6.72,
+      "fin": 7.04
+     },
+     {
+      "palabra": "tooth.",
+      "inicio": 7.12,
+      "fin": 7.84
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/la-sonrisa-de-la-luna/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.68,
+    "palabras": [
+     {
+      "palabra": "The",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "moon",
+      "inicio": 0.24,
+      "fin": 0.48
+     },
+     {
+      "palabra": "shone",
+      "inicio": 0.56,
+      "fin": 0.88
+     },
+     {
+      "palabra": "even",
+      "inicio": 1.04,
+      "fin": 1.28
+     },
+     {
+      "palabra": "brighter,",
+      "inicio": 1.44,
+      "fin": 2.24
+     },
+     {
+      "palabra": "as",
+      "inicio": 2.32,
+      "fin": 2.4
+     },
+     {
+      "palabra": "if",
+      "inicio": 2.48,
+      "fin": 2.56
+     },
+     {
+      "palabra": "saying",
+      "inicio": 2.64,
+      "fin": 3.04
+     },
+     {
+      "palabra": "\"what",
+      "inicio": 3.44,
+      "fin": 3.6
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.68,
+      "fin": 3.8
+     },
+     {
+      "palabra": "lovely",
+      "inicio": 3.92,
+      "fin": 4.24
+     },
+     {
+      "palabra": "smile!\"",
+      "inicio": 4.4,
+      "fin": 5.6
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 5.76,
+      "fin": 5.92
+     },
+     {
+      "palabra": "climbed",
+      "inicio": 6.0,
+      "fin": 6.32
+     },
+     {
+      "palabra": "into",
+      "inicio": 6.44,
+      "fin": 6.56
+     },
+     {
+      "palabra": "bed",
+      "inicio": 6.76,
+      "fin": 6.96
+     },
+     {
+      "palabra": "and",
+      "inicio": 7.12,
+      "fin": 7.28
+     },
+     {
+      "palabra": "dreamed",
+      "inicio": 7.36,
+      "fin": 7.84
+     },
+     {
+      "palabra": "of",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "a",
+      "inicio": 8.04,
+      "fin": 8.08
+     },
+     {
+      "palabra": "moon-shaped",
+      "inicio": 8.24,
+      "fin": 8.88
+     },
+     {
+      "palabra": "smile.",
+      "inicio": 8.96,
+      "fin": 9.76
+     }
+    ]
+   }
+  }
  }
 }

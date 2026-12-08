@@ -14,3 +14,7 @@ Pistas de fondo elegibles (ElevenLabs eleven_music_v2_5, 60 s, instrumentales; v
 - musica_nubes.m4a    — arpa, celesta y glockenspiel, noche de estrellas, ~70 BPM.
 - musica_aventura.m4a — pizzicato, ukelele y marimba, aventura juguetona, ~100 BPM.
 Se suman a musica_cuentos y musica_juguetona (ya existentes). AAC 112 kbps estéreo.
+
+Lápiz al pintar (Dibujo): lapiz_trazo_1.m4a y lapiz_trazo_2.m4a (2,75 s, mono, ElevenLabs SFX). Son bucles: el final está
+fundido con el inicio. Reproducir en bucle mientras el dedo o el Pencil está apoyado en el lienzo y cortar al levantarlo;
+subir el volumen con la velocidad del trazo y alternar entre las dos variantes en cada trazo nuevo.
