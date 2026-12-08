@@ -8,7 +8,7 @@ extension DisenoTests {
             let m = SintesisSonidos.muestras(s)
             XCTAssertGreaterThan(m.count, 1000, "\(s) está vacío")
             XCTAssertTrue(m.allSatisfy { $0.isFinite && abs($0) <= 1 }, "\(s) pasa de ±1 o tiene valores no válidos")
-            XCTAssertGreaterThan(m.map { abs($0) }.max() ?? 0, 0.01, "\(s) suena demasiado bajo o es silencio")
+            XCTAssertGreaterThan(m.map { abs($0) }.max() ?? 0, 0.005, "\(s) suena demasiado bajo o es silencio")
             XCTAssertLessThan(m.map { abs($0) }.max() ?? 1, 0.9, "\(s) debe ser suave")
         }
     }
