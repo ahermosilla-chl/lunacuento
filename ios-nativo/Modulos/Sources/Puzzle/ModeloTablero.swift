@@ -9,12 +9,9 @@ final class ModeloTablero: ObservableObject {
     let uiImagen: UIImage?
 
     @Published private(set) var estado: EstadoPuzzle
-    @Published private(set) var arrastrando: Int?
     @Published private(set) var celebrando = false
-    @Published private(set) var bordesPrimero = false
 
     private(set) var geometria: GeometriaPuzzle
-    private var origen: [Int: CGPoint] = [:]
     private let almacen: AlmacenPuzzle
     private let efectos = EfectosPuzzle()
 
@@ -34,25 +31,32 @@ final class ModeloTablero: ObservableObject {
 
     var avance: Double { Double(estado.colocadas) / Double(max(estado.total, 1)) }
 
-    func arrastrar(_ i: Int, traslacion: CGSize, lado: CGFloat) {
-        guard !estado.encajadas[i] else { return }
-        if origen[i] == nil {
-            origen[i] = estado.posiciones[i]
-            arrastrando = i
-            efectos.levantar()
-        }
-        guard let o = origen[i] else { return }
-        let mundo = EstadoPuzzle.tamanoMundo(dificultad)
-        let x = min(max(o.x + traslacion.width / lado, -0.3), mundo.width - 0.7)
-        let y = min(max(o.y + traslacion.height / lado, -0.3), mundo.height - 0.7)
-        estado.mover(i, a: CGPoint(x: x, y: y))
+    var bordesPrimero: Bool { estado.bordesPrimero }
+
+    /// Tamaño del mundo según dónde esté la bandeja.
+    var tamanoMundo: CGSize { EstadoPuzzle.tamanoMundo(dificultad, disposicion: estado.disposicion) }
+
+    /// Mantiene la pieza dentro del mundo (deja asomar un poco las lengüetas por el margen).
+    func limitar(_ p: CGPoint) -> CGPoint {
+        let mundo = tamanoMundo
+        return CGPoint(x: min(max(p.x, -0.3), mundo.width - 0.7), y: min(max(p.y, -0.3), mundo.height - 0.7))
     }
 
-    func soltar(_ i: Int) {
-        origen[i] = nil
-        arrastrando = nil
+    func levantar() { efectos.levantar() }
+
+    /// Suelta una pieza en `punto`. Mientras se arrastra, la vista guarda la posición en su propio
+    /// `@State`; el estado entero solo se reescribe aquí, una vez por gesto.
+    func soltar(_ i: Int, en punto: CGPoint) {
+        estado.mover(i, a: limitar(punto))
         if estado.soltar(i) == .encajo { efectos.encajar() }
         cerrarJugada()
+    }
+
+    /// Pone la bandeja debajo o al lado según la forma de la pantalla.
+    func ajustarDisposicion(_ nueva: Disposicion) {
+        guard nueva != estado.disposicion else { return }
+        estado.cambiarDisposicion(nueva)
+        guardar()
     }
 
     /// Acción de accesibilidad: coloca la pieza sin arrastrar.
@@ -64,13 +68,12 @@ final class ModeloTablero: ObservableObject {
     }
 
     func alternarBordesPrimero() {
-        bordesPrimero.toggle()
-        estado.repartir(bordesPrimero: bordesPrimero)
+        estado.repartir(bordesPrimero: !estado.bordesPrimero)
         guardar()
     }
 
     func reiniciar() {
-        estado.reiniciar(bordesPrimero: bordesPrimero)
+        estado.reiniciar()
         celebrando = false
         almacen.borrar(imagen: imagen.id, dificultad: dificultad)
     }

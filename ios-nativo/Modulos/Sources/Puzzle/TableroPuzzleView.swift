@@ -101,7 +101,7 @@ struct TableroPuzzleView: View {
 
     @ViewBuilder
     private func mundo(_ tam: CGSize) -> some View {
-        let tamMundo = EstadoPuzzle.tamanoMundo(modelo.dificultad)
+        let tamMundo = modelo.tamanoMundo
         let margen = GeometriaPuzzle.margen
         let lado = max(1, min(tam.width / (tamMundo.width + margen * 2), tam.height / (tamMundo.height + margen * 2)))
         let ox = (tam.width - tamMundo.width * lado) / 2
@@ -117,6 +117,8 @@ struct TableroPuzzleView: View {
         }
         .frame(width: tam.width, height: tam.height, alignment: .topLeading)
         .coordinateSpace(.named("mundo"))
+        .onAppear { modelo.ajustarDisposicion(tam.width > tam.height ? .alLado : .debajo) }
+        .onChange(of: tam.width > tam.height) { _, ancho in modelo.ajustarDisposicion(ancho ? .alLado : .debajo) }
     }
 
     private func tablero(lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
@@ -151,26 +153,12 @@ struct TableroPuzzleView: View {
 
     private func pieza(_ i: Int, imagen: UIImage, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
         let estado = modelo.estado
-        let p = estado.posiciones[i]
-        let encajada = estado.encajadas[i]
-        let m = GeometriaPuzzle.margen * lado
-        let cuadro = PiezaView.cuadro(lado: lado)
-        return PiezaView(imagen: imagen, geometria: modelo.geometria, fila: estado.fila(de: i),
-                         columna: estado.columna(de: i), lado: lado, elevada: modelo.arrastrando == i)
-            .position(x: ox + p.x * lado - m + cuadro / 2, y: oy + p.y * lado - m + cuadro / 2)
-            .zIndex(encajada ? 0 : (modelo.arrastrando == i ? 2 : 1))
-            .animation(reducir ? nil : .snappy(duration: 0.18), value: encajada)
-            .allowsHitTesting(!encajada)
-            .gesture(
-                DragGesture(minimumDistance: 0, coordinateSpace: .named("mundo"))
-                    .onChanged { modelo.arrastrar(i, traslacion: $0.translation, lado: lado) }
-                    .onEnded { _ in modelo.soltar(i) }
-            )
-            .accessibilityHidden(encajada)
-            .accessibilityLabel(sustituir(L("puzzle.pieza"), ["i": "\(i + 1)", "n": "\(estado.total)"]))
-            .accessibilityHint(L("puzzle.piezaAyuda"))
-            .accessibilityAddTraits(.isButton)
-            .accessibilityAction(named: Text(verbatim: L("puzzle.colocarAccion"))) { modelo.colocarDirecto(i) }
+        return PiezaArrastrable(
+            modelo: modelo, indice: i, imagen: imagen, geometria: modelo.geometria,
+            fila: estado.fila(de: i), columna: estado.columna(de: i), total: estado.total,
+            posicion: estado.posiciones[i], encajada: estado.encajadas[i],
+            lado: lado, ox: ox, oy: oy, reducir: reducir
+        )
     }
 
     // MARK: Celebración
@@ -200,5 +188,63 @@ struct TableroPuzzleView: View {
         }
         .transition(reducir ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
         .accessibilityAddTraits(.isModal)
+    }
+}
+
+/// Una pieza que se arrastra. La posición del gesto vive en su propio `@State`: mientras el dedo
+/// se mueve solo se redibuja esta pieza; el estado del puzzle se escribe una vez, al soltar.
+private struct PiezaArrastrable: View {
+    let modelo: ModeloTablero
+    let indice: Int
+    let imagen: UIImage
+    let geometria: GeometriaPuzzle
+    let fila: Int
+    let columna: Int
+    let total: Int
+    let posicion: CGPoint
+    let encajada: Bool
+    let lado: CGFloat
+    let ox: CGFloat
+    let oy: CGFloat
+    let reducir: Bool
+
+    @State private var mano: CGSize = .zero
+    @State private var activa = false
+
+    var body: some View {
+        let m = GeometriaPuzzle.margen * lado
+        let cuadro = PiezaView.cuadro(lado: lado)
+        PiezaView(imagen: imagen, geometria: geometria, fila: fila, columna: columna, lado: lado, elevada: activa)
+            .position(x: ox + posicion.x * lado - m + cuadro / 2, y: oy + posicion.y * lado - m + cuadro / 2)
+            .offset(mano)
+            .zIndex(encajada ? 0 : (activa ? 2 : 1))
+            .animation(reducir ? nil : .snappy(duration: 0.18), value: encajada)
+            .allowsHitTesting(!encajada)
+            .gesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .named("mundo"))
+                    .onChanged { valor in
+                        if !activa {
+                            activa = true
+                            modelo.levantar()
+                        }
+                        let punto = modelo.limitar(destino(valor.translation))
+                        mano = CGSize(width: (punto.x - posicion.x) * lado, height: (punto.y - posicion.y) * lado)
+                    }
+                    .onEnded { valor in
+                        let punto = destino(valor.translation)
+                        mano = .zero
+                        activa = false
+                        modelo.soltar(indice, en: punto)
+                    }
+            )
+            .accessibilityHidden(encajada)
+            .accessibilityLabel(sustituir(L("puzzle.pieza"), ["i": "\(indice + 1)", "n": "\(total)"]))
+            .accessibilityHint(L("puzzle.piezaAyuda"))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(named: Text(verbatim: L("puzzle.colocarAccion"))) { modelo.colocarDirecto(indice) }
+    }
+
+    private func destino(_ traslacion: CGSize) -> CGPoint {
+        CGPoint(x: posicion.x + traslacion.width / lado, y: posicion.y + traslacion.height / lado)
     }
 }

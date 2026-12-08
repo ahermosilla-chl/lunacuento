@@ -7,6 +7,12 @@ public enum ResultadoSoltar: Equatable, Sendable {
     case libre
 }
 
+/// Dónde va la bandeja de piezas sueltas: debajo del tablero (pantalla alta) o a su derecha (pantalla ancha).
+public enum Disposicion: String, Codable, Sendable {
+    case debajo
+    case alLado
+}
+
 /// Estado de un puzzle en curso. Lógica pura y serializable.
 /// Las posiciones son la esquina superior izquierda de cada pieza, en unidades de lado de pieza
 /// (el tablero va de (0, 0) a (columnas, filas)), así que no dependen del tamaño de pantalla.
@@ -15,13 +21,15 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
     public let semilla: UInt64
     public private(set) var posiciones: [CGPoint]
     public private(set) var encajadas: [Bool]
+    /// Se guarda con el avance: al reanudar, la bandeja sigue ordenada igual.
+    public private(set) var bordesPrimero: Bool
+    public private(set) var disposicion: Disposicion
 
-    /// Imán: la pieza encaja si queda a menos de este tramo de su sitio (fracción del lado de la pieza).
-    public static let tolerancia: CGFloat = 0.2
-
-    public init(dificultad: Dificultad, semilla: UInt64, bordesPrimero: Bool = false) {
+    public init(dificultad: Dificultad, semilla: UInt64, bordesPrimero: Bool = false, disposicion: Disposicion = .debajo) {
         self.dificultad = dificultad
         self.semilla = semilla
+        self.bordesPrimero = bordesPrimero
+        self.disposicion = disposicion
         posiciones = Array(repeating: .zero, count: dificultad.piezas)
         encajadas = Array(repeating: false, count: dificultad.piezas)
         repartir(bordesPrimero: bordesPrimero)
@@ -32,6 +40,9 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
     public var total: Int { dificultad.piezas }
     public var colocadas: Int { encajadas.filter { $0 }.count }
     public var completo: Bool { !encajadas.isEmpty && encajadas.allSatisfy { $0 } }
+
+    /// Imán de esta dificultad (fracción del lado de la pieza).
+    public var tolerancia: CGFloat { dificultad.tolerancia }
 
     /// Sitio de una pieza en el tablero.
     public func destino(de indice: Int) -> CGPoint {
@@ -53,7 +64,7 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
     }
 
     public func estaCerca(_ indice: Int) -> Bool {
-        distanciaAlDestino(indice) <= Self.tolerancia
+        distanciaAlDestino(indice) <= tolerancia
     }
 
     /// Mueve una pieza suelta. Las encajadas no se mueven.
@@ -82,9 +93,9 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
 
     // MARK: Bandeja
 
-    /// Altura de la bandeja (en piezas) y huecos por fila.
+    /// Huecos por fila de la bandeja: uno por columna del tablero, a paso de 1,0 lado (sin solape).
     public static func huecosPorFila(_ dificultad: Dificultad) -> Int {
-        Int((Double(dificultad.columnas) * 1.5).rounded(.up))
+        dificultad.columnas
     }
 
     public static func filasBandeja(_ dificultad: Dificultad) -> Int {
@@ -92,10 +103,20 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
         return (dificultad.piezas + huecos - 1) / huecos
     }
 
+    /// Hueco entre el tablero y la bandeja, en lados de pieza.
+    public static let separacionBandeja: CGFloat = 0.6
+
     /// Tamaño del mundo (tablero más bandeja) en unidades de pieza, sin contar el margen de lengüetas.
-    public static func tamanoMundo(_ dificultad: Dificultad) -> CGSize {
-        CGSize(width: CGFloat(dificultad.columnas),
-               height: CGFloat(dificultad.filas) + 0.6 + CGFloat(filasBandeja(dificultad)))
+    /// El mundo crece en alto (bandeja debajo) o en ancho (bandeja al lado) para que quepan todas sin solapar.
+    public static func tamanoMundo(_ dificultad: Dificultad, disposicion: Disposicion = .debajo) -> CGSize {
+        let columnas = CGFloat(dificultad.columnas), filas = CGFloat(dificultad.filas)
+        let bandejaAncho = CGFloat(huecosPorFila(dificultad)), bandejaAlto = CGFloat(filasBandeja(dificultad))
+        switch disposicion {
+        case .debajo:
+            return CGSize(width: max(columnas, bandejaAncho), height: filas + separacionBandeja + bandejaAlto)
+        case .alLado:
+            return CGSize(width: columnas + separacionBandeja + bandejaAncho, height: max(filas, bandejaAlto))
+        }
     }
 
     /// Orden en que las piezas sueltas ocupan los huecos de la bandeja. Con `bordesPrimero`,
@@ -110,18 +131,23 @@ public struct EstadoPuzzle: Codable, Equatable, Sendable {
         return sueltas
     }
 
-    /// Reparte las piezas sueltas en la bandeja, bajo el tablero. Las ya encajadas no se tocan.
+    /// Reparte las piezas sueltas en una rejilla de paso 1,0 (sin solape). Las ya encajadas no se tocan.
     public mutating func repartir(bordesPrimero: Bool) {
-        var azar = GeneradorSemilla(semilla: semilla &+ 99)
+        self.bordesPrimero = bordesPrimero
         let huecos = Self.huecosPorFila(dificultad)
-        let pasoX = huecos > 1 ? CGFloat(columnas - 1) / CGFloat(huecos - 1) : 0
-        let y0 = CGFloat(filas) + 0.6
+        let origen: CGPoint = disposicion == .debajo
+            ? CGPoint(x: 0, y: CGFloat(filas) + Self.separacionBandeja)
+            : CGPoint(x: CGFloat(columnas) + Self.separacionBandeja, y: 0)
         for (orden, indice) in ordenBandeja(bordesPrimero: bordesPrimero).enumerated() {
-            let fila = orden / huecos, hueco = orden % huecos
-            let vaiven = CGFloat(Int(azar.next() % 21) - 10) / 100 // ±0,10
-            let x = min(max(CGFloat(hueco) * pasoX + vaiven, 0), CGFloat(columnas - 1))
-            posiciones[indice] = CGPoint(x: x, y: y0 + CGFloat(fila) + (hueco % 2 == 0 ? 0 : 0.05))
+            posiciones[indice] = CGPoint(x: origen.x + CGFloat(orden % huecos), y: origen.y + CGFloat(orden / huecos))
         }
+    }
+
+    /// Cambia la bandeja de lado (al girar el dispositivo) y vuelve a repartir las piezas sueltas.
+    public mutating func cambiarDisposicion(_ nueva: Disposicion) {
+        guard nueva != disposicion else { return }
+        disposicion = nueva
+        repartir(bordesPrimero: bordesPrimero)
     }
 }
 
@@ -135,8 +161,8 @@ extension EstadoPuzzle {
         return h
     }
 
-    /// Empieza de cero con las mismas piezas.
-    public mutating func reiniciar(bordesPrimero: Bool = false) {
+    /// Empieza de cero con las mismas piezas (conserva "bordes primero" y la disposición).
+    public mutating func reiniciar() {
         encajadas = Array(repeating: false, count: total)
         repartir(bordesPrimero: bordesPrimero)
     }

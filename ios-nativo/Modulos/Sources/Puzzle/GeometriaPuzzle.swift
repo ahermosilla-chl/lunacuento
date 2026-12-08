@@ -25,6 +25,15 @@ public enum Dificultad: Int, CaseIterable, Codable, Identifiable, Sendable {
     /// En 4 piezas la lengüeta es redonda y sencilla; en el resto, la clásica con cuello.
     public var lenguetaSimple: Bool { self == .piezas4 }
 
+    /// Imán: la pieza encaja si queda a menos de esta fracción de su lado. Más grande en puzzles de pocas piezas.
+    public var tolerancia: CGFloat {
+        switch self {
+        case .piezas4: return 0.35
+        case .piezas9: return 0.28
+        case .piezas16, .piezas24: return 0.2
+        }
+    }
+
     /// Rango de edad que se muestra en el selector.
     public var edades: String {
         switch self {

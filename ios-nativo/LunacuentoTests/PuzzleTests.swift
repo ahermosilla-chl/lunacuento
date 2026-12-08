@@ -118,28 +118,36 @@ final class PuzzleTests: XCTestCase {
 
     // MARK: Imán y bloqueo
 
-    func testIman() {
-        var e = EstadoPuzzle(dificultad: .piezas9, semilla: 1)
-        let d = e.destino(de: 4)
-        e.mover(4, a: CGPoint(x: d.x + 0.19, y: d.y))
-        XCTAssertTrue(e.estaCerca(4))
-        XCTAssertEqual(e.soltar(4), .encajo)
-        XCTAssertEqual(e.posiciones[4], d, "al encajar queda exactamente en su sitio")
+    func testToleranciaDelImanPorDificultad() {
+        XCTAssertEqual(Dificultad.piezas4.tolerancia, 0.35, accuracy: 0.0001)
+        XCTAssertEqual(Dificultad.piezas9.tolerancia, 0.28, accuracy: 0.0001)
+        XCTAssertEqual(Dificultad.piezas16.tolerancia, 0.2, accuracy: 0.0001)
+        XCTAssertEqual(Dificultad.piezas24.tolerancia, 0.2, accuracy: 0.0001)
+    }
 
-        e.mover(5, a: CGPoint(x: e.destino(de: 5).x + 0.21, y: e.destino(de: 5).y))
-        XCTAssertFalse(e.estaCerca(5))
-        XCTAssertEqual(e.soltar(5), .libre)
-        XCTAssertFalse(e.encajadas[5])
+    func testImanEncajaDentroDeLaToleranciaYNoFuera() {
+        for d in Dificultad.allCases {
+            var e = EstadoPuzzle(dificultad: d, semilla: 1)
+            let destino = e.destino(de: 0)
+            e.mover(0, a: CGPoint(x: destino.x + d.tolerancia - 0.01, y: destino.y))
+            XCTAssertTrue(e.estaCerca(0), "\(d) dentro")
+            XCTAssertEqual(e.soltar(0), .encajo, "\(d) dentro")
+            XCTAssertEqual(e.posiciones[0], destino, "al encajar queda exactamente en su sitio")
+
+            e.mover(1, a: CGPoint(x: e.destino(de: 1).x, y: e.destino(de: 1).y + d.tolerancia + 0.01))
+            XCTAssertFalse(e.estaCerca(1), "\(d) fuera")
+            XCTAssertEqual(e.soltar(1), .libre, "\(d) fuera")
+            XCTAssertFalse(e.encajadas[1])
+        }
     }
 
     func testLaToleranciaSeMideEnDistanciaNoPorEje() {
         var e = EstadoPuzzle(dificultad: .piezas4, semilla: 1)
         let d = e.destino(de: 3)
-        e.mover(3, a: CGPoint(x: d.x + 0.15, y: d.y + 0.15)) // 0,212 en diagonal
+        e.mover(3, a: CGPoint(x: d.x + 0.25, y: d.y + 0.25)) // 0,354 en diagonal > 0,35
         XCTAssertEqual(e.soltar(3), .libre)
-        e.mover(3, a: CGPoint(x: d.x - 0.14, y: d.y - 0.14)) // 0,198
+        e.mover(3, a: CGPoint(x: d.x - 0.24, y: d.y - 0.24)) // 0,339
         XCTAssertEqual(e.soltar(3), .encajo)
-        XCTAssertEqual(EstadoPuzzle.tolerancia, 0.2, accuracy: 0.0001)
     }
 
     func testUnaPiezaEncajadaQuedaBloqueada() {
@@ -174,10 +182,80 @@ final class PuzzleTests: XCTestCase {
             for p in e.posiciones {
                 XCTAssertGreaterThan(p.y, CGFloat(d.filas), "\(d): fuera del tablero")
                 XCTAssertGreaterThanOrEqual(p.x, 0)
-                XCTAssertLessThanOrEqual(p.x, CGFloat(d.columnas - 1) + 0.0001)
-                XCTAssertLessThanOrEqual(p.y + 1, mundo.height + 0.06)
+                XCTAssertLessThanOrEqual(p.x + 1, mundo.width + 0.0001)
+                XCTAssertLessThanOrEqual(p.y + 1, mundo.height + 0.0001, "el mundo crece en alto")
             }
         }
+    }
+
+    /// Fracción del área de una pieza que cubre a otra (cuadrados de lado 1).
+    private func solape(_ a: CGPoint, _ b: CGPoint) -> CGFloat {
+        max(0, 1 - abs(a.x - b.x)) * max(0, 1 - abs(a.y - b.y))
+    }
+
+    func testNingunaParejaDeSueltasSeSolapaMasDelLimite() {
+        for d in Dificultad.allCases {
+            for disposicion in [Disposicion.debajo, .alLado] {
+                for bordes in [false, true] {
+                    let e = EstadoPuzzle(dificultad: d, semilla: 21, bordesPrimero: bordes, disposicion: disposicion)
+                    let limite: CGFloat = (d == .piezas16 || d == .piezas24) ? 0.10 : 0
+                    for i in 0 ..< e.total {
+                        for j in (i + 1) ..< e.total {
+                            XCTAssertLessThanOrEqual(solape(e.posiciones[i], e.posiciones[j]), limite + 1e-9,
+                                                     "\(d) \(disposicion) piezas \(i) y \(j)")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    func testBandejaAlLadoQuedaALaDerechaDentroDelMundo() {
+        for d in Dificultad.allCases {
+            let e = EstadoPuzzle(dificultad: d, semilla: 5, disposicion: .alLado)
+            let mundo = EstadoPuzzle.tamanoMundo(d, disposicion: .alLado)
+            XCTAssertGreaterThan(mundo.width, EstadoPuzzle.tamanoMundo(d).width, "crece en ancho")
+            XCTAssertLessThanOrEqual(mundo.height, EstadoPuzzle.tamanoMundo(d).height)
+            for p in e.posiciones {
+                XCTAssertGreaterThan(p.x, CGFloat(d.columnas), "\(d): a la derecha del tablero")
+                XCTAssertGreaterThanOrEqual(p.y, 0)
+                XCTAssertLessThanOrEqual(p.x + 1, mundo.width + 0.0001)
+                XCTAssertLessThanOrEqual(p.y + 1, mundo.height + 0.0001)
+            }
+        }
+    }
+
+    func testCambiarDeDisposicionRepartePeroConservaLasEncajadas() {
+        var e = EstadoPuzzle(dificultad: .piezas9, semilla: 3)
+        e.encajar(4)
+        e.cambiarDisposicion(.alLado)
+        XCTAssertEqual(e.disposicion, .alLado)
+        XCTAssertEqual(e.posiciones[4], e.destino(de: 4))
+        XCTAssertTrue((0 ..< 9).filter { $0 != 4 }.allSatisfy { e.posiciones[$0].x > 3 })
+        e.cambiarDisposicion(.debajo)
+        XCTAssertTrue((0 ..< 9).filter { $0 != 4 }.allSatisfy { e.posiciones[$0].y > 3 })
+    }
+
+    func testBordesPrimeroSeGuardaConElEstado() throws {
+        var e = EstadoPuzzle(dificultad: .piezas16, semilla: 2)
+        XCTAssertFalse(e.bordesPrimero)
+        e.repartir(bordesPrimero: true)
+        e.cambiarDisposicion(.alLado)
+        XCTAssertTrue(e.bordesPrimero, "cambiar de lado no lo pierde")
+        let vuelta = try JSONDecoder().decode(EstadoPuzzle.self, from: JSONEncoder().encode(e))
+        XCTAssertTrue(vuelta.bordesPrimero)
+        XCTAssertEqual(vuelta.disposicion, .alLado)
+        XCTAssertEqual(vuelta, e)
+        var otra = vuelta
+        otra.reiniciar()
+        XCTAssertTrue(otra.bordesPrimero, "reiniciar conserva la preferencia")
+
+        let nombre = "PuzzleTests.\(UUID().uuidString)"
+        let ud = UserDefaults(suiteName: nombre)!
+        let almacen = AlmacenPuzzle(defaults: ud)
+        almacen.guardar(e, imagen: "a")
+        XCTAssertEqual(almacen.cargar(imagen: "a", dificultad: .piezas16)?.bordesPrimero, true)
+        ud.removePersistentDomain(forName: nombre)
     }
 
     func testBordesPrimeroSeparaLasPiezasDeBorde() {
