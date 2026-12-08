@@ -192,16 +192,117 @@ export const STORIES: Story[] = [
         en: "Brasa's eyes closed slowly. The sparks kept glowing, soft and gentle, watching over the dream. {n} walked down the hill in silence. Good night, Brasa. Good night, {n}." } },
     ],
   },
+  {
+    id: "primer-dia-de-jardin",
+    title: { es: "El primer día de jardín", en: "First Day of Preschool" },
+    blurb: {
+      es: "{n} tiene un poquito de nervios en su primer día. Un osito tímido y unas pinturas lo cambian todo.",
+      en: "{n} feels a little nervous on the first day. A shy little bear and some paints change everything.",
+    },
+    values: ["school"],
+    age: "3–5",
+    minutes: 3,
+    color: "#2FB58F",
+    coverPage: 4,
+    coloring: "jardin",
+    premium: true,
+    pages: [
+      { scene: { t: "day" }, text: {
+        es: "Hoy {n} tenía una mochila nueva con una nubecita colgando. Tenía muchas ganas, pero también un nudo chiquito en la panza.",
+        en: "Today {n} had a brand-new backpack with a little cloud hanging from it. {n} was excited, but also had a tiny knot in the tummy." } },
+      { scene: { t: "day" }, text: {
+        es: "En la puerta del jardín esperaba Lola, una tortuga con delantal de colores. —Pasa, {n} —dijo—. Aquí hay un lugar para ti.",
+        en: "At the preschool door, Lola the turtle was waiting in a rainbow apron. \"Come in, {n},\" she said. \"There's a spot just for you.\"" } },
+      { scene: { t: "day" }, text: {
+        es: "Adentro había cojines, pinturas y un osito sentado solo en un rincón. Se llamaba Beto y apretaba su mochila con las dos manos.",
+        en: "Inside there were cushions, paints and a little bear sitting alone in a corner. His name was Beto, and he was holding his backpack with both hands." } },
+      { scene: { t: "day", friends: true }, text: {
+        es: "{n} se sentó a su lado. —A mí también me late fuerte el corazón —dijo—. Pero mira, aquí hay pinturas. ¿Pintamos juntos?",
+        en: "{n} sat down beside him. \"My heart is beating fast too,\" {n} said. \"But look, there are paints here. Shall we paint together?\"" } },
+      { scene: { t: "day", friends: true }, text: {
+        es: "Pintaron un sol enorme, con rayos de todos los colores. Beto sonrió, y el nudo de la panza de {n} se fue deshaciendo.",
+        en: "They painted a huge sun with rays of every color. Beto smiled, and the knot in {n}'s tummy slowly came undone." } },
+      { scene: { t: "dusk", friends: true }, text: {
+        es: "Cuando llegó la hora de volver a casa, {n} corrió a contarlo todo. —Mañana vuelvo —dijo—. Y Beto también.",
+        en: "When it was time to go home, {n} ran to tell everyone all about it. \"I'll come back tomorrow,\" {n} said. \"And so will Beto.\"" } },
+    ],
+  },
+  {
+    id: "un-hermanito-en-casa",
+    title: { es: "Un hermanito en casa", en: "A New Baby at Home" },
+    blurb: {
+      es: "Llegó un hermanito y todos hablan bajito. {n} descubre que hay lugar para uno más en el abrazo.",
+      en: "A baby brother came home and everyone whispers. {n} finds there is room for one more in the hug.",
+    },
+    values: ["sibling"],
+    age: "2–6",
+    minutes: 3,
+    color: "#7C6CF0",
+    coverPage: 4,
+    coloring: "hermanito",
+    premium: true,
+    pages: [
+      { scene: { t: "day" }, text: {
+        es: "Un día llegó a casa un hermanito muy pequeño. Todos hablaban bajito y lo miraban a él. {n} se quedó con su osito Miel, sin saber qué sentir.",
+        en: "One day a tiny baby brother came home. Everyone spoke softly and looked at him. {n} stayed with Miel the teddy bear, not sure what to feel." } },
+      { scene: { t: "dusk" }, text: {
+        es: "—Es chiquito y hace mucho ruido —le susurró {n} a Miel—. ¿Y si ya no me quieren tanto? Y abrazó fuerte a Miel.",
+        en: "\"He's tiny and so noisy,\" {n} whispered to Miel. \"What if they don't love me as much now?\" And {n} hugged Miel tight." } },
+      { scene: { t: "night", moon: true }, text: {
+        es: "Esa noche, alguien dijo: —¿Nos ayudas a cantarle una canción? Tú sabes las más lindas. {n} se acercó a la cuna, despacito.",
+        en: "That night, someone said, \"Will you help us sing him a song? You know the nicest ones.\" {n} tiptoed over to the crib." } },
+      { scene: { t: "night", moon: true }, text: {
+        es: "Cuando {n} empezó a cantar, el hermanito abrió los ojos y le apretó el dedo con su manito. Era chiquita, tibia y muy fuerte.",
+        en: "When {n} began to sing, the baby opened his eyes and squeezed {n}'s finger with his little hand. It was tiny, warm and very strong." } },
+      { scene: { t: "night", moon: true }, text: {
+        es: "—Te está diciendo hola —dijeron. {n} sonrió. Por primera vez, el hermanito parecía un poquito suyo.",
+        en: "\"He's saying hello to you,\" they said. {n} smiled. For the first time, the baby felt a little bit like family." } },
+      { scene: { t: "night", moon: true, win: true }, text: {
+        es: "Desde esa noche, {n} le canta una canción cada noche. Y aprendió que en un abrazo grande siempre hay lugar para uno más.",
+        en: "Since that night, {n} sings him a song every night. And {n} learned that in a big hug there is always room for one more." } },
+    ],
+  },
+  {
+    id: "adios-chupete",
+    title: { es: "Adiós, chupete", en: "Bye-Bye, Pacifier" },
+    blurb: {
+      es: "{n} ya está creciendo. Con ayuda de la luna, se despide de su chupete y duerme tranquilo.",
+      en: "{n} is growing up. With help from the moon, it's time to say goodbye to the pacifier and sleep soundly.",
+    },
+    values: ["sleep"],
+    age: "1–3",
+    minutes: 3,
+    color: "#4FA9F0",
+    coverPage: 4,
+    coloring: "chupete",
+    premium: true,
+    pages: [
+      { scene: { t: "dusk" }, text: {
+        es: "{n} tenía un chupete azul que viajaba a todas partes. Era suave, tibio y muy querido.",
+        en: "{n} had a blue pacifier that came along everywhere. It was soft, warm and very loved." } },
+      { scene: { t: "dusk" }, text: {
+        es: "Pero {n} ya estaba creciendo. Sus zapatos eran más grandes, y sus palabras, también. Un día pensó: «Quizás ya es hora de despedirme».",
+        en: "But {n} was growing up. {n}'s shoes were bigger now, and so were {n}'s words. One day {n} thought, \"Maybe it's time to say goodbye.\"" } },
+      { scene: { t: "night", win: true }, text: {
+        es: "Esa noche, {n} puso el chupete en una cajita con estrellas. —Gracias por acompañarme —le dijo—. Ahora las estrellas te van a cuidar.",
+        en: "That night, {n} put the pacifier in a little box with stars on it. \"Thank you for keeping me company,\" {n} said. \"Now the stars will take care of you.\"" } },
+      { scene: { t: "night", moon: true, win: true }, text: {
+        es: "La luna, que miraba por la ventana, brilló un poquito más fuerte. Parecía decir: «Qué valiente eres».",
+        en: "The moon, peeking through the window, shone a little brighter. It seemed to say, \"You are so brave.\"" } },
+      { scene: { t: "night", moon: true }, text: {
+        es: "{n} abrazó a su conejito de tela y sintió su pancita suave. Era un abrazo perfecto para dormir.",
+        en: "{n} hugged a soft cloth bunny and felt its squishy tummy. It was a perfect hug for sleeping." } },
+      { scene: { t: "night", moon: true, ff: 3 }, text: {
+        es: "Cerró los ojos despacito. Afuera, las estrellas cuidaban la cajita. Y {n} se durmió con el corazón tranquilo y los brazos llenos de abrazo.",
+        en: "{n} closed both eyes slowly. Outside, the stars watched over the little box. And {n} fell asleep with a calm heart and arms full of hug." } },
+    ],
+  },
 ];
 
 /** Títulos que se muestran en el estante como "Pronto". */
 export type SoonBook = { id: string; title: Record<Lang, string>; color: string; age: string; values: ValueKey[]; art: string };
 
-export const COMING_SOON: SoonBook[] = [
-  { id: "jardin", title: { es: "El primer día de jardín", en: "First Day of Preschool" }, color: "#2FB58F", age: "3–5", values: ["school"], art: "jardin" },
-  { id: "hermanito", title: { es: "Un hermanito en casa", en: "A New Baby at Home" }, color: "#7C6CF0", age: "2–6", values: ["sibling"], art: "hermanito" },
-  { id: "chupete", title: { es: "Adiós, chupete", en: "Bye-Bye, Pacifier" }, color: "#4FA9F0", age: "1–3", values: ["sleep"], art: "chupete" },
-];
+export const COMING_SOON: SoonBook[] = [];
 
 /** Temas que aparecen como filtros en el estante. */
 export const FILTERS: ValueKey[] = ["dark", "share", "sleep"];

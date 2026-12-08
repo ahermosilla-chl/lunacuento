@@ -4469,5 +4469,4356 @@
     ]
    }
   }
+ },
+ "primer-dia-de-jardin": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/primer-dia-de-jardin/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.84,
+    "palabras": [
+     {
+      "palabra": "Hoy",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 0.48,
+      "fin": 0.96
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 1.08,
+      "fin": 1.36
+     },
+     {
+      "palabra": "una",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "mochila",
+      "inicio": 1.6,
+      "fin": 2.0
+     },
+     {
+      "palabra": "nueva",
+      "inicio": 2.16,
+      "fin": 2.56
+     },
+     {
+      "palabra": "con",
+      "inicio": 2.64,
+      "fin": 2.8
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.88,
+      "fin": 2.96
+     },
+     {
+      "palabra": "nubecita",
+      "inicio": 3.04,
+      "fin": 3.68
+     },
+     {
+      "palabra": "colgando.",
+      "inicio": 3.76,
+      "fin": 4.4
+     },
+     {
+      "palabra": "Tenía",
+      "inicio": 4.88,
+      "fin": 5.36
+     },
+     {
+      "palabra": "muchas",
+      "inicio": 5.44,
+      "fin": 5.84
+     },
+     {
+      "palabra": "ganas,",
+      "inicio": 5.92,
+      "fin": 6.72
+     },
+     {
+      "palabra": "pero",
+      "inicio": 6.8,
+      "fin": 6.96
+     },
+     {
+      "palabra": "también",
+      "inicio": 7.04,
+      "fin": 7.6
+     },
+     {
+      "palabra": "un",
+      "inicio": 7.68,
+      "fin": 7.84
+     },
+     {
+      "palabra": "nudo",
+      "inicio": 7.92,
+      "fin": 8.16
+     },
+     {
+      "palabra": "chiquito",
+      "inicio": 8.24,
+      "fin": 8.8
+     },
+     {
+      "palabra": "en",
+      "inicio": 8.84,
+      "fin": 8.88
+     },
+     {
+      "palabra": "la",
+      "inicio": 8.96,
+      "fin": 9.04
+     },
+     {
+      "palabra": "panza.",
+      "inicio": 9.12,
+      "fin": 9.92
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/primer-dia-de-jardin/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.68,
+    "palabras": [
+     {
+      "palabra": "En",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "puerta",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "del",
+      "inicio": 0.72,
+      "fin": 0.8
+     },
+     {
+      "palabra": "jardín",
+      "inicio": 0.88,
+      "fin": 1.44
+     },
+     {
+      "palabra": "esperaba",
+      "inicio": 1.64,
+      "fin": 2.08
+     },
+     {
+      "palabra": "Lola,",
+      "inicio": 2.16,
+      "fin": 2.96
+     },
+     {
+      "palabra": "una",
+      "inicio": 3.08,
+      "fin": 3.2
+     },
+     {
+      "palabra": "tortuga",
+      "inicio": 3.28,
+      "fin": 3.76
+     },
+     {
+      "palabra": "con",
+      "inicio": 3.84,
+      "fin": 4.0
+     },
+     {
+      "palabra": "delantal",
+      "inicio": 4.12,
+      "fin": 4.64
+     },
+     {
+      "palabra": "de",
+      "inicio": 4.68,
+      "fin": 4.72
+     },
+     {
+      "palabra": "colores.",
+      "inicio": 4.8,
+      "fin": 5.6
+     },
+     {
+      "palabra": "—Pasa,",
+      "inicio": 5.84,
+      "fin": 6.2
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 6.24,
+      "fin": 6.72
+     },
+     {
+      "palabra": "—dijo—.",
+      "inicio": 7.12,
+      "fin": 7.8
+     },
+     {
+      "palabra": "Aquí",
+      "inicio": 8.0,
+      "fin": 8.32
+     },
+     {
+      "palabra": "hay",
+      "inicio": 8.4,
+      "fin": 8.48
+     },
+     {
+      "palabra": "un",
+      "inicio": 8.56,
+      "fin": 8.64
+     },
+     {
+      "palabra": "lugar",
+      "inicio": 8.75,
+      "fin": 8.96
+     },
+     {
+      "palabra": "para",
+      "inicio": 9.04,
+      "fin": 9.2
+     },
+     {
+      "palabra": "ti.",
+      "inicio": 9.28,
+      "fin": 9.76
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/primer-dia-de-jardin/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.4,
+    "palabras": [
+     {
+      "palabra": "Adentro",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "había",
+      "inicio": 0.72,
+      "fin": 0.96
+     },
+     {
+      "palabra": "cojines,",
+      "inicio": 1.12,
+      "fin": 2.0
+     },
+     {
+      "palabra": "pinturas",
+      "inicio": 2.08,
+      "fin": 2.96
+     },
+     {
+      "palabra": "y",
+      "inicio": 3.04,
+      "fin": 3.12
+     },
+     {
+      "palabra": "un",
+      "inicio": 3.2,
+      "fin": 3.28
+     },
+     {
+      "palabra": "osito",
+      "inicio": 3.4,
+      "fin": 3.76
+     },
+     {
+      "palabra": "sentado",
+      "inicio": 3.92,
+      "fin": 4.4
+     },
+     {
+      "palabra": "solo",
+      "inicio": 4.48,
+      "fin": 4.8
+     },
+     {
+      "palabra": "en",
+      "inicio": 4.88,
+      "fin": 4.96
+     },
+     {
+      "palabra": "un",
+      "inicio": 5.0,
+      "fin": 5.04
+     },
+     {
+      "palabra": "rincón.",
+      "inicio": 5.12,
+      "fin": 6.08
+     },
+     {
+      "palabra": "Se",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "llamaba",
+      "inicio": 6.28,
+      "fin": 6.72
+     },
+     {
+      "palabra": "Beto",
+      "inicio": 6.88,
+      "fin": 7.28
+     },
+     {
+      "palabra": "y",
+      "inicio": 7.6,
+      "fin": 7.68
+     },
+     {
+      "palabra": "apretaba",
+      "inicio": 7.76,
+      "fin": 8.24
+     },
+     {
+      "palabra": "su",
+      "inicio": 8.28,
+      "fin": 8.32
+     },
+     {
+      "palabra": "mochila",
+      "inicio": 8.4,
+      "fin": 8.88
+     },
+     {
+      "palabra": "con",
+      "inicio": 8.96,
+      "fin": 9.12
+     },
+     {
+      "palabra": "las",
+      "inicio": 9.24,
+      "fin": 9.36
+     },
+     {
+      "palabra": "dos",
+      "inicio": 9.44,
+      "fin": 9.68
+     },
+     {
+      "palabra": "manos.",
+      "inicio": 9.76,
+      "fin": 10.4
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/primer-dia-de-jardin/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.36,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "se",
+      "inicio": 0.64,
+      "fin": 0.72
+     },
+     {
+      "palabra": "sentó",
+      "inicio": 0.8,
+      "fin": 1.12
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.16,
+      "fin": 1.2
+     },
+     {
+      "palabra": "su",
+      "inicio": 1.28,
+      "fin": 1.36
+     },
+     {
+      "palabra": "lado.",
+      "inicio": 1.44,
+      "fin": 1.84
+     },
+     {
+      "palabra": "—A",
+      "inicio": 2.32,
+      "fin": 2.4
+     },
+     {
+      "palabra": "mí",
+      "inicio": 2.48,
+      "fin": 2.56
+     },
+     {
+      "palabra": "también",
+      "inicio": 2.64,
+      "fin": 3.12
+     },
+     {
+      "palabra": "me",
+      "inicio": 3.2,
+      "fin": 3.28
+     },
+     {
+      "palabra": "late",
+      "inicio": 3.48,
+      "fin": 3.68
+     },
+     {
+      "palabra": "fuerte",
+      "inicio": 3.76,
+      "fin": 4.08
+     },
+     {
+      "palabra": "el",
+      "inicio": 4.16,
+      "fin": 4.24
+     },
+     {
+      "palabra": "corazón",
+      "inicio": 4.32,
+      "fin": 4.8
+     },
+     {
+      "palabra": "—dijo—.",
+      "inicio": 5.2,
+      "fin": 5.92
+     },
+     {
+      "palabra": "Pero",
+      "inicio": 5.96,
+      "fin": 6.16
+     },
+     {
+      "palabra": "mira,",
+      "inicio": 6.24,
+      "fin": 6.8
+     },
+     {
+      "palabra": "aquí",
+      "inicio": 6.92,
+      "fin": 7.09
+     },
+     {
+      "palabra": "hay",
+      "inicio": 7.15,
+      "fin": 7.2
+     },
+     {
+      "palabra": "pinturas.",
+      "inicio": 7.28,
+      "fin": 8.0
+     },
+     {
+      "palabra": "¿Pintamos",
+      "inicio": 8.16,
+      "fin": 8.64
+     },
+     {
+      "palabra": "juntos?",
+      "inicio": 8.68,
+      "fin": 9.44
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/primer-dia-de-jardin/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.0,
+    "palabras": [
+     {
+      "palabra": "Pintaron",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "un",
+      "inicio": 0.64,
+      "fin": 0.8
+     },
+     {
+      "palabra": "sol",
+      "inicio": 0.96,
+      "fin": 1.12
+     },
+     {
+      "palabra": "enorme,",
+      "inicio": 1.28,
+      "fin": 2.4
+     },
+     {
+      "palabra": "con",
+      "inicio": 2.52,
+      "fin": 2.64
+     },
+     {
+      "palabra": "rayos",
+      "inicio": 2.72,
+      "fin": 3.12
+     },
+     {
+      "palabra": "de",
+      "inicio": 3.2,
+      "fin": 3.28
+     },
+     {
+      "palabra": "todos",
+      "inicio": 3.52,
+      "fin": 3.84
+     },
+     {
+      "palabra": "los",
+      "inicio": 3.92,
+      "fin": 4.0
+     },
+     {
+      "palabra": "colores.",
+      "inicio": 4.08,
+      "fin": 4.72
+     },
+     {
+      "palabra": "Beto",
+      "inicio": 5.12,
+      "fin": 5.52
+     },
+     {
+      "palabra": "sonrió,",
+      "inicio": 5.64,
+      "fin": 6.48
+     },
+     {
+      "palabra": "y",
+      "inicio": 6.52,
+      "fin": 6.56
+     },
+     {
+      "palabra": "el",
+      "inicio": 6.64,
+      "fin": 6.72
+     },
+     {
+      "palabra": "nudo",
+      "inicio": 6.8,
+      "fin": 7.04
+     },
+     {
+      "palabra": "de",
+      "inicio": 7.12,
+      "fin": 7.2
+     },
+     {
+      "palabra": "la",
+      "inicio": 7.24,
+      "fin": 7.28
+     },
+     {
+      "palabra": "panza",
+      "inicio": 7.44,
+      "fin": 7.76
+     },
+     {
+      "palabra": "de",
+      "inicio": 7.8,
+      "fin": 7.84
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 7.92,
+      "fin": 8.4
+     },
+     {
+      "palabra": "se",
+      "inicio": 8.56,
+      "fin": 8.72
+     },
+     {
+      "palabra": "fue",
+      "inicio": 8.8,
+      "fin": 8.96
+     },
+     {
+      "palabra": "deshaciendo.",
+      "inicio": 9.04,
+      "fin": 10.08
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/primer-dia-de-jardin/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.48,
+    "palabras": [
+     {
+      "palabra": "Cuando",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "llegó",
+      "inicio": 0.36,
+      "fin": 0.64
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.68,
+      "fin": 0.72
+     },
+     {
+      "palabra": "hora",
+      "inicio": 0.8,
+      "fin": 1.04
+     },
+     {
+      "palabra": "de",
+      "inicio": 1.08,
+      "fin": 1.12
+     },
+     {
+      "palabra": "volver",
+      "inicio": 1.2,
+      "fin": 1.52
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.57,
+      "fin": 1.63
+     },
+     {
+      "palabra": "casa,",
+      "inicio": 1.68,
+      "fin": 2.32
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 2.4,
+      "fin": 2.96
+     },
+     {
+      "palabra": "corrió",
+      "inicio": 3.04,
+      "fin": 3.52
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.6,
+      "fin": 3.68
+     },
+     {
+      "palabra": "contarlo",
+      "inicio": 3.8,
+      "fin": 4.24
+     },
+     {
+      "palabra": "todo.",
+      "inicio": 4.4,
+      "fin": 4.8
+     },
+     {
+      "palabra": "—Mañana",
+      "inicio": 5.28,
+      "fin": 5.68
+     },
+     {
+      "palabra": "vuelvo",
+      "inicio": 5.76,
+      "fin": 6.16
+     },
+     {
+      "palabra": "—dijo—.",
+      "inicio": 6.48,
+      "fin": 7.31
+     },
+     {
+      "palabra": "Y",
+      "inicio": 7.33,
+      "fin": 7.36
+     },
+     {
+      "palabra": "Beto",
+      "inicio": 7.44,
+      "fin": 7.68
+     },
+     {
+      "palabra": "también.",
+      "inicio": 7.76,
+      "fin": 8.56
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/primer-dia-de-jardin/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.76,
+    "palabras": [
+     {
+      "palabra": "Today",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.8,
+      "fin": 1.04
+     },
+     {
+      "palabra": "had",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.28,
+      "fin": 1.44
+     },
+     {
+      "palabra": "brand-new",
+      "inicio": 1.64,
+      "fin": 2.08
+     },
+     {
+      "palabra": "backpack",
+      "inicio": 2.16,
+      "fin": 2.72
+     },
+     {
+      "palabra": "with",
+      "inicio": 2.88,
+      "fin": 3.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.08,
+      "fin": 3.12
+     },
+     {
+      "palabra": "little",
+      "inicio": 3.2,
+      "fin": 3.36
+     },
+     {
+      "palabra": "cloud",
+      "inicio": 3.52,
+      "fin": 3.92
+     },
+     {
+      "palabra": "hanging",
+      "inicio": 4.03,
+      "fin": 4.24
+     },
+     {
+      "palabra": "from",
+      "inicio": 4.32,
+      "fin": 4.48
+     },
+     {
+      "palabra": "it.",
+      "inicio": 4.6,
+      "fin": 4.8
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 5.28,
+      "fin": 5.52
+     },
+     {
+      "palabra": "was",
+      "inicio": 5.6,
+      "fin": 5.68
+     },
+     {
+      "palabra": "excited,",
+      "inicio": 5.76,
+      "fin": 6.8
+     },
+     {
+      "palabra": "but",
+      "inicio": 6.96,
+      "fin": 7.12
+     },
+     {
+      "palabra": "also",
+      "inicio": 7.2,
+      "fin": 7.6
+     },
+     {
+      "palabra": "had",
+      "inicio": 7.68,
+      "fin": 7.76
+     },
+     {
+      "palabra": "a",
+      "inicio": 7.84,
+      "fin": 8.0
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 8.24,
+      "fin": 8.48
+     },
+     {
+      "palabra": "knot",
+      "inicio": 8.56,
+      "fin": 8.8
+     },
+     {
+      "palabra": "in",
+      "inicio": 8.88,
+      "fin": 8.96
+     },
+     {
+      "palabra": "the",
+      "inicio": 9.0,
+      "fin": 9.04
+     },
+     {
+      "palabra": "tummy.",
+      "inicio": 9.12,
+      "fin": 9.84
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/primer-dia-de-jardin/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.04,
+    "palabras": [
+     {
+      "palabra": "At",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "preschool",
+      "inicio": 0.32,
+      "fin": 0.72
+     },
+     {
+      "palabra": "door,",
+      "inicio": 0.88,
+      "fin": 1.52
+     },
+     {
+      "palabra": "Lola",
+      "inicio": 1.6,
+      "fin": 1.92
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "turtle",
+      "inicio": 2.16,
+      "fin": 2.56
+     },
+     {
+      "palabra": "was",
+      "inicio": 2.68,
+      "fin": 2.8
+     },
+     {
+      "palabra": "waiting",
+      "inicio": 2.88,
+      "fin": 3.28
+     },
+     {
+      "palabra": "in",
+      "inicio": 3.32,
+      "fin": 3.36
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.44,
+      "fin": 3.6
+     },
+     {
+      "palabra": "rainbow",
+      "inicio": 3.76,
+      "fin": 4.08
+     },
+     {
+      "palabra": "apron.",
+      "inicio": 4.24,
+      "fin": 4.72
+     },
+     {
+      "palabra": "\"Come",
+      "inicio": 5.2,
+      "fin": 5.36
+     },
+     {
+      "palabra": "in,",
+      "inicio": 5.44,
+      "fin": 5.6
+     },
+     {
+      "palabra": "Emma,\"",
+      "inicio": 5.76,
+      "fin": 6.16
+     },
+     {
+      "palabra": "she",
+      "inicio": 6.24,
+      "fin": 6.4
+     },
+     {
+      "palabra": "said.",
+      "inicio": 6.48,
+      "fin": 6.8
+     },
+     {
+      "palabra": "\"There's",
+      "inicio": 7.12,
+      "fin": 7.36
+     },
+     {
+      "palabra": "a",
+      "inicio": 7.4,
+      "fin": 7.44
+     },
+     {
+      "palabra": "spot",
+      "inicio": 7.52,
+      "fin": 7.84
+     },
+     {
+      "palabra": "just",
+      "inicio": 8.0,
+      "fin": 8.24
+     },
+     {
+      "palabra": "for",
+      "inicio": 8.32,
+      "fin": 8.4
+     },
+     {
+      "palabra": "you.\"",
+      "inicio": 8.48,
+      "fin": 9.12
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/primer-dia-de-jardin/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.56,
+    "palabras": [
+     {
+      "palabra": "Inside",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "there",
+      "inicio": 0.8,
+      "fin": 0.88
+     },
+     {
+      "palabra": "were",
+      "inicio": 1.0,
+      "fin": 1.12
+     },
+     {
+      "palabra": "cushions,",
+      "inicio": 1.16,
+      "fin": 2.0
+     },
+     {
+      "palabra": "paints",
+      "inicio": 2.08,
+      "fin": 2.64
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.8,
+      "fin": 3.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "little",
+      "inicio": 3.28,
+      "fin": 3.44
+     },
+     {
+      "palabra": "bear",
+      "inicio": 3.52,
+      "fin": 3.92
+     },
+     {
+      "palabra": "sitting",
+      "inicio": 4.08,
+      "fin": 4.32
+     },
+     {
+      "palabra": "alone",
+      "inicio": 4.4,
+      "fin": 4.72
+     },
+     {
+      "palabra": "in",
+      "inicio": 4.76,
+      "fin": 4.8
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.88,
+      "fin": 4.96
+     },
+     {
+      "palabra": "corner.",
+      "inicio": 5.2,
+      "fin": 5.76
+     },
+     {
+      "palabra": "His",
+      "inicio": 6.08,
+      "fin": 6.24
+     },
+     {
+      "palabra": "name",
+      "inicio": 6.32,
+      "fin": 6.56
+     },
+     {
+      "palabra": "was",
+      "inicio": 6.64,
+      "fin": 6.72
+     },
+     {
+      "palabra": "Beto,",
+      "inicio": 6.88,
+      "fin": 7.68
+     },
+     {
+      "palabra": "and",
+      "inicio": 7.72,
+      "fin": 7.76
+     },
+     {
+      "palabra": "he",
+      "inicio": 7.84,
+      "fin": 7.92
+     },
+     {
+      "palabra": "was",
+      "inicio": 8.0,
+      "fin": 8.08
+     },
+     {
+      "palabra": "holding",
+      "inicio": 8.16,
+      "fin": 8.4
+     },
+     {
+      "palabra": "his",
+      "inicio": 8.48,
+      "fin": 8.64
+     },
+     {
+      "palabra": "backpack",
+      "inicio": 8.8,
+      "fin": 9.2
+     },
+     {
+      "palabra": "with",
+      "inicio": 9.32,
+      "fin": 9.44
+     },
+     {
+      "palabra": "both",
+      "inicio": 9.52,
+      "fin": 9.76
+     },
+     {
+      "palabra": "hands.",
+      "inicio": 10.04,
+      "fin": 10.64
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/primer-dia-de-jardin/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.36,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "sat",
+      "inicio": 0.4,
+      "fin": 0.64
+     },
+     {
+      "palabra": "down",
+      "inicio": 0.72,
+      "fin": 0.88
+     },
+     {
+      "palabra": "beside",
+      "inicio": 0.96,
+      "fin": 1.36
+     },
+     {
+      "palabra": "him.",
+      "inicio": 1.52,
+      "fin": 2.08
+     },
+     {
+      "palabra": "\"My",
+      "inicio": 2.48,
+      "fin": 2.64
+     },
+     {
+      "palabra": "heart",
+      "inicio": 2.72,
+      "fin": 2.88
+     },
+     {
+      "palabra": "is",
+      "inicio": 2.96,
+      "fin": 3.04
+     },
+     {
+      "palabra": "beating",
+      "inicio": 3.12,
+      "fin": 3.36
+     },
+     {
+      "palabra": "fast",
+      "inicio": 3.44,
+      "fin": 3.76
+     },
+     {
+      "palabra": "too,\"",
+      "inicio": 3.84,
+      "fin": 4.56
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 4.64,
+      "fin": 4.88
+     },
+     {
+      "palabra": "said.",
+      "inicio": 4.96,
+      "fin": 5.36
+     },
+     {
+      "palabra": "\"But",
+      "inicio": 5.76,
+      "fin": 5.92
+     },
+     {
+      "palabra": "look,",
+      "inicio": 6.08,
+      "fin": 6.56
+     },
+     {
+      "palabra": "there",
+      "inicio": 6.64,
+      "fin": 6.72
+     },
+     {
+      "palabra": "are",
+      "inicio": 6.8,
+      "fin": 6.88
+     },
+     {
+      "palabra": "paints",
+      "inicio": 7.04,
+      "fin": 7.28
+     },
+     {
+      "palabra": "here.",
+      "inicio": 7.44,
+      "fin": 8.0
+     },
+     {
+      "palabra": "Shall",
+      "inicio": 8.08,
+      "fin": 8.16
+     },
+     {
+      "palabra": "we",
+      "inicio": 8.24,
+      "fin": 8.32
+     },
+     {
+      "palabra": "paint",
+      "inicio": 8.4,
+      "fin": 8.56
+     },
+     {
+      "palabra": "together?\"",
+      "inicio": 8.64,
+      "fin": 9.44
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/primer-dia-de-jardin/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.44,
+    "palabras": [
+     {
+      "palabra": "They",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "painted",
+      "inicio": 0.28,
+      "fin": 0.64
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.72,
+      "fin": 0.88
+     },
+     {
+      "palabra": "huge",
+      "inicio": 1.04,
+      "fin": 1.44
+     },
+     {
+      "palabra": "sun",
+      "inicio": 1.6,
+      "fin": 1.92
+     },
+     {
+      "palabra": "with",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "rays",
+      "inicio": 2.32,
+      "fin": 2.72
+     },
+     {
+      "palabra": "of",
+      "inicio": 2.88,
+      "fin": 3.04
+     },
+     {
+      "palabra": "every",
+      "inicio": 3.12,
+      "fin": 3.44
+     },
+     {
+      "palabra": "color.",
+      "inicio": 3.52,
+      "fin": 4.28
+     },
+     {
+      "palabra": "Beto",
+      "inicio": 4.64,
+      "fin": 4.96
+     },
+     {
+      "palabra": "smiled,",
+      "inicio": 5.04,
+      "fin": 6.05
+     },
+     {
+      "palabra": "and",
+      "inicio": 6.11,
+      "fin": 6.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 6.24,
+      "fin": 6.32
+     },
+     {
+      "palabra": "knot",
+      "inicio": 6.4,
+      "fin": 6.56
+     },
+     {
+      "palabra": "in",
+      "inicio": 6.64,
+      "fin": 6.8
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 6.92,
+      "fin": 7.2
+     },
+     {
+      "palabra": "tummy",
+      "inicio": 7.36,
+      "fin": 7.68
+     },
+     {
+      "palabra": "slowly",
+      "inicio": 7.76,
+      "fin": 8.32
+     },
+     {
+      "palabra": "came",
+      "inicio": 8.4,
+      "fin": 8.56
+     },
+     {
+      "palabra": "undone.",
+      "inicio": 8.64,
+      "fin": 9.52
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/primer-dia-de-jardin/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.88,
+    "palabras": [
+     {
+      "palabra": "When",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "it",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "was",
+      "inicio": 0.32,
+      "fin": 0.4
+     },
+     {
+      "palabra": "time",
+      "inicio": 0.48,
+      "fin": 0.72
+     },
+     {
+      "palabra": "to",
+      "inicio": 0.76,
+      "fin": 0.8
+     },
+     {
+      "palabra": "go",
+      "inicio": 0.88,
+      "fin": 1.04
+     },
+     {
+      "palabra": "home,",
+      "inicio": 1.24,
+      "fin": 1.76
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.84,
+      "fin": 2.08
+     },
+     {
+      "palabra": "ran",
+      "inicio": 2.24,
+      "fin": 2.56
+     },
+     {
+      "palabra": "to",
+      "inicio": 2.64,
+      "fin": 2.72
+     },
+     {
+      "palabra": "tell",
+      "inicio": 2.88,
+      "fin": 3.04
+     },
+     {
+      "palabra": "everyone",
+      "inicio": 3.12,
+      "fin": 3.68
+     },
+     {
+      "palabra": "all",
+      "inicio": 3.84,
+      "fin": 4.0
+     },
+     {
+      "palabra": "about",
+      "inicio": 4.08,
+      "fin": 4.32
+     },
+     {
+      "palabra": "it.",
+      "inicio": 4.4,
+      "fin": 4.64
+     },
+     {
+      "palabra": "\"I'll",
+      "inicio": 5.2,
+      "fin": 5.36
+     },
+     {
+      "palabra": "come",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "back",
+      "inicio": 5.6,
+      "fin": 5.76
+     },
+     {
+      "palabra": "tomorrow,\"",
+      "inicio": 5.84,
+      "fin": 6.56
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 6.64,
+      "fin": 6.88
+     },
+     {
+      "palabra": "said.",
+      "inicio": 7.04,
+      "fin": 7.4
+     },
+     {
+      "palabra": "\"And",
+      "inicio": 7.6,
+      "fin": 7.84
+     },
+     {
+      "palabra": "so",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "will",
+      "inicio": 8.08,
+      "fin": 8.24
+     },
+     {
+      "palabra": "Beto.\"",
+      "inicio": 8.28,
+      "fin": 8.96
+     }
+    ]
+   }
+  }
+ },
+ "un-hermanito-en-casa": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/un-hermanito-en-casa/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 11.68,
+    "palabras": [
+     {
+      "palabra": "Un",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "día",
+      "inicio": 0.24,
+      "fin": 0.56
+     },
+     {
+      "palabra": "llegó",
+      "inicio": 0.8,
+      "fin": 1.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.08,
+      "fin": 1.12
+     },
+     {
+      "palabra": "casa",
+      "inicio": 1.2,
+      "fin": 1.52
+     },
+     {
+      "palabra": "un",
+      "inicio": 1.6,
+      "fin": 1.68
+     },
+     {
+      "palabra": "hermanito",
+      "inicio": 1.76,
+      "fin": 2.32
+     },
+     {
+      "palabra": "muy",
+      "inicio": 2.48,
+      "fin": 2.72
+     },
+     {
+      "palabra": "pequeño.",
+      "inicio": 2.8,
+      "fin": 3.44
+     },
+     {
+      "palabra": "Todos",
+      "inicio": 3.92,
+      "fin": 4.32
+     },
+     {
+      "palabra": "hablaban",
+      "inicio": 4.4,
+      "fin": 4.72
+     },
+     {
+      "palabra": "bajito",
+      "inicio": 4.8,
+      "fin": 5.44
+     },
+     {
+      "palabra": "y",
+      "inicio": 5.76,
+      "fin": 5.84
+     },
+     {
+      "palabra": "lo",
+      "inicio": 5.92,
+      "fin": 6.0
+     },
+     {
+      "palabra": "miraban",
+      "inicio": 6.08,
+      "fin": 6.4
+     },
+     {
+      "palabra": "a",
+      "inicio": 6.48,
+      "fin": 6.56
+     },
+     {
+      "palabra": "él.",
+      "inicio": 6.64,
+      "fin": 6.88
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 7.44,
+      "fin": 8.0
+     },
+     {
+      "palabra": "se",
+      "inicio": 8.08,
+      "fin": 8.16
+     },
+     {
+      "palabra": "quedó",
+      "inicio": 8.2,
+      "fin": 8.48
+     },
+     {
+      "palabra": "con",
+      "inicio": 8.56,
+      "fin": 8.64
+     },
+     {
+      "palabra": "su",
+      "inicio": 8.72,
+      "fin": 8.8
+     },
+     {
+      "palabra": "osito",
+      "inicio": 8.88,
+      "fin": 9.2
+     },
+     {
+      "palabra": "Miel,",
+      "inicio": 9.28,
+      "fin": 9.92
+     },
+     {
+      "palabra": "sin",
+      "inicio": 10.0,
+      "fin": 10.08
+     },
+     {
+      "palabra": "saber",
+      "inicio": 10.16,
+      "fin": 10.48
+     },
+     {
+      "palabra": "qué",
+      "inicio": 10.64,
+      "fin": 10.8
+     },
+     {
+      "palabra": "sentir.",
+      "inicio": 10.88,
+      "fin": 11.76
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/un-hermanito-en-casa/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.2,
+    "palabras": [
+     {
+      "palabra": "—Es",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "chiquito",
+      "inicio": 0.32,
+      "fin": 0.96
+     },
+     {
+      "palabra": "y",
+      "inicio": 1.2,
+      "fin": 1.28
+     },
+     {
+      "palabra": "hace",
+      "inicio": 1.32,
+      "fin": 1.6
+     },
+     {
+      "palabra": "mucho",
+      "inicio": 1.76,
+      "fin": 2.08
+     },
+     {
+      "palabra": "ruido",
+      "inicio": 2.16,
+      "fin": 2.56
+     },
+     {
+      "palabra": "—le",
+      "inicio": 2.96,
+      "fin": 3.12
+     },
+     {
+      "palabra": "susurró",
+      "inicio": 3.2,
+      "fin": 3.64
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 3.68,
+      "fin": 4.16
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.2,
+      "fin": 4.24
+     },
+     {
+      "palabra": "Miel—.",
+      "inicio": 4.32,
+      "fin": 4.96
+     },
+     {
+      "palabra": "¿Y",
+      "inicio": 5.12,
+      "fin": 5.2
+     },
+     {
+      "palabra": "si",
+      "inicio": 5.28,
+      "fin": 5.44
+     },
+     {
+      "palabra": "ya",
+      "inicio": 5.52,
+      "fin": 5.6
+     },
+     {
+      "palabra": "no",
+      "inicio": 5.68,
+      "fin": 5.72
+     },
+     {
+      "palabra": "me",
+      "inicio": 5.76,
+      "fin": 5.92
+     },
+     {
+      "palabra": "quieren",
+      "inicio": 5.96,
+      "fin": 6.32
+     },
+     {
+      "palabra": "tanto?",
+      "inicio": 6.48,
+      "fin": 7.04
+     },
+     {
+      "palabra": "Y",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "abrazó",
+      "inicio": 7.44,
+      "fin": 8.0
+     },
+     {
+      "palabra": "fuerte",
+      "inicio": 8.08,
+      "fin": 8.48
+     },
+     {
+      "palabra": "a",
+      "inicio": 8.52,
+      "fin": 8.56
+     },
+     {
+      "palabra": "Miel.",
+      "inicio": 8.64,
+      "fin": 9.28
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/un-hermanito-en-casa/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.32,
+    "palabras": [
+     {
+      "palabra": "Esa",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "noche,",
+      "inicio": 0.32,
+      "fin": 0.96
+     },
+     {
+      "palabra": "alguien",
+      "inicio": 1.04,
+      "fin": 1.36
+     },
+     {
+      "palabra": "dijo:",
+      "inicio": 1.44,
+      "fin": 1.84
+     },
+     {
+      "palabra": "—¿Nos",
+      "inicio": 2.24,
+      "fin": 2.4
+     },
+     {
+      "palabra": "ayudas",
+      "inicio": 2.48,
+      "fin": 2.88
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.92,
+      "fin": 2.96
+     },
+     {
+      "palabra": "cantarle",
+      "inicio": 3.08,
+      "fin": 3.44
+     },
+     {
+      "palabra": "una",
+      "inicio": 3.52,
+      "fin": 3.6
+     },
+     {
+      "palabra": "canción?",
+      "inicio": 3.68,
+      "fin": 4.24
+     },
+     {
+      "palabra": "Tú",
+      "inicio": 4.72,
+      "fin": 4.8
+     },
+     {
+      "palabra": "sabes",
+      "inicio": 4.88,
+      "fin": 5.2
+     },
+     {
+      "palabra": "las",
+      "inicio": 5.32,
+      "fin": 5.44
+     },
+     {
+      "palabra": "más",
+      "inicio": 5.6,
+      "fin": 5.84
+     },
+     {
+      "palabra": "lindas.",
+      "inicio": 5.92,
+      "fin": 6.56
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 7.04,
+      "fin": 7.6
+     },
+     {
+      "palabra": "se",
+      "inicio": 7.64,
+      "fin": 7.68
+     },
+     {
+      "palabra": "acercó",
+      "inicio": 7.76,
+      "fin": 8.16
+     },
+     {
+      "palabra": "a",
+      "inicio": 8.2,
+      "fin": 8.24
+     },
+     {
+      "palabra": "la",
+      "inicio": 8.32,
+      "fin": 8.4
+     },
+     {
+      "palabra": "cuna,",
+      "inicio": 8.44,
+      "fin": 9.2
+     },
+     {
+      "palabra": "despacito.",
+      "inicio": 9.36,
+      "fin": 10.4
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/un-hermanito-en-casa/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.4,
+    "palabras": [
+     {
+      "palabra": "Cuando",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "empezó",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.08,
+      "fin": 1.12
+     },
+     {
+      "palabra": "cantar,",
+      "inicio": 1.28,
+      "fin": 2.0
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.08,
+      "fin": 2.16
+     },
+     {
+      "palabra": "hermanito",
+      "inicio": 2.24,
+      "fin": 2.8
+     },
+     {
+      "palabra": "abrió",
+      "inicio": 2.96,
+      "fin": 3.44
+     },
+     {
+      "palabra": "los",
+      "inicio": 3.56,
+      "fin": 3.68
+     },
+     {
+      "palabra": "ojos",
+      "inicio": 3.76,
+      "fin": 4.16
+     },
+     {
+      "palabra": "y",
+      "inicio": 4.4,
+      "fin": 4.48
+     },
+     {
+      "palabra": "le",
+      "inicio": 4.52,
+      "fin": 4.56
+     },
+     {
+      "palabra": "apretó",
+      "inicio": 4.64,
+      "fin": 5.04
+     },
+     {
+      "palabra": "el",
+      "inicio": 5.08,
+      "fin": 5.12
+     },
+     {
+      "palabra": "dedo",
+      "inicio": 5.2,
+      "fin": 5.52
+     },
+     {
+      "palabra": "con",
+      "inicio": 5.6,
+      "fin": 5.68
+     },
+     {
+      "palabra": "su",
+      "inicio": 5.76,
+      "fin": 5.84
+     },
+     {
+      "palabra": "manito.",
+      "inicio": 5.92,
+      "fin": 6.48
+     },
+     {
+      "palabra": "Era",
+      "inicio": 6.88,
+      "fin": 7.12
+     },
+     {
+      "palabra": "chiquita,",
+      "inicio": 7.2,
+      "fin": 8.24
+     },
+     {
+      "palabra": "tibia",
+      "inicio": 8.28,
+      "fin": 8.72
+     },
+     {
+      "palabra": "y",
+      "inicio": 8.96,
+      "fin": 9.04
+     },
+     {
+      "palabra": "muy",
+      "inicio": 9.28,
+      "fin": 9.52
+     },
+     {
+      "palabra": "fuerte.",
+      "inicio": 9.68,
+      "fin": 10.4
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/un-hermanito-en-casa/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.72,
+    "palabras": [
+     {
+      "palabra": "—Te",
+      "inicio": 0.0,
+      "fin": 0.08
+     },
+     {
+      "palabra": "está",
+      "inicio": 0.16,
+      "fin": 0.4
+     },
+     {
+      "palabra": "diciendo",
+      "inicio": 0.44,
+      "fin": 0.96
+     },
+     {
+      "palabra": "hola",
+      "inicio": 1.04,
+      "fin": 1.44
+     },
+     {
+      "palabra": "—dijeron.",
+      "inicio": 1.84,
+      "fin": 2.48
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 2.88,
+      "fin": 3.44
+     },
+     {
+      "palabra": "sonrió.",
+      "inicio": 3.56,
+      "fin": 4.24
+     },
+     {
+      "palabra": "Por",
+      "inicio": 4.48,
+      "fin": 4.56
+     },
+     {
+      "palabra": "primera",
+      "inicio": 4.72,
+      "fin": 5.12
+     },
+     {
+      "palabra": "vez,",
+      "inicio": 5.2,
+      "fin": 5.68
+     },
+     {
+      "palabra": "el",
+      "inicio": 5.76,
+      "fin": 5.84
+     },
+     {
+      "palabra": "hermanito",
+      "inicio": 5.92,
+      "fin": 6.4
+     },
+     {
+      "palabra": "parecía",
+      "inicio": 6.52,
+      "fin": 6.96
+     },
+     {
+      "palabra": "un",
+      "inicio": 7.2,
+      "fin": 7.36
+     },
+     {
+      "palabra": "poquito",
+      "inicio": 7.44,
+      "fin": 7.92
+     },
+     {
+      "palabra": "suyo.",
+      "inicio": 8.08,
+      "fin": 8.8
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/un-hermanito-en-casa/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.92,
+    "palabras": [
+     {
+      "palabra": "Desde",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "esa",
+      "inicio": 0.4,
+      "fin": 0.64
+     },
+     {
+      "palabra": "noche,",
+      "inicio": 0.72,
+      "fin": 1.44
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 1.52,
+      "fin": 1.92
+     },
+     {
+      "palabra": "le",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "canta",
+      "inicio": 2.16,
+      "fin": 2.48
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.56,
+      "fin": 2.72
+     },
+     {
+      "palabra": "canción",
+      "inicio": 2.8,
+      "fin": 3.52
+     },
+     {
+      "palabra": "cada",
+      "inicio": 3.56,
+      "fin": 3.92
+     },
+     {
+      "palabra": "noche.",
+      "inicio": 4.0,
+      "fin": 4.48
+     },
+     {
+      "palabra": "Y",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "aprendió",
+      "inicio": 5.12,
+      "fin": 5.68
+     },
+     {
+      "palabra": "que",
+      "inicio": 5.84,
+      "fin": 5.92
+     },
+     {
+      "palabra": "en",
+      "inicio": 6.0,
+      "fin": 6.08
+     },
+     {
+      "palabra": "un",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "abrazo",
+      "inicio": 6.32,
+      "fin": 6.72
+     },
+     {
+      "palabra": "grande",
+      "inicio": 6.8,
+      "fin": 7.2
+     },
+     {
+      "palabra": "siempre",
+      "inicio": 7.6,
+      "fin": 8.08
+     },
+     {
+      "palabra": "hay",
+      "inicio": 8.16,
+      "fin": 8.24
+     },
+     {
+      "palabra": "lugar",
+      "inicio": 8.32,
+      "fin": 8.64
+     },
+     {
+      "palabra": "para",
+      "inicio": 8.8,
+      "fin": 8.96
+     },
+     {
+      "palabra": "uno",
+      "inicio": 9.12,
+      "fin": 9.28
+     },
+     {
+      "palabra": "más.",
+      "inicio": 9.36,
+      "fin": 10.0
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/un-hermanito-en-casa/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 11.36,
+    "palabras": [
+     {
+      "palabra": "One",
+      "inicio": 0.0,
+      "fin": 0.2
+     },
+     {
+      "palabra": "day",
+      "inicio": 0.24,
+      "fin": 0.53
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.64,
+      "fin": 0.88
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 1.04,
+      "fin": 1.44
+     },
+     {
+      "palabra": "baby",
+      "inicio": 1.6,
+      "fin": 1.84
+     },
+     {
+      "palabra": "brother",
+      "inicio": 1.92,
+      "fin": 2.32
+     },
+     {
+      "palabra": "came",
+      "inicio": 2.4,
+      "fin": 2.64
+     },
+     {
+      "palabra": "home.",
+      "inicio": 2.84,
+      "fin": 3.4
+     },
+     {
+      "palabra": "Everyone",
+      "inicio": 3.76,
+      "fin": 4.24
+     },
+     {
+      "palabra": "spoke",
+      "inicio": 4.32,
+      "fin": 4.64
+     },
+     {
+      "palabra": "softly",
+      "inicio": 4.72,
+      "fin": 5.28
+     },
+     {
+      "palabra": "and",
+      "inicio": 5.44,
+      "fin": 5.6
+     },
+     {
+      "palabra": "looked",
+      "inicio": 5.68,
+      "fin": 5.84
+     },
+     {
+      "palabra": "at",
+      "inicio": 5.92,
+      "fin": 6.0
+     },
+     {
+      "palabra": "him.",
+      "inicio": 6.16,
+      "fin": 6.76
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.2,
+      "fin": 7.44
+     },
+     {
+      "palabra": "stayed",
+      "inicio": 7.52,
+      "fin": 7.84
+     },
+     {
+      "palabra": "with",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "Miel",
+      "inicio": 8.08,
+      "fin": 8.4
+     },
+     {
+      "palabra": "the",
+      "inicio": 8.48,
+      "fin": 8.52
+     },
+     {
+      "palabra": "teddy",
+      "inicio": 8.56,
+      "fin": 8.88
+     },
+     {
+      "palabra": "bear,",
+      "inicio": 8.96,
+      "fin": 9.68
+     },
+     {
+      "palabra": "not",
+      "inicio": 9.76,
+      "fin": 10.0
+     },
+     {
+      "palabra": "sure",
+      "inicio": 10.08,
+      "fin": 10.32
+     },
+     {
+      "palabra": "what",
+      "inicio": 10.4,
+      "fin": 10.48
+     },
+     {
+      "palabra": "to",
+      "inicio": 10.56,
+      "fin": 10.72
+     },
+     {
+      "palabra": "feel.",
+      "inicio": 10.92,
+      "fin": 11.44
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/un-hermanito-en-casa/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.76,
+    "palabras": [
+     {
+      "palabra": "\"He's",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 0.4,
+      "fin": 0.96
+     },
+     {
+      "palabra": "and",
+      "inicio": 1.2,
+      "fin": 1.36
+     },
+     {
+      "palabra": "so",
+      "inicio": 1.6,
+      "fin": 1.84
+     },
+     {
+      "palabra": "noisy,\"",
+      "inicio": 2.0,
+      "fin": 2.96
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 3.04,
+      "fin": 3.28
+     },
+     {
+      "palabra": "whispered",
+      "inicio": 3.36,
+      "fin": 3.76
+     },
+     {
+      "palabra": "to",
+      "inicio": 3.84,
+      "fin": 3.92
+     },
+     {
+      "palabra": "Miel.",
+      "inicio": 4.0,
+      "fin": 4.48
+     },
+     {
+      "palabra": "\"What",
+      "inicio": 4.96,
+      "fin": 5.12
+     },
+     {
+      "palabra": "if",
+      "inicio": 5.2,
+      "fin": 5.28
+     },
+     {
+      "palabra": "they",
+      "inicio": 5.32,
+      "fin": 5.36
+     },
+     {
+      "palabra": "don't",
+      "inicio": 5.44,
+      "fin": 5.6
+     },
+     {
+      "palabra": "love",
+      "inicio": 5.68,
+      "fin": 5.92
+     },
+     {
+      "palabra": "me",
+      "inicio": 6.0,
+      "fin": 6.08
+     },
+     {
+      "palabra": "as",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "much",
+      "inicio": 6.32,
+      "fin": 6.56
+     },
+     {
+      "palabra": "now?\"",
+      "inicio": 6.76,
+      "fin": 7.52
+     },
+     {
+      "palabra": "And",
+      "inicio": 7.6,
+      "fin": 7.68
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.84,
+      "fin": 8.08
+     },
+     {
+      "palabra": "hugged",
+      "inicio": 8.24,
+      "fin": 8.56
+     },
+     {
+      "palabra": "Miel",
+      "inicio": 8.64,
+      "fin": 8.96
+     },
+     {
+      "palabra": "tight.",
+      "inicio": 9.12,
+      "fin": 9.84
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/un-hermanito-en-casa/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.64,
+    "palabras": [
+     {
+      "palabra": "That",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "night,",
+      "inicio": 0.32,
+      "fin": 0.88
+     },
+     {
+      "palabra": "someone",
+      "inicio": 0.96,
+      "fin": 1.28
+     },
+     {
+      "palabra": "said,",
+      "inicio": 1.36,
+      "fin": 1.68
+     },
+     {
+      "palabra": "\"Will",
+      "inicio": 2.16,
+      "fin": 2.32
+     },
+     {
+      "palabra": "you",
+      "inicio": 2.36,
+      "fin": 2.4
+     },
+     {
+      "palabra": "help",
+      "inicio": 2.48,
+      "fin": 2.64
+     },
+     {
+      "palabra": "us",
+      "inicio": 2.72,
+      "fin": 2.8
+     },
+     {
+      "palabra": "sing",
+      "inicio": 2.88,
+      "fin": 3.04
+     },
+     {
+      "palabra": "him",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.24,
+      "fin": 3.28
+     },
+     {
+      "palabra": "song?",
+      "inicio": 3.36,
+      "fin": 4.16
+     },
+     {
+      "palabra": "You",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "know",
+      "inicio": 4.4,
+      "fin": 4.48
+     },
+     {
+      "palabra": "the",
+      "inicio": 4.56,
+      "fin": 4.64
+     },
+     {
+      "palabra": "nicest",
+      "inicio": 4.72,
+      "fin": 5.2
+     },
+     {
+      "palabra": "ones.\"",
+      "inicio": 5.28,
+      "fin": 5.84
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 6.4,
+      "fin": 6.72
+     },
+     {
+      "palabra": "tiptoed",
+      "inicio": 6.8,
+      "fin": 7.36
+     },
+     {
+      "palabra": "over",
+      "inicio": 7.44,
+      "fin": 7.68
+     },
+     {
+      "palabra": "to",
+      "inicio": 7.76,
+      "fin": 7.84
+     },
+     {
+      "palabra": "the",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "crib.",
+      "inicio": 8.08,
+      "fin": 8.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/un-hermanito-en-casa/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.48,
+    "palabras": [
+     {
+      "palabra": "When",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.32,
+      "fin": 0.56
+     },
+     {
+      "palabra": "began",
+      "inicio": 0.69,
+      "fin": 0.96
+     },
+     {
+      "palabra": "to",
+      "inicio": 1.04,
+      "fin": 1.12
+     },
+     {
+      "palabra": "sing,",
+      "inicio": 1.2,
+      "fin": 1.84
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.92,
+      "fin": 2.0
+     },
+     {
+      "palabra": "baby",
+      "inicio": 2.2,
+      "fin": 2.4
+     },
+     {
+      "palabra": "opened",
+      "inicio": 2.48,
+      "fin": 2.8
+     },
+     {
+      "palabra": "his",
+      "inicio": 2.92,
+      "fin": 3.04
+     },
+     {
+      "palabra": "eyes",
+      "inicio": 3.12,
+      "fin": 3.6
+     },
+     {
+      "palabra": "and",
+      "inicio": 3.72,
+      "fin": 3.84
+     },
+     {
+      "palabra": "squeezed",
+      "inicio": 3.92,
+      "fin": 4.48
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 4.6,
+      "fin": 4.8
+     },
+     {
+      "palabra": "finger",
+      "inicio": 4.88,
+      "fin": 5.28
+     },
+     {
+      "palabra": "with",
+      "inicio": 5.36,
+      "fin": 5.44
+     },
+     {
+      "palabra": "his",
+      "inicio": 5.56,
+      "fin": 5.68
+     },
+     {
+      "palabra": "little",
+      "inicio": 5.76,
+      "fin": 6.0
+     },
+     {
+      "palabra": "hand.",
+      "inicio": 6.24,
+      "fin": 7.04
+     },
+     {
+      "palabra": "It",
+      "inicio": 7.12,
+      "fin": 7.2
+     },
+     {
+      "palabra": "was",
+      "inicio": 7.32,
+      "fin": 7.44
+     },
+     {
+      "palabra": "tiny,",
+      "inicio": 7.52,
+      "fin": 8.36
+     },
+     {
+      "palabra": "warm",
+      "inicio": 8.4,
+      "fin": 8.96
+     },
+     {
+      "palabra": "and",
+      "inicio": 9.12,
+      "fin": 9.28
+     },
+     {
+      "palabra": "very",
+      "inicio": 9.48,
+      "fin": 9.68
+     },
+     {
+      "palabra": "strong.",
+      "inicio": 9.76,
+      "fin": 10.56
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/un-hermanito-en-casa/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.48,
+    "palabras": [
+     {
+      "palabra": "\"He's",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "saying",
+      "inicio": 0.28,
+      "fin": 0.48
+     },
+     {
+      "palabra": "hello",
+      "inicio": 0.56,
+      "fin": 0.88
+     },
+     {
+      "palabra": "to",
+      "inicio": 0.96,
+      "fin": 1.04
+     },
+     {
+      "palabra": "you,\"",
+      "inicio": 1.12,
+      "fin": 1.6
+     },
+     {
+      "palabra": "they",
+      "inicio": 1.68,
+      "fin": 1.84
+     },
+     {
+      "palabra": "said.",
+      "inicio": 2.0,
+      "fin": 2.32
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 2.88,
+      "fin": 3.12
+     },
+     {
+      "palabra": "smiled.",
+      "inicio": 3.2,
+      "fin": 3.92
+     },
+     {
+      "palabra": "For",
+      "inicio": 4.4,
+      "fin": 4.48
+     },
+     {
+      "palabra": "the",
+      "inicio": 4.56,
+      "fin": 4.72
+     },
+     {
+      "palabra": "first",
+      "inicio": 4.88,
+      "fin": 5.04
+     },
+     {
+      "palabra": "time,",
+      "inicio": 5.28,
+      "fin": 5.76
+     },
+     {
+      "palabra": "the",
+      "inicio": 5.84,
+      "fin": 5.92
+     },
+     {
+      "palabra": "baby",
+      "inicio": 6.08,
+      "fin": 6.24
+     },
+     {
+      "palabra": "felt",
+      "inicio": 6.32,
+      "fin": 6.64
+     },
+     {
+      "palabra": "a",
+      "inicio": 6.72,
+      "fin": 6.8
+     },
+     {
+      "palabra": "little",
+      "inicio": 6.96,
+      "fin": 7.12
+     },
+     {
+      "palabra": "bit",
+      "inicio": 7.28,
+      "fin": 7.44
+     },
+     {
+      "palabra": "like",
+      "inicio": 7.52,
+      "fin": 7.68
+     },
+     {
+      "palabra": "family.",
+      "inicio": 7.76,
+      "fin": 8.56
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/un-hermanito-en-casa/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.52,
+    "palabras": [
+     {
+      "palabra": "Since",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "that",
+      "inicio": 0.4,
+      "fin": 0.56
+     },
+     {
+      "palabra": "night,",
+      "inicio": 0.64,
+      "fin": 1.36
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.52,
+      "fin": 1.68
+     },
+     {
+      "palabra": "sings",
+      "inicio": 1.72,
+      "fin": 2.0
+     },
+     {
+      "palabra": "him",
+      "inicio": 2.04,
+      "fin": 2.08
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "song",
+      "inicio": 2.32,
+      "fin": 2.64
+     },
+     {
+      "palabra": "every",
+      "inicio": 2.88,
+      "fin": 3.2
+     },
+     {
+      "palabra": "night.",
+      "inicio": 3.28,
+      "fin": 3.96
+     },
+     {
+      "palabra": "And",
+      "inicio": 4.24,
+      "fin": 4.4
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 4.48,
+      "fin": 4.72
+     },
+     {
+      "palabra": "learned",
+      "inicio": 4.8,
+      "fin": 5.2
+     },
+     {
+      "palabra": "that",
+      "inicio": 5.36,
+      "fin": 5.52
+     },
+     {
+      "palabra": "in",
+      "inicio": 5.56,
+      "fin": 5.6
+     },
+     {
+      "palabra": "a",
+      "inicio": 5.68,
+      "fin": 5.84
+     },
+     {
+      "palabra": "big",
+      "inicio": 5.92,
+      "fin": 6.16
+     },
+     {
+      "palabra": "hug",
+      "inicio": 6.24,
+      "fin": 6.64
+     },
+     {
+      "palabra": "there",
+      "inicio": 6.88,
+      "fin": 7.04
+     },
+     {
+      "palabra": "is",
+      "inicio": 7.2,
+      "fin": 7.36
+     },
+     {
+      "palabra": "always",
+      "inicio": 7.44,
+      "fin": 7.84
+     },
+     {
+      "palabra": "room",
+      "inicio": 7.92,
+      "fin": 8.24
+     },
+     {
+      "palabra": "for",
+      "inicio": 8.4,
+      "fin": 8.48
+     },
+     {
+      "palabra": "one",
+      "inicio": 8.64,
+      "fin": 8.8
+     },
+     {
+      "palabra": "more.",
+      "inicio": 8.88,
+      "fin": 9.6
+     }
+    ]
+   }
+  }
+ },
+ "adios-chupete": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/adios-chupete/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 7.84,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "tenía",
+      "inicio": 0.56,
+      "fin": 0.88
+     },
+     {
+      "palabra": "un",
+      "inicio": 0.96,
+      "fin": 1.04
+     },
+     {
+      "palabra": "chupete",
+      "inicio": 1.08,
+      "fin": 1.44
+     },
+     {
+      "palabra": "azul",
+      "inicio": 1.52,
+      "fin": 1.92
+     },
+     {
+      "palabra": "que",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "viajaba",
+      "inicio": 2.16,
+      "fin": 2.72
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.8,
+      "fin": 3.04
+     },
+     {
+      "palabra": "todas",
+      "inicio": 3.12,
+      "fin": 3.52
+     },
+     {
+      "palabra": "partes.",
+      "inicio": 3.6,
+      "fin": 4.56
+     },
+     {
+      "palabra": "Era",
+      "inicio": 4.6,
+      "fin": 4.88
+     },
+     {
+      "palabra": "suave,",
+      "inicio": 4.96,
+      "fin": 5.84
+     },
+     {
+      "palabra": "tibio",
+      "inicio": 5.88,
+      "fin": 6.56
+     },
+     {
+      "palabra": "y",
+      "inicio": 6.68,
+      "fin": 6.8
+     },
+     {
+      "palabra": "muy",
+      "inicio": 6.88,
+      "fin": 7.12
+     },
+     {
+      "palabra": "querido.",
+      "inicio": 7.2,
+      "fin": 7.84
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/adios-chupete/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 11.28,
+    "palabras": [
+     {
+      "palabra": "Pero",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 0.36,
+      "fin": 0.8
+     },
+     {
+      "palabra": "ya",
+      "inicio": 1.04,
+      "fin": 1.12
+     },
+     {
+      "palabra": "estaba",
+      "inicio": 1.2,
+      "fin": 1.52
+     },
+     {
+      "palabra": "creciendo.",
+      "inicio": 1.6,
+      "fin": 2.4
+     },
+     {
+      "palabra": "Sus",
+      "inicio": 2.8,
+      "fin": 2.96
+     },
+     {
+      "palabra": "zapatos",
+      "inicio": 3.08,
+      "fin": 3.52
+     },
+     {
+      "palabra": "eran",
+      "inicio": 3.56,
+      "fin": 3.84
+     },
+     {
+      "palabra": "más",
+      "inicio": 3.88,
+      "fin": 4.08
+     },
+     {
+      "palabra": "grandes,",
+      "inicio": 4.16,
+      "fin": 4.96
+     },
+     {
+      "palabra": "y",
+      "inicio": 5.0,
+      "fin": 5.04
+     },
+     {
+      "palabra": "sus",
+      "inicio": 5.16,
+      "fin": 5.28
+     },
+     {
+      "palabra": "palabras,",
+      "inicio": 5.36,
+      "fin": 6.08
+     },
+     {
+      "palabra": "también.",
+      "inicio": 6.12,
+      "fin": 6.72
+     },
+     {
+      "palabra": "Un",
+      "inicio": 7.2,
+      "fin": 7.28
+     },
+     {
+      "palabra": "día",
+      "inicio": 7.36,
+      "fin": 7.68
+     },
+     {
+      "palabra": "pensó:",
+      "inicio": 7.72,
+      "fin": 8.24
+     },
+     {
+      "palabra": "«Quizás",
+      "inicio": 8.64,
+      "fin": 9.28
+     },
+     {
+      "palabra": "ya",
+      "inicio": 9.6,
+      "fin": 9.76
+     },
+     {
+      "palabra": "es",
+      "inicio": 9.84,
+      "fin": 9.92
+     },
+     {
+      "palabra": "hora",
+      "inicio": 10.0,
+      "fin": 10.16
+     },
+     {
+      "palabra": "de",
+      "inicio": 10.2,
+      "fin": 10.24
+     },
+     {
+      "palabra": "despedirme».",
+      "inicio": 10.32,
+      "fin": 11.36
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/adios-chupete/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.32,
+    "palabras": [
+     {
+      "palabra": "Esa",
+      "inicio": 0.0,
+      "fin": 0.2
+     },
+     {
+      "palabra": "noche,",
+      "inicio": 0.24,
+      "fin": 0.72
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 1.04,
+      "fin": 1.52
+     },
+     {
+      "palabra": "puso",
+      "inicio": 1.6,
+      "fin": 1.84
+     },
+     {
+      "palabra": "el",
+      "inicio": 1.88,
+      "fin": 1.92
+     },
+     {
+      "palabra": "chupete",
+      "inicio": 2.0,
+      "fin": 2.48
+     },
+     {
+      "palabra": "en",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.72,
+      "fin": 2.8
+     },
+     {
+      "palabra": "cajita",
+      "inicio": 2.88,
+      "fin": 3.36
+     },
+     {
+      "palabra": "con",
+      "inicio": 3.44,
+      "fin": 3.6
+     },
+     {
+      "palabra": "estrellas.",
+      "inicio": 3.72,
+      "fin": 4.4
+     },
+     {
+      "palabra": "—Gracias",
+      "inicio": 4.8,
+      "fin": 5.28
+     },
+     {
+      "palabra": "por",
+      "inicio": 5.36,
+      "fin": 5.44
+     },
+     {
+      "palabra": "acompañarme",
+      "inicio": 5.6,
+      "fin": 6.32
+     },
+     {
+      "palabra": "—le",
+      "inicio": 6.64,
+      "fin": 6.8
+     },
+     {
+      "palabra": "dijo—.",
+      "inicio": 6.88,
+      "fin": 7.68
+     },
+     {
+      "palabra": "Ahora",
+      "inicio": 7.8,
+      "fin": 8.16
+     },
+     {
+      "palabra": "las",
+      "inicio": 8.32,
+      "fin": 8.48
+     },
+     {
+      "palabra": "estrellas",
+      "inicio": 8.56,
+      "fin": 9.12
+     },
+     {
+      "palabra": "te",
+      "inicio": 9.2,
+      "fin": 9.28
+     },
+     {
+      "palabra": "van",
+      "inicio": 9.36,
+      "fin": 9.52
+     },
+     {
+      "palabra": "a",
+      "inicio": 9.57,
+      "fin": 9.63
+     },
+     {
+      "palabra": "cuidar.",
+      "inicio": 9.68,
+      "fin": 10.4
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/adios-chupete/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.48,
+    "palabras": [
+     {
+      "palabra": "La",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "luna,",
+      "inicio": 0.24,
+      "fin": 0.8
+     },
+     {
+      "palabra": "que",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "miraba",
+      "inicio": 1.04,
+      "fin": 1.36
+     },
+     {
+      "palabra": "por",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "la",
+      "inicio": 1.6,
+      "fin": 1.64
+     },
+     {
+      "palabra": "ventana,",
+      "inicio": 1.68,
+      "fin": 2.56
+     },
+     {
+      "palabra": "brilló",
+      "inicio": 2.64,
+      "fin": 2.96
+     },
+     {
+      "palabra": "un",
+      "inicio": 3.08,
+      "fin": 3.2
+     },
+     {
+      "palabra": "poquito",
+      "inicio": 3.32,
+      "fin": 3.76
+     },
+     {
+      "palabra": "más",
+      "inicio": 3.84,
+      "fin": 4.0
+     },
+     {
+      "palabra": "fuerte.",
+      "inicio": 4.08,
+      "fin": 4.64
+     },
+     {
+      "palabra": "Parecía",
+      "inicio": 5.04,
+      "fin": 5.6
+     },
+     {
+      "palabra": "decir:",
+      "inicio": 5.68,
+      "fin": 6.16
+     },
+     {
+      "palabra": "«Qué",
+      "inicio": 6.64,
+      "fin": 6.8
+     },
+     {
+      "palabra": "valiente",
+      "inicio": 6.88,
+      "fin": 7.68
+     },
+     {
+      "palabra": "eres».",
+      "inicio": 7.76,
+      "fin": 8.56
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/adios-chupete/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.24,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.64
+     },
+     {
+      "palabra": "abrazó",
+      "inicio": 0.72,
+      "fin": 1.28
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.32,
+      "fin": 1.36
+     },
+     {
+      "palabra": "su",
+      "inicio": 1.44,
+      "fin": 1.52
+     },
+     {
+      "palabra": "conejito",
+      "inicio": 1.6,
+      "fin": 2.08
+     },
+     {
+      "palabra": "de",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "tela",
+      "inicio": 2.32,
+      "fin": 2.72
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.88,
+      "fin": 2.96
+     },
+     {
+      "palabra": "sintió",
+      "inicio": 3.04,
+      "fin": 3.44
+     },
+     {
+      "palabra": "su",
+      "inicio": 3.52,
+      "fin": 3.6
+     },
+     {
+      "palabra": "pancita",
+      "inicio": 3.68,
+      "fin": 4.24
+     },
+     {
+      "palabra": "suave.",
+      "inicio": 4.4,
+      "fin": 4.96
+     },
+     {
+      "palabra": "Era",
+      "inicio": 5.52,
+      "fin": 5.68
+     },
+     {
+      "palabra": "un",
+      "inicio": 5.76,
+      "fin": 5.84
+     },
+     {
+      "palabra": "abrazo",
+      "inicio": 5.92,
+      "fin": 6.32
+     },
+     {
+      "palabra": "perfecto",
+      "inicio": 6.48,
+      "fin": 7.2
+     },
+     {
+      "palabra": "para",
+      "inicio": 7.28,
+      "fin": 7.44
+     },
+     {
+      "palabra": "dormir.",
+      "inicio": 7.52,
+      "fin": 8.32
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/adios-chupete/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 12.24,
+    "palabras": [
+     {
+      "palabra": "Cerró",
+      "inicio": 0.0,
+      "fin": 0.4
+     },
+     {
+      "palabra": "los",
+      "inicio": 0.48,
+      "fin": 0.64
+     },
+     {
+      "palabra": "ojos",
+      "inicio": 0.72,
+      "fin": 1.12
+     },
+     {
+      "palabra": "despacito.",
+      "inicio": 1.2,
+      "fin": 2.6
+     },
+     {
+      "palabra": "Afuera,",
+      "inicio": 2.88,
+      "fin": 3.76
+     },
+     {
+      "palabra": "las",
+      "inicio": 3.84,
+      "fin": 4.0
+     },
+     {
+      "palabra": "estrellas",
+      "inicio": 4.08,
+      "fin": 4.64
+     },
+     {
+      "palabra": "cuidaban",
+      "inicio": 4.72,
+      "fin": 5.28
+     },
+     {
+      "palabra": "la",
+      "inicio": 5.32,
+      "fin": 5.36
+     },
+     {
+      "palabra": "cajita.",
+      "inicio": 5.44,
+      "fin": 6.08
+     },
+     {
+      "palabra": "Y",
+      "inicio": 6.56,
+      "fin": 6.64
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 6.76,
+      "fin": 7.2
+     },
+     {
+      "palabra": "se",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "durmió",
+      "inicio": 7.44,
+      "fin": 7.84
+     },
+     {
+      "palabra": "con",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "el",
+      "inicio": 8.08,
+      "fin": 8.16
+     },
+     {
+      "palabra": "corazón",
+      "inicio": 8.24,
+      "fin": 8.72
+     },
+     {
+      "palabra": "tranquilo",
+      "inicio": 8.8,
+      "fin": 9.52
+     },
+     {
+      "palabra": "y",
+      "inicio": 9.92,
+      "fin": 10.0
+     },
+     {
+      "palabra": "los",
+      "inicio": 10.12,
+      "fin": 10.24
+     },
+     {
+      "palabra": "brazos",
+      "inicio": 10.32,
+      "fin": 10.8
+     },
+     {
+      "palabra": "llenos",
+      "inicio": 10.88,
+      "fin": 11.36
+     },
+     {
+      "palabra": "de",
+      "inicio": 11.4,
+      "fin": 11.44
+     },
+     {
+      "palabra": "abrazo.",
+      "inicio": 11.52,
+      "fin": 12.32
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/adios-chupete/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.44,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "had",
+      "inicio": 0.4,
+      "fin": 0.48
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.56,
+      "fin": 0.6
+     },
+     {
+      "palabra": "blue",
+      "inicio": 0.64,
+      "fin": 0.88
+     },
+     {
+      "palabra": "pacifier",
+      "inicio": 0.96,
+      "fin": 1.76
+     },
+     {
+      "palabra": "that",
+      "inicio": 1.84,
+      "fin": 1.92
+     },
+     {
+      "palabra": "came",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "along",
+      "inicio": 2.24,
+      "fin": 2.56
+     },
+     {
+      "palabra": "everywhere.",
+      "inicio": 2.8,
+      "fin": 3.8
+     },
+     {
+      "palabra": "It",
+      "inicio": 4.08,
+      "fin": 4.16
+     },
+     {
+      "palabra": "was",
+      "inicio": 4.28,
+      "fin": 4.4
+     },
+     {
+      "palabra": "soft,",
+      "inicio": 4.48,
+      "fin": 5.28
+     },
+     {
+      "palabra": "warm",
+      "inicio": 5.36,
+      "fin": 5.76
+     },
+     {
+      "palabra": "and",
+      "inicio": 6.0,
+      "fin": 6.16
+     },
+     {
+      "palabra": "very",
+      "inicio": 6.4,
+      "fin": 6.72
+     },
+     {
+      "palabra": "loved.",
+      "inicio": 6.8,
+      "fin": 7.52
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/adios-chupete/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.72,
+    "palabras": [
+     {
+      "palabra": "But",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 0.24,
+      "fin": 0.56
+     },
+     {
+      "palabra": "was",
+      "inicio": 0.64,
+      "fin": 0.8
+     },
+     {
+      "palabra": "growing",
+      "inicio": 0.88,
+      "fin": 1.2
+     },
+     {
+      "palabra": "up.",
+      "inicio": 1.28,
+      "fin": 1.68
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 2.24,
+      "fin": 2.56
+     },
+     {
+      "palabra": "shoes",
+      "inicio": 2.64,
+      "fin": 2.96
+     },
+     {
+      "palabra": "were",
+      "inicio": 3.04,
+      "fin": 3.12
+     },
+     {
+      "palabra": "bigger",
+      "inicio": 3.2,
+      "fin": 3.44
+     },
+     {
+      "palabra": "now,",
+      "inicio": 3.52,
+      "fin": 4.16
+     },
+     {
+      "palabra": "and",
+      "inicio": 4.28,
+      "fin": 4.4
+     },
+     {
+      "palabra": "so",
+      "inicio": 4.48,
+      "fin": 4.72
+     },
+     {
+      "palabra": "were",
+      "inicio": 4.8,
+      "fin": 4.96
+     },
+     {
+      "palabra": "Emma's",
+      "inicio": 5.04,
+      "fin": 5.36
+     },
+     {
+      "palabra": "words.",
+      "inicio": 5.64,
+      "fin": 6.0
+     },
+     {
+      "palabra": "One",
+      "inicio": 6.64,
+      "fin": 6.8
+     },
+     {
+      "palabra": "day",
+      "inicio": 6.88,
+      "fin": 7.12
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.28,
+      "fin": 7.52
+     },
+     {
+      "palabra": "thought,",
+      "inicio": 7.6,
+      "fin": 8.0
+     },
+     {
+      "palabra": "\"Maybe",
+      "inicio": 8.48,
+      "fin": 8.8
+     },
+     {
+      "palabra": "it's",
+      "inicio": 8.88,
+      "fin": 9.04
+     },
+     {
+      "palabra": "time",
+      "inicio": 9.2,
+      "fin": 9.36
+     },
+     {
+      "palabra": "to",
+      "inicio": 9.44,
+      "fin": 9.52
+     },
+     {
+      "palabra": "say",
+      "inicio": 9.6,
+      "fin": 9.68
+     },
+     {
+      "palabra": "goodbye.\"",
+      "inicio": 9.8,
+      "fin": 10.72
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/adios-chupete/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.64,
+    "palabras": [
+     {
+      "palabra": "That",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "night,",
+      "inicio": 0.32,
+      "fin": 0.96
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.04,
+      "fin": 1.28
+     },
+     {
+      "palabra": "put",
+      "inicio": 1.36,
+      "fin": 1.44
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.52,
+      "fin": 1.6
+     },
+     {
+      "palabra": "pacifier",
+      "inicio": 1.72,
+      "fin": 2.32
+     },
+     {
+      "palabra": "in",
+      "inicio": 2.4,
+      "fin": 2.48
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "little",
+      "inicio": 2.76,
+      "fin": 2.88
+     },
+     {
+      "palabra": "box",
+      "inicio": 2.96,
+      "fin": 3.36
+     },
+     {
+      "palabra": "with",
+      "inicio": 3.44,
+      "fin": 3.52
+     },
+     {
+      "palabra": "stars",
+      "inicio": 3.6,
+      "fin": 4.0
+     },
+     {
+      "palabra": "on",
+      "inicio": 4.08,
+      "fin": 4.16
+     },
+     {
+      "palabra": "it.",
+      "inicio": 4.24,
+      "fin": 4.48
+     },
+     {
+      "palabra": "\"Thank",
+      "inicio": 5.12,
+      "fin": 5.36
+     },
+     {
+      "palabra": "you",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "for",
+      "inicio": 5.6,
+      "fin": 5.68
+     },
+     {
+      "palabra": "keeping",
+      "inicio": 5.76,
+      "fin": 6.0
+     },
+     {
+      "palabra": "me",
+      "inicio": 6.08,
+      "fin": 6.16
+     },
+     {
+      "palabra": "company,\"",
+      "inicio": 6.4,
+      "fin": 7.04
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.12,
+      "fin": 7.36
+     },
+     {
+      "palabra": "said.",
+      "inicio": 7.44,
+      "fin": 8.04
+     },
+     {
+      "palabra": "\"Now",
+      "inicio": 8.32,
+      "fin": 8.56
+     },
+     {
+      "palabra": "the",
+      "inicio": 8.72,
+      "fin": 8.8
+     },
+     {
+      "palabra": "stars",
+      "inicio": 8.88,
+      "fin": 9.28
+     },
+     {
+      "palabra": "will",
+      "inicio": 9.36,
+      "fin": 9.44
+     },
+     {
+      "palabra": "take",
+      "inicio": 9.52,
+      "fin": 9.68
+     },
+     {
+      "palabra": "care",
+      "inicio": 9.8,
+      "fin": 9.92
+     },
+     {
+      "palabra": "of",
+      "inicio": 10.0,
+      "fin": 10.08
+     },
+     {
+      "palabra": "you.\"",
+      "inicio": 10.16,
+      "fin": 10.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/adios-chupete/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.84,
+    "palabras": [
+     {
+      "palabra": "The",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "moon,",
+      "inicio": 0.24,
+      "fin": 0.8
+     },
+     {
+      "palabra": "peeking",
+      "inicio": 0.96,
+      "fin": 1.28
+     },
+     {
+      "palabra": "through",
+      "inicio": 1.36,
+      "fin": 1.52
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.56,
+      "fin": 1.6
+     },
+     {
+      "palabra": "window,",
+      "inicio": 1.68,
+      "fin": 2.32
+     },
+     {
+      "palabra": "shone",
+      "inicio": 2.48,
+      "fin": 2.8
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.88,
+      "fin": 2.96
+     },
+     {
+      "palabra": "little",
+      "inicio": 3.04,
+      "fin": 3.28
+     },
+     {
+      "palabra": "brighter.",
+      "inicio": 3.36,
+      "fin": 4.24
+     },
+     {
+      "palabra": "It",
+      "inicio": 4.56,
+      "fin": 4.72
+     },
+     {
+      "palabra": "seemed",
+      "inicio": 4.8,
+      "fin": 4.96
+     },
+     {
+      "palabra": "to",
+      "inicio": 5.04,
+      "fin": 5.12
+     },
+     {
+      "palabra": "say,",
+      "inicio": 5.2,
+      "fin": 5.8
+     },
+     {
+      "palabra": "\"You",
+      "inicio": 6.08,
+      "fin": 6.24
+     },
+     {
+      "palabra": "are",
+      "inicio": 6.32,
+      "fin": 6.4
+     },
+     {
+      "palabra": "so",
+      "inicio": 6.64,
+      "fin": 6.88
+     },
+     {
+      "palabra": "brave.\"",
+      "inicio": 6.96,
+      "fin": 7.84
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/adios-chupete/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 7.12,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "hugged",
+      "inicio": 0.4,
+      "fin": 0.72
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.8,
+      "fin": 0.96
+     },
+     {
+      "palabra": "soft",
+      "inicio": 1.04,
+      "fin": 1.36
+     },
+     {
+      "palabra": "cloth",
+      "inicio": 1.44,
+      "fin": 1.76
+     },
+     {
+      "palabra": "bunny",
+      "inicio": 1.84,
+      "fin": 2.32
+     },
+     {
+      "palabra": "and",
+      "inicio": 2.44,
+      "fin": 2.56
+     },
+     {
+      "palabra": "felt",
+      "inicio": 2.68,
+      "fin": 2.8
+     },
+     {
+      "palabra": "its",
+      "inicio": 2.92,
+      "fin": 3.04
+     },
+     {
+      "palabra": "squishy",
+      "inicio": 3.16,
+      "fin": 3.6
+     },
+     {
+      "palabra": "tummy.",
+      "inicio": 3.64,
+      "fin": 4.64
+     },
+     {
+      "palabra": "It",
+      "inicio": 4.72,
+      "fin": 4.8
+     },
+     {
+      "palabra": "was",
+      "inicio": 4.88,
+      "fin": 4.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 5.04,
+      "fin": 5.12
+     },
+     {
+      "palabra": "perfect",
+      "inicio": 5.2,
+      "fin": 5.76
+     },
+     {
+      "palabra": "hug",
+      "inicio": 5.8,
+      "fin": 6.08
+     },
+     {
+      "palabra": "for",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "sleeping.",
+      "inicio": 6.32,
+      "fin": 7.2
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/adios-chupete/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 12.24,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "closed",
+      "inicio": 0.4,
+      "fin": 0.8
+     },
+     {
+      "palabra": "both",
+      "inicio": 0.96,
+      "fin": 1.28
+     },
+     {
+      "palabra": "eyes",
+      "inicio": 1.36,
+      "fin": 1.76
+     },
+     {
+      "palabra": "slowly.",
+      "inicio": 1.92,
+      "fin": 2.56
+     },
+     {
+      "palabra": "Outside,",
+      "inicio": 3.44,
+      "fin": 4.32
+     },
+     {
+      "palabra": "the",
+      "inicio": 4.36,
+      "fin": 4.4
+     },
+     {
+      "palabra": "stars",
+      "inicio": 4.48,
+      "fin": 4.96
+     },
+     {
+      "palabra": "watched",
+      "inicio": 5.04,
+      "fin": 5.36
+     },
+     {
+      "palabra": "over",
+      "inicio": 5.44,
+      "fin": 5.76
+     },
+     {
+      "palabra": "the",
+      "inicio": 5.84,
+      "fin": 5.92
+     },
+     {
+      "palabra": "little",
+      "inicio": 6.0,
+      "fin": 6.16
+     },
+     {
+      "palabra": "box.",
+      "inicio": 6.24,
+      "fin": 6.88
+     },
+     {
+      "palabra": "And",
+      "inicio": 7.36,
+      "fin": 7.44
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 7.6,
+      "fin": 7.84
+     },
+     {
+      "palabra": "fell",
+      "inicio": 7.92,
+      "fin": 8.08
+     },
+     {
+      "palabra": "asleep",
+      "inicio": 8.16,
+      "fin": 8.64
+     },
+     {
+      "palabra": "with",
+      "inicio": 8.8,
+      "fin": 8.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 9.04,
+      "fin": 9.12
+     },
+     {
+      "palabra": "calm",
+      "inicio": 9.2,
+      "fin": 9.52
+     },
+     {
+      "palabra": "heart",
+      "inicio": 9.6,
+      "fin": 10.0
+     },
+     {
+      "palabra": "and",
+      "inicio": 10.24,
+      "fin": 10.4
+     },
+     {
+      "palabra": "arms",
+      "inicio": 10.48,
+      "fin": 10.88
+     },
+     {
+      "palabra": "full",
+      "inicio": 11.04,
+      "fin": 11.36
+     },
+     {
+      "palabra": "of",
+      "inicio": 11.44,
+      "fin": 11.52
+     },
+     {
+      "palabra": "hug.",
+      "inicio": 11.6,
+      "fin": 12.32
+     }
+    ]
+   }
+  }
  }
 }
