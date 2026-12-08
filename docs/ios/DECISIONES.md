@@ -77,3 +77,20 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Cuadrícula de objetos**: el mayor lado que quepa (≤ 72 pt), prefiriendo formas cuadradas (una columna de 6 cuesta contarla).
 - **Entrada**: Mates es la quinta pestaña (iPhone y iPad, al lado de Dibujo) y una tarjeta ancha en Inicio. Esa tarjeta no tiene ilustración generada: se dibuja con los mismos objetos del juego y "1 2 3" (`IlustracionMates`). La sesión se abre a pantalla completa (sin barra de pestañas), como un juego.
 - La clave `inicio.mates` se agregó a mano en `Localizable.xcstrings` (no se usó `exportar-contenido-ios.mjs`). Los textos del módulo usan `T("es", "en")`.
+
+## Voz de los juegos: siempre grabada (ElevenLabs) — regla del dueño
+
+- `VozSistema` (AVSpeechSynthesizer) se eliminó. `VozGrabada` reproduce los clips `Juegos/Resources/Voz/<es|en>/<id>.m4a` en cola, con 60 ms de aire entre clips. Respeta `Sonidos.activado`. **Si falta un clip no lee nada** y deja un log (`Logger`, categoría `VozJuegos`): no hay respaldo con la voz del sistema.
+- `Pregunta.clips` reemplaza a `idAudio`. Mates compone la frase desde la escena (`GeneradorMates.clips`): contar = `m-contar-<objeto>`; suma/resta = `m-cuanto-es` + `m-num-a` + `m-mas|m-menos` + `m-fin-b`; mayor = `m-mayor`; serie = `m-sigue`. Comprensión = `comp-<id>`.
+- Retroalimentación: `fb-ok-1…4` alternados al acertar (la siguiente pregunta espera a que termine el clip) y `fb-reintento-1/2` alternados solo tras el **primer** error.
+- Prueba: todas las escenas posibles de Mates (contar 1–10 × 4 objetos, todas las sumas y restas hasta 20, mayor, serie), las 44 preguntas del banco y los clips de retroalimentación tienen su clip en ES y EN.
+
+## Comprensión
+
+- **Una pestaña "Juegos"** (reemplaza a la pestaña Mates) con dos tarjetas grandes: Mates y Comprensión. Así quedan 5 pestañas en iPhone y crece sin agregar más. En Inicio, Mates y Comprensión son tarjetas cuadradas (2×2 con Puzzle y Dibujo en iPhone) que abren el juego dentro de la pestaña Juegos (`rutaJuegos`).
+- El banco se copia tal cual a `Juegos/Resources/comprension.json`. Una prueba exige que sea idéntico a `docs/juegos/comprension-banco.json` (si se edita uno, hay que copiar el otro).
+- Niveles: 1 = come (10), 2 = vive + usa (14), 3 = cuentos (20). Se eligen 5 distintas al azar (con semilla) y se barajan sus opciones. Dos preguntas distintas tienen el mismo enunciado (`come-1` y `come-10`, "¿Qué come el conejo?"): pueden salir en la misma sesión, pero nunca seguidas.
+- Escena: animal grande con respiración, balanceo y saltito periódico. Acierto en "come": el ítem vuela desde abajo, se achica y el animal mastica 3 veces; en "idle": doble salto de alegría. Error: cabeza que dice "no". Sin animal: signo de pregunta. Cuento: **la portada** (la página correcta delataría la respuesta). Con "Reducir movimiento": sin respiración, saltos ni vuelos; solo un cambio de escala mínimo al acertar.
+- La "sonrisa" del animal al comer se reemplazó por estrellas y un saltito: con imágenes JPEG no se puede cambiar la cara sin otra ilustración.
+- `SesionPreguntasView` ahora acepta `contenidoOpcion`, `etiquetaOpcion` y `opcionesCuadradas`. El inicializador sin esos parámetros (Mates) usa `OpcionTexto` y se comporta igual que antes. Las reacciones a acierto y error llegan a la escena por el entorno (`reaccionJuego`).
+- Faltantes de imagen: si no existe `item-<id>` o `animal-<id>`, se muestra un recuadro con el nombre en grande.

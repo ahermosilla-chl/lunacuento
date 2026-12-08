@@ -136,7 +136,8 @@ public struct GeneradorMates {
         var opciones = [mayor] + menores
         opciones.shuffle(using: &azar)
         return Pregunta(enunciadoES: "¿Cuál número es mayor?", enunciadoEN: "Which number is bigger?",
-                        escena: .mayor, opciones: opciones.map(String.init), correcta: opciones.firstIndex(of: mayor)!)
+                        escena: .mayor, opciones: opciones.map(String.init), correcta: opciones.firstIndex(of: mayor)!,
+                        clips: Self.clips(.mayor))
     }
 
     /// Serie con paso 1, 2 o 5: tres términos visibles; la respuesta es el cuarto (≤ tope).
@@ -148,13 +149,27 @@ public struct GeneradorMates {
                      escena: .serie(terminos), correcta: inicio + 3 * paso, minimo: 0)
     }
 
+    // MARK: Voz
+
+    /// Clips que dicen el enunciado de una escena (`docs/juegos/voz-audio.md`).
+    public static func clips(_ escena: EscenaMates) -> [String] {
+        switch escena {
+        case let .contar(o, _): return ["m-contar-\(o.rawValue)"]
+        case let .sumar(_, a, b): return ["m-cuanto-es", "m-num-\(a)", "m-mas", "m-fin-\(b)"]
+        case let .restar(_, total, quitar): return ["m-cuanto-es", "m-num-\(total)", "m-menos", "m-fin-\(quitar)"]
+        case .mayor: return ["m-mayor"]
+        case .serie: return ["m-sigue"]
+        }
+    }
+
     // MARK: Opciones
 
     private mutating func armar(es: String, en: String, escena: EscenaMates, correcta: Int, minimo: Int) -> Pregunta<EscenaMates> {
         var opciones = [correcta] + distractores(de: correcta, cantidad: nivel.cantidadOpciones - 1, minimo: minimo)
         opciones.shuffle(using: &azar)
         return Pregunta(enunciadoES: es, enunciadoEN: en, escena: escena,
-                        opciones: opciones.map(String.init), correcta: opciones.firstIndex(of: correcta)!)
+                        opciones: opciones.map(String.init), correcta: opciones.firstIndex(of: correcta)!,
+                        clips: Self.clips(escena))
     }
 
     /// Cercanos primero (±1, ±2), luego ±3…: distintos entre sí y de la correcta, y ≥ `minimo` (≥ 0).

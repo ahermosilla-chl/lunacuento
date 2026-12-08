@@ -3,16 +3,19 @@ import Contenido
 import Diseno
 import Juegos
 
-/// Las cuatro zonas de la app a las que lleva el Inicio (el número es la pestaña).
+/// Las zonas de la app a las que lleva el Inicio (el número es la pestaña).
 enum Acceso: Int, CaseIterable {
-    case cuentos = 1, puzzle = 2, dibujo = 3, mates = 4
+    case cuentos = 1, puzzle = 2, dibujo = 3, mates = 4, comprension = 5
+
+    /// Pestaña que abre (Mates y Comprensión viven en la pestaña Juegos).
+    var pestana: Int { self == .comprension ? 4 : rawValue }
 
     var imagen: String {
         switch self {
         case .cuentos: return "acceso-leer"
         case .puzzle: return "acceso-puzzle"
         case .dibujo: return "acceso-pintar"
-        case .mates: return "" // sin ilustración: se dibuja con SwiftUI (IlustracionMates)
+        case .mates, .comprension: return "" // sin ilustración: se dibujan con SwiftUI
         }
     }
 
@@ -22,6 +25,7 @@ enum Acceso: Int, CaseIterable {
         case .puzzle: return "puzzlepiece.extension.fill"
         case .dibujo: return "paintbrush.pointed.fill"
         case .mates: return "plus.forwardslash.minus"
+        case .comprension: return "questionmark"
         }
     }
 
@@ -31,6 +35,7 @@ enum Acceso: Int, CaseIterable {
         case .puzzle: return "inicio.puzzle"
         case .dibujo: return "inicio.dibujo"
         case .mates: return "inicio.mates"
+        case .comprension: return "inicio.comprension"
         }
     }
 
@@ -41,6 +46,7 @@ enum Acceso: Int, CaseIterable {
         case .puzzle: return Paleta.sun
         case .dibujo: return Paleta.mint
         case .mates: return Paleta.sky
+        case .comprension: return Paleta.mint
         }
     }
 
@@ -49,7 +55,8 @@ enum Acceso: Int, CaseIterable {
         case .cuentos: return Paleta.violetSoft
         case .puzzle: return Paleta.sunSoft
         case .dibujo: return Paleta.mintSoft
-        case .mates: return Paleta.violetSoft
+        case .mates: return Paleta.sunSoft
+        case .comprension: return Paleta.mintSoft
         }
     }
 }
@@ -59,6 +66,8 @@ enum Acceso: Int, CaseIterable {
 /// iPad vertical: cielo arriba y tarjetas en fila, llenando toda la pantalla.
 struct InicioView: View {
     @Binding var pestana: Int
+    /// Juego abierto en la pestaña Juegos (Mates o Comprensión desde Inicio).
+    @Binding var rutaJuegos: [Juego]
     let nombre: String
     @AppStorage("nombre") private var nombreGuardado = ""
 
@@ -156,7 +165,10 @@ struct InicioView: View {
                             tarjetaCuadrada(.puzzle)
                             tarjetaCuadrada(.dibujo)
                         }
-                        tarjetaAncha(.mates, altura: 112)
+                        HStack(alignment: .top, spacing: 14) {
+                            tarjetaCuadrada(.mates)
+                            tarjetaCuadrada(.comprension)
+                        }
                         extras
                     }
                     .padding(.horizontal, 20)
@@ -244,9 +256,14 @@ struct InicioView: View {
     private func ir(_ acceso: Acceso) {
         toques[acceso.rawValue, default: 0] += 1
         Sonidos.reproducir(.chispa)
-        let destino = acceso.rawValue
-        if reducirMovimiento { pestana = destino; return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { pestana = destino }
+        let destino = acceso.pestana
+        let juego: Juego? = acceso == .mates ? .mates : (acceso == .comprension ? .comprension : nil)
+        let abrir = {
+            if let juego { rutaJuegos = [juego] }
+            pestana = destino
+        }
+        if reducirMovimiento { abrir(); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { abrir() }
     }
 
     private func circuloAccion(_ acceso: Acceso, medida: CGFloat) -> some View {
@@ -264,6 +281,8 @@ struct InicioView: View {
             .overlay {
                 if acceso == .mates {
                     IlustracionMates()
+                } else if acceso == .comprension {
+                    IlustracionComprension()
                 } else if let ui = Ilustraciones.imagen(acceso.imagen) {
                     Image(uiImage: ui).resizable().scaledToFill()
                 } else {
@@ -435,25 +454,3 @@ struct InicioView: View {
     }
 }
 
-/// Ilustración del acceso a Mates, dibujada con los mismos objetos del juego (no hay imagen generada).
-struct IlustracionMates: View {
-    var body: some View {
-        GeometryReader { g in
-            let s = min(g.size.width, g.size.height)
-            ZStack {
-                Paleta.sunSoft
-                VStack(spacing: s * 0.04) {
-                    HStack(spacing: s * 0.02) {
-                        ObjetoMatesView(.manzana).frame(width: s * 0.28)
-                        ObjetoMatesView(.estrella).frame(width: s * 0.28)
-                        ObjetoMatesView(.globo).frame(width: s * 0.28)
-                    }
-                    Text(verbatim: "1 2 3")
-                        .font(.balooFija(s * 0.26, .negrita))
-                        .foregroundStyle(Paleta.violetInk)
-                }
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}

@@ -12,17 +12,17 @@ public struct Pregunta<Escena: Equatable>: Equatable {
     public let escena: Escena
     public let opciones: [String]
     public let correcta: Int
-    /// Punto de extensión: id de un audio grabado del enunciado (nil = voz del sistema).
-    public let idAudio: String?
+    /// Clips de voz grabada que dicen el enunciado, en orden (`docs/juegos/voz-audio.md`).
+    public let clips: [String]
 
-    public init(enunciadoES: String, enunciadoEN: String, escena: Escena, opciones: [String], correcta: Int, idAudio: String? = nil) {
+    public init(enunciadoES: String, enunciadoEN: String, escena: Escena, opciones: [String], correcta: Int, clips: [String] = []) {
         precondition(opciones.indices.contains(correcta), "La correcta debe ser una de las opciones")
         self.enunciadoES = enunciadoES
         self.enunciadoEN = enunciadoEN
         self.escena = escena
         self.opciones = opciones
         self.correcta = correcta
-        self.idAudio = idAudio
+        self.clips = clips
     }
 
     public func enunciado(_ idioma: Idioma = .actual) -> String { idioma == .en ? enunciadoEN : enunciadoES }

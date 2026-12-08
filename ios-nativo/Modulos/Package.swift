@@ -26,7 +26,7 @@ let package = Package(
         .target(name: "Lector", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Puzzle", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Dibujo", dependencies: ["Diseno", "Contenido"], resources: [.process("Resources")]),
-        .target(name: "Juegos", dependencies: ["Diseno", "Contenido"]),
+        .target(name: "Juegos", dependencies: ["Diseno", "Contenido"], resources: [.copy("Resources/Voz"), .copy("Resources/comprension.json")]),
         .target(name: "Compras"),
     ],
     swiftLanguageModes: [.v5]

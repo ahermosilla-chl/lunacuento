@@ -8,7 +8,7 @@ import Juegos
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
-    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates
+    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates, comprension
 
     static var inicial: Pantalla {
         UserDefaults.standard.string(forKey: "pantalla").flatMap(Pantalla.init(rawValue:)) ?? .inicio
@@ -18,6 +18,7 @@ enum Pantalla: String {
 struct RaizView: View {
     @AppStorage("nombre") private var nombreGuardado = ""
     @State private var pestana = 0
+    @State private var rutaJuegos: [Juego] = []
     /// Pantalla de arranque: solo al abrir la app (no al volver de segundo plano) y no en capturas de CI.
     @State private var arrancando = UserDefaults.standard.string(forKey: "pantalla") == nil
     @State private var entradaVisible = UserDefaults.standard.string(forKey: "pantalla") != nil
@@ -65,7 +66,7 @@ struct RaizView: View {
     }
     #endif
 
-    /// Inicio y Cuentos: cálida. Puzzle y Mates: juguetona. Dibujo: tranquila.
+    /// Inicio y Cuentos: cálida. Puzzle y Juegos: juguetona. Dibujo: tranquila.
     static func seccionMusical(pestana: Int) -> SeccionMusical {
         switch pestana {
         case 2, 4: return .juguetona
@@ -88,7 +89,7 @@ struct RaizView: View {
         switch Pantalla.inicial {
         case .inicio, .estante:
             TabView(selection: $pestana) {
-                InicioView(pestana: $pestana, nombre: nombre)
+                InicioView(pestana: $pestana, rutaJuegos: $rutaJuegos, nombre: nombre)
                     .tabItem { etiqueta(L("nav.home"), "house.fill", 0) }
                     .tag(0)
                 EstanteView(nombre: nombre)
@@ -100,8 +101,8 @@ struct RaizView: View {
                 DibujoRaizView()
                     .tabItem { etiqueta(L("inicio.dibujo"), "paintbrush.pointed.fill", 3) }
                     .tag(3)
-                MatesRaizView()
-                    .tabItem { etiqueta(L("inicio.mates"), "plus.forwardslash.minus", 4) }
+                JuegosRaizView(ruta: $rutaJuegos)
+                    .tabItem { etiqueta(L("inicio.juegos"), "gamecontroller.fill", 4) }
                     .tag(4)
             }
             .tint(Paleta.violetInk)
@@ -139,6 +140,8 @@ struct RaizView: View {
             DisenoView()
         case .mates:
             MatesRaizView()
+        case .comprension:
+            ComprensionRaizView()
         }
     }
 

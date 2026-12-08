@@ -14,16 +14,47 @@ struct Sacudida: GeometryEffect {
     }
 }
 
+/// Lo que la escena necesita saber de las respuestas (Comprensión anima al animal; Mates lo ignora).
+public struct ReaccionJuego: Equatable {
+    public var aciertos = 0
+    public var errores = 0
+    /// Última opción acertada (id), para que la escena la haga volar.
+    public var acertada: String?
+    public init() {}
+}
+
+private struct ClaveReaccion: EnvironmentKey { static let defaultValue = ReaccionJuego() }
+public extension EnvironmentValues {
+    var reaccionJuego: ReaccionJuego {
+        get { self[ClaveReaccion.self] }
+        set { self[ClaveReaccion.self] = newValue }
+    }
+}
+
+/// Opción por defecto: el texto grande (Mates).
+public struct OpcionTexto: View {
+    let texto: String
+    @Environment(\.horizontalSizeClass) private var clase
+    public var body: some View {
+        Text(verbatim: texto).font(.baloo(clase == .regular ? 56 : 42, .negrita, relativoA: .largeTitle))
+    }
+}
+
 /// Vista genérica de una sesión de preguntas: escena arriba, enunciado grande y 3–4 opciones grandes.
 /// Acierto: destello, estrellas y sonido, y avanza. Error: sacudida, la opción se apaga y se reintenta;
 /// tras 2 errores se resalta la correcta. Al final: 1–3 estrellas, "Otra vez" y "Volver".
-public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
+public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion: View>: View {
     let juego: String
     let nivel: Int
     let nuevaSesion: () -> Sesion<Escena>
     let escena: (Escena) -> DibujoEscena
     let alVolver: () -> Void
     let registro: RegistroEstrellas
+    /// Contenido de cada opción (texto o imagen) y su etiqueta de accesibilidad.
+    let contenidoOpcion: (String) -> Opcion
+    let etiquetaOpcion: (String) -> String
+    /// Opciones cuadradas grandes (imágenes) en vez de botones de texto.
+    let opcionesCuadradas: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var clase
@@ -34,11 +65,21 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
     @State private var rafaga = 0
     @State private var avanzando = false
     @State private var estrellasVisibles = 0
+    /// Alterna los clips de acierto y de reintento.
+    @State private var aciertosDichos = 0
+    @State private var reintentosDichos = 0
+    @State private var reaccion = ReaccionJuego()
 
     public init(juego: String, nivel: Int, registro: RegistroEstrellas = RegistroEstrellas(),
                 nuevaSesion: @escaping () -> Sesion<Escena>,
                 @ViewBuilder escena: @escaping (Escena) -> DibujoEscena,
+                opcionesCuadradas: Bool,
+                @ViewBuilder contenidoOpcion: @escaping (String) -> Opcion,
+                etiquetaOpcion: @escaping (String) -> String,
                 alVolver: @escaping () -> Void) {
+        self.contenidoOpcion = contenidoOpcion
+        self.etiquetaOpcion = etiquetaOpcion
+        self.opcionesCuadradas = opcionesCuadradas
         self.juego = juego
         self.nivel = nivel
         self.registro = registro
@@ -49,6 +90,7 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
     }
 
     private var grande: Bool { clase == .regular }
+    private var ladoCuadrada: CGFloat { grande ? 180 : 108 }
 
     public var body: some View {
         ZStack {
@@ -109,6 +151,7 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
     private func pregunta(_ p: Pregunta<Escena>) -> some View {
         VStack(spacing: grande ? 24 : 16) {
             escena(p.escena)
+                .environment(\.reaccionJuego, reaccion)
                 .padding(16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
@@ -147,10 +190,12 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
         let acierta = destello == i
         let forma = RoundedRectangle(cornerRadius: 24, style: .continuous)
         return Button { tocar(i) } label: {
-            Text(verbatim: p.opciones[i])
-                .font(.baloo(grande ? 56 : 42, .negrita, relativoA: .largeTitle))
+            contenidoOpcion(p.opciones[i])
                 .foregroundStyle(acierta ? Paleta.sunInk : Paleta.ink)
-                .frame(maxWidth: .infinity, minHeight: grande ? 104 : 80)
+                .padding(opcionesCuadradas ? 8 : 0)
+                .frame(maxWidth: opcionesCuadradas ? ladoCuadrada : .infinity,
+                       minHeight: opcionesCuadradas ? ladoCuadrada : (grande ? 104 : 80),
+                       maxHeight: opcionesCuadradas ? ladoCuadrada : nil)
                 .background(forma.fill(acierta ? Paleta.sun : Paleta.surface))
                 .overlay(forma.strokeBorder(resaltar ? Paleta.sun : Paleta.line, lineWidth: resaltar ? 5 : 2))
                 .overlay(alignment: .topTrailing) {
@@ -171,11 +216,11 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
         .buttonStyle(PulsarEscala(sonido: nil))
         .modifier(Sacudida(avance: sacudidas[i, default: 0]))
         .disabled(apagada || avanzando)
-        .accessibilityLabel(Text(verbatim: p.opciones[i]))
+        .accessibilityLabel(Text(verbatim: etiquetaOpcion(p.opciones[i])))
     }
 
     private func leer(_ p: Pregunta<Escena>) {
-        VozJuegos.lector.leer(p.enunciado(), idAudio: p.idAudio, idioma: .actual)
+        VozJuegos.lector.leer(clips: p.clips, idioma: .actual)
     }
 
     private func tocar(_ i: Int) {
@@ -185,9 +230,25 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
             Sonidos.tocar(.magia)
             rafaga += 1
             withAnimation(reducir ? nil : .spring(response: 0.3, dampingFraction: 0.6)) { destello = i }
-            DispatchQueue.main.asyncAfter(deadline: .now() + (reducir ? 0.6 : 1.0)) { siguiente() }
-        case .error:
+            reaccion.acertada = sesion.actual?.opciones[i]
+            reaccion.aciertos += 1
+            // "¡Muy bien!" grabado; la siguiente pregunta espera a que termine para no cortarlo.
+            let ok = [VozJuegos.clipsAcierto[aciertosDichos % VozJuegos.clipsAcierto.count]]
+            aciertosDichos += 1
+            VozJuegos.lector.leer(clips: ok, idioma: .actual)
+            let voz = Sonidos.activado ? VozJuegos.lector.duracion(clips: ok, idioma: .actual) + 0.15 : 0
+            // Comprensión deja ver al animal comer o saltar antes de pasar.
+            let minimo = reducir ? 0.6 : (opcionesCuadradas ? 1.6 : 1.0)
+            DispatchQueue.main.asyncAfter(deadline: .now() + max(minimo, voz)) { siguiente() }
+        case let .error(mostrarCorrecta):
             Sonidos.tocar(.click)
+            reaccion.errores += 1
+            // Tras el primer error: "¡Inténtalo otra vez!" grabado (sin castigo).
+            if !mostrarCorrecta, sesion.erroresActuales == 1 {
+                let otra = [VozJuegos.clipsReintento[reintentosDichos % VozJuegos.clipsReintento.count]]
+                reintentosDichos += 1
+                VozJuegos.lector.leer(clips: otra, idioma: .actual)
+            }
             if reducir { return }
             withAnimation(.easeInOut(duration: 0.4)) { sacudidas[i, default: 0] += 1 }
         case .ignorada:
@@ -196,7 +257,6 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
     }
 
     private func siguiente() {
-        VozJuegos.lector.detener()
         destello = nil
         avanzando = false
         sesion.avanzar()
@@ -267,5 +327,18 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View>: View {
                 .shadow(color: primario ? Paleta.violetInk : Paleta.line, radius: 0, y: 4)
         }
         .buttonStyle(PulsarEscala(sonido: nil))
+    }
+}
+
+public extension SesionPreguntasView where Opcion == OpcionTexto {
+    /// Opciones de texto (Mates).
+    init(juego: String, nivel: Int, registro: RegistroEstrellas = RegistroEstrellas(),
+         nuevaSesion: @escaping () -> Sesion<Escena>,
+         @ViewBuilder escena: @escaping (Escena) -> DibujoEscena,
+         alVolver: @escaping () -> Void) {
+        self.init(juego: juego, nivel: nivel, registro: registro, nuevaSesion: nuevaSesion, escena: escena,
+                  opcionesCuadradas: false,
+                  contenidoOpcion: { OpcionTexto(texto: $0) },
+                  etiquetaOpcion: { $0 }, alVolver: alVolver)
     }
 }

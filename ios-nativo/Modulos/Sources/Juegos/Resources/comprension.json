@@ -1,0 +1,923 @@
+{
+ "version": 1,
+ "nota": "Opciones tipo 'dibujo' usan ilustraciones de ítems (por generar). Tipo 'cuento' reutiliza páginas ya ilustradas. Ids de ítems y animales: ver 'items' y 'animales'. Sin {n}: la voz grabada (ElevenLabs) no puede decir nombres arbitrarios.",
+ "items": {
+  "zanahoria": {
+   "es": "zanahoria",
+   "en": "carrot",
+   "imagen": "item-zanahoria"
+  },
+  "hueso": {
+   "es": "hueso",
+   "en": "bone",
+   "imagen": "item-hueso"
+  },
+  "pescado": {
+   "es": "pescado",
+   "en": "fish",
+   "imagen": "item-pescado"
+  },
+  "miel": {
+   "es": "miel",
+   "en": "honey",
+   "imagen": "item-miel"
+  },
+  "pasto": {
+   "es": "pasto",
+   "en": "grass",
+   "imagen": "item-pasto"
+  },
+  "banana": {
+   "es": "banana",
+   "en": "banana",
+   "imagen": "item-banana"
+  },
+  "semillas": {
+   "es": "semillas",
+   "en": "seeds",
+   "imagen": "item-semillas"
+  },
+  "lechuga": {
+   "es": "lechuga",
+   "en": "lettuce",
+   "imagen": "item-lechuga"
+  },
+  "queso": {
+   "es": "queso",
+   "en": "cheese",
+   "imagen": "item-queso"
+  },
+  "manzana": {
+   "es": "manzana",
+   "en": "apple",
+   "imagen": "item-manzana"
+  },
+  "pecera": {
+   "es": "pecera",
+   "en": "fish tank",
+   "imagen": "item-pecera"
+  },
+  "nido": {
+   "es": "nido",
+   "en": "nest",
+   "imagen": "item-nido"
+  },
+  "casita-perro": {
+   "es": "casita de perro",
+   "en": "doghouse",
+   "imagen": "item-casita-perro"
+  },
+  "colmena": {
+   "es": "colmena",
+   "en": "beehive",
+   "imagen": "item-colmena"
+  },
+  "cueva": {
+   "es": "cueva",
+   "en": "cave",
+   "imagen": "item-cueva"
+  },
+  "granja": {
+   "es": "granja",
+   "en": "farm",
+   "imagen": "item-granja"
+  },
+  "paraguas": {
+   "es": "paraguas",
+   "en": "umbrella",
+   "imagen": "item-paraguas"
+  },
+  "botas-lluvia": {
+   "es": "botas de lluvia",
+   "en": "rain boots",
+   "imagen": "item-botas-lluvia"
+  },
+  "lentes-sol": {
+   "es": "lentes de sol",
+   "en": "sunglasses",
+   "imagen": "item-lentes-sol"
+  },
+  "cepillo-dientes": {
+   "es": "cepillo de dientes",
+   "en": "toothbrush",
+   "imagen": "item-cepillo-dientes"
+  },
+  "cama": {
+   "es": "cama",
+   "en": "bed",
+   "imagen": "item-cama"
+  },
+  "bufanda": {
+   "es": "bufanda",
+   "en": "scarf",
+   "imagen": "item-bufanda"
+  },
+  "jabon": {
+   "es": "jabón",
+   "en": "soap",
+   "imagen": "item-jabon"
+  },
+  "zapatillas": {
+   "es": "zapatillas",
+   "en": "sneakers",
+   "imagen": "item-zapatillas"
+  },
+  "gorro-lana": {
+   "es": "gorro de lana",
+   "en": "wool hat",
+   "imagen": "item-gorro-lana"
+  },
+  "pelota": {
+   "es": "pelota",
+   "en": "ball",
+   "imagen": "item-pelota"
+  }
+ },
+ "animales": {
+  "conejo": {
+   "es": "conejo",
+   "en": "rabbit",
+   "imagen": "animal-conejo"
+  },
+  "perro": {
+   "es": "perro",
+   "en": "dog",
+   "imagen": "animal-perro"
+  },
+  "gato": {
+   "es": "gato",
+   "en": "cat",
+   "imagen": "animal-gato"
+  },
+  "oso": {
+   "es": "oso",
+   "en": "bear",
+   "imagen": "animal-oso"
+  },
+  "vaca": {
+   "es": "vaca",
+   "en": "cow",
+   "imagen": "animal-vaca"
+  },
+  "mono": {
+   "es": "mono",
+   "en": "monkey",
+   "imagen": "animal-mono"
+  },
+  "pajaro": {
+   "es": "pájaro",
+   "en": "bird",
+   "imagen": "animal-pajaro"
+  },
+  "tortuga": {
+   "es": "tortuga",
+   "en": "turtle",
+   "imagen": "animal-tortuga"
+  },
+  "raton": {
+   "es": "ratón",
+   "en": "mouse",
+   "imagen": "animal-raton"
+  },
+  "pez": {
+   "es": "pez",
+   "en": "fish",
+   "imagen": "animal-pez"
+  },
+  "abeja": {
+   "es": "abeja",
+   "en": "bee",
+   "imagen": "animal-abeja"
+  }
+ },
+ "preguntas": [
+  {
+   "id": "come-1",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "conejo",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el conejo?",
+    "en": "What does the rabbit eat?"
+   },
+   "correcta": "zanahoria",
+   "distractores": [
+    "hueso",
+    "pescado"
+   ]
+  },
+  {
+   "id": "come-2",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "perro",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el perro?",
+    "en": "What does the dog eat?"
+   },
+   "correcta": "hueso",
+   "distractores": [
+    "zanahoria",
+    "lechuga"
+   ]
+  },
+  {
+   "id": "come-3",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "gato",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el gato?",
+    "en": "What does the cat eat?"
+   },
+   "correcta": "pescado",
+   "distractores": [
+    "pasto",
+    "hueso"
+   ]
+  },
+  {
+   "id": "come-4",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "oso",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el oso?",
+    "en": "What does the bear eat?"
+   },
+   "correcta": "miel",
+   "distractores": [
+    "pescado",
+    "queso"
+   ]
+  },
+  {
+   "id": "come-5",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "vaca",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come la vaca?",
+    "en": "What does the cow eat?"
+   },
+   "correcta": "pasto",
+   "distractores": [
+    "pescado",
+    "queso"
+   ]
+  },
+  {
+   "id": "come-6",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "mono",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el mono?",
+    "en": "What does the monkey eat?"
+   },
+   "correcta": "banana",
+   "distractores": [
+    "hueso",
+    "queso"
+   ]
+  },
+  {
+   "id": "come-7",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "pajaro",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el pájaro?",
+    "en": "What does the bird eat?"
+   },
+   "correcta": "semillas",
+   "distractores": [
+    "hueso",
+    "pescado"
+   ]
+  },
+  {
+   "id": "come-8",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "tortuga",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come la tortuga?",
+    "en": "What does the turtle eat?"
+   },
+   "correcta": "lechuga",
+   "distractores": [
+    "hueso",
+    "miel"
+   ]
+  },
+  {
+   "id": "come-9",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "raton",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el ratón?",
+    "en": "What does the mouse eat?"
+   },
+   "correcta": "queso",
+   "distractores": [
+    "pescado",
+    "pasto"
+   ]
+  },
+  {
+   "id": "come-10",
+   "tipo": "dibujo",
+   "tema": "come",
+   "nivel": 1,
+   "animal": "conejo",
+   "animacion": "come",
+   "enunciado": {
+    "es": "¿Qué come el conejo?",
+    "en": "What does the rabbit eat?"
+   },
+   "correcta": "manzana",
+   "distractores": [
+    "hueso",
+    "pescado"
+   ]
+  },
+  {
+   "id": "vive-1",
+   "tipo": "dibujo",
+   "tema": "vive",
+   "nivel": 2,
+   "animal": "pez",
+   "animacion": "idle",
+   "enunciado": {
+    "es": "¿Dónde vive el pez?",
+    "en": "Where does the fish live?"
+   },
+   "correcta": "pecera",
+   "distractores": [
+    "nido",
+    "casita-perro"
+   ]
+  },
+  {
+   "id": "vive-2",
+   "tipo": "dibujo",
+   "tema": "vive",
+   "nivel": 2,
+   "animal": "pajaro",
+   "animacion": "idle",
+   "enunciado": {
+    "es": "¿Dónde vive el pájaro?",
+    "en": "Where does the bird live?"
+   },
+   "correcta": "nido",
+   "distractores": [
+    "pecera",
+    "colmena"
+   ]
+  },
+  {
+   "id": "vive-3",
+   "tipo": "dibujo",
+   "tema": "vive",
+   "nivel": 2,
+   "animal": "perro",
+   "animacion": "idle",
+   "enunciado": {
+    "es": "¿Dónde vive el perro?",
+    "en": "Where does the dog live?"
+   },
+   "correcta": "casita-perro",
+   "distractores": [
+    "nido",
+    "pecera"
+   ]
+  },
+  {
+   "id": "vive-4",
+   "tipo": "dibujo",
+   "tema": "vive",
+   "nivel": 2,
+   "animal": "abeja",
+   "animacion": "idle",
+   "enunciado": {
+    "es": "¿Dónde vive la abeja?",
+    "en": "Where does the bee live?"
+   },
+   "correcta": "colmena",
+   "distractores": [
+    "casita-perro",
+    "pecera"
+   ]
+  },
+  {
+   "id": "vive-5",
+   "tipo": "dibujo",
+   "tema": "vive",
+   "nivel": 2,
+   "animal": "oso",
+   "animacion": "idle",
+   "enunciado": {
+    "es": "¿Dónde vive el oso?",
+    "en": "Where does the bear live?"
+   },
+   "correcta": "cueva",
+   "distractores": [
+    "pecera",
+    "nido"
+   ]
+  },
+  {
+   "id": "vive-6",
+   "tipo": "dibujo",
+   "tema": "vive",
+   "nivel": 2,
+   "animal": "vaca",
+   "animacion": "idle",
+   "enunciado": {
+    "es": "¿Dónde vive la vaca?",
+    "en": "Where does the cow live?"
+   },
+   "correcta": "granja",
+   "distractores": [
+    "pecera",
+    "cueva"
+   ]
+  },
+  {
+   "id": "usa-1",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Qué usas cuando llueve?",
+    "en": "What do you use when it rains?"
+   },
+   "correcta": "paraguas",
+   "distractores": [
+    "lentes-sol",
+    "pelota"
+   ]
+  },
+  {
+   "id": "usa-2",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Qué te pones en los pies cuando llueve?",
+    "en": "What do you wear on your feet when it rains?"
+   },
+   "correcta": "botas-lluvia",
+   "distractores": [
+    "gorro-lana",
+    "bufanda"
+   ]
+  },
+  {
+   "id": "usa-3",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Qué usas para cuidar tus dientes?",
+    "en": "What do you use to take care of your teeth?"
+   },
+   "correcta": "cepillo-dientes",
+   "distractores": [
+    "jabon",
+    "pelota"
+   ]
+  },
+  {
+   "id": "usa-4",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Qué usas cuando hace mucho sol?",
+    "en": "What do you use when it's very sunny?"
+   },
+   "correcta": "lentes-sol",
+   "distractores": [
+    "bufanda",
+    "paraguas"
+   ]
+  },
+  {
+   "id": "usa-5",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Dónde duermes?",
+    "en": "Where do you sleep?"
+   },
+   "correcta": "cama",
+   "distractores": [
+    "pelota",
+    "zapatillas"
+   ]
+  },
+  {
+   "id": "usa-6",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Qué usas cuando hace frío?",
+    "en": "What do you use when it's cold?"
+   },
+   "correcta": "gorro-lana",
+   "distractores": [
+    "lentes-sol",
+    "pelota"
+   ]
+  },
+  {
+   "id": "usa-7",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Qué usas para lavarte las manos?",
+    "en": "What do you use to wash your hands?"
+   },
+   "correcta": "jabon",
+   "distractores": [
+    "pelota",
+    "zapatillas"
+   ]
+  },
+  {
+   "id": "usa-8",
+   "tipo": "dibujo",
+   "tema": "usa",
+   "nivel": 2,
+   "animal": null,
+   "animacion": null,
+   "enunciado": {
+    "es": "¿Con qué juegas en el parque?",
+    "en": "What do you play with at the park?"
+   },
+   "correcta": "pelota",
+   "distractores": [
+    "cepillo-dientes",
+    "jabon"
+   ]
+  },
+  {
+   "id": "cuento-1",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "la-lampara-de-la-luna",
+   "enunciado": {
+    "es": "¿Quién llegó a la ventana?",
+    "en": "Who came to the window?"
+   },
+   "correcta": "pagina-la-lampara-de-la-luna-2",
+   "distractores": [
+    "pagina-la-lampara-de-la-luna-4",
+    "pagina-la-lampara-de-la-luna-6"
+   ]
+  },
+  {
+   "id": "cuento-2",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "la-lampara-de-la-luna",
+   "enunciado": {
+    "es": "¿Qué encendió su lámpara redonda?",
+    "en": "What lit up its round lamp?"
+   },
+   "correcta": "pagina-la-lampara-de-la-luna-5",
+   "distractores": [
+    "pagina-la-lampara-de-la-luna-2",
+    "pagina-la-lampara-de-la-luna-3"
+   ]
+  },
+  {
+   "id": "cuento-3",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "tilo-y-las-moras",
+   "enunciado": {
+    "es": "¿Quién tenía una canasta de moras?",
+    "en": "Who had a basket of blackberries?"
+   },
+   "correcta": "pagina-tilo-y-las-moras-1",
+   "distractores": [
+    "pagina-tilo-y-las-moras-4",
+    "pagina-tilo-y-las-moras-6"
+   ]
+  },
+  {
+   "id": "cuento-4",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "tilo-y-las-moras",
+   "enunciado": {
+    "es": "¿Dónde hicieron el picnic?",
+    "en": "Where did they have the picnic?"
+   },
+   "correcta": "pagina-tilo-y-las-moras-5",
+   "distractores": [
+    "pagina-tilo-y-las-moras-1",
+    "pagina-tilo-y-las-moras-2"
+   ]
+  },
+  {
+   "id": "cuento-5",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "el-dragon-que-no-podia-dormir",
+   "enunciado": {
+    "es": "¿Quién no podía dormir?",
+    "en": "Who couldn't sleep?"
+   },
+   "correcta": "pagina-el-dragon-que-no-podia-dormir-1",
+   "distractores": [
+    "pagina-el-dragon-que-no-podia-dormir-3",
+    "pagina-el-dragon-que-no-podia-dormir-5"
+   ]
+  },
+  {
+   "id": "cuento-6",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "el-dragon-que-no-podia-dormir",
+   "enunciado": {
+    "es": "¿Qué salió de Brasa cuando respiró hondo?",
+    "en": "What came out of Brasa when it took a deep breath?"
+   },
+   "correcta": "pagina-el-dragon-que-no-podia-dormir-4",
+   "distractores": [
+    "pagina-el-dragon-que-no-podia-dormir-1",
+    "pagina-el-dragon-que-no-podia-dormir-2"
+   ]
+  },
+  {
+   "id": "cuento-7",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "primer-dia-de-jardin",
+   "enunciado": {
+    "es": "¿Quién esperaba en la puerta del jardín?",
+    "en": "Who was waiting at the preschool door?"
+   },
+   "correcta": "pagina-primer-dia-de-jardin-2",
+   "distractores": [
+    "pagina-primer-dia-de-jardin-3",
+    "pagina-primer-dia-de-jardin-5"
+   ]
+  },
+  {
+   "id": "cuento-8",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "primer-dia-de-jardin",
+   "enunciado": {
+    "es": "¿Qué pintaron juntos?",
+    "en": "What did they paint together?"
+   },
+   "correcta": "pagina-primer-dia-de-jardin-5",
+   "distractores": [
+    "pagina-primer-dia-de-jardin-1",
+    "pagina-primer-dia-de-jardin-2"
+   ]
+  },
+  {
+   "id": "cuento-9",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "un-hermanito-en-casa",
+   "enunciado": {
+    "es": "¿Quién llegó un día a casa?",
+    "en": "Who came home one day?"
+   },
+   "correcta": "pagina-un-hermanito-en-casa-1",
+   "distractores": [
+    "pagina-un-hermanito-en-casa-3",
+    "pagina-un-hermanito-en-casa-5"
+   ]
+  },
+  {
+   "id": "cuento-10",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "un-hermanito-en-casa",
+   "enunciado": {
+    "es": "¿Qué hizo el bebé al escuchar la canción?",
+    "en": "What did the baby do when it heard the song?"
+   },
+   "correcta": "pagina-un-hermanito-en-casa-4",
+   "distractores": [
+    "pagina-un-hermanito-en-casa-1",
+    "pagina-un-hermanito-en-casa-2"
+   ]
+  },
+  {
+   "id": "cuento-11",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "adios-chupete",
+   "enunciado": {
+    "es": "¿Dónde se guardó el chupete?",
+    "en": "Where was the pacifier put away?"
+   },
+   "correcta": "pagina-adios-chupete-3",
+   "distractores": [
+    "pagina-adios-chupete-1",
+    "pagina-adios-chupete-5"
+   ]
+  },
+  {
+   "id": "cuento-12",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "adios-chupete",
+   "enunciado": {
+    "es": "¿Qué abrazó para dormir?",
+    "en": "What did they hug to fall asleep?"
+   },
+   "correcta": "pagina-adios-chupete-5",
+   "distractores": [
+    "pagina-adios-chupete-2",
+    "pagina-adios-chupete-3"
+   ]
+  },
+  {
+   "id": "cuento-13",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "el-doctor-de-peluche",
+   "enunciado": {
+    "es": "¿A quién revisó primero la doctora Ana?",
+    "en": "Who did Doctor Ana check first?"
+   },
+   "correcta": "pagina-el-doctor-de-peluche-3",
+   "distractores": [
+    "pagina-el-doctor-de-peluche-1",
+    "pagina-el-doctor-de-peluche-5"
+   ]
+  },
+  {
+   "id": "cuento-14",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "el-doctor-de-peluche",
+   "enunciado": {
+    "es": "¿Qué regaló la doctora al salir?",
+    "en": "What did the doctor give at the end of the visit?"
+   },
+   "correcta": "pagina-el-doctor-de-peluche-6",
+   "distractores": [
+    "pagina-el-doctor-de-peluche-2",
+    "pagina-el-doctor-de-peluche-4"
+   ]
+  },
+  {
+   "id": "cuento-15",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "un-dia-gris",
+   "enunciado": {
+    "es": "¿Qué se veía en el vidrio?",
+    "en": "What could be seen on the glass?"
+   },
+   "correcta": "pagina-un-dia-gris-3",
+   "distractores": [
+    "pagina-un-dia-gris-1",
+    "pagina-un-dia-gris-5"
+   ]
+  },
+  {
+   "id": "cuento-16",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "un-dia-gris",
+   "enunciado": {
+    "es": "¿Qué apareció cuando se fue la lluvia?",
+    "en": "What appeared when the rain left?"
+   },
+   "correcta": "pagina-un-dia-gris-6",
+   "distractores": [
+    "pagina-un-dia-gris-2",
+    "pagina-un-dia-gris-4"
+   ]
+  },
+  {
+   "id": "cuento-17",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "el-columpio-de-dos",
+   "enunciado": {
+    "es": "¿Quién más llegó al columpio?",
+    "en": "Who else came to the swing?"
+   },
+   "correcta": "pagina-el-columpio-de-dos-1",
+   "distractores": [
+    "pagina-el-columpio-de-dos-4",
+    "pagina-el-columpio-de-dos-6"
+   ]
+  },
+  {
+   "id": "cuento-18",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "el-columpio-de-dos",
+   "enunciado": {
+    "es": "¿Quién se columpió casi hasta las nubes?",
+    "en": "Who swung almost up to the clouds?"
+   },
+   "correcta": "pagina-el-columpio-de-dos-5",
+   "distractores": [
+    "pagina-el-columpio-de-dos-2",
+    "pagina-el-columpio-de-dos-3"
+   ]
+  },
+  {
+   "id": "cuento-19",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "la-sonrisa-de-la-luna",
+   "enunciado": {
+    "es": "¿Qué se cepilló antes de dormir?",
+    "en": "What was brushed before bed?"
+   },
+   "correcta": "pagina-la-sonrisa-de-la-luna-4",
+   "distractores": [
+    "pagina-la-sonrisa-de-la-luna-1",
+    "pagina-la-sonrisa-de-la-luna-6"
+   ]
+  },
+  {
+   "id": "cuento-20",
+   "tipo": "cuento",
+   "tema": "cuento",
+   "nivel": 3,
+   "cuento": "la-sonrisa-de-la-luna",
+   "enunciado": {
+    "es": "¿Quién miraba por la ventana?",
+    "en": "Who was watching through the window?"
+   },
+   "correcta": "pagina-la-sonrisa-de-la-luna-3",
+   "distractores": [
+    "pagina-la-sonrisa-de-la-luna-1",
+    "pagina-la-sonrisa-de-la-luna-5"
+   ]
+  }
+ ]
+}
