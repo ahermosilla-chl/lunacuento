@@ -8,6 +8,12 @@ nombres = []
 for c in datos["cuentos"]:
     nombres += [(c["portada"], 672), (c["colorear"], 1200)] + [(p["imagen"], 1152) for p in c["paginas"]]
 nombres += [(b["portada"], 672) for b in datos["pronto"]]
+# Juego Comprensión: animales y objetos (docs/juegos/comprension-banco.json), solo si ya fueron generados
+banco = json.load(open("docs/juegos/comprension-banco.json"))
+for grupo in ("animales", "items"):
+    for d in banco[grupo].values():
+        if os.path.exists(f"{SRC}/{d['imagen']}-512.webp"):
+            nombres.append((d["imagen"], 512))
 os.makedirs(DST, exist_ok=True)
 total = 0
 for nombre, w in nombres:

@@ -71,3 +71,6 @@ node --env-file=.env.local scripts/generar-ilustraciones.mjs --solo paginas
 ## Ronda 2 (autorizada por el dueño el 2026-12-08; saldo disponible US$8)
 
 42 páginas (7 cuentos × 6, calidad `medium`, página 1 como referencia de personajes), 4 portadas (`high`) y 7 dibujos para colorear (`medium`). Estimado con precios no verificados: 42 × 0,041 + 4 × 0,165 + 7 × 0,041 ≈ **US$2,67** (US$4,0 con factor 1,5). Se ejecuta con `scripts/ronda2-ilustraciones.sh` (tope 6 US$). Modelo: `gpt-image-2`.
+
+## Ronda 3 · Comprensión (autorizada 2026-12-08)
+37 imágenes cuadradas 1024, calidad media (11 animales + 26 objetos). Estimado ~US$2,9 con factor 1,5 (real ~US$2). Tope US$3,5. Script: `scripts/ronda3-comprension.sh`.

@@ -235,3 +235,56 @@ IMAGENES.push(
       "The child tucked in bed under a quilt, smiling, the big smiling moon shining even brighter through the window, soft sparkles.",
     ]),
 );
+
+// =====================================================================================================
+// Ronda 3 · juego Comprensión (autorizada por el dueño el 2026-12-08, saldo disponible ~US$5, tope US$3).
+// 11 animales + 26 objetos, cuadrados 1024, calidad "medium", un solo sujeto sobre fondo liso crema.
+// Lista y razones: docs/juegos/comprension-ilustraciones.md. Banco de preguntas: docs/juegos/comprension-banco.json.
+// =====================================================================================================
+const FONDO = "on a perfectly flat solid warm cream background (#FFF6E0) with no gradient, no vignette, no texture and no floor line; a very soft contact shadow only directly under the object.";
+const OBJ = "SQUARE icon-style illustration of exactly ONE object, centered, filling about 70% of the frame with generous even margin, chunky friendly 3D clay-and-felt look, instantly recognizable by a 3-year-old, no other objects, no people, no text.";
+const ANI = "SQUARE character illustration of exactly ONE cute friendly animal, full body, centered, filling about 75% of the frame, facing the viewer in a gentle three-quarter pose with a happy relaxed face and big kind eyes, chunky clay-and-felt look, no other animals, no objects, no text.";
+const juego = (name, quality, prompt) => ({ ...COLOR, name, group: "juegos", size: "1024x1024", w: 1024, h: 1024, quality, widths: [512], prompt });
+const animal = (id, desc) => juego(`animal-${id}`, "medium", `${ANI} ${desc} ${FONDO}`);
+const item = (id, desc) => juego(`item-${id}`, "medium", `${OBJ} ${desc} ${FONDO}`);
+
+IMAGENES.push(
+  animal("conejo", "A fluffy white-and-soft-gray rabbit with tall upright ears with pink insides, small pink nose."),
+  animal("perro", "A friendly golden-brown puppy dog with floppy ears and a small red collar, tongue slightly out."),
+  animal("gato", "A cozy orange tabby cat with a curled tail and a pink nose, sitting."),
+  animal("oso", "A round honey-brown bear with a cream muzzle and small round ears, sitting."),
+  animal("vaca", "A gentle black-and-white cow with a pink nose and small horns, a little bell on a ribbon."),
+  animal("mono", "A cheerful light-brown monkey with a cream face and a long curled tail."),
+  animal("pajaro", "A small round bright blue bird with a tiny orange beak, standing on little orange feet."),
+  animal("tortuga", "A sweet green turtle with a patterned round shell and a small smiling head."),
+  animal("raton", "A tiny gray mouse with big round pink ears, a pink nose and a long thin tail."),
+  animal("pez", "A round orange-and-yellow goldfish with big fins and a happy face, swimming pose."),
+  animal("abeja", "A fat round yellow-and-black striped bee with tiny transparent wings and a friendly smile."),
+
+  item("zanahoria", "One big orange carrot with a leafy green top."),
+  item("hueso", "One cream-white dog bone."),
+  item("pescado", "One whole silver-blue fish, simple and cute, closed mouth."),
+  item("miel", "One round honey jar with golden honey dripping from a wooden dipper on top."),
+  item("pasto", "One tuft of fresh bright green grass with a couple of tiny white flowers."),
+  item("banana", "One ripe yellow banana, slightly curved."),
+  item("semillas", "A small pile of golden sunflower seeds."),
+  item("lechuga", "One fresh green lettuce head with ruffled leaves."),
+  item("queso", "One yellow wedge of cheese with round holes."),
+  item("manzana", "One shiny red apple with a small green leaf."),
+  item("pecera", "A round glass fish tank with water, a few pebbles and a green plant, no fish."),
+  item("nido", "A bird's nest made of twigs with three small pale-blue eggs."),
+  item("casita-perro", "A small wooden doghouse with a red roof and a round arched door."),
+  item("colmena", "A golden beehive shaped like a dome with horizontal ridges and a small dark entrance."),
+  item("cueva", "A cozy brown rock cave with a dark round entrance and a few small plants at its base."),
+  item("granja", "A small red barn with a white X on the door and a gray roof."),
+  item("paraguas", "One open bright yellow umbrella."),
+  item("botas-lluvia", "A pair of bright red rain boots standing side by side."),
+  item("lentes-sol", "One pair of round sunglasses with dark lenses and an orange frame."),
+  item("cepillo-dientes", "One blue toothbrush with a small dab of white toothpaste on the bristles."),
+  item("cama", "A cozy single bed with a lavender quilt and a white pillow."),
+  item("bufanda", "One long soft striped scarf in turquoise and pink."),
+  item("jabon", "One round pink bar of soap with a few soft white bubbles."),
+  item("zapatillas", "A pair of sneakers in white with turquoise stripes, side by side."),
+  item("gorro-lana", "One warm knitted wool hat in violet with a fluffy white pompom."),
+  item("pelota", "One round beach-style ball with bright colorful panels in red, yellow and blue."),
+);
