@@ -4,10 +4,11 @@
 # Solo genera lo que falta (lo que ya existe se salta). Tope estimado 6 US$ con factor de costo 1,5.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [ -z "${OPENAI_API_KEY:-}" ]; then
-  read -rs -p "Pega tu clave de OpenAI y presiona Enter: " OPENAI_API_KEY; echo
-  export OPENAI_API_KEY
-fi
+# Siempre pide la clave: así pisa cualquier clave vieja (por ejemplo una vencida en ~/.zshrc).
+unset OPENAI_API_KEY
+read -rs -p "Pega tu clave NUEVA de OpenAI y presiona Enter: " OPENAI_API_KEY; echo
+[ -n "$OPENAI_API_KEY" ] || { echo "No pegaste ninguna clave."; exit 1; }
+export OPENAI_API_KEY
 [ -d node_modules/sharp ] || npm install --no-audit --no-fund
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --user pillow
 echo "== Generando (puede tardar 15–25 min) =="
