@@ -1,0 +1,4473 @@
+{
+ "la-lampara-de-la-luna": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/la-lampara-de-la-luna/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.72,
+    "palabras": [
+     {
+      "palabra": "Cuando",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.32,
+      "fin": 0.4
+     },
+     {
+      "palabra": "casa",
+      "inicio": 0.48,
+      "fin": 0.8
+     },
+     {
+      "palabra": "se",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "quedó",
+      "inicio": 1.0,
+      "fin": 1.24
+     },
+     {
+      "palabra": "en",
+      "inicio": 1.28,
+      "fin": 1.36
+     },
+     {
+      "palabra": "silencio,",
+      "inicio": 1.44,
+      "fin": 2.48
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 2.56,
+      "fin": 3.04
+     },
+     {
+      "palabra": "miró",
+      "inicio": 3.12,
+      "fin": 3.44
+     },
+     {
+      "palabra": "por",
+      "inicio": 3.52,
+      "fin": 3.6
+     },
+     {
+      "palabra": "la",
+      "inicio": 3.68,
+      "fin": 3.76
+     },
+     {
+      "palabra": "ventana.",
+      "inicio": 3.88,
+      "fin": 4.64
+     },
+     {
+      "palabra": "La",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "noche",
+      "inicio": 5.12,
+      "fin": 5.52
+     },
+     {
+      "palabra": "parecía",
+      "inicio": 5.64,
+      "fin": 6.08
+     },
+     {
+      "palabra": "un",
+      "inicio": 6.2,
+      "fin": 6.32
+     },
+     {
+      "palabra": "gran",
+      "inicio": 6.48,
+      "fin": 6.64
+     },
+     {
+      "palabra": "manto",
+      "inicio": 6.8,
+      "fin": 7.12
+     },
+     {
+      "palabra": "oscuro,",
+      "inicio": 7.28,
+      "fin": 8.16
+     },
+     {
+      "palabra": "y",
+      "inicio": 8.24,
+      "fin": 8.32
+     },
+     {
+      "palabra": "eso",
+      "inicio": 8.4,
+      "fin": 8.72
+     },
+     {
+      "palabra": "daba",
+      "inicio": 8.96,
+      "fin": 9.2
+     },
+     {
+      "palabra": "un",
+      "inicio": 9.28,
+      "fin": 9.36
+     },
+     {
+      "palabra": "poquito",
+      "inicio": 9.44,
+      "fin": 9.92
+     },
+     {
+      "palabra": "de",
+      "inicio": 10.0,
+      "fin": 10.08
+     },
+     {
+      "palabra": "miedo.",
+      "inicio": 10.16,
+      "fin": 10.8
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/la-lampara-de-la-luna/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.24,
+    "palabras": [
+     {
+      "palabra": "Entonces",
+      "inicio": 0.0,
+      "fin": 0.704
+     },
+     {
+      "palabra": "algo",
+      "inicio": 0.8,
+      "fin": 1.28
+     },
+     {
+      "palabra": "brilló",
+      "inicio": 1.36,
+      "fin": 1.76
+     },
+     {
+      "palabra": "en",
+      "inicio": 1.84,
+      "fin": 1.92
+     },
+     {
+      "palabra": "el",
+      "inicio": 1.96,
+      "fin": 2.0
+     },
+     {
+      "palabra": "vidrio.",
+      "inicio": 2.08,
+      "fin": 2.56
+     },
+     {
+      "palabra": "Era",
+      "inicio": 3.04,
+      "fin": 3.28
+     },
+     {
+      "palabra": "Lía,",
+      "inicio": 3.36,
+      "fin": 4.08
+     },
+     {
+      "palabra": "una",
+      "inicio": 4.16,
+      "fin": 4.32
+     },
+     {
+      "palabra": "luciérnaga",
+      "inicio": 4.4,
+      "fin": 5.12
+     },
+     {
+      "palabra": "del",
+      "inicio": 5.2,
+      "fin": 5.28
+     },
+     {
+      "palabra": "tamaño",
+      "inicio": 5.36,
+      "fin": 5.92
+     },
+     {
+      "palabra": "de",
+      "inicio": 6.0,
+      "fin": 6.08
+     },
+     {
+      "palabra": "un",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "botón.",
+      "inicio": 6.32,
+      "fin": 6.8
+     },
+     {
+      "palabra": "—¿Quieres",
+      "inicio": 7.2,
+      "fin": 7.52
+     },
+     {
+      "palabra": "ver",
+      "inicio": 7.6,
+      "fin": 7.76
+     },
+     {
+      "palabra": "lo",
+      "inicio": 7.84,
+      "fin": 7.92
+     },
+     {
+      "palabra": "que",
+      "inicio": 7.96,
+      "fin": 8.0
+     },
+     {
+      "palabra": "esconde",
+      "inicio": 8.08,
+      "fin": 8.4
+     },
+     {
+      "palabra": "la",
+      "inicio": 8.48,
+      "fin": 8.56
+     },
+     {
+      "palabra": "noche?",
+      "inicio": 8.64,
+      "fin": 9.12
+     },
+     {
+      "palabra": "—preguntó.",
+      "inicio": 9.44,
+      "fin": 10.32
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/la-lampara-de-la-luna/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.64,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "siguió",
+      "inicio": 0.56,
+      "fin": 0.88
+     },
+     {
+      "palabra": "su",
+      "inicio": 0.96,
+      "fin": 1.04
+     },
+     {
+      "palabra": "lucecita",
+      "inicio": 1.12,
+      "fin": 1.76
+     },
+     {
+      "palabra": "por",
+      "inicio": 1.84,
+      "fin": 1.92
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "jardín.",
+      "inicio": 2.16,
+      "fin": 2.92
+     },
+     {
+      "palabra": "Bajo",
+      "inicio": 3.2,
+      "fin": 3.44
+     },
+     {
+      "palabra": "una",
+      "inicio": 3.52,
+      "fin": 3.76
+     },
+     {
+      "palabra": "hoja",
+      "inicio": 3.84,
+      "fin": 4.08
+     },
+     {
+      "palabra": "grande",
+      "inicio": 4.16,
+      "fin": 4.64
+     },
+     {
+      "palabra": "dormía",
+      "inicio": 4.8,
+      "fin": 5.36
+     },
+     {
+      "palabra": "un",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "caracol.",
+      "inicio": 5.6,
+      "fin": 6.16
+     },
+     {
+      "palabra": "En",
+      "inicio": 6.64,
+      "fin": 6.72
+     },
+     {
+      "palabra": "la",
+      "inicio": 6.8,
+      "fin": 6.88
+     },
+     {
+      "palabra": "rama,",
+      "inicio": 6.96,
+      "fin": 7.6
+     },
+     {
+      "palabra": "un",
+      "inicio": 7.68,
+      "fin": 7.84
+     },
+     {
+      "palabra": "búho",
+      "inicio": 7.92,
+      "fin": 8.16
+     },
+     {
+      "palabra": "contaba",
+      "inicio": 8.24,
+      "fin": 8.64
+     },
+     {
+      "palabra": "estrellas",
+      "inicio": 8.76,
+      "fin": 9.36
+     },
+     {
+      "palabra": "en",
+      "inicio": 9.44,
+      "fin": 9.52
+     },
+     {
+      "palabra": "voz",
+      "inicio": 9.6,
+      "fin": 9.76
+     },
+     {
+      "palabra": "bajita.",
+      "inicio": 9.84,
+      "fin": 10.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/la-lampara-de-la-luna/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 6.88,
+    "palabras": [
+     {
+      "palabra": "—La",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "noche",
+      "inicio": 0.24,
+      "fin": 0.64
+     },
+     {
+      "palabra": "no",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "está",
+      "inicio": 1.04,
+      "fin": 1.32
+     },
+     {
+      "palabra": "vacía",
+      "inicio": 1.36,
+      "fin": 1.84
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 2.24,
+      "fin": 2.64
+     },
+     {
+      "palabra": "Lía—.",
+      "inicio": 2.72,
+      "fin": 3.307
+     },
+     {
+      "palabra": "Está",
+      "inicio": 3.44,
+      "fin": 3.76
+     },
+     {
+      "palabra": "llena",
+      "inicio": 3.84,
+      "fin": 4.16
+     },
+     {
+      "palabra": "de",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "cosas",
+      "inicio": 4.4,
+      "fin": 4.72
+     },
+     {
+      "palabra": "que",
+      "inicio": 4.76,
+      "fin": 4.8
+     },
+     {
+      "palabra": "descansan,",
+      "inicio": 4.88,
+      "fin": 5.92
+     },
+     {
+      "palabra": "igual",
+      "inicio": 6.0,
+      "fin": 6.24
+     },
+     {
+      "palabra": "que",
+      "inicio": 6.32,
+      "fin": 6.4
+     },
+     {
+      "palabra": "tú.",
+      "inicio": 6.48,
+      "fin": 6.96
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/la-lampara-de-la-luna/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 7.6,
+    "palabras": [
+     {
+      "palabra": "Arriba,",
+      "inicio": 0.0,
+      "fin": 0.8
+     },
+     {
+      "palabra": "la",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "luna",
+      "inicio": 1.04,
+      "fin": 1.28
+     },
+     {
+      "palabra": "encendió",
+      "inicio": 1.36,
+      "fin": 1.92
+     },
+     {
+      "palabra": "su",
+      "inicio": 2.0,
+      "fin": 2.08
+     },
+     {
+      "palabra": "lámpara",
+      "inicio": 2.16,
+      "fin": 2.64
+     },
+     {
+      "palabra": "redonda.",
+      "inicio": 2.72,
+      "fin": 3.28
+     },
+     {
+      "palabra": "—Ella",
+      "inicio": 3.76,
+      "fin": 4.08
+     },
+     {
+      "palabra": "cuida",
+      "inicio": 4.187,
+      "fin": 4.4
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.48,
+      "fin": 4.56
+     },
+     {
+      "palabra": "todos",
+      "inicio": 4.64,
+      "fin": 5.04
+     },
+     {
+      "palabra": "mientras",
+      "inicio": 5.12,
+      "fin": 5.44
+     },
+     {
+      "palabra": "duermen",
+      "inicio": 5.52,
+      "fin": 6.0
+     },
+     {
+      "palabra": "—susurró",
+      "inicio": 6.4,
+      "fin": 7.04
+     },
+     {
+      "palabra": "Lía.",
+      "inicio": 7.12,
+      "fin": 7.68
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/la-lampara-de-la-luna/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.08,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "volvió",
+      "inicio": 0.56,
+      "fin": 0.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.0,
+      "fin": 1.04
+     },
+     {
+      "palabra": "la",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "cama",
+      "inicio": 1.28,
+      "fin": 1.52
+     },
+     {
+      "palabra": "con",
+      "inicio": 1.6,
+      "fin": 1.84
+     },
+     {
+      "palabra": "una",
+      "inicio": 1.92,
+      "fin": 2.08
+     },
+     {
+      "palabra": "sonrisa.",
+      "inicio": 2.16,
+      "fin": 3.08
+     },
+     {
+      "palabra": "Ahora,",
+      "inicio": 3.36,
+      "fin": 4.0
+     },
+     {
+      "palabra": "cuando",
+      "inicio": 4.08,
+      "fin": 4.32
+     },
+     {
+      "palabra": "se",
+      "inicio": 4.4,
+      "fin": 4.44
+     },
+     {
+      "palabra": "apaga",
+      "inicio": 4.48,
+      "fin": 4.8
+     },
+     {
+      "palabra": "la",
+      "inicio": 4.88,
+      "fin": 4.96
+     },
+     {
+      "palabra": "luz,",
+      "inicio": 5.04,
+      "fin": 5.6
+     },
+     {
+      "palabra": "sabe",
+      "inicio": 5.76,
+      "fin": 6.08
+     },
+     {
+      "palabra": "que",
+      "inicio": 6.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "la",
+      "inicio": 6.32,
+      "fin": 6.4
+     },
+     {
+      "palabra": "luna",
+      "inicio": 6.48,
+      "fin": 6.8
+     },
+     {
+      "palabra": "cuida",
+      "inicio": 6.96,
+      "fin": 7.28
+     },
+     {
+      "palabra": "su",
+      "inicio": 7.36,
+      "fin": 7.52
+     },
+     {
+      "palabra": "sueño.",
+      "inicio": 7.56,
+      "fin": 8.28
+     },
+     {
+      "palabra": "Buenas",
+      "inicio": 8.56,
+      "fin": 8.88
+     },
+     {
+      "palabra": "noches,",
+      "inicio": 8.96,
+      "fin": 9.44
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 9.52,
+      "fin": 10.16
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/la-lampara-de-la-luna/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.52,
+    "palabras": [
+     {
+      "palabra": "When",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "house",
+      "inicio": 0.32,
+      "fin": 0.56
+     },
+     {
+      "palabra": "went",
+      "inicio": 0.64,
+      "fin": 0.8
+     },
+     {
+      "palabra": "quiet,",
+      "inicio": 0.96,
+      "fin": 1.84
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.92,
+      "fin": 2.16
+     },
+     {
+      "palabra": "looked",
+      "inicio": 2.24,
+      "fin": 2.48
+     },
+     {
+      "palabra": "out",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.68,
+      "fin": 2.72
+     },
+     {
+      "palabra": "window.",
+      "inicio": 2.8,
+      "fin": 3.28
+     },
+     {
+      "palabra": "The",
+      "inicio": 4.16,
+      "fin": 4.24
+     },
+     {
+      "palabra": "night",
+      "inicio": 4.32,
+      "fin": 4.56
+     },
+     {
+      "palabra": "looked",
+      "inicio": 4.64,
+      "fin": 4.8
+     },
+     {
+      "palabra": "like",
+      "inicio": 4.88,
+      "fin": 4.96
+     },
+     {
+      "palabra": "a",
+      "inicio": 5.08,
+      "fin": 5.2
+     },
+     {
+      "palabra": "big",
+      "inicio": 5.28,
+      "fin": 5.6
+     },
+     {
+      "palabra": "dark",
+      "inicio": 5.84,
+      "fin": 6.08
+     },
+     {
+      "palabra": "blanket,",
+      "inicio": 6.16,
+      "fin": 7.2
+     },
+     {
+      "palabra": "and",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "that",
+      "inicio": 7.48,
+      "fin": 7.6
+     },
+     {
+      "palabra": "felt",
+      "inicio": 7.68,
+      "fin": 7.92
+     },
+     {
+      "palabra": "a",
+      "inicio": 8.0,
+      "fin": 8.08
+     },
+     {
+      "palabra": "little",
+      "inicio": 8.16,
+      "fin": 8.32
+     },
+     {
+      "palabra": "bit",
+      "inicio": 8.4,
+      "fin": 8.56
+     },
+     {
+      "palabra": "scary.",
+      "inicio": 8.64,
+      "fin": 9.6
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/la-lampara-de-la-luna/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.24,
+    "palabras": [
+     {
+      "palabra": "Then",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "something",
+      "inicio": 0.64,
+      "fin": 0.96
+     },
+     {
+      "palabra": "glowed",
+      "inicio": 1.12,
+      "fin": 1.52
+     },
+     {
+      "palabra": "on",
+      "inicio": 1.56,
+      "fin": 1.6
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.68,
+      "fin": 1.72
+     },
+     {
+      "palabra": "glass.",
+      "inicio": 1.76,
+      "fin": 2.68
+     },
+     {
+      "palabra": "It",
+      "inicio": 2.96,
+      "fin": 3.04
+     },
+     {
+      "palabra": "was",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "Lía,",
+      "inicio": 3.28,
+      "fin": 4.16
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "firefly",
+      "inicio": 4.4,
+      "fin": 5.04
+     },
+     {
+      "palabra": "the",
+      "inicio": 5.12,
+      "fin": 5.2
+     },
+     {
+      "palabra": "size",
+      "inicio": 5.28,
+      "fin": 5.6
+     },
+     {
+      "palabra": "of",
+      "inicio": 5.64,
+      "fin": 5.68
+     },
+     {
+      "palabra": "a",
+      "inicio": 5.76,
+      "fin": 5.84
+     },
+     {
+      "palabra": "button.",
+      "inicio": 5.92,
+      "fin": 6.4
+     },
+     {
+      "palabra": "\"Do",
+      "inicio": 6.96,
+      "fin": 7.04
+     },
+     {
+      "palabra": "you",
+      "inicio": 7.12,
+      "fin": 7.2
+     },
+     {
+      "palabra": "want",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "to",
+      "inicio": 7.44,
+      "fin": 7.52
+     },
+     {
+      "palabra": "see",
+      "inicio": 7.6,
+      "fin": 7.76
+     },
+     {
+      "palabra": "what",
+      "inicio": 7.84,
+      "fin": 7.92
+     },
+     {
+      "palabra": "the",
+      "inicio": 8.0,
+      "fin": 8.08
+     },
+     {
+      "palabra": "night",
+      "inicio": 8.16,
+      "fin": 8.32
+     },
+     {
+      "palabra": "is",
+      "inicio": 8.4,
+      "fin": 8.48
+     },
+     {
+      "palabra": "hiding?\"",
+      "inicio": 8.56,
+      "fin": 9.36
+     },
+     {
+      "palabra": "she",
+      "inicio": 9.44,
+      "fin": 9.6
+     },
+     {
+      "palabra": "asked.",
+      "inicio": 9.68,
+      "fin": 10.32
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/la-lampara-de-la-luna/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 11.68,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "followed",
+      "inicio": 0.4,
+      "fin": 0.8
+     },
+     {
+      "palabra": "her",
+      "inicio": 0.88,
+      "fin": 1.04
+     },
+     {
+      "palabra": "little",
+      "inicio": 1.12,
+      "fin": 1.36
+     },
+     {
+      "palabra": "light",
+      "inicio": 1.44,
+      "fin": 1.76
+     },
+     {
+      "palabra": "through",
+      "inicio": 1.84,
+      "fin": 2.08
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.12,
+      "fin": 2.16
+     },
+     {
+      "palabra": "garden.",
+      "inicio": 2.24,
+      "fin": 2.8
+     },
+     {
+      "palabra": "Under",
+      "inicio": 3.44,
+      "fin": 3.68
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.72,
+      "fin": 3.76
+     },
+     {
+      "palabra": "big",
+      "inicio": 3.92,
+      "fin": 4.16
+     },
+     {
+      "palabra": "leaf,",
+      "inicio": 4.24,
+      "fin": 4.88
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "snail",
+      "inicio": 5.12,
+      "fin": 5.52
+     },
+     {
+      "palabra": "was",
+      "inicio": 5.6,
+      "fin": 5.76
+     },
+     {
+      "palabra": "sleeping.",
+      "inicio": 5.84,
+      "fin": 6.48
+     },
+     {
+      "palabra": "On",
+      "inicio": 7.04,
+      "fin": 7.12
+     },
+     {
+      "palabra": "a",
+      "inicio": 7.2,
+      "fin": 7.24
+     },
+     {
+      "palabra": "branch,",
+      "inicio": 7.28,
+      "fin": 8.0
+     },
+     {
+      "palabra": "an",
+      "inicio": 8.12,
+      "fin": 8.24
+     },
+     {
+      "palabra": "owl",
+      "inicio": 8.32,
+      "fin": 8.64
+     },
+     {
+      "palabra": "was",
+      "inicio": 8.72,
+      "fin": 8.88
+     },
+     {
+      "palabra": "counting",
+      "inicio": 8.96,
+      "fin": 9.36
+     },
+     {
+      "palabra": "stars",
+      "inicio": 9.44,
+      "fin": 10.0
+     },
+     {
+      "palabra": "in",
+      "inicio": 10.08,
+      "fin": 10.16
+     },
+     {
+      "palabra": "a",
+      "inicio": 10.24,
+      "fin": 10.32
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 10.4,
+      "fin": 10.8
+     },
+     {
+      "palabra": "voice.",
+      "inicio": 10.88,
+      "fin": 11.76
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/la-lampara-de-la-luna/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 6.64,
+    "palabras": [
+     {
+      "palabra": "\"The",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "night",
+      "inicio": 0.24,
+      "fin": 0.48
+     },
+     {
+      "palabra": "isn't",
+      "inicio": 0.56,
+      "fin": 0.88
+     },
+     {
+      "palabra": "empty,\"",
+      "inicio": 0.96,
+      "fin": 1.84
+     },
+     {
+      "palabra": "said",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "Lía.",
+      "inicio": 2.24,
+      "fin": 2.84
+     },
+     {
+      "palabra": "\"It's",
+      "inicio": 3.12,
+      "fin": 3.36
+     },
+     {
+      "palabra": "full",
+      "inicio": 3.44,
+      "fin": 3.6
+     },
+     {
+      "palabra": "of",
+      "inicio": 3.68,
+      "fin": 3.84
+     },
+     {
+      "palabra": "things",
+      "inicio": 4.0,
+      "fin": 4.16
+     },
+     {
+      "palabra": "that",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "are",
+      "inicio": 4.4,
+      "fin": 4.48
+     },
+     {
+      "palabra": "resting,",
+      "inicio": 4.64,
+      "fin": 5.52
+     },
+     {
+      "palabra": "just",
+      "inicio": 5.6,
+      "fin": 5.76
+     },
+     {
+      "palabra": "like",
+      "inicio": 5.84,
+      "fin": 6.0
+     },
+     {
+      "palabra": "you.\"",
+      "inicio": 6.08,
+      "fin": 6.72
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/la-lampara-de-la-luna/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.08,
+    "palabras": [
+     {
+      "palabra": "Up",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "above,",
+      "inicio": 0.52,
+      "fin": 1.04
+     },
+     {
+      "palabra": "the",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "moon",
+      "inicio": 1.28,
+      "fin": 1.52
+     },
+     {
+      "palabra": "switched",
+      "inicio": 1.6,
+      "fin": 2.0
+     },
+     {
+      "palabra": "on",
+      "inicio": 2.08,
+      "fin": 2.24
+     },
+     {
+      "palabra": "her",
+      "inicio": 2.32,
+      "fin": 2.48
+     },
+     {
+      "palabra": "round",
+      "inicio": 2.56,
+      "fin": 2.88
+     },
+     {
+      "palabra": "lamp.",
+      "inicio": 2.96,
+      "fin": 3.44
+     },
+     {
+      "palabra": "\"She",
+      "inicio": 4.0,
+      "fin": 4.16
+     },
+     {
+      "palabra": "looks",
+      "inicio": 4.24,
+      "fin": 4.48
+     },
+     {
+      "palabra": "after",
+      "inicio": 4.56,
+      "fin": 4.8
+     },
+     {
+      "palabra": "everyone",
+      "inicio": 5.04,
+      "fin": 5.52
+     },
+     {
+      "palabra": "while",
+      "inicio": 5.6,
+      "fin": 5.76
+     },
+     {
+      "palabra": "they",
+      "inicio": 5.88,
+      "fin": 6.0
+     },
+     {
+      "palabra": "sleep,\"",
+      "inicio": 6.24,
+      "fin": 6.88
+     },
+     {
+      "palabra": "Lía",
+      "inicio": 6.96,
+      "fin": 7.28
+     },
+     {
+      "palabra": "whispered.",
+      "inicio": 7.32,
+      "fin": 8.16
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/la-lampara-de-la-luna/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 10.4,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "went",
+      "inicio": 0.4,
+      "fin": 0.56
+     },
+     {
+      "palabra": "back",
+      "inicio": 0.64,
+      "fin": 0.88
+     },
+     {
+      "palabra": "to",
+      "inicio": 0.92,
+      "fin": 0.96
+     },
+     {
+      "palabra": "bed",
+      "inicio": 1.04,
+      "fin": 1.28
+     },
+     {
+      "palabra": "with",
+      "inicio": 1.36,
+      "fin": 1.44
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.52,
+      "fin": 1.6
+     },
+     {
+      "palabra": "smile.",
+      "inicio": 1.68,
+      "fin": 2.24
+     },
+     {
+      "palabra": "Now,",
+      "inicio": 2.96,
+      "fin": 3.48
+     },
+     {
+      "palabra": "when",
+      "inicio": 3.6,
+      "fin": 3.76
+     },
+     {
+      "palabra": "the",
+      "inicio": 3.8,
+      "fin": 3.84
+     },
+     {
+      "palabra": "lights",
+      "inicio": 3.92,
+      "fin": 4.16
+     },
+     {
+      "palabra": "go",
+      "inicio": 4.24,
+      "fin": 4.4
+     },
+     {
+      "palabra": "out,",
+      "inicio": 4.48,
+      "fin": 5.2
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 5.28,
+      "fin": 5.52
+     },
+     {
+      "palabra": "knows",
+      "inicio": 5.6,
+      "fin": 6.0
+     },
+     {
+      "palabra": "the",
+      "inicio": 6.04,
+      "fin": 6.08
+     },
+     {
+      "palabra": "moon",
+      "inicio": 6.24,
+      "fin": 6.48
+     },
+     {
+      "palabra": "is",
+      "inicio": 6.56,
+      "fin": 6.72
+     },
+     {
+      "palabra": "watching",
+      "inicio": 6.8,
+      "fin": 7.2
+     },
+     {
+      "palabra": "over",
+      "inicio": 7.28,
+      "fin": 7.52
+     },
+     {
+      "palabra": "every",
+      "inicio": 7.76,
+      "fin": 8.08
+     },
+     {
+      "palabra": "dream.",
+      "inicio": 8.16,
+      "fin": 8.72
+     },
+     {
+      "palabra": "Good",
+      "inicio": 9.36,
+      "fin": 9.44
+     },
+     {
+      "palabra": "night,",
+      "inicio": 9.52,
+      "fin": 9.76
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 9.84,
+      "fin": 10.4
+     }
+    ]
+   }
+  }
+ },
+ "tilo-y-las-moras": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/tilo-y-las-moras/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 10.72,
+    "palabras": [
+     {
+      "palabra": "En",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "el",
+      "inicio": 0.24,
+      "fin": 0.32
+     },
+     {
+      "palabra": "bosque",
+      "inicio": 0.4,
+      "fin": 0.72
+     },
+     {
+      "palabra": "de",
+      "inicio": 0.76,
+      "fin": 0.8
+     },
+     {
+      "palabra": "los",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "robles",
+      "inicio": 1.12,
+      "fin": 1.6
+     },
+     {
+      "palabra": "vivía",
+      "inicio": 1.68,
+      "fin": 2.08
+     },
+     {
+      "palabra": "Tilo,",
+      "inicio": 2.24,
+      "fin": 3.04
+     },
+     {
+      "palabra": "un",
+      "inicio": 3.12,
+      "fin": 3.28
+     },
+     {
+      "palabra": "erizo",
+      "inicio": 3.36,
+      "fin": 3.76
+     },
+     {
+      "palabra": "con",
+      "inicio": 3.84,
+      "fin": 4.0
+     },
+     {
+      "palabra": "una",
+      "inicio": 4.08,
+      "fin": 4.16
+     },
+     {
+      "palabra": "canasta",
+      "inicio": 4.24,
+      "fin": 4.8
+     },
+     {
+      "palabra": "llena",
+      "inicio": 4.96,
+      "fin": 5.28
+     },
+     {
+      "palabra": "de",
+      "inicio": 5.36,
+      "fin": 5.44
+     },
+     {
+      "palabra": "moras.",
+      "inicio": 5.52,
+      "fin": 6.2
+     },
+     {
+      "palabra": "—¡Son",
+      "inicio": 6.4,
+      "fin": 6.64
+     },
+     {
+      "palabra": "todas",
+      "inicio": 6.88,
+      "fin": 7.36
+     },
+     {
+      "palabra": "mías!",
+      "inicio": 7.44,
+      "fin": 8.08
+     },
+     {
+      "palabra": "—decía,",
+      "inicio": 8.24,
+      "fin": 8.96
+     },
+     {
+      "palabra": "abrazándola",
+      "inicio": 9.04,
+      "fin": 9.92
+     },
+     {
+      "palabra": "fuerte.",
+      "inicio": 10.0,
+      "fin": 10.8
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/tilo-y-las-moras/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.0,
+    "palabras": [
+     {
+      "palabra": "Una",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "tarde,",
+      "inicio": 0.32,
+      "fin": 1.04
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 1.12,
+      "fin": 1.6
+     },
+     {
+      "palabra": "paseaba",
+      "inicio": 1.68,
+      "fin": 2.08
+     },
+     {
+      "palabra": "por",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.28,
+      "fin": 2.32
+     },
+     {
+      "palabra": "sendero",
+      "inicio": 2.4,
+      "fin": 2.96
+     },
+     {
+      "palabra": "y",
+      "inicio": 3.28,
+      "fin": 3.36
+     },
+     {
+      "palabra": "encontró",
+      "inicio": 3.44,
+      "fin": 3.84
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.92,
+      "fin": 4.0
+     },
+     {
+      "palabra": "Tilo",
+      "inicio": 4.08,
+      "fin": 4.48
+     },
+     {
+      "palabra": "sentado",
+      "inicio": 4.64,
+      "fin": 5.04
+     },
+     {
+      "palabra": "solo,",
+      "inicio": 5.2,
+      "fin": 5.92
+     },
+     {
+      "palabra": "comiendo",
+      "inicio": 6.0,
+      "fin": 6.48
+     },
+     {
+      "palabra": "moras",
+      "inicio": 6.56,
+      "fin": 6.96
+     },
+     {
+      "palabra": "sin",
+      "inicio": 7.08,
+      "fin": 7.2
+     },
+     {
+      "palabra": "ganas.",
+      "inicio": 7.28,
+      "fin": 8.08
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/tilo-y-las-moras/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.64,
+    "palabras": [
+     {
+      "palabra": "—¿Por",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "qué",
+      "inicio": 0.24,
+      "fin": 0.32
+     },
+     {
+      "palabra": "estás",
+      "inicio": 0.4,
+      "fin": 0.64
+     },
+     {
+      "palabra": "triste?",
+      "inicio": 0.72,
+      "fin": 1.6
+     },
+     {
+      "palabra": "—preguntó",
+      "inicio": 1.68,
+      "fin": 2.08
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 2.16,
+      "fin": 2.72
+     },
+     {
+      "palabra": "—Tengo",
+      "inicio": 3.2,
+      "fin": 3.52
+     },
+     {
+      "palabra": "muchas",
+      "inicio": 3.68,
+      "fin": 4.16
+     },
+     {
+      "palabra": "moras",
+      "inicio": 4.24,
+      "fin": 4.72
+     },
+     {
+      "palabra": "—suspiró",
+      "inicio": 5.12,
+      "fin": 5.68
+     },
+     {
+      "palabra": "Tilo—,",
+      "inicio": 5.76,
+      "fin": 6.533
+     },
+     {
+      "palabra": "pero",
+      "inicio": 6.587,
+      "fin": 6.72
+     },
+     {
+      "palabra": "nadie",
+      "inicio": 6.88,
+      "fin": 7.2
+     },
+     {
+      "palabra": "con",
+      "inicio": 7.28,
+      "fin": 7.44
+     },
+     {
+      "palabra": "quien",
+      "inicio": 7.48,
+      "fin": 7.6
+     },
+     {
+      "palabra": "comerlas.",
+      "inicio": 7.68,
+      "fin": 8.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/tilo-y-las-moras/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.76,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "tuvo",
+      "inicio": 0.72,
+      "fin": 1.04
+     },
+     {
+      "palabra": "una",
+      "inicio": 1.16,
+      "fin": 1.28
+     },
+     {
+      "palabra": "idea.",
+      "inicio": 1.48,
+      "fin": 1.76
+     },
+     {
+      "palabra": "—¿Y",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "si",
+      "inicio": 2.32,
+      "fin": 2.4
+     },
+     {
+      "palabra": "invitamos",
+      "inicio": 2.48,
+      "fin": 3.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.08,
+      "fin": 3.12
+     },
+     {
+      "palabra": "los",
+      "inicio": 3.2,
+      "fin": 3.28
+     },
+     {
+      "palabra": "demás?",
+      "inicio": 3.4,
+      "fin": 3.84
+     },
+     {
+      "palabra": "La",
+      "inicio": 4.24,
+      "fin": 4.32
+     },
+     {
+      "palabra": "ardilla",
+      "inicio": 4.4,
+      "fin": 4.8
+     },
+     {
+      "palabra": "trae",
+      "inicio": 4.88,
+      "fin": 5.12
+     },
+     {
+      "palabra": "nueces,",
+      "inicio": 5.16,
+      "fin": 5.92
+     },
+     {
+      "palabra": "el",
+      "inicio": 6.0,
+      "fin": 6.08
+     },
+     {
+      "palabra": "conejo",
+      "inicio": 6.16,
+      "fin": 6.64
+     },
+     {
+      "palabra": "trae",
+      "inicio": 6.72,
+      "fin": 6.96
+     },
+     {
+      "palabra": "zanahorias",
+      "inicio": 7.08,
+      "fin": 7.68
+     },
+     {
+      "palabra": "y",
+      "inicio": 8.0,
+      "fin": 8.08
+     },
+     {
+      "palabra": "tú",
+      "inicio": 8.24,
+      "fin": 8.32
+     },
+     {
+      "palabra": "pones",
+      "inicio": 8.56,
+      "fin": 8.88
+     },
+     {
+      "palabra": "las",
+      "inicio": 8.96,
+      "fin": 9.04
+     },
+     {
+      "palabra": "moras.",
+      "inicio": 9.12,
+      "fin": 9.84
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/tilo-y-las-moras/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 9.12,
+    "palabras": [
+     {
+      "palabra": "Esa",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "tarde",
+      "inicio": 0.4,
+      "fin": 0.88
+     },
+     {
+      "palabra": "hubo",
+      "inicio": 1.0,
+      "fin": 1.16
+     },
+     {
+      "palabra": "un",
+      "inicio": 1.2,
+      "fin": 1.36
+     },
+     {
+      "palabra": "picnic",
+      "inicio": 1.44,
+      "fin": 1.84
+     },
+     {
+      "palabra": "bajo",
+      "inicio": 1.88,
+      "fin": 2.08
+     },
+     {
+      "palabra": "el",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "roble",
+      "inicio": 2.32,
+      "fin": 2.8
+     },
+     {
+      "palabra": "más",
+      "inicio": 2.88,
+      "fin": 3.2
+     },
+     {
+      "palabra": "grande.",
+      "inicio": 3.28,
+      "fin": 4.0
+     },
+     {
+      "palabra": "La",
+      "inicio": 4.24,
+      "fin": 4.4
+     },
+     {
+      "palabra": "canasta",
+      "inicio": 4.52,
+      "fin": 4.88
+     },
+     {
+      "palabra": "de",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "Tilo",
+      "inicio": 5.12,
+      "fin": 5.52
+     },
+     {
+      "palabra": "quedó",
+      "inicio": 5.56,
+      "fin": 5.84
+     },
+     {
+      "palabra": "vacía,",
+      "inicio": 5.96,
+      "fin": 6.72
+     },
+     {
+      "palabra": "pero",
+      "inicio": 6.8,
+      "fin": 7.04
+     },
+     {
+      "palabra": "su",
+      "inicio": 7.12,
+      "fin": 7.2
+     },
+     {
+      "palabra": "corazón",
+      "inicio": 7.28,
+      "fin": 8.0
+     },
+     {
+      "palabra": "quedó",
+      "inicio": 8.04,
+      "fin": 8.32
+     },
+     {
+      "palabra": "lleno.",
+      "inicio": 8.48,
+      "fin": 9.2
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/tilo-y-las-moras/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 8.8,
+    "palabras": [
+     {
+      "palabra": "—Compartir",
+      "inicio": 0.0,
+      "fin": 0.72
+     },
+     {
+      "palabra": "es",
+      "inicio": 0.88,
+      "fin": 1.12
+     },
+     {
+      "palabra": "como",
+      "inicio": 1.2,
+      "fin": 1.36
+     },
+     {
+      "palabra": "multiplicar",
+      "inicio": 1.44,
+      "fin": 2.32
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 2.72,
+      "fin": 3.04
+     },
+     {
+      "palabra": "Tilo,",
+      "inicio": 3.12,
+      "fin": 3.6
+     },
+     {
+      "palabra": "riendo—.",
+      "inicio": 3.68,
+      "fin": 4.48
+     },
+     {
+      "palabra": "Gracias,",
+      "inicio": 4.64,
+      "fin": 5.16
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 5.2,
+      "fin": 6.0
+     },
+     {
+      "palabra": "Mañana",
+      "inicio": 6.08,
+      "fin": 6.48
+     },
+     {
+      "palabra": "te",
+      "inicio": 6.56,
+      "fin": 6.64
+     },
+     {
+      "palabra": "guardo",
+      "inicio": 6.72,
+      "fin": 6.96
+     },
+     {
+      "palabra": "las",
+      "inicio": 7.04,
+      "fin": 7.2
+     },
+     {
+      "palabra": "moras",
+      "inicio": 7.28,
+      "fin": 7.6
+     },
+     {
+      "palabra": "más",
+      "inicio": 7.76,
+      "fin": 8.0
+     },
+     {
+      "palabra": "dulces.",
+      "inicio": 8.08,
+      "fin": 8.88
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/tilo-y-las-moras/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.52,
+    "palabras": [
+     {
+      "palabra": "In",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "the",
+      "inicio": 0.2,
+      "fin": 0.24
+     },
+     {
+      "palabra": "oak",
+      "inicio": 0.32,
+      "fin": 0.48
+     },
+     {
+      "palabra": "forest",
+      "inicio": 0.64,
+      "fin": 1.12
+     },
+     {
+      "palabra": "lived",
+      "inicio": 1.2,
+      "fin": 1.44
+     },
+     {
+      "palabra": "Tilo,",
+      "inicio": 1.6,
+      "fin": 2.48
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "hedgehog",
+      "inicio": 2.68,
+      "fin": 3.2
+     },
+     {
+      "palabra": "with",
+      "inicio": 3.28,
+      "fin": 3.36
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.44,
+      "fin": 3.6
+     },
+     {
+      "palabra": "basket",
+      "inicio": 3.84,
+      "fin": 4.08
+     },
+     {
+      "palabra": "full",
+      "inicio": 4.24,
+      "fin": 4.48
+     },
+     {
+      "palabra": "of",
+      "inicio": 4.56,
+      "fin": 4.64
+     },
+     {
+      "palabra": "blackberries.",
+      "inicio": 4.72,
+      "fin": 5.52
+     },
+     {
+      "palabra": "\"They're",
+      "inicio": 6.08,
+      "fin": 6.4
+     },
+     {
+      "palabra": "all",
+      "inicio": 6.52,
+      "fin": 6.64
+     },
+     {
+      "palabra": "mine!\"",
+      "inicio": 6.8,
+      "fin": 7.52
+     },
+     {
+      "palabra": "he",
+      "inicio": 7.64,
+      "fin": 7.76
+     },
+     {
+      "palabra": "said,",
+      "inicio": 7.92,
+      "fin": 8.32
+     },
+     {
+      "palabra": "hugging",
+      "inicio": 8.4,
+      "fin": 8.72
+     },
+     {
+      "palabra": "it",
+      "inicio": 8.8,
+      "fin": 8.88
+     },
+     {
+      "palabra": "tight.",
+      "inicio": 8.96,
+      "fin": 9.6
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/tilo-y-las-moras/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.16,
+    "palabras": [
+     {
+      "palabra": "One",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "afternoon,",
+      "inicio": 0.44,
+      "fin": 1.28
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 1.36,
+      "fin": 1.6
+     },
+     {
+      "palabra": "was",
+      "inicio": 1.72,
+      "fin": 1.84
+     },
+     {
+      "palabra": "walking",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "along",
+      "inicio": 2.24,
+      "fin": 2.48
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "path",
+      "inicio": 2.72,
+      "fin": 3.12
+     },
+     {
+      "palabra": "and",
+      "inicio": 3.28,
+      "fin": 3.44
+     },
+     {
+      "palabra": "found",
+      "inicio": 3.56,
+      "fin": 3.68
+     },
+     {
+      "palabra": "Tilo",
+      "inicio": 3.76,
+      "fin": 4.24
+     },
+     {
+      "palabra": "sitting",
+      "inicio": 4.32,
+      "fin": 4.64
+     },
+     {
+      "palabra": "alone,",
+      "inicio": 4.88,
+      "fin": 5.44
+     },
+     {
+      "palabra": "nibbling",
+      "inicio": 5.52,
+      "fin": 5.84
+     },
+     {
+      "palabra": "blackberries",
+      "inicio": 5.92,
+      "fin": 6.64
+     },
+     {
+      "palabra": "without",
+      "inicio": 6.72,
+      "fin": 7.12
+     },
+     {
+      "palabra": "much",
+      "inicio": 7.2,
+      "fin": 7.44
+     },
+     {
+      "palabra": "joy.",
+      "inicio": 7.52,
+      "fin": 8.24
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/tilo-y-las-moras/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.64,
+    "palabras": [
+     {
+      "palabra": "\"Why",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "are",
+      "inicio": 0.4,
+      "fin": 0.48
+     },
+     {
+      "palabra": "you",
+      "inicio": 0.56,
+      "fin": 0.72
+     },
+     {
+      "palabra": "sad?\"",
+      "inicio": 0.96,
+      "fin": 1.6
+     },
+     {
+      "palabra": "asked",
+      "inicio": 1.68,
+      "fin": 2.0
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 2.08,
+      "fin": 2.72
+     },
+     {
+      "palabra": "\"I",
+      "inicio": 3.04,
+      "fin": 3.2
+     },
+     {
+      "palabra": "have",
+      "inicio": 3.28,
+      "fin": 3.36
+     },
+     {
+      "palabra": "lots",
+      "inicio": 3.52,
+      "fin": 3.84
+     },
+     {
+      "palabra": "of",
+      "inicio": 3.92,
+      "fin": 4.0
+     },
+     {
+      "palabra": "blackberries,\"",
+      "inicio": 4.08,
+      "fin": 5.28
+     },
+     {
+      "palabra": "Tilo",
+      "inicio": 5.36,
+      "fin": 5.76
+     },
+     {
+      "palabra": "sighed,",
+      "inicio": 5.84,
+      "fin": 6.72
+     },
+     {
+      "palabra": "\"but",
+      "inicio": 6.76,
+      "fin": 6.96
+     },
+     {
+      "palabra": "no",
+      "inicio": 7.04,
+      "fin": 7.2
+     },
+     {
+      "palabra": "one",
+      "inicio": 7.28,
+      "fin": 7.44
+     },
+     {
+      "palabra": "to",
+      "inicio": 7.52,
+      "fin": 7.6
+     },
+     {
+      "palabra": "eat",
+      "inicio": 7.72,
+      "fin": 7.84
+     },
+     {
+      "palabra": "them",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "with.\"",
+      "inicio": 8.08,
+      "fin": 8.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/tilo-y-las-moras/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.64,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.32
+     },
+     {
+      "palabra": "had",
+      "inicio": 0.4,
+      "fin": 0.56
+     },
+     {
+      "palabra": "an",
+      "inicio": 0.6,
+      "fin": 0.64
+     },
+     {
+      "palabra": "idea.",
+      "inicio": 0.72,
+      "fin": 1.28
+     },
+     {
+      "palabra": "\"What",
+      "inicio": 2.0,
+      "fin": 2.16
+     },
+     {
+      "palabra": "if",
+      "inicio": 2.24,
+      "fin": 2.32
+     },
+     {
+      "palabra": "we",
+      "inicio": 2.36,
+      "fin": 2.4
+     },
+     {
+      "palabra": "invite",
+      "inicio": 2.48,
+      "fin": 2.8
+     },
+     {
+      "palabra": "everyone?",
+      "inicio": 2.96,
+      "fin": 3.68
+     },
+     {
+      "palabra": "Squirrel",
+      "inicio": 4.08,
+      "fin": 4.4
+     },
+     {
+      "palabra": "brings",
+      "inicio": 4.48,
+      "fin": 4.72
+     },
+     {
+      "palabra": "nuts,",
+      "inicio": 4.8,
+      "fin": 5.44
+     },
+     {
+      "palabra": "Rabbit",
+      "inicio": 5.52,
+      "fin": 5.76
+     },
+     {
+      "palabra": "brings",
+      "inicio": 5.84,
+      "fin": 6.08
+     },
+     {
+      "palabra": "carrots",
+      "inicio": 6.16,
+      "fin": 6.64
+     },
+     {
+      "palabra": "and",
+      "inicio": 6.8,
+      "fin": 7.12
+     },
+     {
+      "palabra": "you",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "bring",
+      "inicio": 7.44,
+      "fin": 7.52
+     },
+     {
+      "palabra": "the",
+      "inicio": 7.6,
+      "fin": 7.64
+     },
+     {
+      "palabra": "blackberries.\"",
+      "inicio": 7.68,
+      "fin": 8.72
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/tilo-y-las-moras/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 9.12,
+    "palabras": [
+     {
+      "palabra": "That",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "afternoon",
+      "inicio": 0.44,
+      "fin": 0.96
+     },
+     {
+      "palabra": "there",
+      "inicio": 1.2,
+      "fin": 1.28
+     },
+     {
+      "palabra": "was",
+      "inicio": 1.36,
+      "fin": 1.44
+     },
+     {
+      "palabra": "a",
+      "inicio": 1.48,
+      "fin": 1.52
+     },
+     {
+      "palabra": "picnic",
+      "inicio": 1.6,
+      "fin": 2.08
+     },
+     {
+      "palabra": "under",
+      "inicio": 2.16,
+      "fin": 2.32
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.4,
+      "fin": 2.48
+     },
+     {
+      "palabra": "biggest",
+      "inicio": 2.72,
+      "fin": 3.12
+     },
+     {
+      "palabra": "oak.",
+      "inicio": 3.2,
+      "fin": 3.68
+     },
+     {
+      "palabra": "Tilo's",
+      "inicio": 4.32,
+      "fin": 4.72
+     },
+     {
+      "palabra": "basket",
+      "inicio": 5.0,
+      "fin": 5.28
+     },
+     {
+      "palabra": "ended",
+      "inicio": 5.36,
+      "fin": 5.6
+     },
+     {
+      "palabra": "up",
+      "inicio": 5.68,
+      "fin": 5.76
+     },
+     {
+      "palabra": "empty,",
+      "inicio": 5.84,
+      "fin": 6.8
+     },
+     {
+      "palabra": "but",
+      "inicio": 6.88,
+      "fin": 6.96
+     },
+     {
+      "palabra": "his",
+      "inicio": 7.08,
+      "fin": 7.2
+     },
+     {
+      "palabra": "heart",
+      "inicio": 7.28,
+      "fin": 7.68
+     },
+     {
+      "palabra": "ended",
+      "inicio": 7.92,
+      "fin": 8.16
+     },
+     {
+      "palabra": "up",
+      "inicio": 8.24,
+      "fin": 8.4
+     },
+     {
+      "palabra": "full.",
+      "inicio": 8.56,
+      "fin": 9.2
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/tilo-y-las-moras/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 8.96,
+    "palabras": [
+     {
+      "palabra": "\"Sharing",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "is",
+      "inicio": 0.64,
+      "fin": 0.72
+     },
+     {
+      "palabra": "like",
+      "inicio": 0.8,
+      "fin": 0.96
+     },
+     {
+      "palabra": "multiplying,\"",
+      "inicio": 1.04,
+      "fin": 2.16
+     },
+     {
+      "palabra": "Tilo",
+      "inicio": 2.24,
+      "fin": 2.56
+     },
+     {
+      "palabra": "said",
+      "inicio": 2.64,
+      "fin": 2.88
+     },
+     {
+      "palabra": "with",
+      "inicio": 2.96,
+      "fin": 3.04
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.08,
+      "fin": 3.12
+     },
+     {
+      "palabra": "laugh.",
+      "inicio": 3.2,
+      "fin": 3.84
+     },
+     {
+      "palabra": "\"Thank",
+      "inicio": 4.08,
+      "fin": 4.4
+     },
+     {
+      "palabra": "you,",
+      "inicio": 4.48,
+      "fin": 4.6
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 4.64,
+      "fin": 5.04
+     },
+     {
+      "palabra": "Tomorrow",
+      "inicio": 5.52,
+      "fin": 6.08
+     },
+     {
+      "palabra": "I'll",
+      "inicio": 6.24,
+      "fin": 6.48
+     },
+     {
+      "palabra": "save",
+      "inicio": 6.6,
+      "fin": 6.72
+     },
+     {
+      "palabra": "you",
+      "inicio": 6.8,
+      "fin": 6.88
+     },
+     {
+      "palabra": "the",
+      "inicio": 6.96,
+      "fin": 7.04
+     },
+     {
+      "palabra": "sweetest",
+      "inicio": 7.2,
+      "fin": 7.76
+     },
+     {
+      "palabra": "blackberries.\"",
+      "inicio": 7.84,
+      "fin": 8.96
+     }
+    ]
+   }
+  }
+ },
+ "el-dragon-que-no-podia-dormir": {
+  "es": {
+   "1": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/es-1.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 12.48,
+    "palabras": [
+     {
+      "palabra": "En",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "lo",
+      "inicio": 0.24,
+      "fin": 0.32
+     },
+     {
+      "palabra": "alto",
+      "inicio": 0.4,
+      "fin": 0.64
+     },
+     {
+      "palabra": "de",
+      "inicio": 0.72,
+      "fin": 0.8
+     },
+     {
+      "palabra": "una",
+      "inicio": 0.88,
+      "fin": 1.04
+     },
+     {
+      "palabra": "colina",
+      "inicio": 1.12,
+      "fin": 1.6
+     },
+     {
+      "palabra": "vivía",
+      "inicio": 1.76,
+      "fin": 2.16
+     },
+     {
+      "palabra": "Brasa,",
+      "inicio": 2.32,
+      "fin": 3.2
+     },
+     {
+      "palabra": "un",
+      "inicio": 3.28,
+      "fin": 3.44
+     },
+     {
+      "palabra": "dragón",
+      "inicio": 3.56,
+      "fin": 3.84
+     },
+     {
+      "palabra": "verde",
+      "inicio": 4.0,
+      "fin": 4.4
+     },
+     {
+      "palabra": "del",
+      "inicio": 4.48,
+      "fin": 4.56
+     },
+     {
+      "palabra": "tamaño",
+      "inicio": 4.72,
+      "fin": 5.2
+     },
+     {
+      "palabra": "de",
+      "inicio": 5.28,
+      "fin": 5.36
+     },
+     {
+      "palabra": "un",
+      "inicio": 5.4,
+      "fin": 5.44
+     },
+     {
+      "palabra": "perro.",
+      "inicio": 5.6,
+      "fin": 6.28
+     },
+     {
+      "palabra": "Esa",
+      "inicio": 6.56,
+      "fin": 6.8
+     },
+     {
+      "palabra": "noche",
+      "inicio": 6.88,
+      "fin": 7.28
+     },
+     {
+      "palabra": "Brasa",
+      "inicio": 7.44,
+      "fin": 7.92
+     },
+     {
+      "palabra": "no",
+      "inicio": 8.08,
+      "fin": 8.16
+     },
+     {
+      "palabra": "podía",
+      "inicio": 8.32,
+      "fin": 8.64
+     },
+     {
+      "palabra": "dormir.",
+      "inicio": 8.72,
+      "fin": 9.44
+     },
+     {
+      "palabra": "Daba",
+      "inicio": 9.68,
+      "fin": 10.0
+     },
+     {
+      "palabra": "vueltas",
+      "inicio": 10.08,
+      "fin": 10.8
+     },
+     {
+      "palabra": "y",
+      "inicio": 10.84,
+      "fin": 10.88
+     },
+     {
+      "palabra": "vueltas",
+      "inicio": 10.96,
+      "fin": 11.52
+     },
+     {
+      "palabra": "en",
+      "inicio": 11.6,
+      "fin": 11.68
+     },
+     {
+      "palabra": "su",
+      "inicio": 11.76,
+      "fin": 11.84
+     },
+     {
+      "palabra": "cueva.",
+      "inicio": 11.96,
+      "fin": 12.56
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/es-2.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 14.16,
+    "palabras": [
+     {
+      "palabra": "Emilia",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "oyó",
+      "inicio": 0.64,
+      "fin": 0.96
+     },
+     {
+      "palabra": "un",
+      "inicio": 1.04,
+      "fin": 1.12
+     },
+     {
+      "palabra": "suspiro",
+      "inicio": 1.24,
+      "fin": 1.6
+     },
+     {
+      "palabra": "pequeñito",
+      "inicio": 1.76,
+      "fin": 2.56
+     },
+     {
+      "palabra": "y",
+      "inicio": 2.96,
+      "fin": 3.04
+     },
+     {
+      "palabra": "subió",
+      "inicio": 3.12,
+      "fin": 3.44
+     },
+     {
+      "palabra": "la",
+      "inicio": 3.52,
+      "fin": 3.6
+     },
+     {
+      "palabra": "colina",
+      "inicio": 3.68,
+      "fin": 4.08
+     },
+     {
+      "palabra": "con",
+      "inicio": 4.16,
+      "fin": 4.24
+     },
+     {
+      "palabra": "su",
+      "inicio": 4.32,
+      "fin": 4.4
+     },
+     {
+      "palabra": "linterna.",
+      "inicio": 4.52,
+      "fin": 5.04
+     },
+     {
+      "palabra": "—¿Qué",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "pasa?",
+      "inicio": 5.68,
+      "fin": 6.16
+     },
+     {
+      "palabra": "—preguntó.",
+      "inicio": 6.48,
+      "fin": 7.12
+     },
+     {
+      "palabra": "—Si",
+      "inicio": 7.6,
+      "fin": 7.76
+     },
+     {
+      "palabra": "cierro",
+      "inicio": 7.84,
+      "fin": 8.16
+     },
+     {
+      "palabra": "los",
+      "inicio": 8.24,
+      "fin": 8.4
+     },
+     {
+      "palabra": "ojos,",
+      "inicio": 8.48,
+      "fin": 9.28
+     },
+     {
+      "palabra": "mi",
+      "inicio": 9.36,
+      "fin": 9.44
+     },
+     {
+      "palabra": "fuego",
+      "inicio": 9.52,
+      "fin": 9.84
+     },
+     {
+      "palabra": "se",
+      "inicio": 9.92,
+      "fin": 10.0
+     },
+     {
+      "palabra": "apaga",
+      "inicio": 10.12,
+      "fin": 10.56
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 10.96,
+      "fin": 11.28
+     },
+     {
+      "palabra": "Brasa—.",
+      "inicio": 11.36,
+      "fin": 12.16
+     },
+     {
+      "palabra": "Y",
+      "inicio": 12.2,
+      "fin": 12.24
+     },
+     {
+      "palabra": "me",
+      "inicio": 12.32,
+      "fin": 12.4
+     },
+     {
+      "palabra": "da",
+      "inicio": 12.48,
+      "fin": 12.56
+     },
+     {
+      "palabra": "miedo",
+      "inicio": 12.72,
+      "fin": 13.04
+     },
+     {
+      "palabra": "la",
+      "inicio": 13.08,
+      "fin": 13.12
+     },
+     {
+      "palabra": "oscuridad.",
+      "inicio": 13.2,
+      "fin": 14.24
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/es-3.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 14.64,
+    "palabras": [
+     {
+      "palabra": "—Tu",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "fuego",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "no",
+      "inicio": 0.88,
+      "fin": 0.96
+     },
+     {
+      "palabra": "se",
+      "inicio": 1.12,
+      "fin": 1.2
+     },
+     {
+      "palabra": "va",
+      "inicio": 1.28,
+      "fin": 1.52
+     },
+     {
+      "palabra": "—dijo",
+      "inicio": 2.0,
+      "fin": 2.32
+     },
+     {
+      "palabra": "Emilia—.",
+      "inicio": 2.44,
+      "fin": 3.2
+     },
+     {
+      "palabra": "Solo",
+      "inicio": 3.36,
+      "fin": 3.6
+     },
+     {
+      "palabra": "descansa,",
+      "inicio": 3.68,
+      "fin": 4.72
+     },
+     {
+      "palabra": "igual",
+      "inicio": 4.8,
+      "fin": 5.12
+     },
+     {
+      "palabra": "que",
+      "inicio": 5.2,
+      "fin": 5.28
+     },
+     {
+      "palabra": "tú.",
+      "inicio": 5.36,
+      "fin": 6.08
+     },
+     {
+      "palabra": "Vamos",
+      "inicio": 6.16,
+      "fin": 6.4
+     },
+     {
+      "palabra": "a",
+      "inicio": 6.48,
+      "fin": 6.52
+     },
+     {
+      "palabra": "respirar",
+      "inicio": 6.56,
+      "fin": 6.96
+     },
+     {
+      "palabra": "juntos,",
+      "inicio": 7.04,
+      "fin": 7.92
+     },
+     {
+      "palabra": "hondo",
+      "inicio": 8.0,
+      "fin": 8.48
+     },
+     {
+      "palabra": "y",
+      "inicio": 8.72,
+      "fin": 8.76
+     },
+     {
+      "palabra": "despacio.",
+      "inicio": 8.8,
+      "fin": 9.92
+     },
+     {
+      "palabra": "Una",
+      "inicio": 10.24,
+      "fin": 10.4
+     },
+     {
+      "palabra": "vez.",
+      "inicio": 10.48,
+      "fin": 11.12
+     },
+     {
+      "palabra": "Dos",
+      "inicio": 11.84,
+      "fin": 12.08
+     },
+     {
+      "palabra": "veces.",
+      "inicio": 12.16,
+      "fin": 13.12
+     },
+     {
+      "palabra": "Tres",
+      "inicio": 13.44,
+      "fin": 13.76
+     },
+     {
+      "palabra": "veces.",
+      "inicio": 13.84,
+      "fin": 14.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/es-4.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 11.36,
+    "palabras": [
+     {
+      "palabra": "Brasa",
+      "inicio": 0.0,
+      "fin": 0.4
+     },
+     {
+      "palabra": "respiró",
+      "inicio": 0.48,
+      "fin": 0.96
+     },
+     {
+      "palabra": "hondo",
+      "inicio": 1.0,
+      "fin": 1.44
+     },
+     {
+      "palabra": "y",
+      "inicio": 1.6,
+      "fin": 1.68
+     },
+     {
+      "palabra": "soltó",
+      "inicio": 1.76,
+      "fin": 2.16
+     },
+     {
+      "palabra": "una",
+      "inicio": 2.28,
+      "fin": 2.4
+     },
+     {
+      "palabra": "chispita",
+      "inicio": 2.48,
+      "fin": 3.12
+     },
+     {
+      "palabra": "dorada.",
+      "inicio": 3.2,
+      "fin": 3.76
+     },
+     {
+      "palabra": "Después,",
+      "inicio": 4.16,
+      "fin": 4.88
+     },
+     {
+      "palabra": "otra.",
+      "inicio": 5.04,
+      "fin": 5.44
+     },
+     {
+      "palabra": "Las",
+      "inicio": 5.92,
+      "fin": 6.16
+     },
+     {
+      "palabra": "chispas",
+      "inicio": 6.24,
+      "fin": 6.56
+     },
+     {
+      "palabra": "subieron",
+      "inicio": 6.64,
+      "fin": 7.12
+     },
+     {
+      "palabra": "como",
+      "inicio": 7.24,
+      "fin": 7.36
+     },
+     {
+      "palabra": "estrellas",
+      "inicio": 7.48,
+      "fin": 7.92
+     },
+     {
+      "palabra": "chiquitas",
+      "inicio": 8.0,
+      "fin": 8.64
+     },
+     {
+      "palabra": "y",
+      "inicio": 8.88,
+      "fin": 8.96
+     },
+     {
+      "palabra": "se",
+      "inicio": 9.04,
+      "fin": 9.12
+     },
+     {
+      "palabra": "quedaron",
+      "inicio": 9.2,
+      "fin": 9.52
+     },
+     {
+      "palabra": "brillando",
+      "inicio": 9.6,
+      "fin": 10.24
+     },
+     {
+      "palabra": "sobre",
+      "inicio": 10.32,
+      "fin": 10.56
+     },
+     {
+      "palabra": "la",
+      "inicio": 10.64,
+      "fin": 10.72
+     },
+     {
+      "palabra": "cueva.",
+      "inicio": 10.8,
+      "fin": 11.44
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/es-5.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 13.2,
+    "palabras": [
+     {
+      "palabra": "—Mira",
+      "inicio": 0.0,
+      "fin": 0.4
+     },
+     {
+      "palabra": "—susurró",
+      "inicio": 0.8,
+      "fin": 1.36
+     },
+     {
+      "palabra": "Emilia—.",
+      "inicio": 1.44,
+      "fin": 2.187
+     },
+     {
+      "palabra": "Tu",
+      "inicio": 2.32,
+      "fin": 2.48
+     },
+     {
+      "palabra": "fuego",
+      "inicio": 2.52,
+      "fin": 2.88
+     },
+     {
+      "palabra": "se",
+      "inicio": 2.96,
+      "fin": 3.04
+     },
+     {
+      "palabra": "volvió",
+      "inicio": 3.12,
+      "fin": 3.36
+     },
+     {
+      "palabra": "una",
+      "inicio": 3.48,
+      "fin": 3.6
+     },
+     {
+      "palabra": "luz",
+      "inicio": 3.68,
+      "fin": 3.92
+     },
+     {
+      "palabra": "de",
+      "inicio": 3.96,
+      "fin": 4.0
+     },
+     {
+      "palabra": "noche.",
+      "inicio": 4.08,
+      "fin": 4.96
+     },
+     {
+      "palabra": "Ahora",
+      "inicio": 5.04,
+      "fin": 5.36
+     },
+     {
+      "palabra": "la",
+      "inicio": 5.44,
+      "fin": 5.52
+     },
+     {
+      "palabra": "oscuridad",
+      "inicio": 5.6,
+      "fin": 6.16
+     },
+     {
+      "palabra": "tiene",
+      "inicio": 6.2,
+      "fin": 6.4
+     },
+     {
+      "palabra": "lucecitas.",
+      "inicio": 6.48,
+      "fin": 7.56
+     },
+     {
+      "palabra": "Brasa",
+      "inicio": 7.84,
+      "fin": 8.24
+     },
+     {
+      "palabra": "sonrió,",
+      "inicio": 8.4,
+      "fin": 9.12
+     },
+     {
+      "palabra": "bostezó",
+      "inicio": 9.2,
+      "fin": 9.84
+     },
+     {
+      "palabra": "muy",
+      "inicio": 10.0,
+      "fin": 10.24
+     },
+     {
+      "palabra": "grande",
+      "inicio": 10.32,
+      "fin": 10.8
+     },
+     {
+      "palabra": "y",
+      "inicio": 11.12,
+      "fin": 11.2
+     },
+     {
+      "palabra": "apoyó",
+      "inicio": 11.28,
+      "fin": 11.6
+     },
+     {
+      "palabra": "la",
+      "inicio": 11.68,
+      "fin": 11.76
+     },
+     {
+      "palabra": "cabeza",
+      "inicio": 11.8,
+      "fin": 12.16
+     },
+     {
+      "palabra": "en",
+      "inicio": 12.24,
+      "fin": 12.32
+     },
+     {
+      "palabra": "las",
+      "inicio": 12.4,
+      "fin": 12.48
+     },
+     {
+      "palabra": "patas.",
+      "inicio": 12.56,
+      "fin": 13.28
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/es-6.m4a",
+    "nombreGrabado": "Emilia",
+    "voz": "Lizy",
+    "duracion": 15.36,
+    "palabras": [
+     {
+      "palabra": "Los",
+      "inicio": 0.0,
+      "fin": 0.2
+     },
+     {
+      "palabra": "ojos",
+      "inicio": 0.24,
+      "fin": 0.52
+     },
+     {
+      "palabra": "de",
+      "inicio": 0.56,
+      "fin": 0.68
+     },
+     {
+      "palabra": "Brasa",
+      "inicio": 0.72,
+      "fin": 1.2
+     },
+     {
+      "palabra": "se",
+      "inicio": 1.28,
+      "fin": 1.36
+     },
+     {
+      "palabra": "cerraron",
+      "inicio": 1.44,
+      "fin": 2.0
+     },
+     {
+      "palabra": "despacito.",
+      "inicio": 2.16,
+      "fin": 3.36
+     },
+     {
+      "palabra": "Las",
+      "inicio": 3.68,
+      "fin": 3.84
+     },
+     {
+      "palabra": "chispas",
+      "inicio": 3.92,
+      "fin": 4.56
+     },
+     {
+      "palabra": "siguieron",
+      "inicio": 4.64,
+      "fin": 5.12
+     },
+     {
+      "palabra": "brillando,",
+      "inicio": 5.16,
+      "fin": 6.24
+     },
+     {
+      "palabra": "suaves,",
+      "inicio": 6.32,
+      "fin": 7.28
+     },
+     {
+      "palabra": "cuidando",
+      "inicio": 7.32,
+      "fin": 7.84
+     },
+     {
+      "palabra": "su",
+      "inicio": 7.92,
+      "fin": 8.0
+     },
+     {
+      "palabra": "sueño.",
+      "inicio": 8.08,
+      "fin": 8.56
+     },
+     {
+      "palabra": "Emilia",
+      "inicio": 9.12,
+      "fin": 9.68
+     },
+     {
+      "palabra": "bajó",
+      "inicio": 9.72,
+      "fin": 10.0
+     },
+     {
+      "palabra": "la",
+      "inicio": 10.08,
+      "fin": 10.16
+     },
+     {
+      "palabra": "colina",
+      "inicio": 10.24,
+      "fin": 10.64
+     },
+     {
+      "palabra": "en",
+      "inicio": 10.72,
+      "fin": 10.8
+     },
+     {
+      "palabra": "silencio.",
+      "inicio": 10.92,
+      "fin": 11.52
+     },
+     {
+      "palabra": "Buenas",
+      "inicio": 12.0,
+      "fin": 12.32
+     },
+     {
+      "palabra": "noches,",
+      "inicio": 12.4,
+      "fin": 12.84
+     },
+     {
+      "palabra": "Brasa.",
+      "inicio": 12.88,
+      "fin": 13.68
+     },
+     {
+      "palabra": "Buenas",
+      "inicio": 13.76,
+      "fin": 14.08
+     },
+     {
+      "palabra": "noches,",
+      "inicio": 14.16,
+      "fin": 14.6
+     },
+     {
+      "palabra": "Emilia.",
+      "inicio": 14.64,
+      "fin": 15.44
+     }
+    ]
+   }
+  },
+  "en": {
+   "1": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/en-1.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 11.52,
+    "palabras": [
+     {
+      "palabra": "On",
+      "inicio": 0.0,
+      "fin": 0.16
+     },
+     {
+      "palabra": "top",
+      "inicio": 0.24,
+      "fin": 0.4
+     },
+     {
+      "palabra": "of",
+      "inicio": 0.48,
+      "fin": 0.56
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.6,
+      "fin": 0.64
+     },
+     {
+      "palabra": "hill",
+      "inicio": 0.72,
+      "fin": 1.12
+     },
+     {
+      "palabra": "lived",
+      "inicio": 1.28,
+      "fin": 1.52
+     },
+     {
+      "palabra": "Brasa,",
+      "inicio": 1.6,
+      "fin": 2.64
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.68,
+      "fin": 2.72
+     },
+     {
+      "palabra": "green",
+      "inicio": 2.8,
+      "fin": 3.12
+     },
+     {
+      "palabra": "dragon",
+      "inicio": 3.2,
+      "fin": 3.68
+     },
+     {
+      "palabra": "the",
+      "inicio": 3.76,
+      "fin": 3.84
+     },
+     {
+      "palabra": "size",
+      "inicio": 4.0,
+      "fin": 4.32
+     },
+     {
+      "palabra": "of",
+      "inicio": 4.4,
+      "fin": 4.48
+     },
+     {
+      "palabra": "a",
+      "inicio": 4.52,
+      "fin": 4.56
+     },
+     {
+      "palabra": "dog.",
+      "inicio": 4.72,
+      "fin": 5.28
+     },
+     {
+      "palabra": "That",
+      "inicio": 5.92,
+      "fin": 6.08
+     },
+     {
+      "palabra": "night,",
+      "inicio": 6.16,
+      "fin": 6.8
+     },
+     {
+      "palabra": "Brasa",
+      "inicio": 6.88,
+      "fin": 7.28
+     },
+     {
+      "palabra": "couldn't",
+      "inicio": 7.4,
+      "fin": 7.6
+     },
+     {
+      "palabra": "sleep.",
+      "inicio": 7.76,
+      "fin": 8.32
+     },
+     {
+      "palabra": "Brasa",
+      "inicio": 8.8,
+      "fin": 9.2
+     },
+     {
+      "palabra": "tossed",
+      "inicio": 9.28,
+      "fin": 9.76
+     },
+     {
+      "palabra": "and",
+      "inicio": 9.84,
+      "fin": 10.0
+     },
+     {
+      "palabra": "turned",
+      "inicio": 10.08,
+      "fin": 10.48
+     },
+     {
+      "palabra": "in",
+      "inicio": 10.56,
+      "fin": 10.64
+     },
+     {
+      "palabra": "the",
+      "inicio": 10.68,
+      "fin": 10.72
+     },
+     {
+      "palabra": "cave.",
+      "inicio": 10.8,
+      "fin": 11.6
+     }
+    ]
+   },
+   "2": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/en-2.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 13.36,
+    "palabras": [
+     {
+      "palabra": "Emma",
+      "inicio": 0.0,
+      "fin": 0.28
+     },
+     {
+      "palabra": "heard",
+      "inicio": 0.32,
+      "fin": 0.528
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.56,
+      "fin": 0.64
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 0.72,
+      "fin": 1.1
+     },
+     {
+      "palabra": "sigh",
+      "inicio": 1.2,
+      "fin": 1.707
+     },
+     {
+      "palabra": "and",
+      "inicio": 1.84,
+      "fin": 2.24
+     },
+     {
+      "palabra": "climbed",
+      "inicio": 2.32,
+      "fin": 2.64
+     },
+     {
+      "palabra": "the",
+      "inicio": 2.72,
+      "fin": 2.8
+     },
+     {
+      "palabra": "hill",
+      "inicio": 2.92,
+      "fin": 3.04
+     },
+     {
+      "palabra": "with",
+      "inicio": 3.12,
+      "fin": 3.2
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.28,
+      "fin": 3.36
+     },
+     {
+      "palabra": "flashlight.",
+      "inicio": 3.56,
+      "fin": 4.36
+     },
+     {
+      "palabra": "\"What's",
+      "inicio": 4.64,
+      "fin": 4.88
+     },
+     {
+      "palabra": "wrong?\"",
+      "inicio": 4.96,
+      "fin": 5.68
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 5.76,
+      "fin": 6.0
+     },
+     {
+      "palabra": "asked.",
+      "inicio": 6.08,
+      "fin": 6.56
+     },
+     {
+      "palabra": "\"If",
+      "inicio": 7.04,
+      "fin": 7.2
+     },
+     {
+      "palabra": "I",
+      "inicio": 7.28,
+      "fin": 7.36
+     },
+     {
+      "palabra": "close",
+      "inicio": 7.44,
+      "fin": 7.68
+     },
+     {
+      "palabra": "my",
+      "inicio": 7.76,
+      "fin": 7.92
+     },
+     {
+      "palabra": "eyes,",
+      "inicio": 8.0,
+      "fin": 8.72
+     },
+     {
+      "palabra": "my",
+      "inicio": 8.8,
+      "fin": 8.96
+     },
+     {
+      "palabra": "fire",
+      "inicio": 9.04,
+      "fin": 9.36
+     },
+     {
+      "palabra": "goes",
+      "inicio": 9.44,
+      "fin": 9.68
+     },
+     {
+      "palabra": "out,\"",
+      "inicio": 9.84,
+      "fin": 10.32
+     },
+     {
+      "palabra": "said",
+      "inicio": 10.4,
+      "fin": 10.56
+     },
+     {
+      "palabra": "Brasa.",
+      "inicio": 10.64,
+      "fin": 11.2
+     },
+     {
+      "palabra": "\"And",
+      "inicio": 11.6,
+      "fin": 11.76
+     },
+     {
+      "palabra": "the",
+      "inicio": 11.84,
+      "fin": 11.92
+     },
+     {
+      "palabra": "dark",
+      "inicio": 12.08,
+      "fin": 12.24
+     },
+     {
+      "palabra": "scares",
+      "inicio": 12.32,
+      "fin": 12.8
+     },
+     {
+      "palabra": "me.\"",
+      "inicio": 12.88,
+      "fin": 13.44
+     }
+    ]
+   },
+   "3": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/en-3.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 14.64,
+    "palabras": [
+     {
+      "palabra": "\"Your",
+      "inicio": 0.0,
+      "fin": 0.24
+     },
+     {
+      "palabra": "fire",
+      "inicio": 0.32,
+      "fin": 0.64
+     },
+     {
+      "palabra": "isn't",
+      "inicio": 0.72,
+      "fin": 0.96
+     },
+     {
+      "palabra": "going",
+      "inicio": 1.12,
+      "fin": 1.28
+     },
+     {
+      "palabra": "anywhere,\"",
+      "inicio": 1.36,
+      "fin": 2.32
+     },
+     {
+      "palabra": "said",
+      "inicio": 2.48,
+      "fin": 2.64
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 2.72,
+      "fin": 3.12
+     },
+     {
+      "palabra": "\"It's",
+      "inicio": 3.52,
+      "fin": 3.76
+     },
+     {
+      "palabra": "just",
+      "inicio": 3.84,
+      "fin": 4.0
+     },
+     {
+      "palabra": "resting,",
+      "inicio": 4.08,
+      "fin": 5.04
+     },
+     {
+      "palabra": "like",
+      "inicio": 5.12,
+      "fin": 5.36
+     },
+     {
+      "palabra": "you.",
+      "inicio": 5.44,
+      "fin": 5.76
+     },
+     {
+      "palabra": "Let's",
+      "inicio": 6.64,
+      "fin": 6.96
+     },
+     {
+      "palabra": "breathe",
+      "inicio": 7.0,
+      "fin": 7.28
+     },
+     {
+      "palabra": "together,",
+      "inicio": 7.36,
+      "fin": 8.32
+     },
+     {
+      "palabra": "deep",
+      "inicio": 8.4,
+      "fin": 8.88
+     },
+     {
+      "palabra": "and",
+      "inicio": 9.04,
+      "fin": 9.2
+     },
+     {
+      "palabra": "slow.",
+      "inicio": 9.28,
+      "fin": 9.92
+     },
+     {
+      "palabra": "Once.",
+      "inicio": 10.8,
+      "fin": 11.44
+     },
+     {
+      "palabra": "Twice.",
+      "inicio": 12.16,
+      "fin": 12.88
+     },
+     {
+      "palabra": "Three",
+      "inicio": 13.76,
+      "fin": 13.84
+     },
+     {
+      "palabra": "times.\"",
+      "inicio": 14.4,
+      "fin": 14.72
+     }
+    ]
+   },
+   "4": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/en-4.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 11.44,
+    "palabras": [
+     {
+      "palabra": "Brasa",
+      "inicio": 0.0,
+      "fin": 0.48
+     },
+     {
+      "palabra": "took",
+      "inicio": 0.56,
+      "fin": 0.72
+     },
+     {
+      "palabra": "a",
+      "inicio": 0.76,
+      "fin": 0.8
+     },
+     {
+      "palabra": "deep",
+      "inicio": 0.96,
+      "fin": 1.2
+     },
+     {
+      "palabra": "breath",
+      "inicio": 1.28,
+      "fin": 1.76
+     },
+     {
+      "palabra": "and",
+      "inicio": 1.92,
+      "fin": 2.08
+     },
+     {
+      "palabra": "let",
+      "inicio": 2.16,
+      "fin": 2.24
+     },
+     {
+      "palabra": "out",
+      "inicio": 2.32,
+      "fin": 2.48
+     },
+     {
+      "palabra": "a",
+      "inicio": 2.56,
+      "fin": 2.64
+     },
+     {
+      "palabra": "tiny",
+      "inicio": 2.72,
+      "fin": 3.2
+     },
+     {
+      "palabra": "golden",
+      "inicio": 3.36,
+      "fin": 3.68
+     },
+     {
+      "palabra": "spark.",
+      "inicio": 3.84,
+      "fin": 4.4
+     },
+     {
+      "palabra": "Then",
+      "inicio": 4.96,
+      "fin": 5.04
+     },
+     {
+      "palabra": "another.",
+      "inicio": 5.12,
+      "fin": 5.68
+     },
+     {
+      "palabra": "The",
+      "inicio": 6.32,
+      "fin": 6.4
+     },
+     {
+      "palabra": "sparks",
+      "inicio": 6.48,
+      "fin": 6.88
+     },
+     {
+      "palabra": "floated",
+      "inicio": 7.04,
+      "fin": 7.36
+     },
+     {
+      "palabra": "up",
+      "inicio": 7.44,
+      "fin": 7.68
+     },
+     {
+      "palabra": "like",
+      "inicio": 7.76,
+      "fin": 7.92
+     },
+     {
+      "palabra": "little",
+      "inicio": 8.0,
+      "fin": 8.24
+     },
+     {
+      "palabra": "stars",
+      "inicio": 8.32,
+      "fin": 8.96
+     },
+     {
+      "palabra": "and",
+      "inicio": 9.12,
+      "fin": 9.28
+     },
+     {
+      "palabra": "stayed",
+      "inicio": 9.36,
+      "fin": 9.6
+     },
+     {
+      "palabra": "glowing",
+      "inicio": 9.68,
+      "fin": 10.24
+     },
+     {
+      "palabra": "above",
+      "inicio": 10.4,
+      "fin": 10.56
+     },
+     {
+      "palabra": "the",
+      "inicio": 10.64,
+      "fin": 10.72
+     },
+     {
+      "palabra": "cave.",
+      "inicio": 10.8,
+      "fin": 11.52
+     }
+    ]
+   },
+   "5": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/en-5.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 12.8,
+    "palabras": [
+     {
+      "palabra": "\"Look,\"",
+      "inicio": 0.0,
+      "fin": 0.96
+     },
+     {
+      "palabra": "whispered",
+      "inicio": 1.04,
+      "fin": 1.44
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 1.52,
+      "fin": 1.92
+     },
+     {
+      "palabra": "\"Your",
+      "inicio": 2.32,
+      "fin": 2.56
+     },
+     {
+      "palabra": "fire",
+      "inicio": 2.64,
+      "fin": 2.96
+     },
+     {
+      "palabra": "turned",
+      "inicio": 3.04,
+      "fin": 3.28
+     },
+     {
+      "palabra": "into",
+      "inicio": 3.4,
+      "fin": 3.52
+     },
+     {
+      "palabra": "a",
+      "inicio": 3.6,
+      "fin": 3.68
+     },
+     {
+      "palabra": "night-light.",
+      "inicio": 3.76,
+      "fin": 4.88
+     },
+     {
+      "palabra": "Now",
+      "inicio": 4.96,
+      "fin": 5.12
+     },
+     {
+      "palabra": "the",
+      "inicio": 5.2,
+      "fin": 5.28
+     },
+     {
+      "palabra": "dark",
+      "inicio": 5.44,
+      "fin": 5.6
+     },
+     {
+      "palabra": "has",
+      "inicio": 5.68,
+      "fin": 5.76
+     },
+     {
+      "palabra": "little",
+      "inicio": 5.92,
+      "fin": 6.08
+     },
+     {
+      "palabra": "lights",
+      "inicio": 6.16,
+      "fin": 6.48
+     },
+     {
+      "palabra": "in",
+      "inicio": 6.56,
+      "fin": 6.64
+     },
+     {
+      "palabra": "it.\"",
+      "inicio": 6.76,
+      "fin": 7.44
+     },
+     {
+      "palabra": "Brasa",
+      "inicio": 7.52,
+      "fin": 7.92
+     },
+     {
+      "palabra": "smiled,",
+      "inicio": 8.0,
+      "fin": 9.04
+     },
+     {
+      "palabra": "gave",
+      "inicio": 9.08,
+      "fin": 9.2
+     },
+     {
+      "palabra": "a",
+      "inicio": 9.28,
+      "fin": 9.44
+     },
+     {
+      "palabra": "big",
+      "inicio": 9.52,
+      "fin": 9.76
+     },
+     {
+      "palabra": "yawn",
+      "inicio": 9.84,
+      "fin": 10.4
+     },
+     {
+      "palabra": "and",
+      "inicio": 10.52,
+      "fin": 10.64
+     },
+     {
+      "palabra": "rested",
+      "inicio": 10.76,
+      "fin": 11.04
+     },
+     {
+      "palabra": "its",
+      "inicio": 11.16,
+      "fin": 11.28
+     },
+     {
+      "palabra": "head",
+      "inicio": 11.44,
+      "fin": 11.6
+     },
+     {
+      "palabra": "on",
+      "inicio": 11.68,
+      "fin": 11.76
+     },
+     {
+      "palabra": "its",
+      "inicio": 11.88,
+      "fin": 12.0
+     },
+     {
+      "palabra": "paws.",
+      "inicio": 12.08,
+      "fin": 12.88
+     }
+    ]
+   },
+   "6": {
+    "archivo": "Narracion/el-dragon-que-no-podia-dormir/en-6.m4a",
+    "nombreGrabado": "Emma",
+    "voz": "Deena",
+    "duracion": 15.04,
+    "palabras": [
+     {
+      "palabra": "Brasa's",
+      "inicio": 0.0,
+      "fin": 0.56
+     },
+     {
+      "palabra": "eyes",
+      "inicio": 0.64,
+      "fin": 1.04
+     },
+     {
+      "palabra": "closed",
+      "inicio": 1.2,
+      "fin": 1.6
+     },
+     {
+      "palabra": "slowly.",
+      "inicio": 1.76,
+      "fin": 2.4
+     },
+     {
+      "palabra": "The",
+      "inicio": 3.2,
+      "fin": 3.28
+     },
+     {
+      "palabra": "sparks",
+      "inicio": 3.36,
+      "fin": 3.84
+     },
+     {
+      "palabra": "kept",
+      "inicio": 3.92,
+      "fin": 4.16
+     },
+     {
+      "palabra": "glowing,",
+      "inicio": 4.24,
+      "fin": 5.2
+     },
+     {
+      "palabra": "soft",
+      "inicio": 5.48,
+      "fin": 5.76
+     },
+     {
+      "palabra": "and",
+      "inicio": 5.84,
+      "fin": 5.92
+     },
+     {
+      "palabra": "gentle,",
+      "inicio": 6.0,
+      "fin": 6.96
+     },
+     {
+      "palabra": "watching",
+      "inicio": 7.04,
+      "fin": 7.44
+     },
+     {
+      "palabra": "over",
+      "inicio": 7.52,
+      "fin": 7.76
+     },
+     {
+      "palabra": "the",
+      "inicio": 7.84,
+      "fin": 7.92
+     },
+     {
+      "palabra": "dream.",
+      "inicio": 8.0,
+      "fin": 8.48
+     },
+     {
+      "palabra": "Emma",
+      "inicio": 9.36,
+      "fin": 9.6
+     },
+     {
+      "palabra": "walked",
+      "inicio": 9.68,
+      "fin": 10.0
+     },
+     {
+      "palabra": "down",
+      "inicio": 10.08,
+      "fin": 10.24
+     },
+     {
+      "palabra": "the",
+      "inicio": 10.32,
+      "fin": 10.36
+     },
+     {
+      "palabra": "hill",
+      "inicio": 10.4,
+      "fin": 10.72
+     },
+     {
+      "palabra": "in",
+      "inicio": 10.8,
+      "fin": 10.96
+     },
+     {
+      "palabra": "silence.",
+      "inicio": 11.04,
+      "fin": 12.08
+     },
+     {
+      "palabra": "Good",
+      "inicio": 12.4,
+      "fin": 12.48
+     },
+     {
+      "palabra": "night,",
+      "inicio": 12.64,
+      "fin": 12.76
+     },
+     {
+      "palabra": "Brasa.",
+      "inicio": 12.8,
+      "fin": 13.92
+     },
+     {
+      "palabra": "Good",
+      "inicio": 14.08,
+      "fin": 14.16
+     },
+     {
+      "palabra": "night,",
+      "inicio": 14.32,
+      "fin": 14.48
+     },
+     {
+      "palabra": "Emma.",
+      "inicio": 14.8,
+      "fin": 15.12
+     }
+    ]
+   }
+  }
+ }
+}

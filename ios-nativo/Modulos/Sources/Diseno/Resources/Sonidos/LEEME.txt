@@ -1,3 +1,7 @@
 Sonidos grabados opcionales. Si aquí hay un <nombre>.m4a, se reproduce en lugar del sonido sintetizado.
 Nombres: click, pop, page, open, paint, brush, celebrate, magia, whoosh, chispa.
 Sin archivo, se usa la síntesis de Sonidos.swift.
+
+Sonidos y música generados con ElevenLabs (dic. 2026):
+pieza_tomar, pieza_soltar, pieza_encaja (puzzle y piezas arrastrables), intro_magia (4 s, logo de arranque),
+entrada_inicio (1,5 s, entrada del Inicio), chispa, celebrate, musica_juguetona y musica_cuentos (bucles de 60 s, sin voz).
