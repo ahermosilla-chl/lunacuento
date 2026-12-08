@@ -1,4 +1,5 @@
 import AVFoundation
+import SwiftUI
 import UIKit
 
 /// Los sonidos de Lunacuento. Todos se sintetizan en el dispositivo (sin archivos de audio ni servicios).
@@ -199,10 +200,50 @@ public enum Sonidos {
         MotorSonidos.compartido.reproducir(sonido)
     }
 
+    /// Devuelve la sesión a `.ambient` (lo llama el narrador al terminar) para que los clicks vuelvan a
+    /// respetar el interruptor de silencio.
+    public static func restaurarSesionAmbiente() {
+        guard !sinMotor else { return }
+        MotorSonidos.compartido.restaurarAmbiente()
+    }
+
     /// Sonido más háptica ligera (los toques de botones).
     public static func tocar(_ sonido: Sonido, haptica: Bool = true) {
         reproducir(sonido)
         if haptica, !sinMotor { Haptica.toque() }
+    }
+}
+
+/// Lo mínimo de la sesión de audio que usa el motor (así se puede probar sin hardware).
+protocol SesionAudio {
+    var categoriaActual: AVAudioSession.Category { get }
+    func usarAmbient() throws
+    func activar() throws
+    func desactivarAvisandoAOtros() throws
+}
+
+extension AVAudioSession: SesionAudio {
+    var categoriaActual: AVAudioSession.Category { category }
+    func usarAmbient() throws { try setCategory(.ambient, mode: .default, options: []) }
+    func activar() throws { try setActive(true, options: []) }
+    func desactivarAvisandoAOtros() throws { try setActive(false, options: .notifyOthersOnDeactivation) }
+}
+
+enum PreparacionSesion {
+    /// Pone la sesión lista para el motor. Si ya está en `.playback` (el narrador habla) NO toca la categoría:
+    /// solo la activa. Si no, usa `.ambient`.
+    static func preparar(_ sesion: SesionAudio) throws {
+        if sesion.categoriaActual != .playback { try sesion.usarAmbient() }
+        try sesion.activar()
+    }
+
+    /// Tras la narración: de `.playback` vuelve a `.ambient`. Devuelve true si hizo el cambio.
+    @discardableResult
+    static func restaurarAmbiente(_ sesion: SesionAudio) -> Bool {
+        guard sesion.categoriaActual == .playback else { return false }
+        try? sesion.desactivarAvisandoAOtros()
+        try? sesion.usarAmbient()
+        return true
     }
 }
 
@@ -231,15 +272,17 @@ final class MotorSonidos {
     private func preparar() -> Bool {
         if listo, motor.isRunning { return true }
         do {
-            let sesion = AVAudioSession.sharedInstance()
-            try sesion.setCategory(.ambient, mode: .default, options: [])
-            try sesion.setActive(true, options: [])
+            try PreparacionSesion.preparar(AVAudioSession.sharedInstance())
             try motor.start()
             listo = true
         } catch {
             listo = false
         }
         return listo
+    }
+
+    func restaurarAmbiente() {
+        if PreparacionSesion.restaurarAmbiente(AVAudioSession.sharedInstance()) { listo = false }
     }
 
     private func buffer(_ sonido: Sonido) -> AVAudioPCMBuffer? {

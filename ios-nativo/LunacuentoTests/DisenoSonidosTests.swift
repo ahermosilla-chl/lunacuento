@@ -1,4 +1,5 @@
 import XCTest
+import AVFoundation
 @testable import Diseno
 
 /// Pruebas del motor de sonido (síntesis y ajuste). Cuentan como parte de DisenoTests.
@@ -67,5 +68,41 @@ extension DisenoTests {
             let n = RafagaEstrellas.cantidad(d)
             XCTAssertTrue((6 ... 10).contains(n))
         }
+    }
+
+    // MARK: Sesión de audio
+
+    private final class SesionFalsa: SesionAudio {
+        var categoriaActual: AVAudioSession.Category
+        var llamadas: [String] = []
+        init(_ categoria: AVAudioSession.Category) { categoriaActual = categoria }
+        func usarAmbient() throws { llamadas.append("ambient"); categoriaActual = .ambient }
+        func activar() throws { llamadas.append("activar") }
+        func desactivarAvisandoAOtros() throws { llamadas.append("desactivar") }
+    }
+
+    func testPrepararNoCambiaLaCategoriaSiYaEsPlayback() throws {
+        let sesion = SesionFalsa(.playback)
+        try PreparacionSesion.preparar(sesion)
+        XCTAssertEqual(sesion.categoriaActual, .playback)
+        XCTAssertEqual(sesion.llamadas, ["activar"], "solo activa, sin tocar la categoría")
+    }
+
+    func testPrepararUsaAmbientSiNoEsPlayback() throws {
+        let sesion = SesionFalsa(.playAndRecord)
+        try PreparacionSesion.preparar(sesion)
+        XCTAssertEqual(sesion.categoriaActual, .ambient)
+        XCTAssertEqual(sesion.llamadas, ["ambient", "activar"])
+    }
+
+    func testRestaurarVuelveAAmbientSoloDesdePlayback() {
+        let narrando = SesionFalsa(.playback)
+        XCTAssertTrue(PreparacionSesion.restaurarAmbiente(narrando))
+        XCTAssertEqual(narrando.categoriaActual, .ambient)
+        XCTAssertEqual(narrando.llamadas, ["desactivar", "ambient"])
+
+        let ambiente = SesionFalsa(.ambient)
+        XCTAssertFalse(PreparacionSesion.restaurarAmbiente(ambiente))
+        XCTAssertTrue(ambiente.llamadas.isEmpty, "no toca la sesión si ya está en ambient")
     }
 }
