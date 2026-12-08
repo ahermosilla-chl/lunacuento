@@ -115,13 +115,6 @@ final class DibujoTests: XCTestCase {
         XCTAssertEqual(todas.count, 18)
         XCTAssertEqual(Set(todas.map(\.id)).count, 18)
         for l in todas { XCTAssertNotNil(CatalogoLaminas.imagen(l), "falta \(l.recurso)") }
-        XCTAssertTrue(todas.contains { $0.gratis })
-    }
-
-    func testAccesoSinCompraSoloGratis() {
-        let acceso = AccesoLaminasFijo(todo: false)
-        for l in CatalogoLaminas.todas { XCTAssertEqual(acceso.puedeUsar(l), l.gratis) }
-        XCTAssertTrue(CatalogoLaminas.todas.allSatisfy(AccesoLaminasFijo(todo: true).puedeUsar))
     }
 
     func testPaletaConTokens() {

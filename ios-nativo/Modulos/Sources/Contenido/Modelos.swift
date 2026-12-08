@@ -70,7 +70,8 @@ public struct Cuento: Codable, Hashable, Identifiable, Sendable {
     public let portada: String
     public let paginaPortada: Int
     public let colorear: String
-    /// Con candado: se abre con la compra única "Biblioteca completa".
+    /// Heredado del modelo anterior (compra dentro de la app). La app iOS es de pago al descargar:
+    /// se sigue leyendo del JSON pero no bloquea nada.
     public let premium: Bool
     public let paginas: [PaginaCuento]
 }

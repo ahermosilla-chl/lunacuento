@@ -8,8 +8,8 @@ Reglas que no cambian: nada de créditos de OpenAI ni ElevenLabs sin autorizaci�
 
 - SwiftUI nativa, app universal iPhone + iPad, mínimo iOS/iPadOS 18, Xcode más reciente. Bundle `com.lunacuento.app`.
 - Módulos: Cuentos (los 3 actuales, 6 páginas, ES/EN), Puzzle (rompecabezas) y Dibujo (taller con Apple Pencil).
-- Pago único no consumible de US$7,99 (producto `lunacuento_biblioteca`). **Gratis:** 2 cuentos, 1 puzzle y el dibujo básico. **Pago:** todo.
-- StoreKit 2 directo, **sin RevenueCat ni otro SDK de terceros** (categoría Niños de Apple). "Restaurar compras" visible. Compra, enlaces externos y ajustes solo detrás de un **portón para adultos** (suma con palabras).
+- **App de pago al descargar** (app de pago en la App Store), **sin compras dentro de la app**: sin "Biblioteca completa", sin cuentos gratis vs. premium, sin candados. Todo el contenido (cuentos, Noche de cuentos, láminas y puzzles) está abierto. Precio: **por definir por el dueño**.
+- Sin StoreKit ni SDK de terceros (categoría Niños de Apple). El módulo `Compras` queda vacío. Enlaces externos y ajustes solo detrás de un **portón para adultos** (suma con palabras), si aplica.
 - Datos solo en el dispositivo (nombre, progreso, favoritos, dibujos, puzzles). Sin cuentas ni red. `PrivacyInfo.xcprivacy` y categoría Niños (Kids).
 
 ## Diseño ultra premium
@@ -44,7 +44,7 @@ Sigue leyendo, favoritos, dibujos y puzzles terminados, con estado vacío.
 
 - Reutilizar `docs/referencia/stories.ts` e `i18n.ts` (convertidos a JSON + String Catalog `.xcstrings`) y las ilustraciones de `public/ilustraciones/` (WebP → formato que Xcode acepte, cuidando el tamaño de la app). **No regenerar imágenes.**
 - Carpeta `ios-nativo/` con el proyecto Xcode y módulos como Swift Package: Diseño, Contenido, Lector, Puzzle, Dibujo, Compras.
-- Pruebas unitarias para la lógica (puzzle, relleno, compras con StoreKit Testing).
+- Pruebas unitarias para la lógica (puzzle, relleno, cola de la Noche de cuentos).
 
 ## Fases (un PR por fase; no seguir sin la auditoría)
 
@@ -54,7 +54,7 @@ Sigue leyendo, favoritos, dibujos y puzzles terminados, con estado vacío.
 | F1 | Estante + lector-libro |
 | F2 | Taller de dibujo |
 | F3 | Puzzle |
-| F4 | Compra StoreKit 2, portón, ajustes, Mi biblioteca |
+| F4 | Solo ajustes, portón para adultos si aplica, y preparación de TestFlight/App Store (sin compras dentro de la app) |
 | F5 | Pulido (háptica, sonidos, accesibilidad, iPad), metadatos de App Store y TestFlight |
 
 En cada PR: capturas del simulador en iPhone 16 Pro y iPad Pro 13" (claro y noche) en `docs/capturas-ios/`, build y pruebas sin errores, y una nota con lo cumplido y lo pendiente según `docs/AUDITORIA-IOS.md`.

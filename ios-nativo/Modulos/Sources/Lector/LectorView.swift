@@ -370,7 +370,7 @@ public struct LectorView: View {
         ReproduccionRemota.compartida.desactivar()
     }
 
-    /// Pasa al siguiente cuento desbloqueado (vuelve al primero al acabar la lista).
+    /// Pasa al siguiente cuento (vuelve al primero al acabar la lista).
     private func siguienteCuento() {
         guard noche, let sig = ColaNoche.siguiente(despues: cuento.id, en: Biblioteca.catalogo.cuentos) else { return }
         narrador.detener()

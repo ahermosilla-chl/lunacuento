@@ -2,12 +2,11 @@ import SwiftUI
 import Contenido
 import Diseno
 
-/// Portada con volumen. Los libros "Pronto" llevan cinta y los premium, candado.
+/// Portada con volumen. Los libros "Pronto" llevan cinta.
 struct LibroPortada: View {
     let imagen: String
     let ancho: CGFloat
     var pronto = false
-    var premium = false
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -26,13 +25,6 @@ struct LibroPortada: View {
             }
             if pronto {
                 CintaPronto(L("inicio.pronto")).padding(8)
-            } else if premium {
-                Image(systemName: "lock.fill")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Paleta.violetInk)
-                    .frame(width: 34, height: 34)
-                    .background(Circle().fill(Color.white))
-                    .padding(8)
             }
         }
         .frame(width: ancho, height: ancho * 1.5)

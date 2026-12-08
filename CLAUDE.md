@@ -1,6 +1,8 @@
 # Lunacuento
 
-> **Giro de plataforma:** la app pasa a ser **nativa SwiftUI para iPhone y iPad** (Cuentos, Puzzle y Dibujo). **Capacitor y Android quedan en pausa.** La web sigue como vitrina. El diseño, los cuentos, las ilustraciones y los tokens siguen vigentes. Especificación en `docs/ios/ESPECIFICACION.md`; auditoría en `docs/AUDITORIA-IOS.md`; código en `ios-nativo/` (fases F0–F5, un PR por fase). Sin RevenueCat ni SDK de terceros: StoreKit 2 directo.
+> **Giro de plataforma:** la app pasa a ser **nativa SwiftUI para iPhone y iPad** (Cuentos, Puzzle y Dibujo). **Capacitor y Android quedan en pausa.** La web sigue como vitrina. El diseño, los cuentos, las ilustraciones y los tokens siguen vigentes. Especificación en `docs/ios/ESPECIFICACION.md`; auditoría en `docs/AUDITORIA-IOS.md`; código en `ios-nativo/` (fases F0–F5, un PR por fase). Sin RevenueCat ni SDK de terceros.
+>
+> **Modelo iOS (decisión del dueño): app de pago al descargar, sin compras dentro de la app**: sin "Biblioteca completa", sin cuentos gratis vs. premium y sin candados (el campo `premium` de `cuentos.json` se lee pero se ignora). Precio: por definir por el dueño. F4 pasa a ser solo ajustes, portón para adultos si aplica, y preparación de TestFlight/App Store. El módulo `Compras` queda vacío; no se implementa StoreKit.
 
 Web premium y bilingüe (español / inglés) de cuentos digitales para niños de 0 a 7 años. Cada cuento usa el nombre del niño o niña, se puede leer o escuchar con las palabras iluminándose, tiene modo dormir y un dibujo para colorear. Modelo: **app gratis con 2 cuentos** en App Store y Google Play; un **pago único de US$7,99** (compra no consumible) desbloquea la biblioteca completa. La web es una **vitrina**: muestra la app, deja leer un cuento gratis y lleva a las tiendas.
 
@@ -17,7 +19,7 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 - **Sitio 100 % estático** (`output: "export"`, carpeta `out/`) para empaquetarlo como app con **Capacitor** (iOS y Android). Sin middleware, sin rutas de servidor, sin cookies ni SSR. Todas las rutas se generan con `generateStaticParams`.
 - Rutas por idioma: `/es/...` y `/en/...`; `/` redirige **en el cliente** según el idioma guardado o `navigator.languages`.
 - Todo local para poder leer sin conexión: ilustraciones en el repo, fuentes embebidas con `next/font` (nada de CDN obligatorio).
-- Monetización: **compras dentro de la app** (pago único no consumible, US$7,99) con App Store / Google Play. **Sin Supabase ni Lemon Squeezy por ahora.**
+- Monetización: **compras dentro de la app** (pago único no consumible, US$7,99) con App Store / Google Play. *(Modelo anterior; en iOS rige la app de pago al descargar, ver nota de arriba.)* **Sin Supabase ni Lemon Squeezy por ahora.**
 - La web (Vercel u otro hosting estático) es vitrina: botones a App Store y Google Play (`src/lib/stores.ts`, marcadores `[APP_STORE_URL]` y `[PLAY_STORE_URL]` hasta publicar).
 
 ## Referencias en el repo

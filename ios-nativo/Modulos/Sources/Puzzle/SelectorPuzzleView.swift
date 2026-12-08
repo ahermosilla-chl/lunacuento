@@ -10,7 +10,6 @@ struct SeleccionPuzzle: Hashable {
 
 /// Entrada del módulo Puzzle: elige la dificultad (por edad) y la imagen.
 public struct PuzzleRaizView: View {
-    private let acceso: any AccesoPuzzles
     private let imagenes = CatalogoPuzzle.imagenes()
     private let idioma = Idioma.actual
     private let almacen = AlmacenPuzzle()
@@ -18,12 +17,9 @@ public struct PuzzleRaizView: View {
 
     @AppStorage("puzzle.dificultad") private var dificultadGuardada = Dificultad.piezas9.rawValue
     @State private var ruta: [SeleccionPuzzle] = []
-    @State private var aviso: String?
     @Environment(\.horizontalSizeClass) private var claseAncho
-    @Environment(\.accessibilityReduceMotion) private var reducir
 
-    public init(acceso: any AccesoPuzzles = AccesoPuzzlesTemporal(), demo: (imagen: String, dificultad: Int, colocadas: Int)? = nil) {
-        self.acceso = acceso
+    public init(demo: (imagen: String, dificultad: Int, colocadas: Int)? = nil) {
         self.demo = demo.flatMap { d in
             Dificultad(rawValue: d.dificultad).map { (imagen: d.imagen, dificultad: $0, colocadas: d.colocadas) }
         }
@@ -55,7 +51,6 @@ public struct PuzzleRaizView: View {
                     TableroPuzzleView(imagen: imagen, dificultad: s.dificultad, colocadasDemo: esDemo ? (demo?.colocadas ?? 0) : 0)
                 }
             }
-            .overlay(alignment: .bottom) { avisoView }
             .onAppear {
                 if let d = demo, ruta.isEmpty { ruta = [SeleccionPuzzle(imagenId: d.imagen, dificultad: d.dificultad)] }
             }
@@ -109,17 +104,12 @@ public struct PuzzleRaizView: View {
     }
 
     private func tarjeta(_ imagen: ImagenPuzzle) -> some View {
-        let permitido = acceso.puedeJugar(imagen)
         let hecho = almacen.estaCompleto(imagen: imagen.id, dificultad: dificultad)
         let avance = almacen.hayAvance(imagen: imagen.id, dificultad: dificultad)
         let titulo = imagen.pagina.map { sustituir(L("puzzle.paginaDe"), ["t": imagen.titulo[idioma], "n": "\($0)"]) }
             ?? sustituir(L("cuento.portada"), ["t": imagen.titulo[idioma]])
         return Button {
-            if permitido {
-                ruta.append(SeleccionPuzzle(imagenId: imagen.id, dificultad: dificultad))
-            } else {
-                mostrarAviso(L("puzzle.bloqueado"))
-            }
+            ruta.append(SeleccionPuzzle(imagenId: imagen.id, dificultad: dificultad))
         } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Color.clear
@@ -132,8 +122,7 @@ public struct PuzzleRaizView: View {
                         }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(alignment: .topTrailing) { insignia(permitido: permitido, hecho: hecho, avance: avance).padding(8) }
-                    .saturation(permitido ? 1 : 0.5)
+                    .overlay(alignment: .topTrailing) { insignia(hecho: hecho, avance: avance).padding(8) }
                 Text(verbatim: titulo)
                     .font(.nunito(13, .negrita, relativoA: .footnote))
                     .foregroundStyle(Paleta.ink)
@@ -146,43 +135,19 @@ public struct PuzzleRaizView: View {
         }
         .buttonStyle(PulsarEscala())
         .accessibilityLabel(titulo)
-        .accessibilityValue(permitido ? (hecho ? L("puzzle.hecho") : (avance ? L("puzzle.enCurso") : "")) : L("puzzle.bloqueadoCorto"))
+        .accessibilityValue(hecho ? L("puzzle.hecho") : (avance ? L("puzzle.enCurso") : ""))
     }
 
     @ViewBuilder
-    private func insignia(permitido: Bool, hecho: Bool, avance: Bool) -> some View {
-        let simbolo: String? = !permitido ? "lock.fill" : (hecho ? "checkmark" : (avance ? "ellipsis" : nil))
+    private func insignia(hecho: Bool, avance: Bool) -> some View {
+        let simbolo: String? = hecho ? "checkmark" : (avance ? "ellipsis" : nil)
         if let simbolo {
             Image(systemName: simbolo)
                 .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(!permitido ? Paleta.sunInk : Color.white)
+                .foregroundStyle(Color.white)
                 .frame(width: 28, height: 28)
-                .background(Circle().fill(!permitido ? Paleta.sun : (hecho ? Paleta.mint : Paleta.violet)))
+                .background(Circle().fill(hecho ? Paleta.mint : Paleta.violet))
                 .accessibilityHidden(true)
-        }
-    }
-
-    @ViewBuilder
-    private var avisoView: some View {
-        if let aviso {
-            Text(verbatim: aviso)
-                .font(.nunito(15, .negrita, relativoA: .callout))
-                .foregroundStyle(Paleta.moonText)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 12)
-                .background(Capsule().fill(Paleta.night))
-                .padding(.bottom, 24)
-                .transition(reducir ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-                .accessibilityAddTraits(.isStaticText)
-        }
-    }
-
-    private func mostrarAviso(_ texto: String) {
-        withAnimation(reducir ? nil : .snappy) { aviso = texto }
-        UIAccessibility.post(notification: .announcement, argument: texto)
-        Task {
-            try? await Task.sleep(nanoseconds: 2_400_000_000)
-            withAnimation(reducir ? nil : .snappy) { aviso = nil }
         }
     }
 }

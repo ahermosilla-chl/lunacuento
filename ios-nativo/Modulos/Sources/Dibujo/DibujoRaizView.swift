@@ -10,19 +10,15 @@ enum DestinoDibujo: Hashable {
 
 /// Entrada del módulo Dibujo: papel libre, láminas para colorear y Mis dibujos.
 public struct DibujoRaizView: View {
-    private let acceso: any AccesoLaminas
     private let galeria: GaleriaDibujos
     private let laminas = CatalogoLaminas.todas
     private let demo: DestinoDibujo?
 
     @State private var ruta: [DestinoDibujo] = []
-    @State private var aviso: String?
     @Environment(\.horizontalSizeClass) private var claseAncho
-    @Environment(\.accessibilityReduceMotion) private var reducir
 
     /// `demo`: "libre", "galeria" o el id de una lámina (para abrir directo en capturas).
-    public init(acceso: any AccesoLaminas = AccesoLaminasTemporal(), galeria: GaleriaDibujos = .estandar, demo: String? = nil) {
-        self.acceso = acceso
+    public init(galeria: GaleriaDibujos = .estandar, demo: String? = nil) {
         self.galeria = galeria
         self.demo = demo.map { d -> DestinoDibujo in
             switch d {
@@ -61,7 +57,6 @@ public struct DibujoRaizView: View {
                     GaleriaDibujosView(galeria: galeria)
                 }
             }
-            .overlay(alignment: .bottom) { avisoView }
             .onAppear { if let demo, ruta.isEmpty { ruta = [demo] } }
         }
     }
@@ -111,57 +106,19 @@ public struct DibujoRaizView: View {
         let columnas = [GridItem(.adaptive(minimum: claseAncho == .regular ? 200 : 150), spacing: 14)]
         return LazyVGrid(columns: columnas, spacing: 14) {
             ForEach(laminas) { lamina in
-                let libre = acceso.puedeUsar(lamina)
                 Button {
-                    if libre {
-                        ruta.append(.lamina(lamina.id))
-                    } else {
-                        mostrar(T("Esta lámina viene con la Biblioteca completa", "This picture comes with the full library"))
-                    }
+                    ruta.append(.lamina(lamina.id))
                 } label: {
                     VStack(spacing: 6) {
-                        ZStack(alignment: .topTrailing) {
-                            MiniaturaLamina(lamina: lamina)
-                                .opacity(libre ? 1 : 0.55)
-                            if !libre {
-                                Image(systemName: "lock.fill")
-                                    .font(.system(size: 15, weight: .bold))
-                                    .foregroundStyle(Paleta.sunInk)
-                                    .frame(width: 32, height: 32)
-                                    .background(Circle().fill(Paleta.sun))
-                                    .padding(8)
-                                    .accessibilityHidden(true)
-                            }
-                        }
+                        MiniaturaLamina(lamina: lamina)
                         Text(verbatim: lamina.titulo)
                             .font(.nunito(16, .negrita))
                             .foregroundStyle(Paleta.ink)
                     }
                 }
                 .buttonStyle(PulsarEscala())
-                .accessibilityLabel(lamina.titulo + (libre ? "" : T(", bloqueada", ", locked")))
+                .accessibilityLabel(lamina.titulo)
             }
-        }
-    }
-
-    @ViewBuilder private var avisoView: some View {
-        if let aviso {
-            Text(verbatim: aviso)
-                .font(.nunito(16, .negrita))
-                .foregroundStyle(Paleta.sunInk)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 20).padding(.vertical, 12)
-                .background(Capsule().fill(Paleta.sun))
-                .padding(.bottom, 16)
-                .transition(reducir ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-        }
-    }
-
-    private func mostrar(_ texto: String) {
-        withAnimation(reducir ? nil : .easeOut(duration: 0.25)) { aviso = texto }
-        UIAccessibility.post(notification: .announcement, argument: texto)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-            withAnimation(reducir ? nil : .easeIn(duration: 0.25)) { aviso = nil }
         }
     }
 }

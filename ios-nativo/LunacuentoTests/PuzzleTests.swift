@@ -396,21 +396,13 @@ final class PuzzleTests: XCTestCase {
         XCTAssertNil(almacen.cargar(imagen: "a", dificultad: .piezas9))
     }
 
-    // MARK: Acceso e imágenes
+    // MARK: Imágenes (app de pago al descargar: todas se juegan)
 
-    func testSoloElPrimerPuzzleEsGratis() {
+    func testTodasLasImagenesSonJugables() {
         let imagenes = CatalogoPuzzle.imagenes()
         let paginasConImagen = Biblioteca.catalogo.cuentos.flatMap(\.paginas).filter { Ilustraciones.url($0.imagen) != nil }.count
         XCTAssertEqual(imagenes.count, Biblioteca.catalogo.cuentos.count + paginasConImagen, "portada + páginas con ilustración")
-        XCTAssertEqual(imagenes.filter(\.esGratis).count, 1)
-        XCTAssertTrue(imagenes[0].esGratis)
-        let bloqueado = AccesoPuzzlesFijo(todo: false)
-        XCTAssertTrue(bloqueado.puedeJugar(imagenes[0]))
-        XCTAssertFalse(bloqueado.puedeJugar(imagenes[1]))
-        XCTAssertTrue(AccesoPuzzlesFijo(todo: true).puedeJugar(imagenes[1]))
-        #if DEBUG
-        XCTAssertTrue(AccesoPuzzlesTemporal().puedeJugar(imagenes[1]), "en DEBUG se desbloquea todo")
-        #endif
+        XCTAssertEqual(Set(imagenes.map(\.id)).count, imagenes.count, "sin duplicados")
     }
 
     func testTodasLasImagenesExistenEnElPaquete() {

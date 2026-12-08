@@ -27,7 +27,7 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 ## F1
 - **Hoja que gira** (`HojaGiratoria`, `Animatable`): `rotation3DEffect` con ancla en el lomo; el dorso se espeja con `scaleEffect(x: -1)`. Doble página solo en iPad horizontal con ancho ≥ 700 pt; en iPhone y iPad vertical, página única (giro de -90°).
 - **Gesto**: `DragGesture` con umbral 35 % o velocidad > 600 pt/s (lógica pura en `GestoPagina`, con pruebas). Con Reducir movimiento no hay giro: se decide al soltar y el cambio es directo.
-- **Voz**: `AVSpeechSynthesizer` con `willSpeakRange` ilumina la palabra; al terminar la página, pasa sola. Premium: candado con aviso, no abre (compra en F4).
+- **Voz**: `AVSpeechSynthesizer` con `willSpeakRange` ilumina la palabra; al terminar la página, pasa sola. Premium: candado con aviso, no abre (compra en F4). *(Reemplazado: ver "Modelo: app de pago al descargar".)*
 - **Progreso** solo en `UserDefaults` (`AlmacenProgreso`). Argumentos de depuración para capturas: `-pantalla inicio|estante|lector|dormir|final|diseno`, `-pagina N`, `-progresoDemo id:N`, `-orientacion landscape`.
 
 ## F3 (Puzzle)
@@ -39,7 +39,7 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Bandeja** en rejilla de paso 1,0 lado (una columna por columna del tablero, sin vaivén): cero solape en todas las dificultades; el mundo crece en alto (bandeja debajo) o en ancho (a la derecha cuando la pantalla es más ancha que alta). Al girar, las sueltas se vuelven a repartir (las encajadas no se tocan). "Bordes primero" y la disposición se guardan con el avance.
 - **Dedo y Apple Pencil**: un solo `DragGesture` (sin distinguir entrada) en un espacio de coordenadas con nombre para que la pieza no tiemble al moverse. Háptica con `UIImpactFeedbackGenerator`; sonido con sonidos del sistema (sin archivos de audio nuevos).
 - **Accesibilidad**: cada pieza suelta es un botón con la acción "Colocar en su lugar" (alternativa al arrastre para VoiceOver y Control por botón). Con Reducir movimiento no hay animación de encaje y el confeti queda quieto.
-- **Acceso**: protocolo `AccesoPuzzles`; `AccesoPuzzlesTemporal` desbloquea todo en DEBUG y en Release solo deja el primer puzzle. El acceso real (compra) llega en F4.
+- **Acceso**: protocolo `AccesoPuzzles`; `AccesoPuzzlesTemporal` desbloquea todo en DEBUG y en Release solo deja el primer puzzle. El acceso real (compra) llega en F4. *(Reemplazado: ya no hay acceso por compra; ver "Modelo: app de pago al descargar".)*
 - **Imágenes**: portadas y páginas de los cuentos (JPEG ya incluidos en Contenido): 7 por cuento. El hero de inicio no está en el paquete (solo existe en WebP para la web), así que no se ofrece.
 - **Progreso**: `lc_puzzle.<imagen>.<piezas>` (JSON de `EstadoPuzzle`) y `lc_puzzle_hechos`. Al terminar se borra el avance y se anota como hecho.
 - **Argumentos de depuración**: `-pantalla puzzle|puzzlejuego`, `-puzzleImagen id`, `-dificultad N`, `-piezasColocadas N` (solo DEBUG).
@@ -54,5 +54,14 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - El análisis de la lámina corre en segundo plano al abrirla; el balde funciona cuando termina (fracción de segundo).
 - Los trazos se escalan si el lienzo cambia de tamaño (girar el iPad).
 - El papel y los colores son siempre claros (también de noche): el dibujo es una hoja.
-- `PortonAdultos` mínimo en Diseno (suma escrita con palabras, 4 respuestas). F4 lo reutiliza para compras y ajustes.
-- `AccesoLaminasTemporal`: en DEBUG todo libre; en Release solo `gratis` (3 láminas) hasta F4.
+- `PortonAdultos` mínimo en Diseno (suma escrita con palabras, 4 respuestas). F4 lo reutiliza para ajustes (ya no hay compras).
+- `AccesoLaminasTemporal`: en DEBUG todo libre; en Release solo `gratis` (3 láminas) hasta F4. *(Reemplazado: eliminado; ver "Modelo: app de pago al descargar".)*
+
+## Modelo: app de pago al descargar (decisión del dueño)
+
+- **iOS = app de pago al descargar, sin compras dentro de la app.** No hay "Biblioteca completa", ni cuentos gratis vs. premium, ni candados, en ninguna build (DEBUG y Release).
+- Quitados: candado en portadas (`LibroPortada` ya no tiene parámetro `premium`), avisos `cuento.bloqueadoAviso` / `puzzle.bloqueado` / "Esta lámina viene con la Biblioteca completa", etiquetas de accesibilidad "bloqueada", y los tipos `AccesoPuzzles*` / `AccesoLaminas*`, `ImagenPuzzle.esGratis` y `Lamina.gratis`. La Noche de cuentos recorre todos los cuentos (`ColaNoche.siguiente(despues:en:)` sin filtro).
+- `Cuento.premium` se sigue leyendo de `cuentos.json` (lo comparte la web) pero la app lo ignora. El campo `gratis` de `laminas.json` también se ignora.
+- El módulo `Compras` queda vacío: no se implementa StoreKit ni portón de compra.
+- **F4 pasa a ser solo ajustes, portón para adultos si aplica, y preparación de TestFlight/App Store.**
+- Precio: **por definir por el dueño**. La web no cambia (sigue como vitrina).

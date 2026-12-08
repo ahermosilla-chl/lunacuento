@@ -2,22 +2,16 @@ import Contenido
 import Foundation
 import MediaPlayer
 
-/// Cola de la "Noche de cuentos": orden de la biblioteca, solo cuentos desbloqueados, y al acabar vuelve
-/// al primero (bucle infinito). Pura, para probarla sin audio.
+/// Cola de la "Noche de cuentos": orden de la biblioteca (todos los cuentos: la app es de pago al descargar)
+/// y al acabar vuelve al primero (bucle infinito). Pura, para probarla sin audio.
 public enum ColaNoche {
     /// Pausa entre un cuento y el siguiente.
     public static let pausaEntreCuentos: TimeInterval = 3
     /// Temporizador por defecto al empezar la noche de cuentos.
     public static let temporizadorPorDefecto = OpcionTemporizador.minutos60
 
-    public static func disponibles(_ cuentos: [Cuento], desbloqueado: (Cuento) -> Bool = { !$0.premium }) -> [Cuento] {
-        cuentos.filter(desbloqueado)
-    }
-
-    /// El cuento que sigue a `id`. Si `id` no está en la lista (p. ej. es premium), empieza por el primero.
-    public static func siguiente(despues id: String, en cuentos: [Cuento],
-                                 desbloqueado: (Cuento) -> Bool = { !$0.premium }) -> Cuento? {
-        let lista = disponibles(cuentos, desbloqueado: desbloqueado)
+    /// El cuento que sigue a `id`. Si `id` no está en la lista, empieza por el primero.
+    public static func siguiente(despues id: String, en lista: [Cuento]) -> Cuento? {
         guard !lista.isEmpty else { return nil }
         guard let i = lista.firstIndex(where: { $0.id == id }) else { return lista[0] }
         return lista[(i + 1) % lista.count]

@@ -8,7 +8,6 @@ final class ContenidoTests: XCTestCase {
         XCTAssertEqual(c.pronto.count, 0)
         XCTAssertTrue(c.filtros.contains("school") && c.filtros.contains("sibling"))
         for f in c.filtros { XCTAssertNotNil(c.temas[f], "falta el nombre del tema \(f)") }
-        XCTAssertTrue(c.cuentos.filter { ["primer-dia-de-jardin", "un-hermanito-en-casa", "adios-chupete"].contains($0.id) }.allSatisfy(\.premium))
         XCTAssertEqual(c.nombrePorDefecto.es, "Emilia")
         XCTAssertEqual(c.nombrePorDefecto.en, "Emma")
     }
@@ -23,11 +22,6 @@ final class ContenidoTests: XCTestCase {
                 XCTAssertFalse(pagina.texto.en.isEmpty, cuento.id)
             }
         }
-    }
-
-    func testPremiumSonElDragonYLosTresNuevos() throws {
-        let c = try Biblioteca.cargar()
-        XCTAssertEqual(c.cuentos.filter(\.premium).map(\.id), ["el-dragon-que-no-podia-dormir", "primer-dia-de-jardin", "un-hermanito-en-casa", "adios-chupete"])
     }
 
     func testTodasLasIlustracionesExisten() throws {

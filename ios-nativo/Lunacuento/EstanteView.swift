@@ -11,7 +11,6 @@ struct EstanteView: View {
     @Environment(\.horizontalSizeClass) private var claseAncho
     @State private var ruta: [String] = []
     @State private var filtro = FiltroEstante()
-    @State private var aviso: String?
     @State private var chispas: [String: Int] = [:]
     @State private var anchoVista: CGFloat = 390
     @State private var asomado: String?
@@ -30,18 +29,17 @@ struct EstanteView: View {
         let minutos: Int?
         let portada: String
         let pronto: Bool
-        let premium: Bool
         let temas: [String]
     }
 
     private var visibles: [Item] {
         let cuentos = catalogo.cuentos.map {
             Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: $0.minutos,
-                 portada: $0.portada, pronto: false, premium: $0.premium, temas: $0.temas)
+                 portada: $0.portada, pronto: false, temas: $0.temas)
         }
         let pronto = catalogo.pronto.map {
             Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: nil,
-                 portada: $0.portada, pronto: true, premium: false, temas: $0.temas)
+                 portada: $0.portada, pronto: true, temas: $0.temas)
         }
         return (cuentos + pronto).filter { filtro.admite(temas: $0.temas, edad: $0.edad) }
     }
@@ -69,7 +67,6 @@ struct EstanteView: View {
             .destinoLector(nombre: nombre, espacio: espacio)
             .task { await asomarLibros() }
         }
-        .avisoCorto($aviso)
     }
 
     /// Cada pocos segundos un libro al azar se asoma un poco y vuelve. Quieto con "Reducir movimiento".
@@ -219,17 +216,15 @@ struct EstanteView: View {
 
     @ViewBuilder
     private func portada(_ libro: Item) -> some View {
-        let imagen = LibroPortada(imagen: libro.portada, ancho: anchoPortada, pronto: libro.pronto, premium: libro.premium)
+        let imagen = LibroPortada(imagen: libro.portada, ancho: anchoPortada, pronto: libro.pronto)
         if libro.pronto {
             imagen
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(libro.titulo + ". " + L("shelf.soon"))
         } else {
             Button {
-                if libro.premium { aviso = L("cuento.bloqueadoAviso") } else {
-                    chispas[libro.id, default: 0] += 1
-                    ruta.append(libro.id)
-                }
+                chispas[libro.id, default: 0] += 1
+                ruta.append(libro.id)
             } label: {
                 imagen
                     .overlay { RafagaEstrellas(disparo: chispas[libro.id, default: 0]).frame(width: anchoPortada * 1.4, height: anchoPortada * 1.4) }
@@ -239,7 +234,7 @@ struct EstanteView: View {
                     .matchedTransitionSource(id: libro.id, in: espacio)
             }
             .buttonStyle(LevantarLibro())
-            .accessibilityLabel(libro.titulo + ", " + etiquetaEdad(libro) + (libro.premium ? ". " + L("cuento.premium") : ""))
+            .accessibilityLabel(libro.titulo + ", " + etiquetaEdad(libro))
         }
     }
 
@@ -270,12 +265,12 @@ struct EstanteView: View {
 extension EstanteView {
     private func abrirNoche(_ id: String) { ruta.append(LectorDestino.prefijoNoche + id) }
 
-    /// "Noche de cuentos": playlist en modo dormir desde el último cuento leído (o el primero desbloqueado).
+    /// "Noche de cuentos": playlist en modo dormir desde el último cuento leído (o el primero).
     var botonNoche: some View {
         Button {
             Sonidos.tocar(.click)
             let ultimo = AlmacenProgreso().ultimo().flatMap { Biblioteca.cuento(id: $0.cuentoId) }
-            let inicio = ultimo.flatMap { $0.premium ? nil : $0 } ?? ColaNoche.disponibles(Biblioteca.catalogo.cuentos).first
+            let inicio = ultimo ?? Biblioteca.catalogo.cuentos.first
             if let c = inicio { abrirNoche(c.id) }
         } label: {
             HStack(spacing: 6) {

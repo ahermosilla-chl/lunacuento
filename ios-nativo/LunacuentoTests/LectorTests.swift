@@ -150,26 +150,22 @@ final class ReducirMovimientoTests: XCTestCase {
 extension LectorTests {
     private var cuentos: [Cuento] { Biblioteca.catalogo.cuentos }
 
+    /// La Noche de cuentos recorre los 6 cuentos en orden (premium incluidos) y vuelve al primero.
     func testLaColaSigueElOrdenYVuelveAlPrimero() throws {
-        let todos: (Cuento) -> Bool = { _ in true }
         let ids = cuentos.map(\.id)
-        try XCTSkipIf(ids.count < 2)
+        XCTAssertEqual(ids.count, 6)
         for (i, id) in ids.enumerated() {
-            XCTAssertEqual(ColaNoche.siguiente(despues: id, en: cuentos, desbloqueado: todos)?.id, ids[(i + 1) % ids.count])
+            XCTAssertEqual(ColaNoche.siguiente(despues: id, en: cuentos)?.id, ids[(i + 1) % ids.count])
         }
     }
 
-    func testLaColaSoloUsaCuentosDesbloqueados() throws {
+    func testLaColaCasosBorde() throws {
         let primero = try XCTUnwrap(cuentos.first)
-        let soloPrimero: (Cuento) -> Bool = { $0.id == primero.id }
-        // Con un único cuento desbloqueado, se repite a sí mismo (bucle infinito).
-        XCTAssertEqual(ColaNoche.siguiente(despues: primero.id, en: cuentos, desbloqueado: soloPrimero)?.id, primero.id)
-        // Desde un cuento bloqueado, empieza por el primero desbloqueado.
-        let otro = try XCTUnwrap(cuentos.last)
-        XCTAssertEqual(ColaNoche.siguiente(despues: otro.id, en: cuentos, desbloqueado: soloPrimero)?.id, primero.id)
-        XCTAssertNil(ColaNoche.siguiente(despues: primero.id, en: cuentos, desbloqueado: { _ in false }))
-        // Por defecto, los premium no entran.
-        XCTAssertTrue(ColaNoche.disponibles(cuentos).allSatisfy { !$0.premium })
+        // Con un único cuento, se repite a sí mismo (bucle infinito).
+        XCTAssertEqual(ColaNoche.siguiente(despues: primero.id, en: [primero])?.id, primero.id)
+        // Con un id desconocido, empieza por el primero.
+        XCTAssertEqual(ColaNoche.siguiente(despues: "no-existe", en: cuentos)?.id, primero.id)
+        XCTAssertNil(ColaNoche.siguiente(despues: primero.id, en: []))
     }
 
     func testTodaLaNocheNoTieneLimiteYSesentaMinutosAtenua() throws {

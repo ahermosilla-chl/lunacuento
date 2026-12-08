@@ -10,7 +10,6 @@ public struct Lamina: Identifiable, Hashable, Codable, Sendable {
     public let id: String
     public let es: String
     public let en: String
-    public let gratis: Bool
 
     public var titulo: String { Idioma.actual == .en ? en : es }
     public var recurso: String { "colorear-\(id)" }
@@ -48,31 +47,6 @@ public enum CatalogoLaminas {
         }
         return ok ? (datos, w, h) : nil
     }
-}
-
-/// Quién puede colorear qué lámina. El acceso real (compra) llega en F4.
-public protocol AccesoLaminas {
-    func puedeUsar(_ lamina: Lamina) -> Bool
-}
-
-/// Implementación temporal: solo las gratis; en DEBUG se desbloquea todo.
-public struct AccesoLaminasTemporal: AccesoLaminas {
-    public init() {}
-
-    public func puedeUsar(_ lamina: Lamina) -> Bool {
-        #if DEBUG
-        return true
-        #else
-        return lamina.gratis
-        #endif
-    }
-}
-
-/// Acceso de pruebas con un resultado fijo.
-public struct AccesoLaminasFijo: AccesoLaminas {
-    public let todo: Bool
-    public init(todo: Bool) { self.todo = todo }
-    public func puedeUsar(_ lamina: Lamina) -> Bool { todo || lamina.gratis }
 }
 
 /// Colores de pintar: tokens de CLAUDE.md (valores fijos, el papel siempre es claro).
