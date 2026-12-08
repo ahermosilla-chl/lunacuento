@@ -1684,6 +1684,23 @@
         }
       }
     },
+    "inicio.dibujo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw"
+          }
+        }
+      }
+    },
     "inicio.elige": {
       "extractionState": "manual",
       "localizations": {
@@ -1782,6 +1799,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Soon"
+          }
+        }
+      }
+    },
+    "inicio.puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
           }
         }
       }

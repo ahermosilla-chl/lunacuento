@@ -2,7 +2,46 @@ import SwiftUI
 import Contenido
 import Diseno
 
-/// Inicio: hero con la ilustración (~300 pt, anclado a la izquierda), saludo, "Sigue leyendo" y fila de portadas.
+/// Las tres zonas de la app a las que lleva el Inicio (el número es la pestaña).
+enum Acceso: Int, CaseIterable {
+    case cuentos = 1, puzzle = 2, dibujo = 3
+
+    var imagen: String {
+        switch self {
+        case .cuentos: return "acceso-leer"
+        case .puzzle: return "acceso-puzzle"
+        case .dibujo: return "acceso-pintar"
+        }
+    }
+
+    var simbolo: String {
+        switch self {
+        case .cuentos: return "play.fill"
+        case .puzzle: return "puzzlepiece.extension.fill"
+        case .dibujo: return "paintbrush.pointed.fill"
+        }
+    }
+
+    var clave: String {
+        switch self {
+        case .cuentos: return "nav.stories"
+        case .puzzle: return "inicio.puzzle"
+        case .dibujo: return "inicio.dibujo"
+        }
+    }
+
+    var fondo: Color {
+        switch self {
+        case .cuentos: return Paleta.violetSoft
+        case .puzzle: return Paleta.sunSoft
+        case .dibujo: return Paleta.mintSoft
+        }
+    }
+}
+
+/// Inicio: cielo vivo con saludo, tres tarjetas grandes (Cuentos, Puzzle, Dibujo), "Sigue leyendo" y "Mis dibujos".
+/// iPhone: cielo arriba y tarjetas debajo. iPad horizontal: cielo a un lado y tarjetas al otro.
+/// iPad vertical: cielo arriba y tarjetas en fila, llenando toda la pantalla.
 struct InicioView: View {
     @Binding var pestana: Int
     let nombre: String
@@ -13,15 +52,12 @@ struct InicioView: View {
     @State private var editando = false
     @State private var borrador = ""
     @State private var aviso: String?
-    @State private var anchoVista: CGFloat = 390
+    @State private var dibujos: [URL] = []
     @Namespace private var espacio
 
-    private let catalogo = Biblioteca.catalogo
     private let idioma = Idioma.actual
 
     private var regular: Bool { claseAncho == .regular }
-    /// iPhone: 300 pt (la luna entra completa). iPad: proporcional al ancho para ver la cara del niño y el castillo.
-    private var alturaHero: CGFloat { regular ? min(max(anchoVista * 0.37, 340), 520) : 300 }
     private var ultimo: (cuento: Cuento, pagina: Int)? {
         guard let u = AlmacenProgreso().ultimo(), let c = Biblioteca.cuento(id: u.cuentoId) else { return nil }
         return (c, u.pagina)
@@ -29,29 +65,12 @@ struct InicioView: View {
 
     var body: some View {
         NavigationStack(path: $ruta) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    hero
-                    VStack(alignment: .leading, spacing: 20) {
-                        // iPad: la tarjeta "Sigue leyendo" va bajo el hero (no encima), para aprovechar el espacio.
-                        if regular, let u = ultimo {
-                            tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
-                                .frame(maxWidth: 640)
-                                .padding(.horizontal, 20)
-                        }
-                        encabezadoFila
-                        filaPortadas
-                    }
-                    .padding(.top, regular || ultimo == nil ? 28 : 76)
-                    .padding(.bottom, 32)
-                }
-            }
-            .background(Paleta.bg)
-            .ignoresSafeArea(edges: .top)
-            .scrollBounceBehavior(.basedOnSize)
-            .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { anchoVista = $0 }
-            .toolbar(.hidden, for: .navigationBar)
-            .destinoLector(nombre: nombre, espacio: espacio)
+            GeometryReader { geo in disposicion(geo.size) }
+                .background(Paleta.bg)
+                .ignoresSafeArea(edges: .top)
+                .toolbar(.hidden, for: .navigationBar)
+                .destinoLector(nombre: nombre, espacio: espacio)
+                .onAppear { dibujos = Self.buscarDibujos() }
         }
         .avisoCorto($aviso)
         .alert(L("inicio.nombreEtiqueta"), isPresented: $editando) {
@@ -63,31 +82,92 @@ struct InicioView: View {
         }
     }
 
-    // MARK: Hero
+    // MARK: Disposición por tamaño
 
-    private var hero: some View {
-        ZStack(alignment: .topLeading) {
-            // iPhone: enfoque 0,55 (niño a la izquierda y luna completa a la derecha). iPad: ancla arriba (cara y castillo).
-            CieloNocturno(enfoqueX: regular ? 0 : 0.55, fraccionSuperior: regular ? 0.33 : nil)
-            saludo
-        }
-        .frame(height: alturaHero)
-        .clipped()
-        .overlay(alignment: .bottom) {
-            if !regular, let u = ultimo {
-                tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
-                    .padding(.horizontal, 16)
-                    .offset(y: 52)
+    @ViewBuilder
+    private func disposicion(_ tam: CGSize) -> some View {
+        if regular && tam.width > tam.height {
+            // iPad horizontal: cielo a la izquierda, tarjetas a la derecha.
+            let alturaExtras = (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
+            let altura = min(max((tam.height - 140 - CGFloat(alturaExtras)) / 3, 136), 290)
+            HStack(spacing: 0) {
+                cielo(enfoqueX: 0.2, fraccion: nil)
+                    .frame(width: tam.width * 0.48, height: tam.height)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        VStack(spacing: 16) { ForEach(Acceso.allCases, id: \.self) { tarjetaAncha($0, altura: altura) } }
+                        extras
+                    }
+                    .padding(28)
+                    .padding(.top, 20)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxWidth: .infinity)
             }
+        } else if regular {
+            // iPad vertical: cielo y tarjetas en fila, repartidos por toda la altura (sin mitad vacía).
+            VStack(spacing: 0) {
+                // El cielo se estira: toma toda la altura que no usan las tarjetas.
+                cielo(enfoqueX: 0.35, fraccion: nil)
+                    .frame(minHeight: 300, maxHeight: .infinity)
+                VStack(alignment: .leading, spacing: 24) {
+                    HStack(alignment: .top, spacing: 18) { ForEach(Acceso.allCases, id: \.self) { tarjetaCuadrada($0) } }
+                    extras
+                }
+                .padding(.horizontal, 28)
+                .padding(.top, 28)
+                .padding(.bottom, 20)
+            }
+        } else {
+            // iPhone vertical.
+            ScrollView {
+                VStack(spacing: 0) {
+                    cielo(enfoqueX: 0.55, fraccion: nil)
+                        .frame(height: 300)
+                    VStack(alignment: .leading, spacing: 16) {
+                        tarjetaAncha(.cuentos)
+                        HStack(alignment: .top, spacing: 14) {
+                            tarjetaCuadrada(.puzzle)
+                            tarjetaCuadrada(.dibujo)
+                        }
+                        extras
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 20)
+                    .padding(.bottom, 28)
+                }
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 
-    /// Título y saludo: arriba a la izquierda en iPhone (sobre el cielo) y abajo a la derecha en iPad (sobre la colina).
+    /// "Sigue leyendo" (solo con progreso) y "Mis dibujos" (solo si hay).
     @ViewBuilder
+    private var extras: some View {
+        if let u = ultimo {
+            tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
+                .frame(maxWidth: 640)
+        }
+        if !dibujos.isEmpty {
+            filaDibujos
+        }
+    }
+
+    // MARK: Cielo con saludo
+
+    private func cielo(enfoqueX: CGFloat, fraccion: CGFloat?) -> some View {
+        ZStack(alignment: .topLeading) {
+            CieloNocturno(enfoqueX: enfoqueX, fraccionSuperior: fraccion, paralaje: 10)
+            saludo
+        }
+        .clipped()
+    }
+
+    /// Saludo arriba a la izquierda: el castillo queda a la derecha y no se tapa.
     private var saludo: some View {
-        let bloque = VStack(alignment: regular ? .trailing : .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: L("app.nombre"))
-                .font(.baloo(regular ? 34 : 26, .negrita, relativoA: .title2))
+                .font(.baloo(regular ? 30 : 24, .negrita, relativoA: .title2))
                 .foregroundStyle(Paleta.moonText)
                 .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
             HStack(spacing: 10) {
@@ -96,7 +176,7 @@ struct InicioView: View {
                     .foregroundStyle(Paleta.moonText)
                     .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.6)
                 Button {
                     borrador = nombreGuardado
                     editando = true
@@ -112,15 +192,125 @@ struct InicioView: View {
             }
         }
         .accessibilityElement(children: .contain)
-        if regular {
-            bloque
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                .padding(.horizontal, 28)
-                .padding(.bottom, 24)
-        } else {
-            bloque
-                .padding(.horizontal, 20)
-                .padding(.top, 44)
+        .padding(.horizontal, 20)
+        .padding(.top, regular ? 48 : 62)
+        .frame(maxWidth: regular ? 520 : 260, alignment: .leading)
+    }
+
+    // MARK: Tarjetas de acceso
+
+    private func ir(_ acceso: Acceso) {
+        pestana = acceso.rawValue
+    }
+
+    private func circuloAccion(_ acceso: Acceso, medida: CGFloat) -> some View {
+        Image(systemName: acceso.simbolo)
+            .font(.system(size: medida * 0.42, weight: .bold))
+            .foregroundStyle(Color.white)
+            .frame(width: medida, height: medida)
+            .background(Circle().fill(Paleta.violet))
+            .accessibilityHidden(true)
+    }
+
+    private func ilustracion(_ acceso: Acceso) -> some View {
+        Color.clear
+            .aspectRatio(1, contentMode: .fit)
+            .overlay {
+                if let ui = Ilustraciones.imagen(acceso.imagen) {
+                    Image(uiImage: ui).resizable().scaledToFill()
+                } else {
+                    Paleta.violetSoft
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .respirar(fase: Double(acceso.rawValue) * 0.7)
+    }
+
+    /// Tarjeta ancha: ilustración a la izquierda, título y botón de acción.
+    private func tarjetaAncha(_ acceso: Acceso, altura: CGFloat = 136) -> some View {
+        Button { ir(acceso) } label: {
+            HStack(spacing: 16) {
+                ilustracion(acceso).frame(width: altura - 24)
+                Text(verbatim: L(acceso.clave))
+                    .font(.baloo(altura > 180 ? 40 : 30, .negrita, relativoA: .title))
+                    .foregroundStyle(Paleta.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Spacer(minLength: 0)
+                circuloAccion(acceso, medida: altura > 180 ? 68 : 56)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(acceso.fondo))
+            .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
+        }
+        .buttonStyle(PulsarEscala())
+        .accessibilityLabel(L(acceso.clave))
+    }
+
+    /// Tarjeta cuadrada: ilustración arriba, título y botón de acción abajo.
+    private func tarjetaCuadrada(_ acceso: Acceso) -> some View {
+        Button { ir(acceso) } label: {
+            VStack(spacing: 10) {
+                ilustracion(acceso)
+                HStack(spacing: 8) {
+                    Text(verbatim: L(acceso.clave))
+                        .font(.baloo(regular ? 26 : 22, .negrita, relativoA: .title2))
+                        .foregroundStyle(Paleta.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Spacer(minLength: 0)
+                    circuloAccion(acceso, medida: 44)
+                }
+                .padding(.horizontal, 4)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(acceso.fondo))
+            .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
+        }
+        .buttonStyle(PulsarEscala())
+        .accessibilityLabel(L(acceso.clave))
+    }
+
+    // MARK: Mis dibujos
+
+    /// Los dibujos guardados (PNG) viven en Documents/Dibujos; el módulo Dibujo los escribirá ahí.
+    private static func buscarDibujos() -> [URL] {
+        guard let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return [] }
+        let carpeta = base.appendingPathComponent("Dibujos", isDirectory: true)
+        let archivos = (try? FileManager.default.contentsOfDirectory(at: carpeta, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
+        return archivos.filter { $0.pathExtension.lowercased() == "png" }
+            .sorted { ($0.lastPathComponent) > ($1.lastPathComponent) }
+            .prefix(8).map { $0 }
+    }
+
+    private var filaDibujos: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: L("library.drawings"))
+                .font(.baloo(22, .semi, relativoA: .title3))
+                .foregroundStyle(Paleta.ink)
+                .accessibilityAddTraits(.isHeader)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(dibujos, id: \.self) { url in
+                        Button { ir(.dibujo) } label: {
+                            Group {
+                                if let ui = UIImage(contentsOfFile: url.path) {
+                                    Image(uiImage: ui).resizable().scaledToFill()
+                                } else {
+                                    Paleta.mintSoft
+                                }
+                            }
+                            .frame(width: 96, height: 96)
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Paleta.line, lineWidth: 2))
+                        }
+                        .buttonStyle(PulsarEscala())
+                        .accessibilityLabel(L("library.drawings"))
+                    }
+                }
+            }
         }
     }
 
@@ -170,80 +360,5 @@ struct InicioView: View {
             L("continue.title") + ": " + cuento.titulo[idioma] + ". "
                 + L("continue.page").replacingOccurrences(of: "{a}", with: String(pagina + 1)).replacingOccurrences(of: "{b}", with: String(total))
         )
-    }
-
-    // MARK: Fila de portadas
-
-    private var encabezadoFila: some View {
-        HStack {
-            Text(verbatim: L("inicio.elige"))
-                .font(.baloo(28, .negrita, relativoA: .title))
-                .foregroundStyle(Paleta.ink)
-            Spacer()
-            Button {
-                pestana = 1
-            } label: {
-                Text(verbatim: L("mobile.all"))
-                    .font(.nunito(17, .extra, relativoA: .callout))
-                    .foregroundStyle(Paleta.violetInk)
-                    .frame(minHeight: 44)
-            }
-        }
-        .padding(.horizontal, 20)
-    }
-
-    private func botonPortada(_ cuento: Cuento, ancho: CGFloat) -> some View {
-        Button {
-            if cuento.premium {
-                aviso = L("cuento.bloqueadoAviso")
-            } else {
-                ruta.append(cuento.id)
-            }
-        } label: {
-            LibroPortada(imagen: cuento.portada, ancho: ancho, premium: cuento.premium)
-                .matchedTransitionSource(id: cuento.id, in: espacio)
-        }
-        .buttonStyle(LevantarLibro())
-        .accessibilityLabel(cuento.titulo[idioma] + (cuento.premium ? ". " + L("cuento.premium") : ""))
-    }
-
-    private func portadaPronto(_ libro: CuentoPronto, ancho: CGFloat) -> some View {
-        LibroPortada(imagen: libro.portada, ancho: ancho, pronto: true)
-            .accessibilityLabel(libro.titulo[idioma] + ". " + L("inicio.pronto"))
-    }
-
-    /// iPad: todos los libros repartidos a lo ancho (portadas grandes) sobre el tablón de madera.
-    private var anchoPortadaRegular: CGFloat {
-        let n = CGFloat(catalogo.cuentos.count + catalogo.pronto.count)
-        return min(max((anchoVista - 40 - 18 * (n - 1)) / n, 110), 230)
-    }
-
-    @ViewBuilder
-    private var filaPortadas: some View {
-        if regular {
-            VStack(spacing: 0) {
-                HStack(alignment: .bottom, spacing: 18) {
-                    ForEach(catalogo.cuentos) { botonPortada($0, ancho: anchoPortadaRegular) }
-                    ForEach(catalogo.pronto) { portadaPronto($0, ancho: anchoPortadaRegular) }
-                }
-                .padding(.horizontal, 20)
-                TablonMadera()
-            }
-            .padding(.top, 8)
-        } else {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 16) {
-                    ForEach(catalogo.cuentos) { botonPortada($0, ancho: 132) }
-                    ForEach(catalogo.pronto) { portadaPronto($0, ancho: 132) }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
-                .padding(.bottom, 14)
-            }
-            .background(alignment: .bottom) {
-                Rectangle().fill(Paleta.wood).frame(height: 16)
-                    .overlay(alignment: .top) { Rectangle().fill(Paleta.woodEdge).frame(height: 4) }
-            }
-        }
     }
 }

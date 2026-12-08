@@ -11,9 +11,14 @@ public struct CieloNocturno: View {
     /// (en pantallas anchas deja ver la cara del niño y las torres del castillo sin recortar la cabeza).
     private let fraccionSuperior: CGFloat?
 
-    public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil) {
+    /// Amplitud (pt) del paralaje con la inclinación del dispositivo. 0 = sin paralaje.
+    private let paralaje: CGFloat
+    @StateObject private var movimiento = MovimientoSuave()
+
+    public init(enfoqueX: CGFloat = 0.15, fraccionSuperior: CGFloat? = nil, paralaje: CGFloat = 0) {
         self.enfoqueX = enfoqueX
         self.fraccionSuperior = fraccionSuperior
+        self.paralaje = paralaje
     }
 
     static let hero: UIImage? = {
@@ -36,21 +41,49 @@ public struct CieloNocturno: View {
         .accessibilityHidden(true)
     }
 
+    /// Posición de la luna en la ilustración (fracción del ancho y del alto) y su radio (fracción del ancho).
+    private static let luna = (x: 0.861, y: 0.169, radio: 0.069)
+
     /// scaledToFill a mano: cubre todo el marco, pegada abajo (el niño y el zorro) y con el enfoque horizontal elegido.
+    /// Con paralaje, la ilustración crece lo justo para que el movimiento nunca deje ver el borde.
     private var ilustracion: some View {
         GeometryReader { geo in
             if let hero = Self.hero {
-                let escala = max(geo.size.width / hero.size.width, geo.size.height / hero.size.height)
+                let amp: CGFloat = reducirMovimiento ? 0 : paralaje
+                let extra = amp * 2
+                let escala = max((geo.size.width + extra) / hero.size.width, (geo.size.height + extra) / hero.size.height)
                 let ancho = hero.size.width * escala
                 let alto = hero.size.height * escala
-                Image(uiImage: hero)
-                    .resizable()
-                    .frame(width: ancho, height: alto)
-                    .offset(x: -(ancho - geo.size.width) * enfoqueX, y: -desplazamientoY(alto: alto, marco: geo.size.height))
+                let ox = -amp - (ancho - geo.size.width - extra) * enfoqueX + movimiento.x * amp
+                let oy = -amp - desplazamientoY(alto: alto, marco: geo.size.height + extra) + movimiento.y * amp
+                ZStack(alignment: .topLeading) {
+                    Image(uiImage: hero)
+                        .resizable()
+                        .frame(width: ancho, height: alto)
+                    brilloLuna(centro: CGPoint(x: ancho * Self.luna.x, y: alto * Self.luna.y), radio: ancho * Self.luna.radio)
+                }
+                .frame(width: ancho, height: alto)
+                .offset(x: ox, y: oy)
             } else {
                 Paleta.night
             }
         }
+        .onAppear { if paralaje > 0, !reducirMovimiento { movimiento.iniciar() } }
+        .onDisappear { movimiento.detener() }
+    }
+
+    /// Brillo de la luna que respira (planos translúcidos, sin degradados). Quieto con "Reducir movimiento".
+    private func brilloLuna(centro: CGPoint, radio: CGFloat) -> some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reducirMovimiento)) { linea in
+            let t = reducirMovimiento ? 0 : linea.date.timeIntervalSinceReferenceDate
+            let respira = reducirMovimiento ? 0.5 : 0.5 + 0.5 * sin(t * 0.9)
+            ZStack {
+                Circle().fill(Paleta.sun.opacity(0.07 + 0.07 * respira)).frame(width: radio * (3.1 + 0.25 * respira))
+                Circle().fill(Paleta.sun.opacity(0.09 + 0.08 * respira)).frame(width: radio * (2.25 + 0.15 * respira))
+            }
+            .position(centro)
+        }
+        .allowsHitTesting(false)
     }
 
     private func desplazamientoY(alto: CGFloat, marco: CGFloat) -> CGFloat {
@@ -77,7 +110,7 @@ public struct CieloNocturno: View {
     }
 
     private static func dibujarLuciernagas(_ contexto: inout GraphicsContext, _ tamano: CGSize, _ t: Double) {
-        for i in 0..<7 {
+        for i in 0..<8 {
             let baseX = 0.1 + azar(i, 7) * 0.8
             let baseY = 0.35 + azar(i, 8) * 0.5
             let x = (baseX + 0.04 * sin(t * 0.3 + Double(i))) * tamano.width

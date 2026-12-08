@@ -56,6 +56,12 @@ struct RaizView: View {
                 EstanteView(nombre: nombre)
                     .tabItem { Label(L("nav.stories"), systemImage: "books.vertical.fill") }
                     .tag(1)
+                PestanaPronto(acceso: .puzzle)
+                    .tabItem { Label(L("inicio.puzzle"), systemImage: "puzzlepiece.extension.fill") }
+                    .tag(2)
+                PestanaPronto(acceso: .dibujo)
+                    .tabItem { Label(L("inicio.dibujo"), systemImage: "paintbrush.pointed.fill") }
+                    .tag(3)
             }
             .tint(Paleta.violetInk)
             .onChange(of: pestana) { _, _ in Sonidos.tocar(.click) }
@@ -76,5 +82,28 @@ struct RaizView: View {
             cuento: cuento, nombre: nombre, paginaInicial: pagina,
             dormirInicial: Pantalla.inicial == .dormir, conApertura: false
         )
+    }
+}
+
+/// Marcador de las pestañas Puzzle y Dibujo hasta que lleguen sus módulos (F3 y F2).
+struct PestanaPronto: View {
+    let acceso: Acceso
+
+    var body: some View {
+        VStack(spacing: 18) {
+            if let ui = Ilustraciones.imagen(acceso.imagen) {
+                Image(uiImage: ui)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 260)
+                    .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+            }
+            Text(verbatim: L(acceso.clave))
+                .font(.baloo(34, .negrita, relativoA: .largeTitle))
+                .foregroundStyle(Paleta.ink)
+            CintaPronto(L("inicio.pronto"))
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Paleta.bg)
     }
 }
