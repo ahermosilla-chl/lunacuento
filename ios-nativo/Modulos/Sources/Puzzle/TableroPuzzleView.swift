@@ -171,7 +171,7 @@ struct TableroPuzzleView: View {
         }
     }
 
-    private func pieza(_ i, imagen: UIImage, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
+    private func pieza(_ i: Int, imagen: UIImage, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
         let estado = modelo.estado
         return PiezaArrastrable(
             modelo: modelo, indice: i, imagen: imagen, geometria: modelo.geometria,
