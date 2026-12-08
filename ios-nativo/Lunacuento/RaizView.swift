@@ -1,11 +1,12 @@
 import SwiftUI
 import Contenido
 import Diseno
+import Puzzle
 import Lector
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
-    case inicio, estante, lector, dormir, final, diseno
+    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego
 
     static var inicial: Pantalla {
         UserDefaults.standard.string(forKey: "pantalla").flatMap(Pantalla.init(rawValue:)) ?? .inicio
@@ -56,14 +57,29 @@ struct RaizView: View {
                 EstanteView(nombre: nombre)
                     .tabItem { Label(L("nav.stories"), systemImage: "books.vertical.fill") }
                     .tag(1)
+                PuzzleRaizView()
+                    .tabItem { Label(L("puzzle.nav"), systemImage: "puzzlepiece.extension.fill") }
+                    .tag(2)
             }
             .tint(Paleta.violetInk)
             .onAppear { if Pantalla.inicial == .estante { pestana = 1 } }
+        case .puzzle:
+            PuzzleRaizView()
+        case .puzzlejuego:
+            puzzleDirecto
         case .lector, .dormir, .final:
             lectorDirecto
         case .diseno:
             DisenoView()
         }
+    }
+
+    /// Puzzle abierto directo para capturas: -puzzleImagen id, -dificultad N, -piezasColocadas N.
+    private var puzzleDirecto: some View {
+        let ud = UserDefaults.standard
+        let imagen = ud.string(forKey: "puzzleImagen") ?? CatalogoPuzzle.imagenes()[0].id
+        let dificultad = ud.integer(forKey: "dificultad") == 0 ? 9 : ud.integer(forKey: "dificultad")
+        return PuzzleRaizView(demo: (imagen, dificultad, ud.integer(forKey: "piezasColocadas")))
     }
 
     /// Lector abierto directo para capturas: -pagina N, -cuento id.

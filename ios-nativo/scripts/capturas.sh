@@ -32,6 +32,9 @@ for TIPO in iphone ipad; do
     lanzar "$UDID" "$P-dormir" -pantalla dormir -pagina 1
     lanzar "$UDID" "$P-final" -pantalla final
     lanzar "$UDID" "$P-diseno" -pantalla diseno
+    lanzar "$UDID" "$P-puzzle-selector" -pantalla puzzle
+    lanzar "$UDID" "$P-puzzle-tablero" -pantalla puzzlejuego -dificultad 9 -piezasColocadas 4
+    lanzar "$UDID" "$P-puzzle-24" -pantalla puzzlejuego -dificultad 24 -piezasColocadas 10
     if [ "$TIPO" = "ipad" ]; then
       lanzar "$UDID" "$P-estante-horizontal" -pantalla estante -orientacion landscape
       lanzar "$UDID" "$P-lector-horizontal" -pantalla lector -pagina 1 -orientacion landscape

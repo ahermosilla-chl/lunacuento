@@ -1,0 +1,204 @@
+import SwiftUI
+import Contenido
+import Diseno
+
+/// Tablero de juego: tablero arriba, bandeja de piezas debajo. Se arrastra con el dedo o el Apple Pencil.
+struct TableroPuzzleView: View {
+    @StateObject private var modelo: ModeloTablero
+    @Environment(\.dismiss) private var cerrar
+    @Environment(\.accessibilityReduceMotion) private var reducir
+    @AppStorage("puzzle.guia") private var guia = false
+    @State private var preguntaReinicio = false
+
+    private let idioma = Idioma.actual
+
+    init(imagen: ImagenPuzzle, dificultad: Dificultad, colocadasDemo: Int = 0) {
+        _modelo = StateObject(wrappedValue: ModeloTablero(imagen: imagen, dificultad: dificultad, colocadasDemo: colocadasDemo))
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            cabecera
+            GeometryReader { geo in mundo(geo.size) }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(sustituir(L("puzzle.tablero"), ["t": modelo.imagen.titulo[idioma]]))
+            barraInferior
+        }
+        .background(Paleta.bg.ignoresSafeArea())
+        .overlay { if modelo.celebrando { celebracion } }
+        .toolbar(.hidden, for: .navigationBar)
+        .confirmationDialog(L("puzzle.reiniciarPregunta"), isPresented: $preguntaReinicio, titleVisibility: .visible) {
+            Button(L("puzzle.reiniciar"), role: .destructive) { withAnimation(movimiento) { modelo.reiniciar() } }
+            Button(L("puzzle.cancelar"), role: .cancel) {}
+        }
+        .onDisappear { modelo.guardar() }
+    }
+
+    private var movimiento: Animation? { reducir ? nil : .snappy(duration: 0.3) }
+
+    // MARK: Cabecera y barra
+
+    private var cabecera: some View {
+        HStack(spacing: 12) {
+            Button { cerrar() } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 18, weight: .bold))
+                    .frame(width: 48, height: 48)
+                    .background(Circle().fill(Paleta.violetSoft))
+                    .foregroundStyle(Paleta.violetInk)
+            }
+            .buttonStyle(PulsarEscala())
+            .accessibilityLabel(L("puzzle.cerrar"))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: modelo.imagen.titulo[idioma])
+                    .font(.baloo(20, .semi, relativoA: .title3))
+                    .foregroundStyle(Paleta.ink)
+                    .lineLimit(1)
+                Text(verbatim: sustituir(L("puzzle.progreso"), ["c": "\(modelo.estado.colocadas)", "n": "\(modelo.estado.total)"]))
+                    .font(.nunito(14, .negrita, relativoA: .subheadline))
+                    .foregroundStyle(Paleta.muted)
+                    .accessibilityLabel(sustituir(L("puzzle.progreso"), ["c": "\(modelo.estado.colocadas)", "n": "\(modelo.estado.total)"]))
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+
+    private var barraInferior: some View {
+        HStack(spacing: 10) {
+            boton(L("puzzle.guia"), icono: guia ? "eye.fill" : "eye", activo: guia) { guia.toggle() }
+                .accessibilityAddTraits(guia ? .isSelected : [])
+            boton(L("puzzle.bordes"), icono: "square.dashed", activo: modelo.bordesPrimero) {
+                withAnimation(movimiento) { modelo.alternarBordesPrimero() }
+            }
+            .accessibilityAddTraits(modelo.bordesPrimero ? .isSelected : [])
+            boton(L("puzzle.reiniciar"), icono: "arrow.counterclockwise", activo: false) { preguntaReinicio = true }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+    }
+
+    private func boton(_ titulo: String, icono: String, activo: Bool, accion: @escaping () -> Void) -> some View {
+        Button(action: accion) {
+            HStack(spacing: 6) {
+                Image(systemName: icono).font(.system(size: 15, weight: .bold))
+                Text(verbatim: titulo)
+                    .font(.nunito(14, .negrita, relativoA: .footnote))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(Capsule().fill(activo ? Paleta.violet : Paleta.violetSoft))
+            .foregroundStyle(activo ? Color.white : Paleta.violetInk)
+        }
+        .buttonStyle(PulsarEscala())
+    }
+
+    // MARK: Mundo
+
+    @ViewBuilder
+    private func mundo(_ tam: CGSize) -> some View {
+        let tamMundo = EstadoPuzzle.tamanoMundo(modelo.dificultad)
+        let margen = GeometriaPuzzle.margen
+        let lado = max(1, min(tam.width / (tamMundo.width + margen * 2), tam.height / (tamMundo.height + margen * 2)))
+        let ox = (tam.width - tamMundo.width * lado) / 2
+        let oy = (tam.height - tamMundo.height * lado) / 2
+
+        ZStack(alignment: .topLeading) {
+            tablero(lado: lado, ox: ox, oy: oy)
+            if let imagen = modelo.uiImagen {
+                ForEach(0 ..< modelo.estado.total, id: \.self) { i in
+                    pieza(i, imagen: imagen, lado: lado, ox: ox, oy: oy)
+                }
+            }
+        }
+        .frame(width: tam.width, height: tam.height, alignment: .topLeading)
+        .coordinateSpace(.named("mundo"))
+    }
+
+    private func tablero(lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
+        let columnas = CGFloat(modelo.dificultad.columnas), filas = CGFloat(modelo.dificultad.filas)
+        return ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Paleta.surface)
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Paleta.line, lineWidth: 2))
+                .frame(width: columnas * lado, height: filas * lado)
+                .offset(x: ox, y: oy)
+            if guia, let imagen = modelo.uiImagen {
+                Image(uiImage: imagen)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: columnas * lado, height: filas * lado)
+                    .clipped()
+                    .opacity(0.2)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .offset(x: ox, y: oy)
+                ForEach(0 ..< modelo.estado.total, id: \.self) { i in
+                    if !modelo.estado.encajadas[i] {
+                        modelo.geometria
+                            .camino(fila: modelo.estado.fila(de: i), columna: modelo.estado.columna(de: i),
+                                    lado: lado, origen: CGPoint(x: ox, y: oy))
+                            .stroke(Paleta.violetInk.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    }
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func pieza(_ i: Int, imagen: UIImage, lado: CGFloat, ox: CGFloat, oy: CGFloat) -> some View {
+        let estado = modelo.estado
+        let p = estado.posiciones[i]
+        let encajada = estado.encajadas[i]
+        let m = GeometriaPuzzle.margen * lado
+        let cuadro = PiezaView.cuadro(lado: lado)
+        return PiezaView(imagen: imagen, geometria: modelo.geometria, fila: estado.fila(de: i),
+                         columna: estado.columna(de: i), lado: lado, elevada: modelo.arrastrando == i)
+            .position(x: ox + p.x * lado - m + cuadro / 2, y: oy + p.y * lado - m + cuadro / 2)
+            .zIndex(encajada ? 0 : (modelo.arrastrando == i ? 2 : 1))
+            .animation(reducir ? nil : .snappy(duration: 0.18), value: encajada)
+            .allowsHitTesting(!encajada)
+            .gesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .named("mundo"))
+                    .onChanged { modelo.arrastrar(i, traslacion: $0.translation, lado: lado) }
+                    .onEnded { _ in modelo.soltar(i) }
+            )
+            .accessibilityHidden(encajada)
+            .accessibilityLabel(sustituir(L("puzzle.pieza"), ["i": "\(i + 1)", "n": "\(estado.total)"]))
+            .accessibilityHint(L("puzzle.piezaAyuda"))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(named: Text(verbatim: L("puzzle.colocarAccion"))) { modelo.colocarDirecto(i) }
+    }
+
+    // MARK: Celebración
+
+    private var celebracion: some View {
+        ZStack {
+            Color.black.opacity(0.35).ignoresSafeArea()
+            Confeti().ignoresSafeArea()
+            VStack(spacing: 16) {
+                Text(verbatim: L("puzzle.lograste"))
+                    .font(.baloo(30, .negrita, relativoA: .title))
+                    .foregroundStyle(Paleta.ink)
+                    .multilineTextAlignment(.center)
+                BotonPildora(L("puzzle.otraVez")) { withAnimation(movimiento) { modelo.reiniciar() } }
+                Button { cerrar() } label: {
+                    Text(verbatim: L("puzzle.elegirOtra"))
+                        .font(.nunito(16, .negrita, relativoA: .body))
+                        .foregroundStyle(Paleta.violetInk)
+                        .frame(minHeight: 48)
+                        .padding(.horizontal, 12)
+                }
+            }
+            .padding(28)
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Paleta.surface))
+            .shadow(color: Paleta.ink.opacity(0.25), radius: 20, y: 10)
+            .padding(32)
+        }
+        .transition(reducir ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
+        .accessibilityAddTraits(.isModal)
+    }
+}
