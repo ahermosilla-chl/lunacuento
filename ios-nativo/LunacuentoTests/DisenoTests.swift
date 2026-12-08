@@ -41,3 +41,20 @@ extension DisenoTests {
         XCTAssertEqual(CieloNocturno.hero?.size.width, 2304)
     }
 }
+
+@testable import Lunacuento
+
+extension DisenoTests {
+    /// El logo del arranque queda en el tercio superior: no baja hasta el niño y el zorro (~40 % del alto)
+    /// ni sube bajo la barra de estado, en iPhone chico, iPhone grande e iPad.
+    func testLogoDelArranqueEnElTercioSuperior() {
+        let pantallas: [(alto: CGFloat, arriba: CGFloat)] = [(667, 20), (874, 62), (956, 62), (1032, 24), (1376, 24)]
+        for p in pantallas {
+            let escala = ArranqueView.escalaLogo(alto: p.alto)
+            let centro = ArranqueView.centroLogoY(alto: p.alto, margenSuperior: p.arriba, escala: escala)
+            let medio = ArranqueView.altoLogo * escala / 2
+            XCTAssertGreaterThan(centro - medio, p.arriba, "alto \(p.alto): bajo la barra de estado")
+            XCTAssertLessThan(centro + medio, p.alto * 0.38, "alto \(p.alto): tapa al niño y al zorro")
+        }
+    }
+}
