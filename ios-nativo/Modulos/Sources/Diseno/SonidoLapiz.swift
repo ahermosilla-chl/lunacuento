@@ -4,9 +4,9 @@ import QuartzCore
 /// Curva pura del sonido de lápiz: velocidad del trazo (puntos/s) → volumen 0…`maximo`.
 /// Quieto = silencio; rápido = más fuerte (con curva suave, sin saltos).
 public enum CurvaLapiz {
-    public static let umbral: Double = 25      // por debajo, el dedo está prácticamente quieto
-    public static let saturacion: Double = 1400 // a partir de aquí, volumen máximo
-    public static let maximo: Float = 0.6
+    public static let umbral: Double = 12      // por debajo, el dedo está prácticamente quieto
+    public static let saturacion: Double = 700  // a partir de aquí, volumen máximo
+    public static let maximo: Float = 1.0
     /// Rampa al cambiar de volumen mientras se mueve (evita que suene a corte).
     public static let rampa: TimeInterval = 0.08
     /// Desvanecido al levantar el dedo.
@@ -17,7 +17,7 @@ public enum CurvaLapiz {
     public static func volumen(velocidad: Double) -> Float {
         guard velocidad > umbral else { return 0 }
         let t = min(1, (velocidad - umbral) / (saturacion - umbral))
-        return maximo * Float(pow(t, 0.6))
+        return maximo * Float(pow(t, 0.5))
     }
 }
 
