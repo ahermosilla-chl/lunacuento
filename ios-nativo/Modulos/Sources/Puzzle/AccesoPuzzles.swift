@@ -16,8 +16,11 @@ public enum CatalogoPuzzle {
     public static func imagenes() -> [ImagenPuzzle] {
         var salida: [ImagenPuzzle] = []
         for cuento in Biblioteca.catalogo.cuentos {
-            salida.append(ImagenPuzzle(id: "\(cuento.id)-portada", recurso: cuento.portada,
-                                       titulo: cuento.titulo, cuentoId: cuento.id, pagina: nil))
+            // ILUSTRACION-PENDIENTE: un cuento sin portada ni páginas ilustradas no aparece en Puzzle.
+            if Ilustraciones.url(cuento.portada) != nil {
+                salida.append(ImagenPuzzle(id: "\(cuento.id)-portada", recurso: cuento.portada,
+                                           titulo: cuento.titulo, cuentoId: cuento.id, pagina: nil))
+            }
             // Páginas cuya ilustración aún no llegó (cuentos nuevos): no se ofrecen como puzzle.
             for (i, pagina) in cuento.paginas.enumerated() where Ilustraciones.url(pagina.imagen) != nil {
                 salida.append(ImagenPuzzle(id: "\(cuento.id)-\(i + 1)", recurso: pagina.imagen,

@@ -4,9 +4,10 @@ import XCTest
 final class ContenidoTests: XCTestCase {
     func testCatalogoTieneTresCuentosYTresPronto() throws {
         let c = try Biblioteca.cargar()
-        XCTAssertEqual(c.cuentos.count, 6)
+        XCTAssertEqual(c.cuentos.count, 10)
         XCTAssertEqual(c.pronto.count, 0)
-        XCTAssertTrue(c.filtros.contains("school") && c.filtros.contains("sibling"))
+        XCTAssertEqual(c.filtros, ["dark", "share", "sleep", "school", "sibling", "brave", "feelings", "friend", "habits"])
+        for id in ["el-doctor-de-peluche", "un-dia-gris", "el-columpio-de-dos", "la-sonrisa-de-la-luna"] { XCTAssertNotNil(c.cuentos.first { $0.id == id }, id) }
         for f in c.filtros { XCTAssertNotNil(c.temas[f], "falta el nombre del tema \(f)") }
         XCTAssertEqual(c.nombrePorDefecto.es, "Emilia")
         XCTAssertEqual(c.nombrePorDefecto.en, "Emma")
@@ -26,9 +27,10 @@ final class ContenidoTests: XCTestCase {
 
     func testTodasLasIlustracionesExisten() throws {
         let c = try Biblioteca.cargar()
-        // Portadas: siempre. Páginas: la propia o, si aún no llegó, la portada (nunca falta imagen).
-        // Láminas de colorear de los cuentos nuevos: pendientes (Dibujo no las ofrece aún).
-        for cuento in c.cuentos {
+        // Portadas: siempre, salvo los 4 cuentos con ILUSTRACION-PENDIENTE (usan PortadaRespaldo y
+        // EscenaRespaldo). Páginas: la propia o, si aún no llegó, la portada.
+        let pendientes: Set<String> = ["el-doctor-de-peluche", "un-dia-gris", "el-columpio-de-dos", "la-sonrisa-de-la-luna"]
+        for cuento in c.cuentos where !pendientes.contains(cuento.id) || Ilustraciones.url(cuento.portada) != nil {
             XCTAssertNotNil(Ilustraciones.imagen(cuento.portada), "Falta la portada \(cuento.portada)")
             for p in cuento.paginas {
                 XCTAssertNotNil(Ilustraciones.imagen(Ilustraciones.nombrePagina(p.imagen, portada: cuento.portada)), p.imagen)
@@ -139,9 +141,9 @@ extension ContenidoTests {
 
 /// Cuentos nuevos: 6 páginas con audio ES/EN y respaldo de imagen.
 extension ContenidoTests {
-    func testLosSeisCuentosTienenSeisPaginasConAudioEnAmbosIdiomas() {
+    func testLosDiezCuentosTienenSeisPaginasConAudioEnAmbosIdiomas() {
         let cuentos = Biblioteca.catalogo.cuentos
-        XCTAssertEqual(cuentos.count, 6)
+        XCTAssertEqual(cuentos.count, 10)
         for c in cuentos {
             XCTAssertEqual(c.paginas.count, 6, c.id)
             for idioma in Idioma.allCases {
@@ -166,5 +168,21 @@ extension ContenidoTests {
         XCTAssertEqual(Ilustraciones.nombrePagina("no-existe", portada: c.portada), c.portada)
         let conImagen = try XCTUnwrap(Biblioteca.cuento(id: "la-lampara-de-la-luna")).paginas[0].imagen
         XCTAssertEqual(Ilustraciones.nombrePagina(conImagen, portada: "x"), conImagen)
+    }
+}
+
+/// Cuentos sin ilustraciones todavía (ILUSTRACION-PENDIENTE): respaldos sin crash.
+extension ContenidoTests {
+    func testCuentosSinIlustracionTienenEscenaYColorParaElRespaldo() throws {
+        for id in ["el-doctor-de-peluche", "un-dia-gris", "el-columpio-de-dos", "la-sonrisa-de-la-luna"] {
+            let c = try XCTUnwrap(Biblioteca.cuento(id: id))
+            XCTAssertTrue(c.color.hasPrefix("#") && c.color.count == 7, id)
+            XCTAssertFalse(c.temas.isEmpty, id)
+            for p in c.paginas { XCTAssertTrue(["day", "dusk", "night"].contains(p.escena.t), "\(id): \(p.escena.t)") }
+            // Sin imagen, el lector no recibe nada que pintar: PaginaIlustracion dibuja EscenaRespaldo.
+            if Ilustraciones.url(c.portada) == nil {
+                XCTAssertNil(Ilustraciones.imagen(Ilustraciones.nombrePagina(c.paginas[0].imagen, portada: c.portada)))
+            }
+        }
     }
 }

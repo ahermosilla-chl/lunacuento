@@ -243,7 +243,8 @@ struct LibroView: View {
     @ViewBuilder
     private func ladoIzquierdo(_ i: Int) -> some View {
         if i >= 0 && i < cuento.paginas.count {
-            PaginaIlustracion(nombre: Ilustraciones.nombrePagina(cuento.paginas[i].imagen, portada: cuento.portada), estilo: estilo)
+            PaginaIlustracion(nombre: Ilustraciones.nombrePagina(cuento.paginas[i].imagen, portada: cuento.portada), estilo: estilo,
+                              escena: cuento.paginas[i].escena, color: cuento.color)
         } else {
             PapelVacio(estilo: estilo)
         }
@@ -296,6 +297,11 @@ struct LibroView: View {
                     .resizable()
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .padding(tam.height * 0.07)
+            } else {
+                // ILUSTRACION-PENDIENTE: tapa de respaldo con el color del cuento.
+                PortadaRespaldo(titulo: cuento.titulo[idioma], colorHex: cuento.color, temas: cuento.temas)
+                    .aspectRatio(2.0 / 3.0, contentMode: .fit)
                     .padding(tam.height * 0.07)
             }
         }

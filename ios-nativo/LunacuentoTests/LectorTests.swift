@@ -150,10 +150,10 @@ final class ReducirMovimientoTests: XCTestCase {
 extension LectorTests {
     private var cuentos: [Cuento] { Biblioteca.catalogo.cuentos }
 
-    /// La Noche de cuentos recorre los 6 cuentos en orden (premium incluidos) y vuelve al primero.
+    /// La Noche de cuentos recorre los 10 cuentos en orden (premium incluidos) y vuelve al primero.
     func testLaColaSigueElOrdenYVuelveAlPrimero() throws {
         let ids = cuentos.map(\.id)
-        XCTAssertEqual(ids.count, 6)
+        XCTAssertEqual(ids.count, 10)
         for (i, id) in ids.enumerated() {
             XCTAssertEqual(ColaNoche.siguiente(despues: id, en: cuentos)?.id, ids[(i + 1) % ids.count])
         }

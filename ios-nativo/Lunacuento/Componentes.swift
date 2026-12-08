@@ -7,6 +7,10 @@ struct LibroPortada: View {
     let imagen: String
     let ancho: CGFloat
     var pronto = false
+    /// Datos para la portada de respaldo cuando la ilustración aún no existe.
+    var titulo = ""
+    var color = "#6D5BFF"
+    var temas: [String] = []
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -19,9 +23,11 @@ struct LibroPortada: View {
                     .saturation(pronto ? 0.6 : 1)
                     .shadow(color: Paleta.ink.opacity(0.35), radius: 8, x: 0, y: 8)
             } else {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Paleta.violetSoft)
+                // ILUSTRACION-PENDIENTE: portada de respaldo (color + ícono + título).
+                PortadaRespaldo(titulo: titulo, colorHex: color, temas: temas)
                     .frame(width: ancho, height: ancho * 1.5)
+                    .saturation(pronto ? 0.6 : 1)
+                    .shadow(color: Paleta.ink.opacity(0.35), radius: 8, x: 0, y: 8)
             }
             if pronto {
                 CintaPronto(L("inicio.pronto")).padding(8)
@@ -67,6 +73,8 @@ struct ChipFiltro: View {
         Button(action: accion) {
             Text(verbatim: titulo)
                 .font(.nunito(16, .extra, relativoA: .callout))
+                .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(colorTexto)
                 .padding(.horizontal, 18)
                 .frame(minHeight: 44)

@@ -16,6 +16,9 @@ struct PaginaIlustracion: View {
     let nombre: String
     let estilo: EstiloPagina
     var redondeo: CGFloat = 14
+    /// Para el respaldo cuando no hay ilustración de página ni portada.
+    var escena: Escena? = nil
+    var color = "#6D5BFF"
 
     var body: some View {
         ZStack {
@@ -28,6 +31,13 @@ struct PaginaIlustracion: View {
                             .resizable()
                             .scaledToFill()
                     }
+                    .clipShape(RoundedRectangle(cornerRadius: redondeo, style: .continuous))
+                    .padding(estilo.dormir ? 10 : 12)
+                    .brightness(estilo.dormir ? -0.25 : 0)
+            } else if let escena {
+                // ILUSTRACION-PENDIENTE: escena suave de respaldo (cielo, colinas, sol o luna).
+                EscenaRespaldo(momento: escena.t, luna: escena.moon ?? false, ventana: escena.win ?? false,
+                               amigos: escena.friends ?? false, colorHex: color)
                     .clipShape(RoundedRectangle(cornerRadius: redondeo, style: .continuous))
                     .padding(estilo.dormir ? 10 : 12)
                     .brightness(estilo.dormir ? -0.25 : 0)
@@ -91,7 +101,8 @@ struct PaginaUnica: View {
         GeometryReader { geo in
             let ancha = geo.size.width > 600
             VStack(spacing: 0) {
-                PaginaIlustracion(nombre: Ilustraciones.nombrePagina(cuento.paginas[indice].imagen, portada: cuento.portada), estilo: estilo)
+                PaginaIlustracion(nombre: Ilustraciones.nombrePagina(cuento.paginas[indice].imagen, portada: cuento.portada), estilo: estilo,
+                                  escena: cuento.paginas[indice].escena, color: cuento.color)
                     .frame(height: geo.size.height * (ancha ? 0.62 : 0.5))
                 PaginaTexto(
                     texto: personalizar(cuento.paginas[indice].texto[idioma], nombre: nombre),

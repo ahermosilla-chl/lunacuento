@@ -401,7 +401,10 @@ final class PuzzleTests: XCTestCase {
     func testTodasLasImagenesSonJugables() {
         let imagenes = CatalogoPuzzle.imagenes()
         let paginasConImagen = Biblioteca.catalogo.cuentos.flatMap(\.paginas).filter { Ilustraciones.url($0.imagen) != nil }.count
-        XCTAssertEqual(imagenes.count, Biblioteca.catalogo.cuentos.count + paginasConImagen, "portada + páginas con ilustración")
+        let portadasConImagen = Biblioteca.catalogo.cuentos.filter { Ilustraciones.url($0.portada) != nil }.count
+        XCTAssertEqual(imagenes.count, portadasConImagen + paginasConImagen, "portada + páginas con ilustración")
+        // ILUSTRACION-PENDIENTE: un cuento sin imágenes no ofrece puzzles (nunca un tablero vacío).
+        for imagen in imagenes { XCTAssertNotNil(Ilustraciones.url(imagen.recurso), imagen.id) }
         XCTAssertEqual(Set(imagenes.map(\.id)).count, imagenes.count, "sin duplicados")
     }
 

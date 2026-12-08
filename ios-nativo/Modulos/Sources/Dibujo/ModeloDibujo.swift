@@ -82,6 +82,16 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
         lienzo.overrideUserInterfaceStyle = .light // el papel es claro también de noche: colores fieles
         lienzo.isScrollEnabled = false
         lienzo.delegate = self
+        // Sonido de lápiz: observa los toques sin quitárselos a PencilKit.
+        let seguidor = SeguidorTrazo()
+        seguidor.alEmpezar = { [weak self] in
+            guard let self, self.herramienta.suenaComoLapiz else { return }
+            SonidoLapiz.compartido.empezar()
+        }
+        seguidor.alMover = { SonidoLapiz.compartido.mover(velocidad: $0) }
+        seguidor.alTerminar = { SonidoLapiz.compartido.terminar() }
+        lienzo.addGestureRecognizer(seguidor)
+        SonidoLapiz.compartido.precargar()
         aplicarHerramienta()
         if let imagen { analizar(imagen) }
     }
@@ -125,7 +135,7 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
             var nuevo = historial.actual
             nuevo.trazos = canvasView.drawing
             historial.registrar(nuevo)
-            Sonidos.tocar(.brush, haptica: false)
+            // El sonido del trazo ya lo da SonidoLapiz mientras se dibuja (antes: .brush al terminar).
         }
     }
 
@@ -226,5 +236,64 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
         }
         guard let png = imagen.pngData(), let pngMini = mini.pngData() else { return false }
         return (try? galeria.guardar(png: png, miniatura: pngMini)) != nil
+    }
+}
+
+extension Herramienta {
+    /// Pincel con sonido de lápiz (la goma y el balde no suenan mientras se arrastra).
+    var suenaComoLapiz: Bool { self != .goma && self != .balde }
+}
+
+/// Reconocedor que solo observa: sigue un dedo o el Pencil sobre el lienzo y avisa inicio,
+/// velocidad y fin. Nunca se reconoce, así PencilKit dibuja igual.
+final class SeguidorTrazo: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    var alEmpezar: (() -> Void)?
+    var alMover: ((Double) -> Void)?
+    var alTerminar: (() -> Void)?
+    private weak var toque: UITouch?
+    private var ultimo: (punto: CGPoint, tiempo: TimeInterval)?
+
+    init() {
+        super.init(target: nil, action: nil)
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+        delegate = self
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otro: UIGestureRecognizer) -> Bool { true }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard toque == nil, let t = touches.first else { return }
+        toque = t
+        ultimo = (t.location(in: view), t.timestamp)
+        alEmpezar?()
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let t = toque, touches.contains(t), let previo = ultimo else { return }
+        let punto = t.location(in: view)
+        let dt = t.timestamp - previo.tiempo
+        guard dt > 0 else { return }
+        let velocidad = hypot(punto.x - previo.punto.x, punto.y - previo.punto.y) / dt
+        ultimo = (punto, t.timestamp)
+        alMover?(Double(velocidad))
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { fin(touches) }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { fin(touches) }
+
+    private func fin(_ touches: Set<UITouch>) {
+        guard let t = toque, touches.contains(t) else { return }
+        toque = nil
+        ultimo = nil
+        alTerminar?()
+        state = .failed
+    }
+
+    override func reset() {
+        if toque != nil { alTerminar?() }
+        toque = nil
+        ultimo = nil
     }
 }

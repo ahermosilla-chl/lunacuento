@@ -155,3 +155,15 @@ final class DibujoTests: XCTestCase {
         XCTAssertEqual(DesafioPorton(a: 7, b: 5, opciones: [12]).pregunta(ingles: false), "¿Cuánto es siete más cinco?")
     }
 }
+
+/// Sonido de lápiz: solo los pinceles suenan; el lienzo lleva el observador de trazos.
+extension DibujoTests {
+    @MainActor
+    func testSoloLosPincelesSuenanComoLapiz() {
+        XCTAssertEqual(Herramienta.allCases.filter(\.suenaComoLapiz), [.crayon, .marcador, .lapiz, .acuarela])
+        let modelo = ModeloDibujo(lamina: nil)
+        let seguidor = modelo.lienzo.gestureRecognizers?.compactMap { $0 as? SeguidorTrazo }.first
+        XCTAssertNotNil(seguidor)
+        XCTAssertEqual(seguidor?.cancelsTouchesInView, false, "no le quita toques a PencilKit")
+    }
+}

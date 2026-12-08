@@ -28,6 +28,7 @@ struct EstanteView: View {
         let edad: String
         let minutos: Int?
         let portada: String
+        let color: String
         let pronto: Bool
         let temas: [String]
     }
@@ -35,11 +36,11 @@ struct EstanteView: View {
     private var visibles: [Item] {
         let cuentos = catalogo.cuentos.map {
             Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: $0.minutos,
-                 portada: $0.portada, pronto: false, temas: $0.temas)
+                 portada: $0.portada, color: $0.color, pronto: false, temas: $0.temas)
         }
         let pronto = catalogo.pronto.map {
             Item(id: $0.id, titulo: $0.titulo[idioma], edad: $0.edad, minutos: nil,
-                 portada: $0.portada, pronto: true, temas: $0.temas)
+                 portada: $0.portada, color: $0.color, pronto: true, temas: $0.temas)
         }
         return (cuentos + pronto).filter { filtro.admite(temas: $0.temas, edad: $0.edad) }
     }
@@ -216,7 +217,8 @@ struct EstanteView: View {
 
     @ViewBuilder
     private func portada(_ libro: Item) -> some View {
-        let imagen = LibroPortada(imagen: libro.portada, ancho: anchoPortada, pronto: libro.pronto)
+        let imagen = LibroPortada(imagen: libro.portada, ancho: anchoPortada, pronto: libro.pronto,
+                                  titulo: libro.titulo, color: libro.color, temas: libro.temas)
         if libro.pronto {
             imagen
                 .accessibilityElement(children: .ignore)

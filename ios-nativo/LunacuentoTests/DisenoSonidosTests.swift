@@ -1,5 +1,6 @@
 import XCTest
 import AVFoundation
+import UIKit
 @testable import Diseno
 
 /// Pruebas del motor de sonido (síntesis y ajuste). Cuentan como parte de DisenoTests.
@@ -122,6 +123,34 @@ extension DisenoTests {
         // Hoy la carpeta no trae .m4a: todos caen a la síntesis.
         for s in Sonido.allCases where ArchivosSonido.url(s) == nil {
             XCTAssertEqual(ArchivosSonido.muestras(s), SintesisSonidos.muestras(s))
+        }
+    }
+}
+
+/// Bucle de lápiz y portada de respaldo.
+extension DisenoTests {
+    func testCurvaLapizQuietoSilencioYRapidoMasFuerte() {
+        XCTAssertEqual(CurvaLapiz.volumen(velocidad: 0), 0)
+        XCTAssertEqual(CurvaLapiz.volumen(velocidad: CurvaLapiz.umbral), 0)
+        let lento = CurvaLapiz.volumen(velocidad: 200), rapido = CurvaLapiz.volumen(velocidad: 1000)
+        XCTAssertGreaterThan(lento, 0)
+        XCTAssertGreaterThan(rapido, lento)
+        XCTAssertEqual(CurvaLapiz.volumen(velocidad: 10_000), CurvaLapiz.maximo)
+        XCTAssertEqual(CurvaLapiz.rampa, 0.08, accuracy: 0.001)
+        XCTAssertEqual(CurvaLapiz.salida, 0.1, accuracy: 0.001)
+    }
+
+    func testArchivosDeLapizExisten() {
+        XCTAssertNotNil(ArchivosSonido.urlArchivo("lapiz_trazo_1"))
+        XCTAssertNotNil(ArchivosSonido.urlArchivo("lapiz_trazo_2"))
+    }
+
+    func testIconoDeRespaldoSegunTema() {
+        XCTAssertEqual(PortadaRespaldo.icono(temas: ["brave"]), "cross.case.fill")
+        XCTAssertEqual(PortadaRespaldo.icono(temas: ["x", "sleep"]), "moon.zzz.fill")
+        XCTAssertEqual(PortadaRespaldo.icono(temas: []), "book.closed.fill")
+        for tema in ["dark", "share", "sleep", "school", "sibling", "brave", "feelings", "friend", "habits"] {
+            XCTAssertNotNil(UIImage(systemName: PortadaRespaldo.icono(temas: [tema])), tema)
         }
     }
 }

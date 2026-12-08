@@ -385,6 +385,10 @@ struct InicioView: View {
                         .scaledToFill()
                         .frame(width: 52, height: 78)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                } else {
+                    // ILUSTRACION-PENDIENTE: portada de respaldo sin título (el título va al lado).
+                    PortadaRespaldo(titulo: cuento.titulo[idioma], colorHex: cuento.color, temas: cuento.temas, conTitulo: false)
+                        .frame(width: 52, height: 78)
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: L("continue.title"))
