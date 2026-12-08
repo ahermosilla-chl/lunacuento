@@ -215,20 +215,39 @@ extension DisenoTests {
     }
 }
 
-/// Bucles grabados: qué fuente suena según la sección y el modo dormir.
+/// Pistas grabadas: qué suena según la sección, el modo dormir y la pista elegida.
 extension DisenoTests {
-    func testFuenteDeMusicaSegunSeccionYDormir() {
+    func testFuenteDeMusicaSegunSeccionDormirYEleccion() {
         let todas: (FuenteMusica) -> Bool = { _ in true }
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: false, hay: todas), .juguetona)
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: todas), .cuentos)
-        XCTAssertEqual(FuenteMusica.elegir(dormir: true, lector: true, hay: todas), .sintetica)
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: { $0 != .cuentos }), .sintetica)
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: false, hay: todas), .pista(.juguetona))
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: todas), .pista(.cuentos))
+        XCTAssertEqual(FuenteMusica.elegir(dormir: true, lector: true, hay: todas), .pista(.arrullo), "dormir por defecto = Arrullo")
+        XCTAssertEqual(FuenteMusica.elegir(dormir: true, lector: true, elegida: .bosque, hay: todas), .pista(.bosque))
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, elegida: .nubes, hay: todas), .pista(.nubes))
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: false, elegida: .nubes, hay: todas), .pista(.juguetona), "fuera del lector, juguetona")
+        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: { _ in false }), .sintetica)
     }
 
-    func testLosBuclesDeMusicaEstanEnElPaquete() {
-        for f in FuenteMusica.allCases {
-            guard let nombre = f.archivo else { continue }
-            XCTAssertNotNil(ArchivosSonido.urlArchivo(nombre), nombre)
+    func testLasSeisPistasEstanEnElPaquete() {
+        XCTAssertEqual(PistaMusica.allCases.count, 6)
+        for p in PistaMusica.allCases {
+            XCTAssertNotNil(MusicaFondo.url(p), p.archivo)
+            XCTAssertFalse(p.nombre.es.isEmpty)
+            XCTAssertFalse(p.nombre.en.isEmpty)
         }
+    }
+
+    func testLaPistaElegidaSePersiste() {
+        let anterior = MusicaFondo.defaults, sinMotor = MusicaFondo.sinMotor
+        let ud = UserDefaults(suiteName: "pista-\(UUID().uuidString)")!
+        MusicaFondo.defaults = ud
+        MusicaFondo.sinMotor = true
+        defer { MusicaFondo.defaults = anterior; MusicaFondo.sinMotor = sinMotor }
+        XCTAssertNil(MusicaFondo.pistaElegida, "por defecto, automática")
+        MusicaFondo.pistaElegida = .bosque
+        XCTAssertEqual(ud.string(forKey: MusicaFondo.clavePista), "bosque")
+        XCTAssertEqual(MusicaFondo.pistaElegida, .bosque)
+        MusicaFondo.pistaElegida = nil
+        XCTAssertNil(MusicaFondo.pistaElegida)
     }
 }

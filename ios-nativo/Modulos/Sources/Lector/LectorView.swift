@@ -178,6 +178,7 @@ public struct LectorView: View {
                 .frame(maxWidth: .infinity)
 
             BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
+            MenuPistas(enLector: true) // elegir pista (también en la noche de cuentos)
             BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
             menuDormir
         }

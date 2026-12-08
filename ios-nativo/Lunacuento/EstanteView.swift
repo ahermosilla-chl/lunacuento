@@ -116,6 +116,7 @@ struct EstanteView: View {
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 8) {
                 botonNoche
+                MenuPistas(enLector: false)
                 BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
                 BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
             }

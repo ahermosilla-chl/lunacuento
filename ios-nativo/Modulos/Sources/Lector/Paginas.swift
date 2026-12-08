@@ -91,7 +91,7 @@ struct PaginaUnica: View {
         GeometryReader { geo in
             let ancha = geo.size.width > 600
             VStack(spacing: 0) {
-                PaginaIlustracion(nombre: cuento.paginas[indice].imagen, estilo: estilo)
+                PaginaIlustracion(nombre: Ilustraciones.nombrePagina(cuento.paginas[indice].imagen, portada: cuento.portada), estilo: estilo)
                     .frame(height: geo.size.height * (ancha ? 0.62 : 0.5))
                 PaginaTexto(
                     texto: personalizar(cuento.paginas[indice].texto[idioma], nombre: nombre),

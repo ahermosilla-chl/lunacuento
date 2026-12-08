@@ -20,7 +20,8 @@ public enum CatalogoPuzzle {
             let gratis = salida.isEmpty
             salida.append(ImagenPuzzle(id: "\(cuento.id)-portada", recurso: cuento.portada,
                                        titulo: cuento.titulo, cuentoId: cuento.id, pagina: nil, esGratis: gratis))
-            for (i, pagina) in cuento.paginas.enumerated() {
+            // Páginas cuya ilustración aún no llegó (cuentos nuevos): no se ofrecen como puzzle.
+            for (i, pagina) in cuento.paginas.enumerated() where Ilustraciones.url(pagina.imagen) != nil {
                 salida.append(ImagenPuzzle(id: "\(cuento.id)-\(i + 1)", recurso: pagina.imagen,
                                            titulo: cuento.titulo, cuentoId: cuento.id, pagina: i + 1, esGratis: false))
             }

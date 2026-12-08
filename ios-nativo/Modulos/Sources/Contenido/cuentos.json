@@ -612,7 +612,9 @@
  "filtros": [
   "dark",
   "share",
-  "sleep"
+  "sleep",
+  "school",
+  "sibling"
  ],
  "nombrePorDefecto": {
   "es": "Emilia",

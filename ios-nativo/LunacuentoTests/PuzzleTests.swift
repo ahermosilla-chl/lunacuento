@@ -400,7 +400,8 @@ final class PuzzleTests: XCTestCase {
 
     func testSoloElPrimerPuzzleEsGratis() {
         let imagenes = CatalogoPuzzle.imagenes()
-        XCTAssertEqual(imagenes.count, Biblioteca.catalogo.cuentos.count * 7, "portada + 6 páginas por cuento")
+        let paginasConImagen = Biblioteca.catalogo.cuentos.flatMap(\.paginas).filter { Ilustraciones.url($0.imagen) != nil }.count
+        XCTAssertEqual(imagenes.count, Biblioteca.catalogo.cuentos.count + paginasConImagen, "portada + páginas con ilustración")
         XCTAssertEqual(imagenes.filter(\.esGratis).count, 1)
         XCTAssertTrue(imagenes[0].esGratis)
         let bloqueado = AccesoPuzzlesFijo(todo: false)

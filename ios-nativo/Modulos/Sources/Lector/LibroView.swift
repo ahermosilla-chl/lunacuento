@@ -243,7 +243,7 @@ struct LibroView: View {
     @ViewBuilder
     private func ladoIzquierdo(_ i: Int) -> some View {
         if i >= 0 && i < cuento.paginas.count {
-            PaginaIlustracion(nombre: cuento.paginas[i].imagen, estilo: estilo)
+            PaginaIlustracion(nombre: Ilustraciones.nombrePagina(cuento.paginas[i].imagen, portada: cuento.portada), estilo: estilo)
         } else {
             PapelVacio(estilo: estilo)
         }

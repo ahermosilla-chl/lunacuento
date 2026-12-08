@@ -4,8 +4,11 @@ import XCTest
 final class ContenidoTests: XCTestCase {
     func testCatalogoTieneTresCuentosYTresPronto() throws {
         let c = try Biblioteca.cargar()
-        XCTAssertEqual(c.cuentos.count, 3)
-        XCTAssertEqual(c.pronto.count, 3)
+        XCTAssertEqual(c.cuentos.count, 6)
+        XCTAssertEqual(c.pronto.count, 0)
+        XCTAssertTrue(c.filtros.contains("school") && c.filtros.contains("sibling"))
+        for f in c.filtros { XCTAssertNotNil(c.temas[f], "falta el nombre del tema \(f)") }
+        XCTAssertTrue(c.cuentos.filter { ["primer-dia-de-jardin", "un-hermanito-en-casa", "adios-chupete"].contains($0.id) }.allSatisfy(\.premium))
         XCTAssertEqual(c.nombrePorDefecto.es, "Emilia")
         XCTAssertEqual(c.nombrePorDefecto.en, "Emma")
     }
@@ -22,22 +25,22 @@ final class ContenidoTests: XCTestCase {
         }
     }
 
-    func testSoloElDragonEsPremium() throws {
+    func testPremiumSonElDragonYLosTresNuevos() throws {
         let c = try Biblioteca.cargar()
-        XCTAssertEqual(c.cuentos.filter(\.premium).map(\.id), ["el-dragon-que-no-podia-dormir"])
+        XCTAssertEqual(c.cuentos.filter(\.premium).map(\.id), ["el-dragon-que-no-podia-dormir", "primer-dia-de-jardin", "un-hermanito-en-casa", "adios-chupete"])
     }
 
     func testTodasLasIlustracionesExisten() throws {
         let c = try Biblioteca.cargar()
-        var nombres: [String] = []
+        // Portadas: siempre. Páginas: la propia o, si aún no llegó, la portada (nunca falta imagen).
+        // Láminas de colorear de los cuentos nuevos: pendientes (Dibujo no las ofrece aún).
         for cuento in c.cuentos {
-            nombres += [cuento.portada, cuento.colorear] + cuento.paginas.map(\.imagen)
+            XCTAssertNotNil(Ilustraciones.imagen(cuento.portada), "Falta la portada \(cuento.portada)")
+            for p in cuento.paginas {
+                XCTAssertNotNil(Ilustraciones.imagen(Ilustraciones.nombrePagina(p.imagen, portada: cuento.portada)), p.imagen)
+            }
         }
-        nombres += c.pronto.map(\.portada)
-        XCTAssertEqual(nombres.count, 27)
-        for nombre in nombres {
-            XCTAssertNotNil(Ilustraciones.imagen(nombre), "Falta la ilustración \(nombre)")
-        }
+        for p in c.pronto { XCTAssertNotNil(Ilustraciones.imagen(p.portada)) }
     }
 
     func testPersonalizarReemplazaElNombre() {
@@ -137,5 +140,37 @@ extension ContenidoTests {
         // Las palabras grabadas coinciden en número con las del texto (se emparejan por orden).
         let texto = personalizar(c.paginas[0].texto[.es], nombre: p.nombreGrabado)
         XCTAssertEqual(texto.split(whereSeparator: \.isWhitespace).count, p.palabras.count)
+    }
+}
+
+/// Cuentos nuevos: 6 páginas con audio ES/EN y respaldo de imagen.
+extension ContenidoTests {
+    func testLosSeisCuentosTienenSeisPaginasConAudioEnAmbosIdiomas() {
+        let cuentos = Biblioteca.catalogo.cuentos
+        XCTAssertEqual(cuentos.count, 6)
+        for c in cuentos {
+            XCTAssertEqual(c.paginas.count, 6, c.id)
+            for idioma in Idioma.allCases {
+                for i in 0 ..< 6 {
+                    let p = Narraciones.pagina(cuento: c.id, idioma: idioma, indice: i)
+                    XCTAssertNotNil(p, "\(c.id) \(idioma.rawValue)-\(i + 1)")
+                    if let p {
+                        let texto = personalizar(c.paginas[i].texto[idioma], nombre: p.nombreGrabado)
+                        XCTAssertEqual(texto.split(whereSeparator: \.isWhitespace).count, p.palabras.count, "\(c.id) \(idioma.rawValue)-\(i + 1)")
+                    }
+                }
+            }
+        }
+    }
+
+    func testUnaPaginaSinImagenUsaLaPortada() throws {
+        let c = try XCTUnwrap(Biblioteca.cuento(id: "primer-dia-de-jardin"))
+        let pagina = c.paginas[0].imagen
+        if Ilustraciones.url(pagina) == nil {
+            XCTAssertEqual(Ilustraciones.nombrePagina(pagina, portada: c.portada), c.portada)
+        }
+        XCTAssertEqual(Ilustraciones.nombrePagina("no-existe", portada: c.portada), c.portada)
+        let conImagen = try XCTUnwrap(Biblioteca.cuento(id: "la-lampara-de-la-luna")).paginas[0].imagen
+        XCTAssertEqual(Ilustraciones.nombrePagina(conImagen, portada: "x"), conImagen)
     }
 }

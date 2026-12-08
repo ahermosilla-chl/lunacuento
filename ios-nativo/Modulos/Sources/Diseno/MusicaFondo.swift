@@ -263,6 +263,33 @@ public enum MusicaFondo {
         MotorMusica.compartido.lector = activo
     }
 
+    static let clavePista = "lc_music_track"
+
+    /// Pista elegida por el niño para el lector y la noche de cuentos (nil = automática). Se guarda y se
+    /// aplica al momento con fundido, sin cortar el bucle ni la lista.
+    public static var pistaElegida: PistaMusica? {
+        get { defaults.string(forKey: clavePista).flatMap(PistaMusica.init(rawValue:)) }
+        set {
+            defaults.set(newValue?.rawValue, forKey: clavePista)
+            guard !sinMotor else { return }
+            MotorMusica.compartido.cambiarFuente()
+        }
+    }
+
+    /// Vista previa: la pista suena ~8 s (con fundido) y luego vuelve la que corresponde. En el lector no
+    /// hace falta: elegirla ya la hace sonar.
+    public static func previsualizar(_ pista: PistaMusica, segundos: Double = 8) {
+        guard !sinMotor, activada else { return }
+        let motor = MotorMusica.compartido
+        motor.vistaPrevia = pista
+        DispatchQueue.main.asyncAfter(deadline: .now() + segundos) {
+            if motor.vistaPrevia == pista { motor.vistaPrevia = nil }
+        }
+    }
+
+    /// URL de una pista en el paquete.
+    public static func url(_ pista: PistaMusica) -> URL? { ArchivosSonido.urlArchivo(pista.archivo) }
+
     /// Noche de cuentos: la música sigue con la pantalla bloqueada (no se pausa en segundo plano).
     public static func mantenerEnFondo(_ activo: Bool) {
         guard !sinMotor else { return }
@@ -291,24 +318,61 @@ public enum MusicaFondo {
     }
 }
 
-/// Qué suena: los bucles grabados (alegres) o la música sintetizada suave (modo dormir o si falta el archivo).
-enum FuenteMusica: CaseIterable {
-    case sintetica, juguetona, cuentos
+/// Las 6 pistas grabadas que el niño puede elegir (en bucle continuo, `Resources/Sonidos/musica_<id>.m4a`).
+public enum PistaMusica: String, CaseIterable, Identifiable, Sendable {
+    case juguetona, cuentos, arrullo, bosque, nubes, aventura
 
-    /// Archivo del bucle en `Resources/Sonidos`.
-    var archivo: String? {
+    public var id: String { rawValue }
+    public var archivo: String { "musica_\(rawValue)" }
+
+    public var nombre: (es: String, en: String) {
         switch self {
-        case .sintetica: return nil
-        case .juguetona: return "musica_juguetona"
-        case .cuentos: return "musica_cuentos"
+        case .juguetona: return ("Juguetona", "Playful")
+        case .cuentos: return ("Cuentos", "Stories")
+        case .arrullo: return ("Arrullo", "Lullaby")
+        case .bosque: return ("Bosque", "Forest")
+        case .nubes: return ("Nubes", "Clouds")
+        case .aventura: return ("Aventura", "Adventure")
         }
     }
 
-    /// Puro: dormir → sintetizada; lector → cuentos; resto → juguetona (si su bucle existe).
-    static func elegir(dormir: Bool, lector: Bool, hay: (FuenteMusica) -> Bool) -> FuenteMusica {
-        if dormir { return .sintetica }
-        let deseada: FuenteMusica = lector ? .cuentos : .juguetona
-        return hay(deseada) ? deseada : .sintetica
+    public var simbolo: String {
+        switch self {
+        case .juguetona: return "sparkles"
+        case .cuentos: return "book.fill"
+        case .arrullo: return "moon.zzz.fill"
+        case .bosque: return "leaf.fill"
+        case .nubes: return "cloud.fill"
+        case .aventura: return "map.fill"
+        }
+    }
+}
+
+/// Qué suena: una pista grabada o la música sintetizada suave (solo si falta el archivo de la pista).
+enum FuenteMusica: Hashable {
+    case sintetica
+    case pista(PistaMusica)
+
+    static var todas: [FuenteMusica] { [.sintetica] + PistaMusica.allCases.map { .pista($0) } }
+
+    /// Archivo del bucle en `Resources/Sonidos`.
+    var archivo: String? {
+        if case let .pista(p) = self { return p.archivo }
+        return nil
+    }
+
+    /// Pura. Fuera del lector: Juguetona. En el lector: la pista elegida por el niño; si no eligió,
+    /// Cuentos (y Arrullo en modo dormir). Si falta el archivo, la sintetizada suave.
+    static func elegir(dormir: Bool, lector: Bool, elegida: PistaMusica? = nil, hay: (FuenteMusica) -> Bool) -> FuenteMusica {
+        let deseada: PistaMusica
+        if !lector && !dormir {
+            deseada = .juguetona
+        } else if let e = elegida {
+            deseada = e
+        } else {
+            deseada = dormir ? .arrullo : .cuentos
+        }
+        return hay(.pista(deseada)) ? .pista(deseada) : .sintetica
     }
 }
 
@@ -322,6 +386,8 @@ final class MotorMusica {
     var lector = false { didSet { if lector != oldValue { cambiarFuente() } } }
     var narrando = false
     var atenuacion: Float = 1
+    /// Pista que suena unos segundos como vista previa (al tocarla en el selector fuera del lector).
+    var vistaPrevia: PistaMusica? { didSet { cambiarFuente() } }
 
     private let motor = AVAudioEngine()
     private let nodo = AVAudioPlayerNode()
@@ -367,7 +433,7 @@ final class MotorMusica {
         motor.attach(nodo)
         motor.connect(nodo, to: motor.mainMixerNode, format: formato)
         nodo.volume = 0
-        for f in FuenteMusica.allCases {
+        for f in FuenteMusica.todas {
             guard let nombre = f.archivo,
                   let url = Bundle.module.url(forResource: nombre, withExtension: "m4a", subdirectory: ArchivosSonido.carpeta),
                   let archivo = try? AVAudioFile(forReading: url) else { continue }
@@ -404,7 +470,8 @@ final class MotorMusica {
     }
 
     private func elegirFuente() -> FuenteMusica {
-        FuenteMusica.elegir(dormir: dormir, lector: lector) { archivosBucle[$0] != nil }
+        if let p = vistaPrevia, archivosBucle[.pista(p)] != nil { return .pista(p) }
+        return FuenteMusica.elegir(dormir: dormir, lector: lector, elegida: MusicaFondo.pistaElegida) { archivosBucle[$0] != nil }
     }
 
     func iniciar() {
@@ -456,8 +523,8 @@ final class MotorMusica {
         aplicarNivel(duracion: 0.5)
     }
 
-    /// Cambio de sección (lector ↔ resto) o de modo dormir: funde a la nueva fuente.
-    private func cambiarFuente() {
+    /// Cambio de sección (lector ↔ resto), de modo dormir o de pista elegida: funde a la nueva fuente.
+    func cambiarFuente() {
         let nueva = elegirFuente()
         guard nueva != fuente else { return }
         fuente = nueva
@@ -550,6 +617,7 @@ final class MotorMusica {
             for (f, n) in self.nodosBucle where f != activa {
                 n.stop()
                 self.buclesSonando.remove(f)
+                self.buffersBucle[f] = nil // ~23 MB por pista: solo se guarda la que suena
             }
             if activa != .sintetica { self.generacion += 1; self.nodo.stop() }
         }
@@ -571,7 +639,7 @@ final class MotorMusica {
             guard let self else { t.invalidate(); return }
             k += 1
             let x = Float(k) / Float(pasos)
-            for f in FuenteMusica.allCases {
+            for f in FuenteMusica.todas {
                 let desde = inicio[f] ?? 0
                 let hasta: Float = f == activa ? meta : 0
                 self.volumen(f, desde + (hasta - desde) * x)
@@ -619,6 +687,49 @@ final class MotorMusica {
                 }
             }
         }
+    }
+}
+
+/// Selector de música: "Automática" y las 6 pistas, con su nombre ES/EN. Tocar una la elige (se guarda) y
+/// la hace sonar: en el lector queda puesta; fuera, suena unos segundos como vista previa.
+public struct MenuPistas: View {
+    @AppStorage(MusicaFondo.clavePista) private var guardada = ""
+    private let sobreNoche: Bool
+    private let enLector: Bool
+
+    public init(sobreNoche: Bool = true, enLector: Bool) {
+        self.sobreNoche = sobreNoche
+        self.enLector = enLector
+    }
+
+    static var ingles: Bool { Bundle.main.preferredLocalizations.first?.hasPrefix("en") ?? false }
+    static func nombre(_ p: PistaMusica) -> String { ingles ? p.nombre.en : p.nombre.es }
+
+    public var body: some View {
+        Menu {
+            Button {
+                MusicaFondo.pistaElegida = nil
+                guardada = ""
+            } label: {
+                Label(Self.ingles ? "Automatic" : "Automática", systemImage: guardada.isEmpty ? "checkmark" : "wand.and.stars")
+            }
+            ForEach(PistaMusica.allCases) { p in
+                Button {
+                    MusicaFondo.pistaElegida = p
+                    guardada = p.rawValue
+                    if !enLector { MusicaFondo.previsualizar(p) }
+                } label: {
+                    Label(Self.nombre(p), systemImage: guardada == p.rawValue ? "checkmark" : p.simbolo)
+                }
+            }
+        } label: {
+            Image(systemName: "music.note.list")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(sobreNoche ? Paleta.moonText : Paleta.violetInk)
+                .frame(width: 48, height: 48)
+                .background(Circle().fill(sobreNoche ? Paleta.night2 : Paleta.violetSoft))
+        }
+        .accessibilityLabel(Self.ingles ? "Choose music" : "Elegir música")
     }
 }
 
