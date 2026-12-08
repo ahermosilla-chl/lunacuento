@@ -36,10 +36,10 @@ Marca cada punto en el PR como cumplido, pendiente o no aplica a la fase.
 - [ ] Modo dormir: papel oscuro, voz lenta, temporizador 10/20, "Buenas noches, {nombre}", pantalla activa.
 
 ## Dibujo (F2)
-- [ ] PencilKit: dedo y Pencil, rechazo de palma, 4 herramientas, goma, deshacer/rehacer.
-- [ ] Paleta de círculos grandes.
-- [ ] Relleno por píxeles portado de `raster-fill.ts`, con pruebas y sin fugas por huecos pequeños.
-- [ ] Galería local. Compartir/exportar solo tras el portón.
+- [x] PencilKit: dedo y Pencil, rechazo de palma, 4 herramientas, goma, deshacer/rehacer.
+- [x] Paleta de círculos grandes.
+- [x] Relleno por píxeles portado de `raster-fill.ts`, con pruebas y sin fugas por huecos pequeños.
+- [x] Galería local. Compartir/exportar solo tras el portón.
 
 ## Puzzle (F3)
 - [ ] Piezas con lengüetas (`Path`), arrastre con dedo o Pencil, imán con háptica y sonido.

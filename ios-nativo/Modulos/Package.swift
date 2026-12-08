@@ -23,7 +23,7 @@ let package = Package(
         ]),
         .target(name: "Lector", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Puzzle", dependencies: ["Diseno", "Contenido"]),
-        .target(name: "Dibujo", dependencies: ["Diseno", "Contenido"]),
+        .target(name: "Dibujo", dependencies: ["Diseno", "Contenido"], resources: [.process("Resources")]),
         .target(name: "Compras"),
     ],
     swiftLanguageModes: [.v5]

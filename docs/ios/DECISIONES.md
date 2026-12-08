@@ -45,3 +45,14 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Argumentos de depuración**: `-pantalla puzzle|puzzlejuego`, `-puzzleImagen id`, `-dificultad N`, `-piezasColocadas N` (solo DEBUG).
 - **Arrastre sin reescribir el estado**: la posición de la pieza que se mueve vive en el `@State` de su propia vista (`PiezaArrastrable`); `EstadoPuzzle` se escribe una sola vez al soltar. Medición con 24 piezas en simulador de iPad: pendiente (ver PR).
 - **Ayuda visual**: "Guía" muestra la imagen al 35 % y el contorno sólido de las piezas sin colocar (con lengüetas). "Pista" elige siempre una pieza suelta: esquinas, luego bordes, luego interior (menor número primero, determinista), la resalta con su hueco ~3 s con pulso (quieto con Reducir movimiento) y la anuncia con VoiceOver. Sin límite ni puntaje.
+
+## F2 Dibujo
+
+- **Un solo historial** (`Historial<EstadoDibujo>`) con instantáneas de trazos PencilKit + rellenos: deshacer/rehacer cubre pincel y balde en orden. No se usa el `undoManager` de PencilKit.
+- **Capas**: papel blanco → rellenos del balde (por etiqueta, `RellenoRaster.swift`) → trazos PencilKit → línea de la lámina con *multiplicar* encima. Así el color nunca tapa la línea.
+- **Tocar la línea no pinta**: a diferencia de la web, `region(x:y:)` devuelve 0 sobre píxeles de línea originales, aunque la etiqueta se extienda debajo para el color.
+- El análisis de la lámina corre en segundo plano al abrirla; el balde funciona cuando termina (fracción de segundo).
+- Los trazos se escalan si el lienzo cambia de tamaño (girar el iPad).
+- El papel y los colores son siempre claros (también de noche): el dibujo es una hoja.
+- `PortonAdultos` mínimo en Diseno (suma escrita con palabras, 4 respuestas). F4 lo reutiliza para compras y ajustes.
+- `AccesoLaminasTemporal`: en DEBUG todo libre; en Release solo `gratis` (3 láminas) hasta F4.
