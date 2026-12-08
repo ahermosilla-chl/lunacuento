@@ -99,7 +99,7 @@ struct InicioView: View {
         if regular && tam.width > tam.height {
             // iPad horizontal: cielo a la izquierda, tarjetas a la derecha.
             let alturaExtras = (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
-            let altura = min(max((tam.height - 140 - CGFloat(alturaExtras)) / 3, 136), 290)
+            let altura = min(max((tam.height - 200 - CGFloat(alturaExtras)) / 3, 136), 290)
             HStack(spacing: 0) {
                 cielo(enfoqueX: 0.2, fraccion: nil)
                     .frame(width: tam.width * 0.48, height: tam.height)
@@ -109,7 +109,8 @@ struct InicioView: View {
                         extras
                     }
                     .padding(28)
-                    .padding(.top, 20)
+                    // La barra de pestañas de iPadOS flota arriba: el contenido empieza debajo de ella.
+                    .padding(.top, 64)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(maxWidth: .infinity)
