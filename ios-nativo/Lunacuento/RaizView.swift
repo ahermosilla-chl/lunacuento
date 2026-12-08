@@ -2,11 +2,12 @@ import SwiftUI
 import Contenido
 import Diseno
 import Puzzle
+import Dibujo
 import Lector
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
-    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego
+    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo
 
     static var inicial: Pantalla {
         UserDefaults.standard.string(forKey: "pantalla").flatMap(Pantalla.init(rawValue:)) ?? .inicio
@@ -73,7 +74,7 @@ struct RaizView: View {
                 PuzzleRaizView()
                     .tabItem { Label(L("inicio.puzzle"), systemImage: "puzzlepiece.extension.fill") }
                     .tag(2)
-                PestanaPronto(acceso: .dibujo)
+                DibujoRaizView()
                     .tabItem { Label(L("inicio.dibujo"), systemImage: "paintbrush.pointed.fill") }
                     .tag(3)
             }
@@ -84,6 +85,9 @@ struct RaizView: View {
             PuzzleRaizView()
         case .puzzlejuego:
             puzzleDirecto
+        case .dibujo:
+            // Capturas: -dibujoDemo libre | galeria | <id de lámina>.
+            DibujoRaizView(demo: UserDefaults.standard.string(forKey: "dibujoDemo"))
         case .lector, .dormir, .final:
             lectorDirecto
         case .diseno:
