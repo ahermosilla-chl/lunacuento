@@ -7,7 +7,8 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 cd "$AQUI/.."
 
 BUNDLE_PRUEBAS="com.lunacuento.app.dev"   # solo pruebas: el com.lunacuento.app real queda libre para la cuenta de pago
-CARPETA="build-dispositivo"
+CARPETA="${CARPETA_BUILD:-build-dispositivo}"   # iphone.sh usa otra carpeta para poder compilar a la vez que el iPad
+TIPO="${TIPO_DISPOSITIVO:-iPad}"                 # iPad (por defecto) o iPhone
 REGISTRO="$CARPETA/ipad.log"
 mkdir -p "$CARPETA"
 
@@ -148,11 +149,11 @@ fi
 
 # macOS trae bash 3.2: nada de mapfile. Líneas: udid <TAB> nombre <TAB> iOS <TAB> modo de desarrollador <TAB> conexión
 LISTA="$(python3 -I - "$JSON" <<'PY'
-import json, sys
+import json, os, sys
 datos = json.load(open(sys.argv[1]))
 for d in datos.get("result", {}).get("devices", []):
     hw, props, con = d.get("hardwareProperties", {}), d.get("deviceProperties", {}), d.get("connectionProperties", {})
-    if hw.get("deviceType") != "iPad":
+    if hw.get("deviceType") != os.environ.get("TIPO_DISPOSITIVO", "iPad"):
         continue
     udid = hw.get("udid") or d.get("identifier", "")
     print("\t".join([udid, props.get("name", "iPad"), props.get("osVersionNumber", "?"),
