@@ -19,8 +19,8 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 - **Sitio 100 % estático** (`output: "export"`, carpeta `out/`) para empaquetarlo como app con **Capacitor** (iOS y Android). Sin middleware, sin rutas de servidor, sin cookies ni SSR. Todas las rutas se generan con `generateStaticParams`.
 - Rutas por idioma: `/es/...` y `/en/...`; `/` redirige **en el cliente** según el idioma guardado o `navigator.languages`.
 - Todo local para poder leer sin conexión: ilustraciones en el repo, fuentes embebidas con `next/font` (nada de CDN obligatorio).
-- Monetización: **compras dentro de la app** (pago único no consumible, US$7,99) con App Store / Google Play. *(Modelo anterior; en iOS rige la app de pago al descargar, ver nota de arriba.)* **Sin Supabase ni Lemon Squeezy por ahora.**
-- La web (Vercel u otro hosting estático) es vitrina: botones a App Store y Google Play (`src/lib/stores.ts`, marcadores `[APP_STORE_URL]` y `[PLAY_STORE_URL]` hasta publicar).
+- Monetización: **app de pago único de US$4,99 en la App Store**, sin compras dentro de la app ni RevenueCat (ver nota de arriba). **Sin Supabase ni Lemon Squeezy.**
+- La web (Vercel u otro hosting estático) es vitrina: un solo botón a la App Store (`src/lib/stores.ts`, marcador `[APP_STORE_URL]` hasta publicar). Sin Google Play (Android en pausa).
 
 ## Referencias en el repo
 
@@ -33,7 +33,7 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 
 ## Fases
 
-1. **Web y lector** (prioridad): home vitrina, estante, lector-libro, colorear, planes (gratis vs. Biblioteca completa · US$7,99 · pago único, con botones a las tiendas, sin cobro), selector ES/EN. Compatible con exportación estática.
+1. **Web y lector** (prioridad): home vitrina, estante, lector-libro, colorear, planes (una sola tarjeta: la app completa · US$4,99 · pago único, con botón a la App Store, sin cobro), selector ES/EN. Compatible con exportación estática.
 2. **(En pausa; reemplazada por la app nativa iOS, ver `docs/ios/ESPECIFICACION.md`)** App con Capacitor + compras dentro de la app: empaquetar `out/` para iOS y Android, compra no consumible "Biblioteca completa", restaurar compras, bloqueo de cuentos `premium` sin compra.
 3. **Imágenes**: ilustraciones definitivas con la API de OpenAI, **siempre modelo `gpt-image-2`**, con una guía de estilo única para que todos los cuentos se vean de la misma familia aunque los personajes cambien. Se guardan como archivos locales.
 4. **Voz**: narración con ElevenLabs usando el endpoint con timestamps para iluminar palabra por palabra. Hasta entonces, `speechSynthesis` del navegador como respaldo. Audios locales.
@@ -106,11 +106,11 @@ Tokens (modo claro; el modo oscuro usa los mismos nombres en `globals.css`):
 - Mi biblioteca: sigue leyendo, favoritos, leídos y mis dibujos; estado vacío y esqueleto de carga.
 - Persistencia solo en `localStorage` del dispositivo: `lc_name` (nombre), `lc_library` (progreso, favoritos, leídos), `lc_paint` (dibujos pintados), `lc_lang`, `lc_biblioteca` (copia de la compra). Sin avatar, foto, campanita de notificaciones ni perfiles.
 - Ilustraciones definitivas: `docs/guia-ilustracion.md` (estilo único) y `scripts/generar-ilustraciones.mjs` (se ejecuta en la Mac del dueño con `OPENAI_API_KEY` del entorno, siempre `gpt-image-2`, tope de gasto 8 US$ con contador). Salen a `public/ilustraciones/` + `manifest.json`; la web usa el manifiesto y, si falta una imagen, el placeholder vectorial marcado `ILUSTRACION-PENDIENTE` (`grep -rn ILUSTRACION-PENDIENTE src`). **No generar imágenes ni audio sin autorización**; nunca guardar la clave en el repo.
-- Compras, portón para adultos, modo app nativa y `NEXT_PUBLIC_MODO_PRUEBA` se mantienen: acciones sensibles solo detrás del portón; sin enlaces externos ni publicidad en las vistas infantiles.
+- Portón para adultos y modo app nativa se mantienen: acciones sensibles solo detrás del portón; sin enlaces externos ni publicidad en las vistas infantiles. (Compras y `NEXT_PUBLIC_MODO_PRUEBA` se eliminaron con el modelo de pago único.)
 
 ## Datos y seguridad
 
-- Sin backend propio por ahora: no hay cuentas ni base de datos. La compra la valida la tienda (App Store / Google Play) en la fase 2.
+- Sin backend propio por ahora: no hay cuentas ni base de datos. El pago lo cobra la App Store al descargar; la app no valida compras.
 - Nunca guardar claves en el repo. Si una fase futura necesita variables, documentarlas en `.env.example` con valores vacíos.
 - El sitio debe funcionar completo (cuentos gratis, estante, colorear) sin conexión una vez cargado y sin ninguna variable de entorno.
 
