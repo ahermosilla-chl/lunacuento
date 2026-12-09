@@ -284,4 +284,36 @@ extension DibujoTests {
         XCTAssertTrue(c.point(inside: CGPoint(x: 150, y: 100), with: nil), "centro visible")
         XCTAssertFalse(c.point(inside: CGPoint(x: 10, y: 10), with: nil), "dentro del papel pero fuera de lo visible")
     }
+
+    @MainActor
+    func testRotarNoPierdeNiMueveTrazos() {
+        let modelo = ModeloDibujo(lamina: nil)
+        let vertical = CGSize(width: 370, height: 370 / modelo.proporcion)
+        modelo.cambioTamano(vertical)
+        modelo.lienzo.drawing = trazo([CGPoint(x: 37, y: 20), CGPoint(x: 185, y: 120)])
+        modelo.canvasViewDrawingDidChange(modelo.lienzo)
+        XCTAssertTrue(modelo.historial.puedeDeshacer)
+        let antes = modelo.lienzo.drawing.bounds
+        // Horizontal: la lámina crece; el trazo crece igual (mismo lugar relativo en el papel).
+        let horizontal = CGSize(width: 505, height: 505 / modelo.proporcion)
+        modelo.cambioTamano(horizontal)
+        let k = horizontal.width / vertical.width
+        let grande = modelo.lienzo.drawing.bounds
+        XCTAssertEqual(modelo.lienzo.drawing.strokes.count, 1, "no se pierde el trazo")
+        XCTAssertEqual(grande.midX / horizontal.width, antes.midX / vertical.width, accuracy: 0.01)
+        XCTAssertEqual(grande.midY / horizontal.height, antes.midY / vertical.height, accuracy: 0.01)
+        // Los puntos del trazo (no los bounds, que suman el grosor de la tinta) se escalan por k.
+        let puntos = { (d: PKDrawing) -> [CGPoint] in
+            d.strokes[0].path.map { $0.location.applying(d.strokes[0].transform) }
+        }
+        let p0 = puntos(modelo.lienzo.drawing)
+        XCTAssertEqual(p0.first!.x, 37 * k, accuracy: 0.5)
+        XCTAssertEqual(p0.last!.y, 120 * k, accuracy: 0.5)
+        // Y de vuelta a vertical queda donde estaba.
+        modelo.cambioTamano(vertical)
+        let vuelta = modelo.lienzo.drawing.bounds
+        XCTAssertEqual(vuelta.midX, antes.midX, accuracy: 0.5)
+        XCTAssertEqual(vuelta.midY, antes.midY, accuracy: 0.5)
+        XCTAssertEqual(modelo.historial.actual.trazos.strokes.count, 1, "el historial también se reescala")
+    }
 }

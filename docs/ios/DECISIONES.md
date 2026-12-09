@@ -121,3 +121,13 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
   - **Gestos de dos dedos**: mientras hay uno activo (y 0,25 s después), lo que entregue PencilKit se descarta, no entra al historial y el lienzo vuelve a quedar igual al historial.
   - **Reproducción**: con dos dedos a la vez, «Deshacer» se activaba sin trazo visible.
   - **`estaVacio`**: ahora mira `strokes.isEmpty`; antes comparaba `PKDrawing()` con `==`, y dos dibujos vacíos no son iguales. Por eso «Empezar de nuevo» y «¡Listo!» estaban activos con el papel en blanco.
+
+## Dibujo: iPhone en horizontal
+
+- **Disposición**: con alto compacto (solo iPhone apaisado; el iPad nunca lo es):
+  - **Paleta**: en columna a la izquierda, con scroll vertical.
+  - **Lámina**: al centro, lo más grande que permita el alto.
+  - **Herramientas**: a la derecha, en una cuadrícula de 2 columnas × 3 filas, para que las 6 quepan sin scroll (en una columna no entraban).
+  - **Barras**: no hay barra inferior y la de pestañas se oculta mientras se pinta en horizontal. Volver, deshacer, rehacer, reiniciar y guardar siguen arriba.
+- **Código compartido**: paleta y herramientas son el mismo código con un eje (`AnyLayout`). En vertical y en iPad no cambia nada.
+- **Al rotar**: `cambioTamano` reescala los trazos de forma uniforme (la proporción del papel es fija), así que no se mueven de su lugar en el papel. El zoom vuelve a 1× sin animar. Prueba: `testRotarNoPierdeNiMueveTrazos` (ida y vuelta).

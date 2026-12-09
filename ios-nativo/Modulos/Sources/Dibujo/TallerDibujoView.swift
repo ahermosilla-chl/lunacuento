@@ -55,6 +55,10 @@ private struct ContenidoTaller: View {
     @State private var zoom = ZoomLienzo()
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var claseAncho
+    @Environment(\.verticalSizeClass) private var claseAlto
+
+    /// iPhone en horizontal (alto compacto). El iPad nunca es compacto en alto: no cambia.
+    private var apaisado: Bool { claseAlto == .compact }
 
     init(modelo: ModeloDibujo, galeria: GaleriaDibujos) {
         self.modelo = modelo
@@ -66,14 +70,29 @@ private struct ContenidoTaller: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
-            lienzo
-            paleta
-            barraHerramientas
+        Group {
+            if apaisado {
+                // Horizontal: paleta en columna a un costado, lámina al centro y herramientas al otro.
+                HStack(spacing: 10) {
+                    paleta(.vertical)
+                    lienzo
+                    barraHerramientas(.vertical)
+                }
+                .padding(.horizontal, 6)
+                .padding(.vertical, 6)
+            } else {
+                VStack(spacing: 12) {
+                    lienzo
+                    paleta(.horizontal)
+                    barraHerramientas(.horizontal)
+                }
+                .padding(.horizontal, 14)
+                .padding(.bottom, 10)
+            }
         }
-        .padding(.horizontal, 14)
-        .padding(.bottom, 10)
         .background(Paleta.bg.ignoresSafeArea())
+        // Pintando en horizontal la barra de pestañas estorba: se oculta (volver y acciones siguen arriba).
+        .toolbar(apaisado ? .hidden : .automatic, for: .tabBar)
         .navigationTitle(modelo.lamina?.titulo ?? T("Papel libre", "Free paper"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -187,7 +206,11 @@ private struct ContenidoTaller: View {
             .shadow(color: Paleta.ink.opacity(0.12), radius: 10, x: 0, y: 6)
             .frame(width: disponible.width, height: disponible.height)
             .onAppear { modelo.cambioTamano(tam) }
-            .onChange(of: tam) { _, nuevo in modelo.cambioTamano(nuevo) }
+            .onChange(of: tam) { _, nuevo in
+                // Rotar o cambiar el espacio: los trazos se reescalan en el modelo y el zoom vuelve a 1× sin animar.
+                modelo.cambioTamano(nuevo)
+                zoom.reiniciar()
+            }
             .accessibilityElement()
             .accessibilityLabel(modelo.lamina.map { T("Lámina: ", "Picture: ") + $0.titulo } ?? T("Papel para dibujar", "Drawing paper"))
         }
@@ -195,9 +218,13 @@ private struct ContenidoTaller: View {
 
     // MARK: Paleta
 
-    private var paleta: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
+    private func pila(_ eje: Axis, espacio: CGFloat) -> AnyLayout {
+        eje == .horizontal ? AnyLayout(HStackLayout(spacing: espacio)) : AnyLayout(VStackLayout(spacing: espacio))
+    }
+
+    private func paleta(_ eje: Axis) -> some View {
+        ScrollView(eje == .horizontal ? .horizontal : .vertical, showsIndicators: false) {
+            pila(eje, espacio: 10).callAsFunction {
                 ForEach(ColorDibujo.paleta) { c in
                     let activo = modelo.color == c
                     Button {
@@ -219,47 +246,75 @@ private struct ContenidoTaller: View {
                     .accessibilityAddTraits(activo ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 4)
-            .padding(.vertical, 2)
+            .padding(.horizontal, eje == .horizontal ? 4 : 2)
+            .padding(.vertical, eje == .horizontal ? 2 : 4)
         }
-        .frame(maxWidth: 900)
+        .frame(maxWidth: eje == .horizontal ? 900 : nil)
+        .fixedSize(horizontal: eje == .vertical, vertical: false)
     }
 
     // MARK: Herramientas
 
-    private var barraHerramientas: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            filaHerramientas.padding(.vertical, 6).padding(.horizontal, 2)
-        }
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: 900)
-    }
-
-    private var filaHerramientas: some View {
-        HStack(spacing: claseAncho == .regular ? 14 : 6) {
-            ForEach(herramientas) { h in
-                let activa = modelo.herramienta == h
-                Button {
-                    saltosHerramienta[h.id, default: 0] += 1
-                    modelo.elegir(h)
-                } label: {
-                    Image(systemName: h.icono)
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(activa ? .white : Paleta.violetInk)
-                        .frame(width: 48, height: 48)
-                        .background(Circle().fill(activa ? Paleta.violet : Paleta.violetSoft))
-                        .saltito(disparo: saltosHerramienta[h.id, default: 0])
+    private func barraHerramientas(_ eje: Axis) -> some View {
+        Group {
+            if eje == .horizontal {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    filaHerramientas(eje).padding(.vertical, 6).padding(.horizontal, 2)
                 }
-                .buttonStyle(PulsarEscala())
-                .accessibilityLabel(h.nombre)
-                .accessibilityAddTraits(activa ? .isSelected : [])
+                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: 900)
+            } else {
+                ScrollView(.vertical, showsIndicators: false) {
+                    filaHerramientas(eje).padding(.horizontal, 6).padding(.vertical, 2)
+                }
+                .scrollBounceBehavior(.basedOnSize, axes: .vertical)
+                .fixedSize(horizontal: true, vertical: false)
             }
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background(Capsule().fill(Paleta.surface))
+    }
+
+    private func filaHerramientas(_ eje: Axis) -> some View {
+        // En horizontal, dos columnas: las 6 herramientas caben sin scroll junto a la lámina.
+        let capa = eje == .horizontal
+            ? AnyLayout(HStackLayout(spacing: claseAncho == .regular ? 14 : 6))
+            : AnyLayout(GridLayout(horizontalSpacing: 8, verticalSpacing: 8))
+        return capa.callAsFunction {
+            if eje == .horizontal { botonesHerramientas } else {
+                ForEach(Array(stride(from: 0, to: herramientas.count, by: 2)), id: \.self) { i in
+                    GridRow {
+                        ForEach(herramientas[i ..< min(i + 2, herramientas.count)]) { boton($0) }
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, eje == .horizontal ? 10 : 8)
+        .padding(.vertical, eje == .horizontal ? 8 : 10)
+        .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Paleta.surface))
         .shadow(color: Paleta.ink.opacity(0.10), radius: 8, x: 0, y: 4)
+    }
+
+    private var botonesHerramientas: some View {
+        ForEach(herramientas) { boton($0) }
+    }
+
+    @ViewBuilder
+    private func boton(_ h: Herramienta) -> some View {
+        let activa = modelo.herramienta == h
+        Button {
+            saltosHerramienta[h.id, default: 0] += 1
+            modelo.elegir(h)
+        } label: {
+            Image(systemName: h.icono)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(activa ? .white : Paleta.violetInk)
+                .frame(width: 48, height: 48)
+                .background(Circle().fill(activa ? Paleta.violet : Paleta.violetSoft))
+                .saltito(disparo: saltosHerramienta[h.id, default: 0])
+        }
+        .buttonStyle(PulsarEscala())
+        .accessibilityLabel(h.nombre)
+        .accessibilityAddTraits(activa ? .isSelected : [])
     }
 
     // MARK: Guardar
