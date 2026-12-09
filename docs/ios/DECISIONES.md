@@ -131,3 +131,16 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
   - **Barras**: no hay barra inferior y la de pestañas se oculta mientras se pinta en horizontal. Volver, deshacer, rehacer, reiniciar y guardar siguen arriba.
 - **Código compartido**: paleta y herramientas son el mismo código con un eje (`AnyLayout`). En vertical y en iPad no cambia nada.
 - **Al rotar**: `cambioTamano` reescala los trazos de forma uniforme (la proporción del papel es fija), así que no se mueven de su lugar en el papel. El zoom vuelve a 1× sin animar. Prueba: `testRotarNoPierdeNiMueveTrazos` (ida y vuelta).
+
+## Web y textos: app de pago único (US$4,99)
+
+- **Planes**: una sola tarjeta, «La app completa · US$4,99 · pago único», con un único botón a la App Store. Se quitaron Google Play y «gratis vs. completa».
+- **Sin compras en la web**: se quitaron `Paywall`, `/comprar`, `purchases.ts` (RevenueCat), `PurchasesBoot`, `MODO_PRUEBA`, candados y precios. `.env.example` ya no lista sus variables.
+- **Cuentos de muestra** (`premium: false`): se leen completos.
+- **El resto de los cuentos**: el libro lleva un aviso «En la app» y abre `EnLaApp`, una invitación a la App Store con el precio, sin compra ni candado.
+- **Dibujos**: en la web están todos abiertos.
+- **Dependencia sin usar**: `@revenuecat/purchases-capacitor` sigue en `package.json`. No se tocó porque `package-lock.json` tiene cambios locales que no son de esta tarea; se quita en un PR de limpieza.
+- **Términos y Privacidad (ES/EN)**: US$4,99 una sola vez en la App Store, sin compras dentro de la app, reembolsos gestionados por Apple. Sin Google Play ni RevenueCat.
+- **iOS**: ninguna pantalla mostraba compras.
+  - Se borraron de `Localizable.xcstrings` 30 claves sin uso, cada una comprobada con grep: `buy.*` (24), `coloring.locked`, `cuento.gratis`, `cuento.bloqueadoAviso`, `cuento.premium`, `puzzle.bloqueado` y `puzzle.bloqueadoCorto`.
+  - La prueba de `ContenidoTests`, que miraba `buy.restore`, ahora mira `gate.cancel`.

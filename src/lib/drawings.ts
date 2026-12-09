@@ -44,7 +44,6 @@ export const availableDrawings = (): DrawingMeta[] => DRAWING_LIST.filter((d) =>
 export const drawingTitle = (d: DrawingMeta, lang: Lang): string => (d.storyId ? getStory(d.storyId)?.title[lang] : d.title?.[lang]) ?? d.id;
 
 /** ¿Pertenece a un cuento con candado? */
-export const isPremiumDrawing = (d: DrawingMeta): boolean => Boolean(d.storyId && getStory(d.storyId)?.premium);
 
 /** Clave bajo la que se guarda lo pintado: el raster usa otra numeración de zonas que el SVG. */
 export const paintKey = (d: DrawingMeta): string => (rasterOf(d) ? `${d.id}:r` : d.id);

@@ -42,9 +42,6 @@ export const IconMenu = ({ size = 20 }: P) => (
 export const IconCheck = ({ size = 18 }: P) => (
   <svg {...base(size)} strokeWidth={3}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
-export const IconLock = ({ size = 14 }: P) => (
-  <svg {...base(size)} strokeWidth={2.6}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-);
 export const IconPlay = ({ size = 20 }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" /></svg>
 );

@@ -5,9 +5,6 @@ export function isLang(v: string): v is Lang {
   return (LANGS as readonly string[]).includes(v);
 }
 
-/** Pago único dentro de la app (App Store / Google Play). */
-export type PlanKey = "full";
-
 /** Sección de una página legal; `link` es un enlace externo (en la app pasa por el portón para adultos). */
 export type LegalSection = { h: string; p: string; link?: { label: string; url: string } };
 
@@ -57,7 +54,7 @@ const es = {
   },
   coloring: {
     title: "¡A pintar!", studio: "Taller de pintura", clear: "Borrar", colors: "Colores", drawing: "Dibujo para colorear", pick: "Elige un dibujo", all: "Todos",
-    go: "Ir al taller", locked: "Dibujo bloqueado", tools: "Herramientas", fill: "Relleno", brush: "Pincel", eraser: "Goma", size: "Grosor",
+    go: "Ir al taller", tools: "Herramientas", fill: "Relleno", brush: "Pincel", eraser: "Goma", size: "Grosor",
     sizes: { s: "Fino", m: "Medio", l: "Grueso" } as Record<string, string>, undo: "Deshacer", redo: "Rehacer", restart: "Empezar de nuevo",
     confirmTitle: "¿Empezar de nuevo?", confirmText: "Se borrará lo que pintaste en este dibujo.", yes: "Sí, borrar", no: "No", save: "Guardar imagen",
     autosave: "Tu dibujo se guarda solo en este dispositivo.", more: "Más dibujos", loading: "Preparando el dibujo…", loadFail: "No se pudo cargar el dibujo.", exportFail: "No se pudo guardar la imagen.", cats: "Categorías",
@@ -65,32 +62,25 @@ const es = {
     names: { "#FFC94D": "Amarillo", "#FF6B9E": "Rosa", "#6D5BFF": "Violeta", "#4FA9F0": "Cielo", "#00C2AB": "Turquesa", "#FF8A4C": "Naranja", "#9C6A43": "Café", "#FFFFFF": "Blanco" } as Record<string, string>,
   },
   plans: {
-    title: "Planes",
-    items: {
-      free: { name: "Gratis", price: "US$0", feat: ["2 cuentos", "5 dibujos"], cta: "Leer un cuento" },
-      full: { name: "Biblioteca completa", price: "US$7,99", per: "pago único", feat: ["Todos los cuentos", "Todos los dibujos", "Modo dormir", "Sin anuncios ni suscripción"], cta: "Descarga la app", badge: "Para siempre" },
+    title: "La app",
+    app: {
+      name: "La app completa", price: "US$4,99", per: "pago único",
+      feat: ["Todos los cuentos", "Todos los dibujos", "Puzzles y juegos", "Modo dormir", "Sin anuncios", "Sin suscripciones", "Sin compras dentro de la app"],
     },
     appStore: { small: "Descárgala en", big: "App Store" },
-    playStore: { small: "Disponible en", big: "Google Play" },
-    storesNote: "La app es gratis con 2 cuentos. La biblioteca completa se compra dentro de la app.",
-    soon: "Muy pronto en App Store y Google Play. Por ahora, los cuentos gratis están abiertos.",
+    soon: "Muy pronto en la App Store.",
   },
   gate: {
     title: "Solo para adultos", ask: "Resuelve para continuar", question: "¿Cuánto es {a} más {b}?",
     wrong: "Esa no es. Prueba con otra pregunta.", cancel: "Cancelar", answers: "Respuestas",
     numbers: ["tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"],
   },
-  buy: {
-    title: "Biblioteca completa", forStory: "Este cuento es de la Biblioteca completa", price: "US$7,99", once: "pago único",
-    feat: ["Todos los cuentos", "Todos los dibujos", "Sin anuncios ni suscripción"],
-    buy: "Comprar", restore: "Restaurar compra", working: "Un momento…", back: "Volver", pick: "Elegir un cuento", unlock: "Desbloquear",
-    owned: "Ya tienes la biblioteca completa.", done: "¡Listo! Ya tienes todos los cuentos.", restored: "¡Compra restaurada!",
-    cancelled: "Compra cancelada.", empty: "No hay ninguna compra en esta cuenta de la tienda.", error: "No se pudo completar. Prueba de nuevo.",
-    web: "Las compras se hacen dentro de la app. Descárgala en tu tienda.", off: "Las compras no están disponibles por ahora.",
-    note: "La compra la hace una persona adulta con su cuenta de App Store o Google Play.", lock: "Cuento bloqueado", tag: "Biblioteca",
+  enApp: {
+    title: "Este cuento está en la app", text: "Léelo completo en la app de Lunacuento.",
+    price: "US$4,99", once: "pago único", back: "Volver", pick: "Elegir otro cuento", tag: "En la app",
   },
   final: { title: "¿Leemos esta noche?", cta: "Abrir un cuento" },
-  footer: { rights: "© 2026 Lunacuento", privacy: "Privacidad", terms: "Términos", test: "Modo de prueba: cuentos desbloqueados" },
+  footer: { rights: "© 2026 Lunacuento", privacy: "Privacidad", terms: "Términos" },
   legal: {
     draft: "Borrador · se revisará antes del lanzamiento.",
     back: "Volver al inicio",
@@ -98,8 +88,8 @@ const es = {
       title: "Privacidad",
       sections: [
         { h: "Lo que guardamos de los niños", p: "Solo el nombre que escribes y su actividad en la app (por qué cuento van, favoritos y dibujos pintados), y solo en este dispositivo (localStorage). No lo enviamos a ningún servidor. Nunca pedimos fotos, avatares, edad exacta ni otros datos." },
-        { h: "La app", p: "No tiene cuentas, anuncios, analíticas ni publicidad de terceros. No pide permisos del dispositivo (ni cámara, ni micrófono, ni ubicación, ni contactos). Los cuentos gratis funcionan sin conexión." },
-        { h: "Compras", p: "En la app, las compras las hace una persona adulta con su cuenta de App Store o Google Play, detrás de una pregunta para adultos. Ellos procesan el pago; nosotros no vemos datos de tarjetas. Usamos RevenueCat solo para comprobar la compra: recibe un identificador anónimo de la instalación y los datos de la compra, nunca el nombre del niño. No usamos identificadores de publicidad.", link: { label: "Privacidad de RevenueCat", url: "https://www.revenuecat.com/privacy" } },
+        { h: "La app", p: "No tiene cuentas, anuncios, analíticas ni publicidad de terceros. No pide permisos del dispositivo (ni cámara, ni micrófono, ni ubicación, ni contactos). Los cuentos funcionan sin conexión." },
+        { h: "Pago", p: "La app se compra una sola vez en la App Store, con la cuenta de una persona adulta. Apple procesa el pago; no vemos datos de tarjetas. No hay compras dentro de la app ni identificadores de publicidad." },
         { h: "Enlaces externos", p: "Los enlaces que salen de la app piden primero la pregunta para adultos." },
         { h: "Borrar los datos", p: "Para borrar el nombre y la actividad guardados, desinstala la app o borra los datos del sitio en tu navegador." },
         { h: "Contacto", p: "Para pedir acceso o borrado de tus datos, escríbenos al correo de soporte que publicaremos al lanzar." },
@@ -108,9 +98,9 @@ const es = {
     terms: {
       title: "Términos",
       sections: [
-        { h: "El servicio", p: "Lunacuento ofrece cuentos digitales para leer y escuchar en familia. Las compras las hace una persona adulta." },
-        { h: "Pago único", p: "La app es gratis con 2 cuentos. La Biblioteca completa (US$7,99) se compra una sola vez dentro de la app, sin suscripción ni renovaciones, y se puede restaurar en otro dispositivo con la misma cuenta de la tienda (botón «Restaurar compra»)." },
-        { h: "Reembolsos", p: "Los reembolsos los gestiona la tienda (App Store o Google Play) según sus reglas." },
+        { h: "El servicio", p: "Lunacuento ofrece cuentos digitales para leer y escuchar en familia. La app la compra una persona adulta." },
+        { h: "Pago único", p: "La app cuesta US$4,99 y se paga una sola vez en la App Store. Todo está incluido: sin suscripciones ni compras dentro de la app." },
+        { h: "Reembolsos", p: "Los reembolsos los gestiona Apple, según las reglas de la App Store." },
         { h: "Uso", p: "Los cuentos y dibujos son para uso personal y familiar. Puedes imprimir los dibujos para colorear en casa." },
         { h: "Cambios", p: "Si cambiamos estos términos, lo avisaremos en el sitio antes de que apliquen." },
       ],
@@ -165,7 +155,7 @@ const en: typeof es = {
   },
   coloring: {
     title: "Time to paint!", studio: "Paint studio", clear: "Clear", colors: "Colors", drawing: "Coloring page", pick: "Pick a drawing", all: "All",
-    go: "Go to the studio", locked: "Locked drawing", tools: "Tools", fill: "Fill", brush: "Brush", eraser: "Eraser", size: "Thickness",
+    go: "Go to the studio", tools: "Tools", fill: "Fill", brush: "Brush", eraser: "Eraser", size: "Thickness",
     sizes: { s: "Thin", m: "Medium", l: "Thick" } as Record<string, string>, undo: "Undo", redo: "Redo", restart: "Start over",
     confirmTitle: "Start over?", confirmText: "What you painted on this drawing will be erased.", yes: "Yes, erase", no: "No", save: "Save image",
     autosave: "Your drawing is saved only on this device.", more: "More drawings", loading: "Getting the drawing ready…", loadFail: "The drawing couldn't be loaded.", exportFail: "The image couldn't be saved.", cats: "Categories",
@@ -173,32 +163,25 @@ const en: typeof es = {
     names: { "#FFC94D": "Yellow", "#FF6B9E": "Pink", "#6D5BFF": "Violet", "#4FA9F0": "Sky", "#00C2AB": "Turquoise", "#FF8A4C": "Orange", "#9C6A43": "Brown", "#FFFFFF": "White" } as Record<string, string>,
   },
   plans: {
-    title: "Plans",
-    items: {
-      free: { name: "Free", price: "US$0", feat: ["2 stories", "5 drawings"], cta: "Read a story" },
-      full: { name: "Full library", price: "US$7.99", per: "one-time purchase", feat: ["Every story", "Every drawing", "Sleep mode", "No ads, no subscription"], cta: "Get the app", badge: "Yours forever" },
+    title: "The app",
+    app: {
+      name: "The full app", price: "US$4.99", per: "one-time purchase",
+      feat: ["Every story", "Every drawing", "Puzzles and games", "Sleep mode", "No ads", "No subscriptions", "No in-app purchases"],
     },
     appStore: { small: "Download on the", big: "App Store" },
-    playStore: { small: "Get it on", big: "Google Play" },
-    storesNote: "The app is free with 2 stories. The full library is an in-app purchase.",
-    soon: "Coming soon to the App Store and Google Play. For now, the free stories are ready.",
+    soon: "Coming soon to the App Store.",
   },
   gate: {
     title: "Grown-ups only", ask: "Solve this to continue", question: "What is {a} plus {b}?",
     wrong: "Not quite. Try a new question.", cancel: "Cancel", answers: "Answers",
     numbers: ["three", "four", "five", "six", "seven", "eight", "nine"],
   },
-  buy: {
-    title: "Full library", forStory: "This story is part of the Full library", price: "US$7.99", once: "one-time purchase",
-    feat: ["Every story", "Every drawing", "No ads, no subscription"],
-    buy: "Buy", restore: "Restore purchase", working: "One moment…", back: "Back", pick: "Pick a story", unlock: "Unlock",
-    owned: "You already have the full library.", done: "Done! Every story is yours.", restored: "Purchase restored!",
-    cancelled: "Purchase cancelled.", empty: "No purchase found on this store account.", error: "That didn't work. Please try again.",
-    web: "Purchases happen inside the app. Get it from your store.", off: "Purchases aren't available right now.",
-    note: "An adult makes the purchase with their App Store or Google Play account.", lock: "Locked story", tag: "Library",
+  enApp: {
+    title: "This story is in the app", text: "Read it in full in the Lunacuento app.",
+    price: "US$4.99", once: "one-time purchase", back: "Back", pick: "Pick another story", tag: "In the app",
   },
   final: { title: "Story time tonight?", cta: "Open a story" },
-  footer: { rights: "© 2026 Lunacuento", privacy: "Privacy", terms: "Terms", test: "Test mode: stories unlocked" },
+  footer: { rights: "© 2026 Lunacuento", privacy: "Privacy", terms: "Terms" },
   legal: {
     draft: "Draft · to be reviewed before launch.",
     back: "Back to home",
@@ -206,8 +189,8 @@ const en: typeof es = {
       title: "Privacy",
       sections: [
         { h: "What we keep about children", p: "Only the name you type and their activity in the app (which story they are on, favorites and painted drawings), and only on this device (localStorage). We never send it to any server. We never ask for photos, avatars, exact age or any other data." },
-        { h: "The app", p: "It has no accounts, ads, analytics or third-party advertising. It asks for no device permissions (no camera, microphone, location or contacts). The free stories work offline." },
-        { h: "Purchases", p: "In the app, purchases are made by an adult with their App Store or Google Play account, behind a grown-ups question. They process the payment; we never see card details. We use RevenueCat only to verify the purchase: it receives an anonymous install identifier and the purchase details, never the child's name. We don't use advertising identifiers.", link: { label: "RevenueCat privacy policy", url: "https://www.revenuecat.com/privacy" } },
+        { h: "The app", p: "It has no accounts, ads, analytics or third-party advertising. It asks for no device permissions (no camera, microphone, location or contacts). The stories work offline." },
+        { h: "Payment", p: "The app is bought once on the App Store, with an adult's account. Apple processes the payment; we never see card details. There are no in-app purchases and no advertising identifiers." },
         { h: "External links", p: "Links that leave the app ask the grown-ups question first." },
         { h: "Deleting data", p: "To erase the saved name and activity, uninstall the app or clear this site's data in your browser." },
         { h: "Contact", p: "To request access to or deletion of your data, write to the support email we will publish at launch." },
@@ -216,9 +199,9 @@ const en: typeof es = {
     terms: {
       title: "Terms",
       sections: [
-        { h: "The service", p: "Lunacuento offers digital stories to read and listen to as a family. Purchases are made by an adult." },
-        { h: "One-time purchase", p: "The app is free with 2 stories. The Full library (US$7.99) is bought once inside the app, with no subscription or renewals, and can be restored on another device with the same store account (\"Restore purchase\" button)." },
-        { h: "Refunds", p: "Refunds are handled by the store (App Store or Google Play) under its own rules." },
+        { h: "The service", p: "Lunacuento offers digital stories to read and listen to as a family. The app is bought by an adult." },
+        { h: "One-time purchase", p: "The app costs US$4.99, paid once on the App Store. Everything is included: no subscriptions and no in-app purchases." },
+        { h: "Refunds", p: "Refunds are handled by Apple, under the App Store's rules." },
         { h: "Use", p: "Stories and drawings are for personal and family use. You can print the coloring pages at home." },
         { h: "Changes", p: "If we change these terms, we will post a notice on the site before they apply." },
       ],

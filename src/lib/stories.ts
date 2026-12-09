@@ -63,7 +63,7 @@ export type Story = {
   coloring: string;
   /** Novedad real: la sección "Novedades" solo aparece si algún cuento la tiene en true. */
   isNew?: boolean;
-  /** Con candado: se desbloquea con la compra única "Biblioteca completa". */
+  /** No es de muestra: en la web se invita a leerlo en la app (ni candado ni cobro). En la app nativa se ignora: todo está incluido. */
   premium: boolean;
   pages: StoryPage[];
 };

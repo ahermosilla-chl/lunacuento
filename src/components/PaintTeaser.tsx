@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import type { Dict, Lang } from "@/lib/i18n";
-import { availableDrawings, drawingTitle, isPremiumDrawing, paintKey } from "@/lib/drawings";
+import { availableDrawings, drawingTitle, paintKey } from "@/lib/drawings";
 import { usePaintings } from "@/lib/paint-store";
-import { useLibrary } from "@/lib/purchases";
 import DrawingThumb from "./DrawingThumb";
-import { IconLock } from "./icons";
 
 /** Borde de nubes (festón) para separar el inicio de "¡A pintar!": 12 arcos de 120 px. */
 const CLOUDS = `M0 0 H1440 V34 ${Array.from({ length: 12 }, () => "a60 34 0 0 1 -120 0").join(" ")} Z`;
@@ -16,7 +14,6 @@ const MAX_TARJETAS = 6;
 
 /** Home: miniaturas de los dibujos (con lo que ya pintaste) y acceso al taller. */
 export default function PaintTeaser({ lang, t }: { lang: Lang; t: Dict }) {
-  const owned = useLibrary();
   const saved = usePaintings();
   return (
     <section id="pintar" className="section coloring" aria-labelledby="color-title">
@@ -30,13 +27,12 @@ export default function PaintTeaser({ lang, t }: { lang: Lang; t: Dict }) {
         </div>
         <ul className="thumbs teaser">
           {availableDrawings().slice(0, MAX_TARJETAS).map((d) => {
-            const locked = isPremiumDrawing(d) && !owned;
             const title = drawingTitle(d, lang);
             return (
               <li key={d.id}>
-                <Link href={locked ? `/${lang}/comprar` : `/${lang}/pintar?dibujo=${d.id}`} className="thumb" aria-label={`${title}${locked ? ` · ${t.coloring.locked}` : ""}`}>
+                <Link href={`/${lang}/pintar?dibujo=${d.id}`} className="thumb" aria-label={title}>
                   <span className="thumb-art" aria-hidden="true"><DrawingThumb d={d} state={saved[paintKey(d)]} /></span>
-                  <span className="thumb-name">{locked ? <IconLock size={16} /> : null}{title}</span>
+                  <span className="thumb-name">{title}</span>
                 </Link>
               </li>
             );

@@ -8,7 +8,7 @@ Reglas que no cambian: nada de créditos de OpenAI ni ElevenLabs sin autorizaci�
 
 - SwiftUI nativa, app universal iPhone + iPad, mínimo iOS/iPadOS 18, Xcode más reciente. Bundle `com.lunacuento.app`.
 - Módulos: Cuentos (los 3 actuales, 6 páginas, ES/EN), Puzzle (rompecabezas) y Dibujo (taller con Apple Pencil).
-- **App de pago al descargar** (app de pago en la App Store), **sin compras dentro de la app**: sin "Biblioteca completa", sin cuentos gratis vs. premium, sin candados. Todo el contenido (cuentos, Noche de cuentos, láminas y puzzles) está abierto. Precio: **por definir por el dueño**.
+- **App de pago al descargar** (app de pago en la App Store), **sin compras dentro de la app**: sin "Biblioteca completa", sin cuentos gratis vs. premium, sin candados. Todo el contenido (cuentos, Noche de cuentos, láminas y puzzles) está abierto. Precio: **US$4,99, pago único en la App Store** (decisión del dueño, 9-dic-2026).
 - Sin StoreKit ni SDK de terceros (categoría Niños de Apple). El módulo `Compras` queda vacío. Enlaces externos y ajustes solo detrás de un **portón para adultos** (suma con palabras), si aplica.
 - Datos solo en el dispositivo (nombre, progreso, favoritos, dibujos, puzzles). Sin cuentas ni red. `PrivacyInfo.xcprivacy` y categoría Niños (Kids).
 

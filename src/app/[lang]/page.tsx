@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </div>
       <Novelties lang={lang} t={t} stories={STORIES} />
       <PaintTeaser lang={lang} t={t} />
-      <Plans lang={lang} t={t} firstStory={first.id} />
+      <Plans t={t} />
       <section className="final" aria-labelledby="final-title">
         <svg className="final-hills" aria-hidden="true" focusable="false" viewBox="0 0 1440 90" preserveAspectRatio="none">
           <path d="M0 0 H1440 V38 Q1260 92 1060 52 T640 60 T240 38 T0 66 Z" />

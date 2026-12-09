@@ -10,7 +10,7 @@ Capturas de las maquetas de diseño de Lunacuento iOS (iPhone 390×844 a 2x; iPa
 | `04-ipad-puzzle.png` | Puzzle iPad: tablero en marco de madera, pieza arrastrada, bandeja, 4/9/16/24 | F3 |
 | `05-ipad-dibujo.png` | Taller de dibujo iPad: herramientas, papel con línea, grosor, paleta | F2 |
 
-Pantalla de compra para adultos (portón + "Biblioteca completa"): F4, aún sin captura.
+Sin pantalla de compra: la app es de pago único al descargar (US$4,99) y no tiene compras dentro de la app.
 
 ## Cosas que NO debes copiar de las capturas
 - En `02-ipad-estante.png` el texto "edad · min" de la primera fila queda tapado por la segunda fila: es un defecto de la maqueta. Implementa con espacio suficiente.

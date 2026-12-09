@@ -1,18 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DRAWINGS, PALETTE } from "@/lib/art";
-import { availableDrawings, CAT_LABEL, DRAWING_CATS, drawingTitle, isPremiumDrawing, paintKey, rasterOf, type DrawingCat, type DrawingMeta } from "@/lib/drawings";
+import { availableDrawings, CAT_LABEL, DRAWING_CATS, drawingTitle, paintKey, rasterOf, type DrawingCat, type DrawingMeta } from "@/lib/drawings";
 import type { Dict, Lang } from "@/lib/i18n";
 import { BRUSH_SIZES, composeSVG, EMPTY_PAINT, type BrushSize, type PaintState, type Stroke } from "@/lib/paint";
 import { getPainting, savePainting, usePaintings } from "@/lib/paint-store";
 import { useNative } from "@/lib/platform";
 import { playSound } from "@/lib/sound";
-import { useLibrary } from "@/lib/purchases";
 import { analyze, colorLayer, regionAt, type Regions } from "@/lib/raster-fill";
 import DrawingThumb from "./DrawingThumb";
-import { IconBucket, IconDownload, IconEraser, IconLock, IconPaintbrush, IconRedo, IconRestart, IconUndo } from "./icons";
+import { IconBucket, IconDownload, IconEraser, IconPaintbrush, IconRedo, IconRestart, IconUndo } from "./icons";
 
 type Tool = "fill" | "brush" | "eraser";
 const HISTORY = 50;
@@ -52,8 +50,6 @@ function touches(s: Stroke, x: number, y: number, reach: number) {
  */
 export default function Paint({ lang, t }: { lang: Lang; t: Dict }) {
   const C = t.coloring;
-  const router = useRouter();
-  const owned = useLibrary();
   const native = useNative();
   const saved = usePaintings();
   const drawings = availableDrawings();
@@ -86,7 +82,6 @@ export default function Paint({ lang, t }: { lang: Lang; t: Dict }) {
   const confirmRef = useRef<HTMLDialogElement>(null);
   const gesture = useRef<{ id: number; pts: [number, number][]; moved: boolean; erased: Set<number>; x0: number; y0: number } | null>(null);
 
-  const lockedDrawing = useCallback((d: DrawingMeta) => isPremiumDrawing(d) && !owned, [owned]);
 
   const open = useCallback((d: DrawingMeta) => {
     setDrawingId(d.id);
@@ -98,11 +93,11 @@ export default function Paint({ lang, t }: { lang: Lang; t: Dict }) {
     setLoadFail(false);
   }, []);
 
-  // Abre el dibujo indicado en ?dibujo= (si existe y no está bloqueado) al entrar.
+  // Abre el dibujo indicado en ?dibujo= (si existe) al entrar.
   useEffect(() => {
     const want = new URLSearchParams(window.location.search).get("dibujo") ?? "";
     const d = availableDrawings().find((x) => x.id === want);
-    open(d && !lockedDrawing(d) ? d : drawings[0]);
+    open(d ?? drawings[0]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -320,7 +315,7 @@ export default function Paint({ lang, t }: { lang: Lang; t: Dict }) {
   const list = drawings.filter((d) => cat === "all" || d.cat === cat);
   const drawTool = tool !== "fill";
   const loading = mode === "raster" && !regions && !loadFail;
-  const pick = (d: DrawingMeta) => (lockedDrawing(d) ? router.push(`/${lang}/comprar`) : open(d));
+  const pick = (d: DrawingMeta) => open(d);
   const toolBtn = (k: Tool, label: string, Icon: typeof IconBucket) => (
     <button key={k} type="button" className="tbtn" aria-pressed={tool === k} aria-label={label} title={label} onClick={() => setTool(k)}>
       <Icon size={26} />
@@ -429,13 +424,12 @@ export default function Paint({ lang, t }: { lang: Lang; t: Dict }) {
         <h2 className="pick-title">{C.more}</h2>
         <ul className="thumbs small">
           {list.map((d) => {
-            const locked = lockedDrawing(d);
             const title = drawingTitle(d, lang);
             return (
               <li key={d.id}>
-                <button type="button" className="thumb" aria-pressed={meta.id === d.id} onClick={() => pick(d)} aria-label={`${title}${locked ? ` · ${C.locked}` : ""}`}>
+                <button type="button" className="thumb" aria-pressed={meta.id === d.id} onClick={() => pick(d)} aria-label={title}>
                   <span className="thumb-art" aria-hidden="true"><DrawingThumb d={d} state={meta.id === d.id ? present : saved[paintKey(d)]} /></span>
-                  <span className="thumb-name">{locked ? <IconLock size={16} /> : null}{title}</span>
+                  <span className="thumb-name">{title}</span>
                 </button>
               </li>
             );

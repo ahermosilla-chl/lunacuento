@@ -197,7 +197,7 @@ a.bk:active { transform: translateY(-6px) rotate(-1deg); }
 .bk-ttl small { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #FFF8E7; background: rgba(29, 26, 85, .55); padding: 2px 8px; border-radius: 999px; }
 .bk .ribbon { position: absolute; top: 14px; right: -2px; z-index: 2; background: var(--sun); color: var(--sun-ink); font: 700 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 6px 0 0 6px; }
 .bk .lock { display: none; }
-.bk .lock-on { position: absolute; top: 14px; right: -2px; z-index: 2; display: flex; align-items: center; gap: 4px; background: var(--moon-text); color: var(--night); font: 700 12px var(--font-body); padding: 5px 10px; border-radius: 6px 0 0 6px; }
+.bk .en-app { position: absolute; top: 14px; right: -2px; z-index: 2; display: flex; align-items: center; gap: 4px; background: var(--moon-text); color: var(--night); font: 700 12px var(--font-body); padding: 5px 10px; border-radius: 6px 0 0 6px; }
 .bk.soon { cursor: default; }
 
 /* Tres tarjetas */
@@ -226,7 +226,7 @@ a.bk:active { transform: translateY(-6px) rotate(-1deg); }
 .plan.main li svg { color: var(--sun); }
 .plan .actions { margin-top: 6px; display: flex; flex-direction: column; gap: 12px; }
 .badge { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: var(--sun); color: var(--sun-ink); font-weight: 700; font-size: 14px; }
-.plans-note { margin-top: 16px; color: var(--muted); font-size: 16px; min-height: 1.5em; }
+.plans.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
 
 /* CTA final + footer */
 .final { background: var(--night); color: var(--moon-text); position: relative; overflow: hidden; }
@@ -371,17 +371,6 @@ html[data-native] input { -webkit-user-select: text; user-select: text; }
 .pw-for { color: var(--moon-muted); font-size: 18px; }
 .pw-price { font: 600 44px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .pw-price small { font: 400 18px var(--font-body); color: var(--moon-muted); }
-.pw-feat { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 18px; }
-.pw-feat li { display: flex; gap: 10px; align-items: flex-start; }
-.pw-feat svg { flex: none; margin-top: 4px; color: var(--sun); }
-.pw-actions { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
-.pw-actions .btn:disabled { opacity: .6; cursor: default; }
-.pw-msg { min-height: 1.5em; font-weight: 700; font-size: 17px; color: var(--moon-text); }
-.pw-msg.ok { color: var(--sun); }
-.pw-msg.err { color: #FFB4A9; }
-.pw-note { color: var(--moon-muted); font-size: 15px; }
-.pw-legal { display: flex; gap: 20px; font-size: 15px; }
-.pw-legal a { color: var(--moon-muted); min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 640px) { .pw-body { gap: 28px; padding-top: 8px; } .pw-price { font-size: 38px; } }
 .legal-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--ink); }
 

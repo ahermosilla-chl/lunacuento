@@ -40,7 +40,7 @@ final class ContenidoTests: XCTestCase {
     }
 
     func testTextosDeInterfazExisten() {
-        for clave in ["app.nombre", "inicio.elige", "shelf.soon", "buy.restore", "gate.title"] {
+        for clave in ["app.nombre", "inicio.elige", "shelf.soon", "gate.cancel", "gate.title"] {
             let texto = L(clave)
             XCTAssertFalse(texto.isEmpty)
             XCTAssertNotEqual(texto, clave, "Falta la traducción de \(clave)")

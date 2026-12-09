@@ -5,10 +5,8 @@ import { useRouter } from "next/navigation";
 import { coverInk, SOON_ART } from "@/lib/art";
 import type { Dict, Lang } from "@/lib/i18n";
 import { COVER_KEY, ilu, type Ilu } from "@/lib/ilustraciones";
-import { useLibrary } from "@/lib/purchases";
 import type { SoonBook, Story } from "@/lib/stories";
 import CoverArt from "./CoverArt";
-import { IconLock } from "./icons";
 
 /** Portada con volumen generada (portada-*), a todo el libro; el título va en una banda sólida abajo. */
 function CoverImg({ cover }: { cover: Ilu }) {
@@ -17,11 +15,10 @@ function CoverImg({ cover }: { cover: Ilu }) {
 }
 
 /**
- * Libro del estante: disponible (abre el cuento), bloqueado (candado; abre la compra) o "Pronto" (no se abre).
+ * Libro del estante: de muestra (se lee completo), "En la app" (abre la invitación a la app) o "Pronto" (no se abre).
  * ILUSTRACION-PENDIENTE: portadas con volumen (portada-*) cuando se generen.
  */
 export default function BookCard({ lang, t, story, soon }: { lang: Lang; t: Dict; story?: Story; soon?: SoonBook }) {
-  const unlocked = useLibrary();
   const router = useRouter();
   if (soon) {
     const cover = ilu(COVER_KEY[soon.id]);
@@ -41,15 +38,16 @@ export default function BookCard({ lang, t, story, soon }: { lang: Lang; t: Dict
     );
   }
   if (!story) return null;
-  const locked = story.premium && !unlocked;
+  // Los cuentos que no son de muestra se leen en la app: aviso discreto, sin candado ni precio.
+  const enApp = story.premium;
   const cover = ilu(COVER_KEY[story.id]);
   return (
     <Link
       href={`/${lang}/cuento/${story.id}`}
       data-sound="pop"
       onClick={(e) => {
-        // La portada vuela del estante al libro cerrado (no con "reducir movimiento", ni con modificadores, ni si está bloqueado)
-        if (locked || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // La portada vuela del estante al libro cerrado (no con "reducir movimiento", ni con modificadores, ni si se lee en la app)
+        if (enApp || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         e.preventDefault();
         const el = e.currentTarget;
@@ -63,9 +61,9 @@ export default function BookCard({ lang, t, story, soon }: { lang: Lang; t: Dict
       }}
       className={`bk${cover ? " has-cover" : ""}`}
       style={{ "--c": story.color, "--bk-ink": coverInk(story.color) } as React.CSSProperties}
-      aria-label={`${t.shelf.open}: ${story.title[lang]} · ${story.age} ${t.shelf.ages} · ${story.minutes} ${t.shelf.minutes}${locked ? ` · ${t.buy.lock}` : ""}`}
+      aria-label={`${t.shelf.open}: ${story.title[lang]} · ${story.age} ${t.shelf.ages} · ${story.minutes} ${t.shelf.minutes}${enApp ? ` · ${t.enApp.tag}` : ""}`}
     >
-      {locked ? <span className="lock-on"><IconLock /> {t.buy.tag}</span> : null}
+      {enApp ? <span className="en-app">{t.enApp.tag}</span> : null}
       <span className="bk-art">{cover ? <CoverImg cover={cover} /> : <CoverArt story={story} />}</span>
       <span className="bk-ttl">
         <b>{story.title[lang]}</b>

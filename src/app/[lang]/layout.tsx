@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { baloo, nunito } from "@/lib/fonts";
 import BookFlyer from "@/components/BookFlyer";
-import PurchasesBoot from "@/components/PurchasesBoot";
 import SoundBoot from "@/components/SoundBoot";
 import { getDict, isLang, LANGS } from "@/lib/i18n";
 import { NATIVE_BOOT_SCRIPT } from "@/lib/platform";
@@ -42,7 +41,6 @@ export default async function RootLayout({ children, params }: { children: React
         <script dangerouslySetInnerHTML={{ __html: NATIVE_BOOT_SCRIPT }} />
       </head>
       <body>
-        <PurchasesBoot />
         <SoundBoot />
         <BookFlyer />
         {children}
