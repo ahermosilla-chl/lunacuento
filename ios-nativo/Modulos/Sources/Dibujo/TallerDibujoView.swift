@@ -44,6 +44,8 @@ private struct ContenidoTaller: View {
     @State private var saltosHerramienta: [String: Int] = [:]
     @State private var onda = 0
     @State private var puntoOnda: CGPoint = .zero
+    /// Zoom visual del lienzo (dos dedos). Nace en 1× con cada lámina y vuelve a 1× al guardar.
+    @State private var zoom = ZoomLienzo()
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var claseAncho
 
@@ -69,6 +71,12 @@ private struct ContenidoTaller: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
+                Button { modelo.deshacer() } label: { Image(systemName: "arrow.uturn.backward") }
+                    .disabled(!modelo.historial.puedeDeshacer)
+                    .accessibilityLabel(T("Deshacer", "Undo"))
+                Button { modelo.rehacer() } label: { Image(systemName: "arrow.uturn.forward") }
+                    .disabled(!modelo.historial.puedeRehacer)
+                    .accessibilityLabel(T("Rehacer", "Redo"))
                 Button {
                     Sonidos.tocar(.click)
                     confirmarReinicio = true
@@ -133,8 +141,36 @@ private struct ContenidoTaller: View {
                 }
             }
             .frame(width: tam.width, height: tam.height)
+            // Zoom: transformación visual del contenedor completo; el tamaño lógico (tam) no cambia.
+            // UIKit y SwiftUI convierten los toques al espacio sin zoom: trazo, balde y onda caen en su punto.
+            .scaleEffect(zoom.escala, anchor: .center)
+            .offset(zoom.desplazamiento)
+            .frame(width: tam.width, height: tam.height)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .contentShape(Rectangle())
+            .gesture(GestoPellizco(
+                alEmpezar: { modelo.cancelarTrazoEnCurso() },
+                alCambiar: { factor, foco in zoom.pellizcar(factor: factor, foco: foco, tamano: tam) }))
+            .gesture(GestoDosDedos(
+                alEmpezar: { modelo.cancelarTrazoEnCurso() },
+                alMover: { zoom.desplazar($0, tamano: tam) }))
+            .gesture(GestoDobleToqueDosDedos { volverA1x() })
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Paleta.line, lineWidth: 1))
+            .overlay(alignment: .topTrailing) {
+                if zoom.acercado {
+                    Button(action: volverA1x) {
+                        Text(verbatim: "1×")
+                            .font(.nunito(17, .negrita))
+                            .foregroundStyle(.white)
+                            .frame(minWidth: 52, minHeight: 44)
+                            .background(Capsule().fill(Paleta.violet))
+                    }
+                    .buttonStyle(PulsarEscala())
+                    .padding(10)
+                    .accessibilityLabel(T("Ver la lámina completa", "Show the whole picture"))
+                    .transition(.opacity)
+                }
+            }
             .shadow(color: Paleta.ink.opacity(0.12), radius: 10, x: 0, y: 6)
             .frame(width: disponible.width, height: disponible.height)
             .onAppear { modelo.cambioTamano(tam) }
@@ -206,15 +242,6 @@ private struct ContenidoTaller: View {
                 .accessibilityLabel(h.nombre)
                 .accessibilityAddTraits(activa ? .isSelected : [])
             }
-            Divider().frame(height: 32)
-            Button { modelo.deshacer() } label: { iconoAccion("arrow.uturn.backward") }
-                .buttonStyle(PulsarEscala())
-                .disabled(!modelo.historial.puedeDeshacer)
-                .accessibilityLabel(T("Deshacer", "Undo"))
-            Button { modelo.rehacer() } label: { iconoAccion("arrow.uturn.forward") }
-                .buttonStyle(PulsarEscala())
-                .disabled(!modelo.historial.puedeRehacer)
-                .accessibilityLabel(T("Rehacer", "Redo"))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 8)
@@ -222,16 +249,15 @@ private struct ContenidoTaller: View {
         .shadow(color: Paleta.ink.opacity(0.10), radius: 8, x: 0, y: 4)
     }
 
-    private func iconoAccion(_ nombre: String) -> some View {
-        Image(systemName: nombre)
-            .font(.system(size: 20, weight: .bold))
-            .foregroundStyle(Paleta.ink)
-            .frame(width: 44, height: 44)
-    }
-
     // MARK: Guardar
 
+    /// Vuelve a ver la lámina completa (sin animación con "Reducir movimiento").
+    private func volverA1x() {
+        withAnimation(reducir ? nil : .spring(response: 0.3, dampingFraction: 0.85)) { zoom.reiniciar() }
+    }
+
     private func guardar() {
+        volverA1x()
         let ok = modelo.guardar(en: galeria)
         Sonidos.tocar(ok ? .magia : .click)
         mostrar(ok ? T("¡Guardado en Mis dibujos!", "Saved to My drawings!") : T("No se pudo guardar", "Couldn't save"))

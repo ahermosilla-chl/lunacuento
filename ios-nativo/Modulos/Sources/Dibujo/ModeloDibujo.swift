@@ -151,6 +151,15 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
         lienzo.drawing = historial.actual.trazos
     }
 
+    /// Empieza un gesto de dos dedos (zoom o desplazamiento): descarta el trazo que el primer dedo
+    /// pudo haber empezado, para que pellizcar no deje rayas.
+    func cancelarTrazoEnCurso() {
+        let g = lienzo.drawingGestureRecognizer
+        guard g.state == .began || g.state == .changed else { return }
+        g.isEnabled = false
+        g.isEnabled = true
+    }
+
     /// Balde: pinta la zona bajo el punto (en puntos del lienzo).
     func rellenar(en punto: CGPoint) {
         guard let r = regiones, tamanoVista.width > 0 else { return }

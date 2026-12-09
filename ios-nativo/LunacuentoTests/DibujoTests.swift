@@ -186,4 +186,54 @@ extension DibujoTests {
             XCTAssertLessThan(Double(areas.values.max() ?? 0) / Double(total), 0.75, "\(id): una zona demasiado grande")
         }
     }
+
+    // MARK: Zoom del lienzo (solo visual)
+
+    func testZoomSeLimitaEntreUnoYCuatro() {
+        let tam = CGSize(width: 300, height: 200)
+        var z = ZoomLienzo()
+        z.pellizcar(factor: 10, foco: CGPoint(x: 150, y: 100), tamano: tam)
+        XCTAssertEqual(z.escala, 4)
+        z.pellizcar(factor: 0.01, foco: CGPoint(x: 150, y: 100), tamano: tam)
+        XCTAssertEqual(z.escala, 1)
+        XCTAssertEqual(z.desplazamiento, .zero, "en 1× no hay desplazamiento")
+        XCTAssertFalse(z.acercado)
+    }
+
+    func testPellizcoMantieneElFocoBajoLosDedos() {
+        let tam = CGSize(width: 300, height: 200)
+        var z = ZoomLienzo()
+        let foco = CGPoint(x: 60, y: 40)
+        let antes = z.puntoLienzo(desde: foco, tamano: tam)
+        z.pellizcar(factor: 2, foco: foco, tamano: tam)
+        let despues = z.puntoLienzo(desde: foco, tamano: tam)
+        XCTAssertEqual(antes.x, despues.x, accuracy: 0.001)
+        XCTAssertEqual(antes.y, despues.y, accuracy: 0.001)
+        XCTAssertTrue(z.acercado)
+    }
+
+    func testDesplazamientoNoSaleDelPapelYReiniciar() {
+        let tam = CGSize(width: 300, height: 200)
+        var z = ZoomLienzo()
+        z.desplazar(CGSize(width: 50, height: 50), tamano: tam)
+        XCTAssertEqual(z.desplazamiento, .zero, "en 1× no se mueve")
+        z.pellizcar(factor: 2, foco: CGPoint(x: 150, y: 100), tamano: tam)
+        z.desplazar(CGSize(width: 1000, height: -1000), tamano: tam)
+        XCTAssertEqual(z.desplazamiento, CGSize(width: 150, height: -100), "tope = (escala − 1) × tamaño / 2")
+        // Las esquinas del marco siguen mostrando papel: la esquina visible cae dentro del lienzo.
+        let esquina = z.puntoLienzo(desde: .zero, tamano: tam)
+        XCTAssertGreaterThanOrEqual(esquina.x, 0)
+        XCTAssertGreaterThanOrEqual(esquina.y, 0)
+        z.reiniciar()
+        XCTAssertEqual(z, ZoomLienzo())
+    }
+
+    func testToqueConZoomCaeEnElPuntoDelLienzo() {
+        let tam = CGSize(width: 300, height: 200)
+        var z = ZoomLienzo()
+        z.pellizcar(factor: 2, foco: CGPoint(x: 150, y: 100), tamano: tam)
+        // Centrado en 2×: el centro sigue siendo el centro; el borde del marco está a un cuarto del lienzo.
+        XCTAssertEqual(z.puntoLienzo(desde: CGPoint(x: 150, y: 100), tamano: tam), CGPoint(x: 150, y: 100))
+        XCTAssertEqual(z.puntoLienzo(desde: CGPoint(x: 0, y: 0), tamano: tam), CGPoint(x: 75, y: 50))
+    }
 }

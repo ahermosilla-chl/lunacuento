@@ -107,3 +107,11 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Comprensión "¿qué usas…?"** (`usa-1..8`): sin dibujo. `opcionesVerticales` pasó a `sinEscena: (Escena) -> SinEscena?` con dos modos: `.paginas` (3:2, nivel 3) y `.cuadrados` (1:1, preguntas sin animal). Las opciones llenan el espacio libre: apiladas o en fila, según lo que las deje más grandes (en iPhone vertical, unos 150 pt; en iPad, hasta 300 pt los cuadrados y 720 pt las páginas). Se eligió la disposición más grande y no una fila fija: en fila, en el iPhone vertical, solo llegaban a ~114 pt.
 - Sin dibujo, el enunciado sube un tamaño (36/48 pt en vez de 30/40) y va arriba, con el botón de voz a la derecha, igual en los dos modos.
 - La estrella de acierto es ahora un distintivo amarillo con borde, igual sobre texto o sobre imagen (antes, sobre una imagen, se perdía).
+
+## Dibujo: zoom del lienzo y deshacer/rehacer arriba
+
+- **Zoom 1×–4× solo visual** (`ZoomLienzo`): `scaleEffect` + `offset` sobre el contenedor completo (papel, capa de relleno, trazos y líneas). El tamaño lógico no cambia: no se llama `cambioTamano` ni se reescalan trazos. SwiftUI y UIKit devuelven los toques en el espacio sin zoom, así trazo, balde y onda caen en su punto sin convertir nada. `puntoLienzo(desde:)` queda para las pruebas.
+- **Dos dedos = navegar, un dedo/Pencil = pintar**: pellizco y arrastre de dos dedos con reconocedores de UIKit (`UIGestureRecognizerRepresentable`), simultáneos entre sí. Al empezar, `cancelarTrazoEnCurso()` apaga y prende el reconocedor de PencilKit para que el primer dedo no deje una raya.
+- El desplazamiento se limita para que el papel siempre cubra el marco. Vuelta a 1×: botón "1×" (solo visible con zoom), doble toque con dos dedos, al guardar y al cambiar de lámina (el estado nace con cada taller). Con "Reducir movimiento", sin animación.
+- **Nitidez**: las láminas son de 1200×800 px. En iPhone (~1110 px de ancho en pantalla) a 4× cada píxel de la lámina ocupa ~3,7 px; en iPad 13" (~2000 px) ~6,7 px. Las líneas se ven algo suaves y el relleno raster (`interpolation(.none)`, a la misma resolución) muestra escalones en los bordes, casi siempre tapados por la línea negra.
+- **Deshacer y rehacer** pasan a la barra superior junto a reiniciar y guardar: la barra de herramientas cabe completa en iPhone.
