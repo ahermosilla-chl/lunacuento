@@ -1,3 +1,4 @@
+import PencilKit
 import SwiftUI
 import UIKit
 
@@ -60,6 +61,7 @@ public struct ZoomLienzo: Equatable, Sendable {
 /// Pellizco: entrega el factor incremental y el foco en coordenadas de la vista SwiftUI.
 struct GestoPellizco: UIGestureRecognizerRepresentable {
     var alEmpezar: () -> Void
+    var alTerminar: () -> Void
     var alCambiar: (_ factor: CGFloat, _ foco: CGPoint) -> Void
 
     func makeUIGestureRecognizer(context: Context) -> UIPinchGestureRecognizer {
@@ -77,6 +79,7 @@ struct GestoPellizco: UIGestureRecognizerRepresentable {
             guard g.numberOfTouches >= 2 else { return }
             alCambiar(g.scale, context.converter.localLocation)
             g.scale = 1
+        case .ended, .cancelled: alTerminar()
         default: break
         }
     }
@@ -87,6 +90,7 @@ struct GestoPellizco: UIGestureRecognizerRepresentable {
 /// Arrastre con exactamente dos dedos: entrega el desplazamiento incremental.
 struct GestoDosDedos: UIGestureRecognizerRepresentable {
     var alEmpezar: () -> Void
+    var alTerminar: () -> Void
     var alMover: (_ delta: CGSize) -> Void
 
     func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
@@ -107,6 +111,7 @@ struct GestoDosDedos: UIGestureRecognizerRepresentable {
             let t = g.translation(in: g.view)
             alMover(CGSize(width: t.x, height: t.y))
             g.setTranslation(.zero, in: g.view)
+        case .ended, .cancelled: alTerminar()
         default: break
         }
     }
@@ -138,5 +143,38 @@ final class Simultaneo: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otro: UIGestureRecognizer) -> Bool {
         (g is UIPinchGestureRecognizer || g is UIPanGestureRecognizer)
             && (otro is UIPinchGestureRecognizer || otro is UIPanGestureRecognizer)
+    }
+}
+
+// MARK: Contenedor UIKit del lienzo
+
+/// Recorte de verdad para la capa de PencilKit (el `clipShape` de SwiftUI no siempre alcanza a la vista
+/// UIKit ni a su trazo en vivo) y filtro de toques: fuera del papel visible no se pinta.
+final class ContenedorLienzo: UIView {
+    let lienzo: PKCanvasView
+    /// Papel visible en coordenadas de la ventana; `.null` = sin filtro extra.
+    var marcoVisible: CGRect = .null
+
+    init(lienzo: PKCanvasView) {
+        self.lienzo = lienzo
+        super.init(frame: .zero)
+        clipsToBounds = true
+        layer.cornerRadius = 22
+        layer.cornerCurve = .continuous
+        lienzo.frame = bounds
+        lienzo.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        addSubview(lienzo)
+    }
+
+    @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+
+    override func point(inside punto: CGPoint, with evento: UIEvent?) -> Bool {
+        guard super.point(inside: punto, with: evento) else { return false }
+        guard !marcoVisible.isNull else { return true }
+        // `convert` incluye la transformación del zoom: se compara con lo que realmente se ve.
+        // Se convierte a la raíz de la jerarquía (en la app, la ventana).
+        var raiz: UIView = self
+        while let padre = raiz.superview { raiz = padre }
+        return marcoVisible.contains(convert(punto, to: raiz))
     }
 }

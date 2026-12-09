@@ -2,15 +2,22 @@ import Diseno
 import PencilKit
 import SwiftUI
 
-/// PKCanvasView dentro de SwiftUI (el modelo es dueño del lienzo).
+/// PKCanvasView dentro de SwiftUI (el modelo es dueño del lienzo), metido en un contenedor UIKit
+/// que recorta (clipsToBounds + esquinas) y solo acepta toques dentro del papel visible.
 struct LienzoPencil: UIViewRepresentable {
     let lienzo: PKCanvasView
     let activo: Bool
+    /// Marco visible del papel en coordenadas de la ventana (con zoom, solo la parte que se ve).
+    let marcoVisible: CGRect
+    let escala: CGFloat
 
-    func makeUIView(context: Context) -> PKCanvasView { lienzo }
+    func makeUIView(context: Context) -> ContenedorLienzo { ContenedorLienzo(lienzo: lienzo) }
 
-    func updateUIView(_ vista: PKCanvasView, context: Context) {
-        vista.isUserInteractionEnabled = activo
+    func updateUIView(_ vista: ContenedorLienzo, context: Context) {
+        vista.lienzo.isUserInteractionEnabled = activo
+        vista.marcoVisible = marcoVisible
+        // Con zoom el contenedor se agranda: el radio en pantalla sigue siendo 22 pt.
+        vista.layer.cornerRadius = 22 / max(escala, 1)
     }
 }
 
@@ -122,7 +129,11 @@ private struct ContenidoTaller: View {
                 if let capa = modelo.capa {
                     Image(uiImage: capa).resizable().interpolation(.none)
                 }
-                LienzoPencil(lienzo: modelo.lienzo, activo: !modelo.esBalde)
+                LienzoPencil(lienzo: modelo.lienzo, activo: !modelo.esBalde,
+                             marcoVisible: CGRect(x: geo.frame(in: .global).minX + (disponible.width - tam.width) / 2,
+                                                  y: geo.frame(in: .global).minY + (disponible.height - tam.height) / 2,
+                                                  width: tam.width, height: tam.height),
+                             escala: zoom.escala)
                 if let lineas = modelo.lineas {
                     Image(uiImage: lineas).resizable()
                         .blendMode(.multiply)
@@ -149,10 +160,12 @@ private struct ContenidoTaller: View {
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .contentShape(Rectangle())
             .gesture(GestoPellizco(
-                alEmpezar: { modelo.cancelarTrazoEnCurso() },
+                alEmpezar: { modelo.empezarGestoDosDedos() },
+                alTerminar: { modelo.terminarGestoDosDedos() },
                 alCambiar: { factor, foco in zoom.pellizcar(factor: factor, foco: foco, tamano: tam) }))
             .gesture(GestoDosDedos(
-                alEmpezar: { modelo.cancelarTrazoEnCurso() },
+                alEmpezar: { modelo.empezarGestoDosDedos() },
+                alTerminar: { modelo.terminarGestoDosDedos() },
                 alMover: { zoom.desplazar($0, tamano: tam) }))
             .gesture(GestoDobleToqueDosDedos { volverA1x() })
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Paleta.line, lineWidth: 1))

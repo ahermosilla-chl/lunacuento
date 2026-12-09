@@ -1,3 +1,4 @@
+import PencilKit
 import XCTest
 @testable import Dibujo
 @testable import Diseno
@@ -235,5 +236,52 @@ extension DibujoTests {
         // Centrado en 2×: el centro sigue siendo el centro; el borde del marco está a un cuarto del lienzo.
         XCTAssertEqual(z.puntoLienzo(desde: CGPoint(x: 150, y: 100), tamano: tam), CGPoint(x: 150, y: 100))
         XCTAssertEqual(z.puntoLienzo(desde: CGPoint(x: 0, y: 0), tamano: tam), CGPoint(x: 75, y: 50))
+    }
+
+    // MARK: Trazos siempre dentro del papel
+
+    private func trazo(_ puntos: [CGPoint]) -> PKDrawing {
+        let pts = puntos.enumerated().map { i, p in
+            PKStrokePoint(location: p, timeOffset: Double(i) * 0.02, size: CGSize(width: 8, height: 8),
+                          opacity: 1, force: 1, azimuth: 0, altitude: .pi / 2)
+        }
+        let ink = PKInk(.pen, color: .systemPurple)
+        return PKDrawing(strokes: [PKStroke(ink: ink, path: PKStrokePath(controlPoints: pts, creationDate: Date()))])
+    }
+
+    @MainActor
+    func testTrazoCortadoPorDosDedosNoQuedaNiEntraAlHistorial() {
+        let modelo = ModeloDibujo(lamina: nil)
+        modelo.cambioTamano(CGSize(width: 300, height: 225))
+        modelo.empezarGestoDosDedos()
+        // PencilKit entrega el trazo del primer dedo mientras se pellizca.
+        modelo.lienzo.drawing = trazo([CGPoint(x: 20, y: 20), CGPoint(x: 280, y: 200)])
+        modelo.canvasViewDrawingDidChange(modelo.lienzo)
+        XCTAssertTrue(modelo.lienzo.drawing.strokes.isEmpty, "el trazo cortado no se ve")
+        modelo.terminarGestoDosDedos()
+        // …o un instante después de soltar.
+        modelo.lienzo.drawing = trazo([CGPoint(x: 40, y: 40), CGPoint(x: 90, y: 90)])
+        modelo.canvasViewDrawingDidChange(modelo.lienzo)
+        XCTAssertTrue(modelo.lienzo.drawing.strokes.isEmpty)
+        XCTAssertFalse(modelo.historial.puedeDeshacer, "nada entra al historial")
+        XCTAssertTrue(modelo.estaVacio, "papel sin trazos = vacío (no se compara PKDrawing con ==)")
+    }
+
+    @MainActor
+    func testContenedorRecortaYNoAceptaToquesFueraDelPapel() {
+        let lienzo = PKCanvasView()
+        let c = ContenedorLienzo(lienzo: lienzo)
+        let padre = UIView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
+        padre.addSubview(c)
+        c.frame = CGRect(x: 0, y: 0, width: 300, height: 200)
+        XCTAssertTrue(c.clipsToBounds, "la capa de PencilKit se recorta en UIKit")
+        c.marcoVisible = c.frame
+        XCTAssertTrue(c.point(inside: CGPoint(x: 150, y: 100), with: nil))
+        XCTAssertFalse(c.point(inside: CGPoint(x: -5, y: 100), with: nil), "fuera del papel")
+        XCTAssertFalse(c.point(inside: CGPoint(x: 150, y: 260), with: nil))
+        // Con zoom 2× el contenedor se agranda, pero solo cuenta lo que se ve dentro del marco.
+        c.transform = CGAffineTransform(scaleX: 2, y: 2)
+        XCTAssertTrue(c.point(inside: CGPoint(x: 150, y: 100), with: nil), "centro visible")
+        XCTAssertFalse(c.point(inside: CGPoint(x: 10, y: 10), with: nil), "dentro del papel pero fuera de lo visible")
     }
 }

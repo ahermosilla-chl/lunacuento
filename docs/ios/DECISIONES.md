@@ -115,3 +115,9 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - El desplazamiento se limita para que el papel siempre cubra el marco. Vuelta a 1×: botón "1×" (solo visible con zoom), doble toque con dos dedos, al guardar y al cambiar de lámina (el estado nace con cada taller). Con "Reducir movimiento", sin animación.
 - **Nitidez**: las láminas son de 1200×800 px. En iPhone (~1110 px de ancho en pantalla) a 4× cada píxel de la lámina ocupa ~3,7 px; en iPad 13" (~2000 px) ~6,7 px. Las líneas se ven algo suaves y el relleno raster (`interpolation(.none)`, a la misma resolución) muestra escalones en los bordes, casi siempre tapados por la línea negra.
 - **Deshacer y rehacer** pasan a la barra superior junto a reiniciar y guardar: la barra de herramientas cabe completa en iPhone.
+- **Corrección (trazo fuera del papel)**:
+  - **Recorte**: el `PKCanvasView` vive dentro de `ContenedorLienzo` (UIKit, `clipsToBounds` + esquinas de 22 pt divididas por la escala del zoom). El recorte no depende del `clipShape` de SwiftUI, que no siempre alcanza a la capa de PencilKit ni a su trazo en vivo.
+  - **Toques**: `point(inside:)` solo acepta toques dentro del papel visible (en coordenadas de ventana; con zoom, solo la parte que se ve). Lo que se ve fuera del marco no se puede pintar.
+  - **Gestos de dos dedos**: mientras hay uno activo (y 0,25 s después), lo que entregue PencilKit se descarta, no entra al historial y el lienzo vuelve a quedar igual al historial.
+  - **Reproducción**: con dos dedos a la vez, «Deshacer» se activaba sin trazo visible.
+  - **`estaVacio`**: ahora mira `strokes.isEmpty`; antes comparaba `PKDrawing()` con `==`, y dos dibujos vacíos no son iguales. Por eso «Empezar de nuevo» y «¡Listo!» estaban activos con el papel en blanco.

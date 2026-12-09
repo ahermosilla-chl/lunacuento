@@ -132,6 +132,8 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
     nonisolated func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
         MainActor.assumeIsolated {
             guard canvasView.drawing != historial.actual.trazos else { return }
+            // Durante un gesto de dos dedos el trazo cortado no cuenta: se borra y no entra al historial.
+            if ignorandoTrazos { canvasView.drawing = historial.actual.trazos; return }
             var nuevo = historial.actual
             nuevo.trazos = canvasView.drawing
             historial.registrar(nuevo)
@@ -151,8 +153,32 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
         lienzo.drawing = historial.actual.trazos
     }
 
-    /// Empieza un gesto de dos dedos (zoom o desplazamiento): descarta el trazo que el primer dedo
-    /// pudo haber empezado, para que pellizcar no deje rayas.
+    /// Gestos de dos dedos en curso (pellizco y arrastre pueden ir juntos).
+    @ObservationIgnored private(set) var gestosDosDedos = 0
+    /// PencilKit puede entregar el trazo cortado un instante después de soltar: se ignora hasta esta hora.
+    @ObservationIgnored private var ignorarTrazosHasta: Date = .distantPast
+    var ignorandoTrazos: Bool { gestosDosDedos > 0 || Date() < ignorarTrazosHasta }
+
+    /// Empieza un gesto de dos dedos: corta el trazo del primer dedo y, mientras dure, nada de lo que
+    /// PencilKit entregue entra al lienzo ni al historial.
+    func empezarGestoDosDedos() {
+        gestosDosDedos += 1
+        cancelarTrazoEnCurso()
+        descartarTrazosNoRegistrados()
+    }
+
+    /// Termina un gesto de dos dedos: deja el lienzo exactamente como el historial (sin trazos fantasma).
+    func terminarGestoDosDedos() {
+        gestosDosDedos = max(0, gestosDosDedos - 1)
+        if gestosDosDedos == 0 { ignorarTrazosHasta = Date().addingTimeInterval(0.25) }
+        descartarTrazosNoRegistrados()
+    }
+
+    private func descartarTrazosNoRegistrados() {
+        if lienzo.drawing != historial.actual.trazos { lienzo.drawing = historial.actual.trazos }
+    }
+
+    /// Corta el trazo en curso de PencilKit (apagar y prender su reconocedor lo cancela).
     func cancelarTrazoEnCurso() {
         let g = lienzo.drawingGestureRecognizer
         guard g.state == .began || g.state == .changed else { return }
@@ -211,7 +237,8 @@ final class ModeloDibujo: NSObject, PKCanvasViewDelegate {
 
     // MARK: Guardar
 
-    var estaVacio: Bool { historial.actual == EstadoDibujo() }
+    /// Sin trazos ni rellenos. No se compara con `PKDrawing()`: dos dibujos vacíos no son `==` entre sí.
+    var estaVacio: Bool { historial.actual.trazos.strokes.isEmpty && historial.actual.rellenos.isEmpty }
 
     /// PNG final: papel blanco, rellenos, trazos y la línea de la lámina encima (multiplicar).
     func renderizar() -> UIImage {
