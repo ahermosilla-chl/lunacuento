@@ -1,6 +1,6 @@
 {
  "version": 1,
- "nota": "Opciones tipo 'dibujo' usan ilustraciones de ítems (por generar). Tipo 'cuento' reutiliza páginas ya ilustradas. Ids de ítems y animales: ver 'items' y 'animales'. Sin {n}: la voz grabada (ElevenLabs) no puede decir nombres arbitrarios.",
+ "nota": "Opciones tipo 'dibujo' usan ilustraciones de ítems. Tipo 'cuento' = 'Busca la escena': las 3 opciones son páginas ya ilustradas del mismo cuento y la pregunta describe algo bien visible en la correcta (no está en las otras dos). Sin {n}: la voz grabada (ElevenLabs) no puede decir nombres arbitrarios.",
  "items": {
   "zanahoria": {
    "es": "zanahoria",
@@ -255,8 +255,8 @@
    },
    "correcta": "miel",
    "distractores": [
-    "pescado",
-    "queso"
+    "queso",
+    "pasto"
    ]
   },
   {
@@ -307,7 +307,7 @@
    "correcta": "semillas",
    "distractores": [
     "hueso",
-    "pescado"
+    "queso"
    ]
   },
   {
@@ -528,7 +528,7 @@
    "correcta": "lentes-sol",
    "distractores": [
     "bufanda",
-    "paraguas"
+    "gorro-lana"
    ]
   },
   {
@@ -606,12 +606,12 @@
    "nivel": 3,
    "cuento": "la-lampara-de-la-luna",
    "enunciado": {
-    "es": "¿Quién llegó a la ventana?",
-    "en": "Who came to the window?"
+    "es": "¿En cuál se ve la luna llena?",
+    "en": "In which one do you see the full moon?"
    },
-   "correcta": "pagina-la-lampara-de-la-luna-2",
+   "correcta": "pagina-la-lampara-de-la-luna-5",
    "distractores": [
-    "pagina-la-lampara-de-la-luna-4",
+    "pagina-la-lampara-de-la-luna-2",
     "pagina-la-lampara-de-la-luna-6"
    ]
   },
@@ -622,13 +622,13 @@
    "nivel": 3,
    "cuento": "la-lampara-de-la-luna",
    "enunciado": {
-    "es": "¿Qué encendió su lámpara redonda?",
-    "en": "What lit up its round lamp?"
+    "es": "¿En cuál se está durmiendo?",
+    "en": "In which one are they falling asleep?"
    },
-   "correcta": "pagina-la-lampara-de-la-luna-5",
+   "correcta": "pagina-la-lampara-de-la-luna-6",
    "distractores": [
-    "pagina-la-lampara-de-la-luna-2",
-    "pagina-la-lampara-de-la-luna-3"
+    "pagina-la-lampara-de-la-luna-3",
+    "pagina-la-lampara-de-la-luna-5"
    ]
   },
   {
@@ -638,13 +638,13 @@
    "nivel": 3,
    "cuento": "tilo-y-las-moras",
    "enunciado": {
-    "es": "¿Quién tenía una canasta de moras?",
-    "en": "Who had a basket of blackberries?"
+    "es": "¿En cuál hacen un picnic?",
+    "en": "In which one are they having a picnic?"
    },
-   "correcta": "pagina-tilo-y-las-moras-1",
+   "correcta": "pagina-tilo-y-las-moras-5",
    "distractores": [
-    "pagina-tilo-y-las-moras-4",
-    "pagina-tilo-y-las-moras-6"
+    "pagina-tilo-y-las-moras-1",
+    "pagina-tilo-y-las-moras-2"
    ]
   },
   {
@@ -654,13 +654,13 @@
    "nivel": 3,
    "cuento": "tilo-y-las-moras",
    "enunciado": {
-    "es": "¿Dónde hicieron el picnic?",
-    "en": "Where did they have the picnic?"
+    "es": "¿En cuál Tilo abraza su canasta de moras?",
+    "en": "In which one does Tilo hug his basket of blackberries?"
    },
-   "correcta": "pagina-tilo-y-las-moras-5",
+   "correcta": "pagina-tilo-y-las-moras-1",
    "distractores": [
-    "pagina-tilo-y-las-moras-1",
-    "pagina-tilo-y-las-moras-2"
+    "pagina-tilo-y-las-moras-2",
+    "pagina-tilo-y-las-moras-4"
    ]
   },
   {
@@ -670,13 +670,13 @@
    "nivel": 3,
    "cuento": "el-dragon-que-no-podia-dormir",
    "enunciado": {
-    "es": "¿Quién no podía dormir?",
-    "en": "Who couldn't sleep?"
+    "es": "¿En cuál bosteza el dragón?",
+    "en": "In which one does the dragon yawn?"
    },
-   "correcta": "pagina-el-dragon-que-no-podia-dormir-1",
+   "correcta": "pagina-el-dragon-que-no-podia-dormir-5",
    "distractores": [
-    "pagina-el-dragon-que-no-podia-dormir-3",
-    "pagina-el-dragon-que-no-podia-dormir-5"
+    "pagina-el-dragon-que-no-podia-dormir-2",
+    "pagina-el-dragon-que-no-podia-dormir-6"
    ]
   },
   {
@@ -686,13 +686,13 @@
    "nivel": 3,
    "cuento": "el-dragon-que-no-podia-dormir",
    "enunciado": {
-    "es": "¿Qué salió de Brasa cuando respiró hondo?",
-    "en": "What came out of Brasa when it took a deep breath?"
+    "es": "¿En cuál duerme el dragón en su cueva?",
+    "en": "In which one is the dragon asleep in his cave?"
    },
-   "correcta": "pagina-el-dragon-que-no-podia-dormir-4",
+   "correcta": "pagina-el-dragon-que-no-podia-dormir-6",
    "distractores": [
-    "pagina-el-dragon-que-no-podia-dormir-1",
-    "pagina-el-dragon-que-no-podia-dormir-2"
+    "pagina-el-dragon-que-no-podia-dormir-2",
+    "pagina-el-dragon-que-no-podia-dormir-4"
    ]
   },
   {
@@ -702,13 +702,13 @@
    "nivel": 3,
    "cuento": "primer-dia-de-jardin",
    "enunciado": {
-    "es": "¿Quién esperaba en la puerta del jardín?",
-    "en": "Who was waiting at the preschool door?"
+    "es": "¿En cuál pintan un sol gigante?",
+    "en": "In which one do they paint a giant sun?"
    },
-   "correcta": "pagina-primer-dia-de-jardin-2",
+   "correcta": "pagina-primer-dia-de-jardin-5",
    "distractores": [
-    "pagina-primer-dia-de-jardin-3",
-    "pagina-primer-dia-de-jardin-5"
+    "pagina-primer-dia-de-jardin-2",
+    "pagina-primer-dia-de-jardin-6"
    ]
   },
   {
@@ -718,13 +718,13 @@
    "nivel": 3,
    "cuento": "primer-dia-de-jardin",
    "enunciado": {
-    "es": "¿Qué pintaron juntos?",
-    "en": "What did they paint together?"
+    "es": "¿En cuál se ve la puerta roja?",
+    "en": "In which one do you see the red door?"
    },
-   "correcta": "pagina-primer-dia-de-jardin-5",
+   "correcta": "pagina-primer-dia-de-jardin-2",
    "distractores": [
-    "pagina-primer-dia-de-jardin-1",
-    "pagina-primer-dia-de-jardin-2"
+    "pagina-primer-dia-de-jardin-3",
+    "pagina-primer-dia-de-jardin-6"
    ]
   },
   {
@@ -734,13 +734,13 @@
    "nivel": 3,
    "cuento": "un-hermanito-en-casa",
    "enunciado": {
-    "es": "¿Quién llegó un día a casa?",
-    "en": "Who came home one day?"
+    "es": "¿En cuál toca una guitarrita?",
+    "en": "In which one is someone playing a little guitar?"
    },
-   "correcta": "pagina-un-hermanito-en-casa-1",
+   "correcta": "pagina-un-hermanito-en-casa-6",
    "distractores": [
     "pagina-un-hermanito-en-casa-3",
-    "pagina-un-hermanito-en-casa-5"
+    "pagina-un-hermanito-en-casa-4"
    ]
   },
   {
@@ -750,13 +750,13 @@
    "nivel": 3,
    "cuento": "un-hermanito-en-casa",
    "enunciado": {
-    "es": "¿Qué hizo el bebé al escuchar la canción?",
-    "en": "What did the baby do when it heard the song?"
+    "es": "¿En cuál se ve el móvil de estrellas sobre la cuna?",
+    "en": "In which one do you see the star mobile over the crib?"
    },
-   "correcta": "pagina-un-hermanito-en-casa-4",
+   "correcta": "pagina-un-hermanito-en-casa-3",
    "distractores": [
     "pagina-un-hermanito-en-casa-1",
-    "pagina-un-hermanito-en-casa-2"
+    "pagina-un-hermanito-en-casa-5"
    ]
   },
   {
@@ -766,13 +766,13 @@
    "nivel": 3,
    "cuento": "adios-chupete",
    "enunciado": {
-    "es": "¿Dónde se guardó el chupete?",
-    "en": "Where was the pacifier put away?"
+    "es": "¿En cuál guarda el chupete en la cajita de estrellas?",
+    "en": "In which one is the pacifier going into the little star box?"
    },
    "correcta": "pagina-adios-chupete-3",
    "distractores": [
-    "pagina-adios-chupete-1",
-    "pagina-adios-chupete-5"
+    "pagina-adios-chupete-2",
+    "pagina-adios-chupete-6"
    ]
   },
   {
@@ -782,13 +782,13 @@
    "nivel": 3,
    "cuento": "adios-chupete",
    "enunciado": {
-    "es": "¿Qué abrazó para dormir?",
-    "en": "What did they hug to fall asleep?"
+    "es": "¿En cuál duerme abrazando al conejito?",
+    "en": "In which one is someone sleeping hugging the bunny?"
    },
-   "correcta": "pagina-adios-chupete-5",
+   "correcta": "pagina-adios-chupete-6",
    "distractores": [
-    "pagina-adios-chupete-2",
-    "pagina-adios-chupete-3"
+    "pagina-adios-chupete-1",
+    "pagina-adios-chupete-4"
    ]
   },
   {
@@ -798,8 +798,8 @@
    "nivel": 3,
    "cuento": "el-doctor-de-peluche",
    "enunciado": {
-    "es": "¿A quién revisó primero la doctora Ana?",
-    "en": "Who did Doctor Ana check first?"
+    "es": "¿En cuál la doctora revisa al osito?",
+    "en": "In which one does the doctor check the teddy bear?"
    },
    "correcta": "pagina-el-doctor-de-peluche-3",
    "distractores": [
@@ -814,13 +814,13 @@
    "nivel": 3,
    "cuento": "el-doctor-de-peluche",
    "enunciado": {
-    "es": "¿Qué regaló la doctora al salir?",
-    "en": "What did the doctor give at the end of the visit?"
+    "es": "¿En cuál abre la boca bien grande?",
+    "en": "In which one is someone opening their mouth wide?"
    },
-   "correcta": "pagina-el-doctor-de-peluche-6",
+   "correcta": "pagina-el-doctor-de-peluche-5",
    "distractores": [
     "pagina-el-doctor-de-peluche-2",
-    "pagina-el-doctor-de-peluche-4"
+    "pagina-el-doctor-de-peluche-6"
    ]
   },
   {
@@ -830,13 +830,13 @@
    "nivel": 3,
    "cuento": "un-dia-gris",
    "enunciado": {
-    "es": "¿Qué se veía en el vidrio?",
-    "en": "What could be seen on the glass?"
+    "es": "¿En cuál sale un arcoíris?",
+    "en": "In which one does a rainbow appear?"
    },
-   "correcta": "pagina-un-dia-gris-3",
+   "correcta": "pagina-un-dia-gris-6",
    "distractores": [
     "pagina-un-dia-gris-1",
-    "pagina-un-dia-gris-5"
+    "pagina-un-dia-gris-4"
    ]
   },
   {
@@ -846,13 +846,13 @@
    "nivel": 3,
    "cuento": "un-dia-gris",
    "enunciado": {
-    "es": "¿Qué apareció cuando se fue la lluvia?",
-    "en": "What appeared when the rain left?"
+    "es": "¿En cuál hay un paraguas amarillo?",
+    "en": "In which one is there a yellow umbrella?"
    },
-   "correcta": "pagina-un-dia-gris-6",
+   "correcta": "pagina-un-dia-gris-4",
    "distractores": [
-    "pagina-un-dia-gris-2",
-    "pagina-un-dia-gris-4"
+    "pagina-un-dia-gris-1",
+    "pagina-un-dia-gris-5"
    ]
   },
   {
@@ -862,13 +862,13 @@
    "nivel": 3,
    "cuento": "el-columpio-de-dos",
    "enunciado": {
-    "es": "¿Quién más llegó al columpio?",
-    "en": "Who else came to the swing?"
+    "es": "¿En cuál se columpia bien alto?",
+    "en": "In which one is someone swinging high?"
    },
-   "correcta": "pagina-el-columpio-de-dos-1",
+   "correcta": "pagina-el-columpio-de-dos-5",
    "distractores": [
-    "pagina-el-columpio-de-dos-4",
-    "pagina-el-columpio-de-dos-6"
+    "pagina-el-columpio-de-dos-1",
+    "pagina-el-columpio-de-dos-4"
    ]
   },
   {
@@ -878,13 +878,13 @@
    "nivel": 3,
    "cuento": "el-columpio-de-dos",
    "enunciado": {
-    "es": "¿Quién se columpió casi hasta las nubes?",
-    "en": "Who swung almost up to the clouds?"
+    "es": "¿En cuál aparece una ampolleta encendida?",
+    "en": "In which one does a lit light bulb appear?"
    },
-   "correcta": "pagina-el-columpio-de-dos-5",
+   "correcta": "pagina-el-columpio-de-dos-4",
    "distractores": [
     "pagina-el-columpio-de-dos-2",
-    "pagina-el-columpio-de-dos-3"
+    "pagina-el-columpio-de-dos-6"
    ]
   },
   {
@@ -894,12 +894,12 @@
    "nivel": 3,
    "cuento": "la-sonrisa-de-la-luna",
    "enunciado": {
-    "es": "¿Qué se cepilló antes de dormir?",
-    "en": "What was brushed before bed?"
+    "es": "¿En cuál toma agua de un vasito?",
+    "en": "In which one is someone drinking water from a little cup?"
    },
-   "correcta": "pagina-la-sonrisa-de-la-luna-4",
+   "correcta": "pagina-la-sonrisa-de-la-luna-5",
    "distractores": [
-    "pagina-la-sonrisa-de-la-luna-1",
+    "pagina-la-sonrisa-de-la-luna-2",
     "pagina-la-sonrisa-de-la-luna-6"
    ]
   },
@@ -910,13 +910,13 @@
    "nivel": 3,
    "cuento": "la-sonrisa-de-la-luna",
    "enunciado": {
-    "es": "¿Quién miraba por la ventana?",
-    "en": "Who was watching through the window?"
+    "es": "¿En cuál se cepilla con espuma?",
+    "en": "In which one is someone brushing with foam?"
    },
-   "correcta": "pagina-la-sonrisa-de-la-luna-3",
+   "correcta": "pagina-la-sonrisa-de-la-luna-4",
    "distractores": [
     "pagina-la-sonrisa-de-la-luna-1",
-    "pagina-la-sonrisa-de-la-luna-5"
+    "pagina-la-sonrisa-de-la-luna-6"
    ]
   }
  ]
