@@ -94,3 +94,9 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - La "sonrisa" del animal al comer se reemplazó por estrellas y un saltito: con imágenes JPEG no se puede cambiar la cara sin otra ilustración.
 - `SesionPreguntasView` ahora acepta `contenidoOpcion`, `etiquetaOpcion` y `opcionesCuadradas`. El inicializador sin esos parámetros (Mates) usa `OpcionTexto` y se comporta igual que antes. Las reacciones a acierto y error llegan a la escena por el entorno (`reaccionJuego`).
 - Faltantes de imagen: si no existe `item-<id>` o `animal-<id>`, se muestra un recuadro con el nombre en grande.
+
+## Comprensión nivel 3: «Busca la escena»
+
+- El nivel 3 ya no muestra la portada. Muestra solo la pregunta (con su botón de voz) y las 3 páginas grandes en 3:2, que llenan el alto disponible: apiladas en vertical y, en pantalla apaisada, en fila (gana la disposición que las deja más grandes). En iPad se limitan a 720 pt de ancho y quedan centradas. La imagen rellena la tarjeta.
+- `SesionPreguntasView` decide por pregunta con `opcionesVerticales(escena)`. Mates y los niveles 1–2 no cambian.
+- Voz: la retroalimentación (`fb-ok-*`, `fb-reintento-*`) se **encola** detrás de la pregunta si todavía se está leyendo (`LectorEnunciados.encolar`), en vez de cortarla. La siguiente pregunta espera a `restante()` (todo lo que falta por sonar).

@@ -55,6 +55,8 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
     let etiquetaOpcion: (String) -> String
     /// Opciones cuadradas grandes (imágenes) en vez de botones de texto.
     let opcionesCuadradas: Bool
+    /// Sin escena: la pregunta arriba y las opciones como páginas grandes 3:2 apiladas (Comprensión nivel 3).
+    let opcionesVerticales: (Escena) -> Bool
 
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var clase
@@ -74,12 +76,14 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
                 nuevaSesion: @escaping () -> Sesion<Escena>,
                 @ViewBuilder escena: @escaping (Escena) -> DibujoEscena,
                 opcionesCuadradas: Bool,
+                opcionesVerticales: @escaping (Escena) -> Bool = { _ in false },
                 @ViewBuilder contenidoOpcion: @escaping (String) -> Opcion,
                 etiquetaOpcion: @escaping (String) -> String,
                 alVolver: @escaping () -> Void) {
         self.contenidoOpcion = contenidoOpcion
         self.etiquetaOpcion = etiquetaOpcion
         self.opcionesCuadradas = opcionesCuadradas
+        self.opcionesVerticales = opcionesVerticales
         self.juego = juego
         self.nivel = nivel
         self.registro = registro
@@ -149,13 +153,60 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
     // MARK: Pregunta
 
     private func pregunta(_ p: Pregunta<Escena>) -> some View {
-        VStack(spacing: grande ? 24 : 16) {
-            escena(p.escena)
-                .environment(\.reaccionJuego, reaccion)
-                .padding(16)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
-                .shadow(color: Paleta.ink.opacity(0.08), radius: 12, y: 6)
+        Group {
+            if opcionesVerticales(p.escena) {
+                VStack(spacing: grande ? 20 : 12) {
+                    enunciado(p)
+                    paginasApiladas(p)
+                }
+            } else {
+                VStack(spacing: grande ? 24 : 16) {
+                    escena(p.escena)
+                        .environment(\.reaccionJuego, reaccion)
+                        .padding(16)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
+                        .shadow(color: Paleta.ink.opacity(0.08), radius: 12, y: 6)
+                    enunciado(p)
+                    HStack(spacing: grande ? 18 : 12) {
+                        ForEach(p.opciones.indices, id: \.self) { i in opcion(p, i) }
+                    }
+                }
+            }
+        }
+        .task {
+            // Se lee sola al aparecer (si el sonido está encendido).
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            leer(p)
+        }
+    }
+
+    /// Tres páginas 3:2 apiladas que llenan el alto disponible (centradas y con ancho máximo en iPad); en fila si la pantalla es apaisada.
+    private func paginasApiladas(_ p: Pregunta<Escena>) -> some View {
+        GeometryReader { g in
+            let separacion: CGFloat = grande ? 18 : 12
+            let n = CGFloat(max(p.opciones.count, 1))
+            // Apiladas (vertical) o en fila (pantalla apaisada): la que deje las páginas más grandes.
+            let enColumna = min(g.size.width, (g.size.height - separacion * (n - 1)) / n * 1.5, grande ? 720 : .infinity)
+            let enFila = min((g.size.width - separacion * (n - 1)) / n, g.size.height * 1.5)
+            let ancho = max(enColumna, enFila)
+            let tamano = CGSize(width: ancho, height: ancho / 1.5)
+            Group {
+                if enColumna >= enFila {
+                    VStack(spacing: separacion) {
+                        ForEach(p.opciones.indices, id: \.self) { i in opcion(p, i, tamano: tamano) }
+                    }
+                } else {
+                    HStack(spacing: separacion) {
+                        ForEach(p.opciones.indices, id: \.self) { i in opcion(p, i, tamano: tamano) }
+                    }
+                }
+            }
+            .frame(width: g.size.width, height: g.size.height)
+        }
+    }
+
+    private func enunciado(_ p: Pregunta<Escena>) -> some View {
             HStack(spacing: 12) {
                 Text(verbatim: p.enunciado())
                     .font(.baloo(grande ? 40 : 30, .negrita, relativoA: .title))
@@ -173,18 +224,9 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
                 .buttonStyle(PulsarEscala(sonido: nil))
                 .accessibilityLabel(T("Escuchar la pregunta", "Hear the question"))
             }
-            HStack(spacing: grande ? 18 : 12) {
-                ForEach(p.opciones.indices, id: \.self) { i in opcion(p, i) }
-            }
-        }
-        .task {
-            // Se lee sola al aparecer (si el sonido está encendido).
-            try? await Task.sleep(nanoseconds: 350_000_000)
-            leer(p)
-        }
     }
 
-    private func opcion(_ p: Pregunta<Escena>, _ i: Int) -> some View {
+    private func opcion(_ p: Pregunta<Escena>, _ i: Int, tamano: CGSize? = nil) -> some View {
         let apagada = sesion.apagadas.contains(i)
         let resaltar = sesion.mostrarCorrecta && i == p.correcta
         let acierta = destello == i
@@ -192,10 +234,10 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
         return Button { tocar(i) } label: {
             contenidoOpcion(p.opciones[i])
                 .foregroundStyle(acierta ? Paleta.sunInk : Paleta.ink)
-                .padding(opcionesCuadradas ? 8 : 0)
-                .frame(maxWidth: opcionesCuadradas ? ladoCuadrada : .infinity,
-                       minHeight: opcionesCuadradas ? ladoCuadrada : (grande ? 104 : 80),
-                       maxHeight: opcionesCuadradas ? ladoCuadrada : nil)
+                .padding(tamano != nil ? 6 : (opcionesCuadradas ? 8 : 0))
+                .frame(maxWidth: tamano?.width ?? (opcionesCuadradas ? ladoCuadrada : .infinity),
+                       minHeight: tamano?.height ?? (opcionesCuadradas ? ladoCuadrada : (grande ? 104 : 80)),
+                       maxHeight: tamano?.height ?? (opcionesCuadradas ? ladoCuadrada : nil))
                 .background(forma.fill(acierta ? Paleta.sun : Paleta.surface))
                 .overlay(forma.strokeBorder(resaltar ? Paleta.sun : Paleta.line, lineWidth: resaltar ? 5 : 2))
                 .overlay(alignment: .topTrailing) {
@@ -235,8 +277,9 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
             // "¡Muy bien!" grabado; la siguiente pregunta espera a que termine para no cortarlo.
             let ok = [VozJuegos.clipsAcierto[aciertosDichos % VozJuegos.clipsAcierto.count]]
             aciertosDichos += 1
-            VozJuegos.lector.leer(clips: ok, idioma: .actual)
-            let voz = Sonidos.activado ? VozJuegos.lector.duracion(clips: ok, idioma: .actual) + 0.15 : 0
+            // En cola: si la pregunta aún se está leyendo, no se corta.
+            VozJuegos.lector.encolar(clips: ok, idioma: .actual)
+            let voz = Sonidos.activado ? VozJuegos.lector.restante() + 0.15 : 0
             // Comprensión deja ver al animal comer o saltar antes de pasar.
             let minimo = reducir ? 0.6 : (opcionesCuadradas ? 1.6 : 1.0)
             DispatchQueue.main.asyncAfter(deadline: .now() + max(minimo, voz)) { siguiente() }
@@ -247,7 +290,7 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
             if !mostrarCorrecta, sesion.erroresActuales == 1 {
                 let otra = [VozJuegos.clipsReintento[reintentosDichos % VozJuegos.clipsReintento.count]]
                 reintentosDichos += 1
-                VozJuegos.lector.leer(clips: otra, idioma: .actual)
+                VozJuegos.lector.encolar(clips: otra, idioma: .actual)
             }
             if reducir { return }
             withAnimation(.easeInOut(duration: 0.4)) { sacudidas[i, default: 0] += 1 }

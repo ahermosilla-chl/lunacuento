@@ -8,7 +8,11 @@ import Diseno
 public protocol LectorEnunciados: AnyObject {
     /// Reproduce los clips en orden. Si falta alguno no suena nada (y queda un log).
     func leer(clips: [String], idioma: Idioma)
+    /// Como `leer`, pero si ya hay una frase sonando la deja terminar y suena después.
+    func encolar(clips: [String], idioma: Idioma)
     func detener()
+    /// Segundos que faltan para que termine todo lo que está sonando o en cola.
+    func restante() -> TimeInterval
     /// Duración total de la frase (s), para no cortarla; 0 si falta algún clip.
     func duracion(clips: [String], idioma: Idioma) -> TimeInterval
 }
@@ -54,6 +58,24 @@ public final class VozGrabada: NSObject, LectorEnunciados, AVAudioPlayerDelegate
         try? PreparacionSesionPublica.preparar()
         cola = clips.compactMap { Self.url($0, idioma: idioma) }
         siguiente(turno: turno)
+    }
+
+    public func encolar(clips: [String], idioma: Idioma) {
+        guard reproductor?.isPlaying == true || !cola.isEmpty else { return leer(clips: clips, idioma: idioma) }
+        guard Sonidos.activado, !clips.isEmpty else { return }
+        let faltan = Self.faltantes(clips, idioma: idioma)
+        guard faltan.isEmpty else {
+            Self.log.error("Faltan clips de voz (\(idioma.rawValue, privacy: .public)): \(faltan.joined(separator: ", "), privacy: .public). No se lee nada.")
+            return
+        }
+        cola += clips.compactMap { Self.url($0, idioma: idioma) }
+    }
+
+    public func restante() -> TimeInterval {
+        var total: TimeInterval = 0
+        if let r = reproductor, r.isPlaying { total += max(r.duration - r.currentTime, 0) }
+        for u in cola { total += Self.aire + ((try? AVAudioPlayer(contentsOf: u))?.duration ?? 0) }
+        return total
     }
 
     public func detener() {

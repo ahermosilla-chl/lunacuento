@@ -55,7 +55,7 @@ public enum EscenaComprension: Equatable {
     case animal(String, come: Bool)
     /// Sin animal ("¿qué usas…?"): signo de pregunta grande.
     case pregunta
-    /// Portada del cuento (no la página correcta: la delataría).
+    /// Pregunta de un cuento: sin escena; las opciones son 3 páginas grandes apiladas.
     case cuento(String)
 }
 
@@ -76,7 +76,7 @@ public enum NivelComprension: Int, CaseIterable, Identifiable {
         switch self {
         case .uno: return T("¿Qué come?", "What does it eat?")
         case .dos: return T("¿Dónde vive? ¿Qué usas?", "Where? What for?")
-        case .tres: return T("Mis cuentos", "My stories")
+        case .tres: return T("Busca la escena", "Find the scene")
         }
     }
 }

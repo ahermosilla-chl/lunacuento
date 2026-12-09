@@ -276,6 +276,27 @@ final class JuegosTests: XCTestCase {
         XCTAssertEqual(posiciones, [0, 1, 2], "la correcta cambia de lugar")
     }
 
+    func testNivel3BuscaLaEscena() {
+        let banco = BancoComprension.compartido
+        let cuentos = banco.preguntas.filter { $0.tipo == "cuento" }
+        XCTAssertEqual(Set(cuentos.map(\.id)), Set((1...20).map { "cuento-\($0)" }))
+        for e in banco.preguntas {
+            let opciones = [e.correcta] + e.distractores
+            XCTAssertEqual(Set(opciones).count, opciones.count, "opciones distintas en \(e.id)")
+            XCTAssertEqual(opciones.filter { $0 == e.correcta }.count, 1, e.id)
+        }
+        for i in 1...20 {
+            for idioma in Idioma.allCases {
+                XCTAssertNotNil(VozGrabada.url("comp-cuento-\(i)", idioma: idioma), "comp-cuento-\(i) \(idioma.rawValue)")
+            }
+        }
+        // Todas las páginas de opciones existen en Contenido/Ilustraciones.
+        for e in cuentos {
+            for pag in [e.correcta] + e.distractores { XCTAssertNotNil(Ilustraciones.imagen(pag), pag) }
+        }
+        XCTAssertEqual(NivelComprension.tres.titulo, Idioma.actual == .en ? "Find the scene" : "Busca la escena")
+    }
+
     func testNombreSeSustituyeEnLosEnunciados() {
         XCTAssertEqual(GeneradorComprension.conNombre("¿Qué hizo {n}?", "Tomás"), "¿Qué hizo Tomás?")
         let banco = BancoComprension.compartido

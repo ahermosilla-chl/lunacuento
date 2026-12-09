@@ -7,10 +7,12 @@ import Diseno
 struct ImagenOFaltante: View {
     let imagen: String
     let nombre: String
+    var rellenar = false
 
     var body: some View {
         if let ui = Ilustraciones.imagen(imagen) {
-            Image(uiImage: ui).resizable().scaledToFit()
+            Image(uiImage: ui).resizable().aspectRatio(contentMode: rellenar ? .fill : .fit)
+                .frame(maxWidth: rellenar ? .infinity : nil, maxHeight: rellenar ? .infinity : nil)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         } else {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -28,7 +30,7 @@ struct ImagenOFaltante: View {
     }
 }
 
-/// Escena de Comprensión: animal animado, signo de pregunta o portada del cuento.
+/// Escena de Comprensión: animal animado o signo de pregunta (las preguntas de cuento no tienen escena).
 public struct EscenaComprensionView: View {
     let escena: EscenaComprension
     let banco: BancoComprension
@@ -66,16 +68,8 @@ public struct EscenaComprensionView: View {
                         .font(.balooFija(lado * 0.5, .negrita))
                         .foregroundStyle(Paleta.violetInk)
                         .saltito(disparo: saltos, altura: 10)
-                case let .cuento(id):
-                    if let c = Biblioteca.cuento(id: id), let ui = Ilustraciones.imagen(c.portada) {
-                        Image(uiImage: ui).resizable().scaledToFit()
-                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                            .shadow(color: Paleta.ink.opacity(0.15), radius: 10, y: 6)
-                    } else {
-                        Text(verbatim: Biblioteca.cuento(id: id)?.titulo[.actual] ?? "?")
-                            .font(.baloo(34, .negrita))
-                            .foregroundStyle(Paleta.ink)
-                    }
+                case .cuento:
+                    EmptyView() // nivel 3: sin escena (la sesión apila las páginas)
                 }
             }
             .frame(width: g.size.width, height: g.size.height)
@@ -219,7 +213,10 @@ public struct ComprensionRaizView: View {
                 },
                 escena: { EscenaComprensionView(escena: $0, banco: banco) },
                 opcionesCuadradas: true,
-                contenidoOpcion: { id in ImagenOFaltante(imagen: banco.imagenOpcion(id), nombre: banco.nombreOpcion(id)) },
+                opcionesVerticales: { if case .cuento = $0 { return true } else { return false } },
+                contenidoOpcion: { id in
+                    ImagenOFaltante(imagen: banco.imagenOpcion(id), nombre: banco.nombreOpcion(id), rellenar: id.hasPrefix("pagina-"))
+                },
                 etiquetaOpcion: { banco.nombreOpcion($0) },
                 alVolver: { jugando = nil }
             )
