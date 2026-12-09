@@ -12,14 +12,12 @@
     "cap:ios": "cap open ios",
     "cap:android": "cap open android",
     "assets": "capacitor-assets generate --iconBackgroundColor '#2D2877' --splashBackgroundColor '#2D2877'",
-    "probar:modo-prueba": "node scripts/probar-modo-prueba.mjs",
     "probar:raster": "node scripts/probar-raster.mjs",
     "comparar": "node scripts/comparar.mjs"
   },
   "dependencies": {
     "@capacitor/browser": "^8.0.5",
     "@capacitor/core": "^8.6.0",
-    "@revenuecat/purchases-capacitor": "^14.0.0",
     "next": "^15.5.28",
     "react": "19.2",
     "react-dom": "19.2"

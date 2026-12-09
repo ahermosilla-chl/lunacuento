@@ -2,8 +2,8 @@
 
 Cuentos digitales bilingües (ES/EN) para niños de 0 a 7 años: con su nombre, lectura acompañada, modo dormir y dibujos para colorear.
 
-- **Modelo**: app gratis con 2 cuentos en App Store y Google Play; pago único de **US$7,99** (compra no consumible) para la biblioteca completa.
-- **Web**: vitrina estática que muestra la app, deja leer los cuentos gratis y lleva a las tiendas.
+- **Modelo**: app nativa para iPhone y iPad (SwiftUI, en [`ios-nativo/`](ios-nativo/)) de **pago único de US$4,99 en la App Store**. Todo incluido: sin compras dentro de la app, sin suscripciones, sin anuncios.
+- **Web**: vitrina estática que muestra la app, deja leer los cuentos de muestra completos y lleva a la App Store. No cobra ni bloquea nada.
 - Especificación: [`CLAUDE.md`](CLAUDE.md) · Diseño: [`docs/diseno/`](docs/diseno/) · Auditoría: [`docs/AUDITORIA.md`](docs/AUDITORIA.md)
 
 ## Requisitos
@@ -17,18 +17,7 @@ npm run build      # genera el sitio estático en out/
 npm run lint
 ```
 
-La web y los cuentos gratis funcionan sin variables de entorno. Solo la app nativa necesita las claves públicas de RevenueCat (`NEXT_PUBLIC_RC_IOS_KEY`, `NEXT_PUBLIC_RC_ANDROID_KEY`); ver `.env.example`.
-
-## Modo de prueba
-
-Para probar la funcionalidad antes de configurar los pagos:
-
-```bash
-echo 'NEXT_PUBLIC_MODO_PRUEBA=1' >> .env.local
-npm run build            # o npm run build:app para la app
-```
-
-Con `NEXT_PUBLIC_MODO_PRUEBA=1` todos los cuentos premium (y sus dibujos) quedan desbloqueados, no hay candados ni pantalla de compra (`/comprar` vuelve al estante) y el pie del sitio dice "Modo de prueba". Con la variable vacía o ausente todo funciona como siempre. La variable se incrusta al compilar: si la cambias, vuelve a compilar o a desplegar. **No la actives en la versión que se sube a las tiendas.** Comprobación automática: compilar con la variable, servir `out/` y `npm run probar:modo-prueba`.
+La web funciona completa sin variables de entorno.
 
 ## Sitio estático (listo para Capacitor)
 
@@ -40,7 +29,9 @@ Con `NEXT_PUBLIC_MODO_PRUEBA=1` todos los cuentos premium (y sus dibujos) quedan
 
 La carpeta `out/` es la que empaqueta Capacitor (ver abajo).
 
-## App iOS y Android (Capacitor)
+## App con Capacitor (en pausa)
+
+La app que se publica es la nativa SwiftUI de [`ios-nativo/`](ios-nativo/). El empaquetado de la web con Capacitor (iOS y Android) queda en pausa; se conserva como referencia.
 
 `capacitor.config.ts`: `appId com.lunacuento.app`, `appName Lunacuento`, `webDir out`. Los proyectos nativos están en `ios/` y `android/`.
 
@@ -51,9 +42,8 @@ npm run cap:android  # abre Android Studio
 npm run assets       # regenera ícono y splash desde assets/*.svg
 ```
 
-- **Compras**: `src/lib/purchases.ts` (RevenueCat). Producto `lunacuento_biblioteca`, entitlement `biblioteca`. Sin claves, o en la web, responde "no disponible" sin romper nada.
-- **Portón para adultos**: `src/components/ParentalGate.tsx`, antes de comprar, restaurar y abrir enlaces externos.
-- **Cuento con candado**: `premium: true` en `src/lib/stories.ts`; tocarlo abre la pantalla de compra (`Paywall`).
+- **Portón para adultos**: `src/components/ParentalGate.tsx`, antes de abrir enlaces externos.
+- **Cuentos de muestra**: los que tienen `premium: false` en `src/lib/stories.ts` se leen completos en la web. El resto lleva el aviso "En la app" y abre una invitación a la App Store (`EnLaApp`), sin candado ni compra.
 - En la app se oculta el header de la web y los botones "descarga la app" (`<html data-native>`).
 - Probar en simulador/emulador (Mac): [`docs/PROBAR-EN-MAC.md`](docs/PROBAR-EN-MAC.md).
 - Guía completa de publicación: [`docs/PUBLICAR.md`](docs/PUBLICAR.md).
@@ -66,25 +56,25 @@ node scripts/servir-estatico.mjs &   # sirve out/ en http://localhost:4173
 npm run capturas                      # Playwright en 375, 768 y 1280 px
 ```
 
-`scripts/capturas.mjs` guarda capturas en `docs/capturas/` (incluye `compra-*`, `porton-*` y `app-*`) y falla si el portón o la compra no funcionan, si en modo app (Capacitor simulado) sigue visible el header web, si hay scroll horizontal, errores de consola, si el arrastre de página no funciona, si el nombre no llega al estante/lector, si colorear no pinta, o si `prefers-reduced-motion` no se respeta. Usa el Chrome instalado (`CHROME_PATH`, por defecto `/usr/bin/google-chrome`).
+`scripts/capturas.mjs` guarda capturas en `docs/capturas/` (incluye `en-la-app-*` y `app-*`) y falla si quedan candados o botones de compra, si la invitación "En la app" no muestra el precio y el botón de la App Store, si en modo app (Capacitor simulado) sigue visible el header web, si hay scroll horizontal, errores de consola, si el arrastre de página no funciona, si el nombre no llega al estante/lector, si colorear no pinta, o si `prefers-reduced-motion` no se respeta. Usa el Chrome instalado (`CHROME_PATH`, por defecto `/usr/bin/google-chrome`).
 
 ## Publicar la web
 
-Cualquier hosting estático sirve la carpeta `out/`. En Vercel el repo ya trae `vercel.json` (`npm run build`, salida `out/`, `trailingSlash`): importar el repo y listo. Para que las previews usen el modo de prueba, crear `NEXT_PUBLIC_MODO_PRUEBA=1` solo en el entorno *Preview* (pasos exactos en el PR de despliegue y en la sección de arriba).
+Cualquier hosting estático sirve la carpeta `out/`. En Vercel el repo ya trae `vercel.json` (`npm run build`, salida `out/`, `trailingSlash`): importar el repo y listo.
 
-Antes de publicar, reemplazar en `src/lib/stores.ts` los marcadores `[APP_STORE_URL]` y `[PLAY_STORE_URL]` por los enlaces reales. Mientras sean marcadores, los botones muestran un aviso de "muy pronto".
+Antes de publicar, reemplazar en `src/lib/stores.ts` el marcador `[APP_STORE_URL]` por el enlace real. Mientras sea un marcador, el botón muestra un aviso de "muy pronto".
 
 ## Estructura
 
 ```
 src/app/(raiz)/          "/" con redirección de idioma en el cliente
-src/app/[lang]/          inicio, cuentos, pintar, biblioteca, lector (cuento/[id]), comprar, privacidad, términos
-src/app/[lang]/comprar/  pantalla de compra (Biblioteca completa)
-src/components/          Hero, Shelf, Paint (taller), MyLibrary, Reader (libro), Paywall, ParentalGate, BottomNav, etc.
+src/app/[lang]/          inicio, cuentos, pintar, biblioteca, lector (cuento/[id]), privacidad, términos
+src/components/          Hero, Shelf, Paint (taller), MyLibrary, Reader (libro), Plans, EnLaApp, ParentalGate, BottomNav, etc.
 src/lib/library.ts       progreso, favoritos y leídos (localStorage)
 src/lib/paint*.ts        estado, guardado y exportación de dibujos
-src/lib/purchases.ts     compras con RevenueCat (iniciar, comprar, restaurar, entitlement)
-ios/ android/            proyectos de Capacitor
+src/lib/stores.ts        enlace a la App Store
+ios/ android/            proyectos de Capacitor (en pausa)
+ios-nativo/              app nativa SwiftUI para iPhone y iPad
 src/lib/stories.ts       cuentos ES/EN y tipos (image / audio listos para fases 3 y 4)
 src/lib/i18n.ts          textos ES/EN
 src/lib/art.ts           ilustraciones vectoriales deterministas y dibujos para colorear
@@ -101,7 +91,7 @@ No se usan créditos de OpenAI ni ElevenLabs sin autorización explícita del du
 
 ## Privacidad
 
-Del niño solo se guarda el nombre, en el dispositivo (`localStorage`). Sin cuentas, sin anuncios, sin rastreadores. Las compras las valida la tienda con RevenueCat (identificador anónimo).
+Del niño solo se guarda el nombre, en el dispositivo (`localStorage`). Sin cuentas, sin anuncios, sin rastreadores. La app se compra una sola vez en la App Store con la cuenta de una persona adulta; Apple procesa el pago y gestiona los reembolsos.
 
 ## Ilustraciones (gpt-image-2)
 
