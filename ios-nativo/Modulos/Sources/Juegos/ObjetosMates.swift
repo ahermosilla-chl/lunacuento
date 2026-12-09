@@ -125,29 +125,30 @@ public struct EscenaMatesView: View {
             }
         case let .restar(o, total, quitar):
             grupo(o, cantidad: total, desde: 0, area: t, seVan: (total - quitar)..<total)
-        case .mayor:
-            HStack(spacing: 14) {
-                ForEach(0..<3, id: \.self) { i in
-                    ObjetoMatesView(.estrella)
-                        .frame(width: CGFloat(34 + i * 18))
-                        .saltito(disparo: saltos[i, default: 0])
-                        .opacity(i < visibles ? 1 : 0)
-                }
+        case let .mayor(numeros):
+            // Fichas iguales (ninguna resaltada): el tamaño no delata la respuesta.
+            HStack(spacing: 12) {
+                ForEach(Array(numeros.enumerated()), id: \.offset) { i, n in ficha(String(n), i, area: t, cuantas: numeros.count) }
             }
         case let .serie(terminos):
             HStack(spacing: 12) {
                 ForEach(Array((terminos.map(String.init) + ["?"]).enumerated()), id: \.offset) { i, texto in
-                    Text(verbatim: texto)
-                        .font(.baloo(min(56, t.height * 0.4), .negrita))
-                        .foregroundStyle(i == terminos.count ? Paleta.sunInk : Paleta.ink)
-                        .frame(minWidth: min(84, t.width / 5), minHeight: min(84, t.height * 0.6))
-                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .fill(i == terminos.count ? Paleta.sun : Paleta.violetSoft))
-                        .saltito(disparo: saltos[i, default: 0])
-                        .opacity(i < visibles ? 1 : 0)
+                    ficha(texto, i, area: t, cuantas: terminos.count + 1, hueco: i == terminos.count)
                 }
             }
         }
+    }
+
+    /// Ficha de número (serie y mayor): violetSoft, Baloo negrita, aparece en cascada. `hueco` = el "?" de la serie.
+    private func ficha(_ texto: String, _ i: Int, area t: CGSize, cuantas: Int, hueco: Bool = false) -> some View {
+        Text(verbatim: texto)
+            .font(.baloo(min(56, t.height * 0.4), .negrita))
+            .foregroundStyle(hueco ? Paleta.sunInk : Paleta.ink)
+            .frame(minWidth: min(84, t.width / CGFloat(max(cuantas, 3) + 1)), minHeight: min(84, t.height * 0.6))
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(hueco ? Paleta.sun : Paleta.violetSoft))
+            .saltito(disparo: saltos[i, default: 0])
+            .opacity(i < visibles ? 1 : 0)
     }
 
     /// Objetos en cuadrícula, del mayor tamaño que quepa. `desde` = número del primero (para la cascada).
@@ -199,7 +200,7 @@ public struct EscenaMatesView: View {
         case let .contar(_, n): return n
         case let .sumar(_, a, b): return a + b
         case let .restar(_, total, _): return total
-        case .mayor: return 3
+        case let .mayor(n): return n.count
         case let .serie(t): return t.count + 1
         }
     }
@@ -234,7 +235,7 @@ public struct EscenaMatesView: View {
         case let .contar(o, n): return "\(n) \(T(o.nombreES.varios, o.nombreEN.varios))"
         case let .sumar(o, a, b): return "\(a) + \(b) \(T(o.nombreES.varios, o.nombreEN.varios))"
         case let .restar(o, total, quitar): return "\(total) − \(quitar) \(T(o.nombreES.varios, o.nombreEN.varios))"
-        case .mayor: return ""
+        case let .mayor(n): return n.map(String.init).joined(separator: ", ")
         case let .serie(t): return t.map(String.init).joined(separator: ", ") + ", ?"
         }
     }

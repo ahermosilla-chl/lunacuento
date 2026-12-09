@@ -53,7 +53,7 @@ public struct BancoComprension: Decodable {
 public enum EscenaComprension: Equatable {
     /// Animal grande; `come` = al acertar el ítem vuela hasta él y lo mastica; si no, salta de alegría.
     case animal(String, come: Bool)
-    /// Sin animal ("¿qué usas…?"): signo de pregunta grande.
+    /// Sin animal ("¿qué usas…?"): sin dibujo; enunciado grande y opciones cuadradas grandes.
     case pregunta
     /// Pregunta de un cuento: sin escena; las opciones son 3 páginas grandes apiladas.
     case cuento(String)

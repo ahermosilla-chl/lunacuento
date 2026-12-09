@@ -30,8 +30,8 @@ public enum EscenaMates: Equatable {
     case sumar(ObjetoMates, Int, Int)
     /// Hay `total`; se van `quitar`.
     case restar(ObjetoMates, total: Int, quitar: Int)
-    /// "¿Cuál es mayor?": las opciones son los números.
-    case mayor
+    /// "¿Cuál es mayor?": los mismos números que las opciones, en el mismo orden, en fichas iguales.
+    case mayor([Int])
     /// Serie visible; la respuesta es el término siguiente.
     case serie([Int])
 }
@@ -136,8 +136,8 @@ public struct GeneradorMates {
         var opciones = [mayor] + menores
         opciones.shuffle(using: &azar)
         return Pregunta(enunciadoES: "¿Cuál número es mayor?", enunciadoEN: "Which number is bigger?",
-                        escena: .mayor, opciones: opciones.map(String.init), correcta: opciones.firstIndex(of: mayor)!,
-                        clips: Self.clips(.mayor))
+                        escena: .mayor(opciones), opciones: opciones.map(String.init), correcta: opciones.firstIndex(of: mayor)!,
+                        clips: Self.clips(.mayor(opciones)))
     }
 
     /// Serie con paso 1, 2 o 5: tres términos visibles; la respuesta es el cuarto (≤ tope).

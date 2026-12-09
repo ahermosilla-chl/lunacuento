@@ -9,7 +9,7 @@ final class JuegosTests: XCTestCase {
         case let .contar(_, n): return n
         case let .sumar(_, a, b): return a + b
         case let .restar(_, total, quitar): return total - quitar
-        case .mayor: return p.opciones.compactMap(Int.init).max()!
+        case let .mayor(n): return n.max()!
         case let .serie(t): return t[2] + (t[1] - t[0])
         }
     }
@@ -70,7 +70,13 @@ final class JuegosTests: XCTestCase {
             switch p.escena {
             case let .sumar(_, a, b): XCTAssertTrue(a >= 1 && b >= 1 && a + b <= 20); tipos.insert("sumar")
             case let .restar(_, t, q): XCTAssertTrue(t <= 20 && q >= 1 && q <= t); tipos.insert("restar")
-            case .mayor: XCTAssertTrue(p.opciones.compactMap(Int.init).allSatisfy { $0 <= 20 }); tipos.insert("mayor")
+            case let .mayor(n):
+                // La escena muestra exactamente las opciones, en el mismo orden, sin repetidos; la correcta es el mayor.
+                XCTAssertEqual(n.map(String.init), p.opciones)
+                XCTAssertEqual(Set(n).count, n.count)
+                XCTAssertEqual(p.opciones[p.correcta], String(n.max()!))
+                XCTAssertTrue(n.allSatisfy { $0 <= 20 })
+                tipos.insert("mayor")
             case let .serie(t):
                 XCTAssertEqual(t.count, 3)
                 XCTAssertEqual(t[1] - t[0], t[2] - t[1])
@@ -155,7 +161,7 @@ final class JuegosTests: XCTestCase {
 
     /// Todas las escenas que Mates puede generar en sus 3 niveles.
     private func todasLasEscenasDeMates() -> [EscenaMates] {
-        var e: [EscenaMates] = [.mayor, .serie([2, 4, 6])]
+        var e: [EscenaMates] = [.mayor([14, 9, 12]), .serie([2, 4, 6])]
         for o in ObjetoMates.allCases {
             for n in 1...10 { e.append(.contar(o, n)) }
             for total in 2...20 {
@@ -295,6 +301,19 @@ final class JuegosTests: XCTestCase {
             for pag in [e.correcta] + e.distractores { XCTAssertNotNil(Ilustraciones.imagen(pag), pag) }
         }
         XCTAssertEqual(NivelComprension.tres.titulo, Idioma.actual == .en ? "Find the scene" : "Busca la escena")
+    }
+
+    func testPreguntasSinAnimalNoTienenDibujo() {
+        // usa-1..8: escena .pregunta (se muestran sin dibujo, con opciones cuadradas grandes).
+        let banco = BancoComprension.compartido
+        let usa = banco.preguntas.filter { $0.tema == "usa" }
+        XCTAssertEqual(usa.count, 8)
+        for e in usa {
+            var g = GeneradorComprension(nivel: .dos, nombre: "x", semilla: 1)
+            XCTAssertEqual(g.pregunta(e).escena, .pregunta, e.id)
+        }
+        XCTAssertEqual(SinEscena.paginas.proporcion, 1.5)
+        XCTAssertEqual(SinEscena.cuadrados.proporcion, 1)
     }
 
     func testNombreSeSustituyeEnLosEnunciados() {

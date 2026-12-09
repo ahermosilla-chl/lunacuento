@@ -31,6 +31,16 @@ public extension EnvironmentValues {
     }
 }
 
+/// Preguntas sin dibujo (regla: una escena nunca es decorativa): solo el enunciado y opciones grandes.
+public enum SinEscena: Equatable {
+    /// Páginas de cuento 3:2 (Comprensión nivel 3).
+    case paginas
+    /// Imágenes cuadradas (Comprensión "¿qué usas…?").
+    case cuadrados
+
+    var proporcion: CGFloat { self == .paginas ? 1.5 : 1 }
+}
+
 /// Opción por defecto: el texto grande (Mates).
 public struct OpcionTexto: View {
     let texto: String
@@ -55,8 +65,8 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
     let etiquetaOpcion: (String) -> String
     /// Opciones cuadradas grandes (imágenes) en vez de botones de texto.
     let opcionesCuadradas: Bool
-    /// Sin escena: la pregunta arriba y las opciones como páginas grandes 3:2 apiladas (Comprensión nivel 3).
-    let opcionesVerticales: (Escena) -> Bool
+    /// nil = con escena. Si no: sin dibujo, el enunciado arriba y las opciones grandes llenando el resto.
+    let sinEscena: (Escena) -> SinEscena?
 
     @Environment(\.accessibilityReduceMotion) private var reducir
     @Environment(\.horizontalSizeClass) private var clase
@@ -76,14 +86,14 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
                 nuevaSesion: @escaping () -> Sesion<Escena>,
                 @ViewBuilder escena: @escaping (Escena) -> DibujoEscena,
                 opcionesCuadradas: Bool,
-                opcionesVerticales: @escaping (Escena) -> Bool = { _ in false },
+                sinEscena: @escaping (Escena) -> SinEscena? = { _ in nil },
                 @ViewBuilder contenidoOpcion: @escaping (String) -> Opcion,
                 etiquetaOpcion: @escaping (String) -> String,
                 alVolver: @escaping () -> Void) {
         self.contenidoOpcion = contenidoOpcion
         self.etiquetaOpcion = etiquetaOpcion
         self.opcionesCuadradas = opcionesCuadradas
-        self.opcionesVerticales = opcionesVerticales
+        self.sinEscena = sinEscena
         self.juego = juego
         self.nivel = nivel
         self.registro = registro
@@ -154,10 +164,10 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
 
     private func pregunta(_ p: Pregunta<Escena>) -> some View {
         Group {
-            if opcionesVerticales(p.escena) {
+            if let modo = sinEscena(p.escena) {
                 VStack(spacing: grande ? 20 : 12) {
-                    enunciado(p)
-                    paginasApiladas(p)
+                    enunciado(p, destacado: true)
+                    opcionesGrandes(p, modo)
                 }
             } else {
                 VStack(spacing: grande ? 24 : 16) {
@@ -181,16 +191,18 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
         }
     }
 
-    /// Tres páginas 3:2 apiladas que llenan el alto disponible (centradas y con ancho máximo en iPad); en fila si la pantalla es apaisada.
-    private func paginasApiladas(_ p: Pregunta<Escena>) -> some View {
+    /// Opciones grandes que llenan el espacio libre: apiladas o en fila, la que las deje más grandes
+    /// (en iPad con ancho máximo, centradas).
+    private func opcionesGrandes(_ p: Pregunta<Escena>, _ modo: SinEscena) -> some View {
         GeometryReader { g in
             let separacion: CGFloat = grande ? 18 : 12
             let n = CGFloat(max(p.opciones.count, 1))
-            // Apiladas (vertical) o en fila (pantalla apaisada): la que deje las páginas más grandes.
-            let enColumna = min(g.size.width, (g.size.height - separacion * (n - 1)) / n * 1.5, grande ? 720 : .infinity)
-            let enFila = min((g.size.width - separacion * (n - 1)) / n, g.size.height * 1.5)
+            let k = modo.proporcion
+            let tope: CGFloat = grande ? (modo == .paginas ? 720 : 300) : .infinity
+            let enColumna = min(g.size.width, (g.size.height - separacion * (n - 1)) / n * k, tope)
+            let enFila = min((g.size.width - separacion * (n - 1)) / n, g.size.height * k, tope)
             let ancho = max(enColumna, enFila)
-            let tamano = CGSize(width: ancho, height: ancho / 1.5)
+            let tamano = CGSize(width: ancho, height: ancho / k)
             Group {
                 if enColumna >= enFila {
                     VStack(spacing: separacion) {
@@ -206,10 +218,11 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
         }
     }
 
-    private func enunciado(_ p: Pregunta<Escena>) -> some View {
+    /// `destacado`: sin dibujo, el enunciado es lo principal y va un tamaño más grande.
+    private func enunciado(_ p: Pregunta<Escena>, destacado: Bool = false) -> some View {
             HStack(spacing: 12) {
                 Text(verbatim: p.enunciado())
-                    .font(.baloo(grande ? 40 : 30, .negrita, relativoA: .title))
+                    .font(.baloo(destacado ? (grande ? 48 : 36) : (grande ? 40 : 30), .negrita, relativoA: .title))
                     .foregroundStyle(Paleta.ink)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
@@ -242,9 +255,13 @@ public struct SesionPreguntasView<Escena: Equatable, DibujoEscena: View, Opcion:
                 .overlay(forma.strokeBorder(resaltar ? Paleta.sun : Paleta.line, lineWidth: resaltar ? 5 : 2))
                 .overlay(alignment: .topTrailing) {
                     if acierta {
+                        // Mismo distintivo en opciones de texto y de imagen (legible sobre cualquier dibujo).
                         Image(systemName: "star.fill")
-                            .font(.system(size: 22, weight: .bold))
+                            .font(.system(size: 20, weight: .bold))
                             .foregroundStyle(Paleta.sunInk)
+                            .frame(width: 36, height: 36)
+                            .background(Circle().fill(Paleta.sun))
+                            .overlay(Circle().strokeBorder(Paleta.surface, lineWidth: 2))
                             .padding(8)
                             .transition(.scale.combined(with: .opacity))
                     }

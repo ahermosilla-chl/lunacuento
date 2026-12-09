@@ -100,3 +100,10 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - El nivel 3 ya no muestra la portada. Muestra solo la pregunta (con su botón de voz) y las 3 páginas grandes en 3:2, que llenan el alto disponible: apiladas en vertical y, en pantalla apaisada, en fila (gana la disposición que las deja más grandes). En iPad se limitan a 720 pt de ancho y quedan centradas. La imagen rellena la tarjeta.
 - `SesionPreguntasView` decide por pregunta con `opcionesVerticales(escena)`. Mates y los niveles 1–2 no cambian.
 - Voz: la retroalimentación (`fb-ok-*`, `fb-reintento-*`) se **encola** detrás de la pregunta si todavía se está leyendo (`LectorEnunciados.encolar`), en vez de cortarla. La siguiente pregunta espera a `restante()` (todo lo que falta por sonar).
+
+## Juegos: una escena nunca es decorativa
+
+- **Mates "¿Cuál número es mayor?"**: `EscenaMates.mayor([Int])` lleva los mismos números que las opciones y en el mismo orden. Se dibujan en fichas iguales (violetSoft, Baloo negrita, la misma cascada que la serie; `ficha(...)` es compartida), sin resaltar ninguna. Ya no hay estrellas de tamaños distintos.
+- **Comprensión "¿qué usas…?"** (`usa-1..8`): sin dibujo. `opcionesVerticales` pasó a `sinEscena: (Escena) -> SinEscena?` con dos modos: `.paginas` (3:2, nivel 3) y `.cuadrados` (1:1, preguntas sin animal). Las opciones llenan el espacio libre: apiladas o en fila, según lo que las deje más grandes (en iPhone vertical, unos 150 pt; en iPad, hasta 300 pt los cuadrados y 720 pt las páginas). Se eligió la disposición más grande y no una fila fija: en fila, en el iPhone vertical, solo llegaban a ~114 pt.
+- Sin dibujo, el enunciado sube un tamaño (36/48 pt en vez de 30/40) y va arriba, con el botón de voz a la derecha, igual en los dos modos.
+- La estrella de acierto es ahora un distintivo amarillo con borde, igual sobre texto o sobre imagen (antes, sobre una imagen, se perdía).

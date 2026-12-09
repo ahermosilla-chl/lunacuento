@@ -30,7 +30,7 @@ struct ImagenOFaltante: View {
     }
 }
 
-/// Escena de Comprensión: animal animado o signo de pregunta (las preguntas de cuento no tienen escena).
+/// Escena de Comprensión: el animal animado. Las preguntas sin animal y las de cuento no tienen escena.
 public struct EscenaComprensionView: View {
     let escena: EscenaComprension
     let banco: BancoComprension
@@ -62,14 +62,8 @@ public struct EscenaComprensionView: View {
                             .offset(y: (1 - vuelo) * g.size.height * 0.45)
                             .opacity(vuelo >= 1 ? 0 : 1)
                     }
-                case .pregunta:
-                    Circle().fill(Paleta.sunSoft).frame(width: lado * 0.8)
-                    Text(verbatim: "?")
-                        .font(.balooFija(lado * 0.5, .negrita))
-                        .foregroundStyle(Paleta.violetInk)
-                        .saltito(disparo: saltos, altura: 10)
-                case .cuento:
-                    EmptyView() // nivel 3: sin escena (la sesión apila las páginas)
+                case .pregunta, .cuento:
+                    EmptyView() // sin dibujo: la sesión muestra solo el enunciado y las opciones grandes
                 }
             }
             .frame(width: g.size.width, height: g.size.height)
@@ -85,7 +79,7 @@ public struct EscenaComprensionView: View {
     private var etiqueta: String {
         switch escena {
         case let .animal(id, _): return banco.animales[id]?.texto() ?? id
-        case .pregunta: return ""
+        case .pregunta: return T("Elige una respuesta", "Pick an answer")
         case let .cuento(id): return Biblioteca.cuento(id: id)?.titulo[.actual] ?? id
         }
     }
@@ -213,7 +207,13 @@ public struct ComprensionRaizView: View {
                 },
                 escena: { EscenaComprensionView(escena: $0, banco: banco) },
                 opcionesCuadradas: true,
-                opcionesVerticales: { if case .cuento = $0 { return true } else { return false } },
+                sinEscena: { escena in
+                    switch escena {
+                    case .cuento: return .paginas
+                    case .pregunta: return .cuadrados
+                    case .animal: return nil
+                    }
+                },
                 contenidoOpcion: { id in
                     ImagenOFaltante(imagen: banco.imagenOpcion(id), nombre: banco.nombreOpcion(id), rellenar: id.hasPrefix("pagina-"))
                 },
