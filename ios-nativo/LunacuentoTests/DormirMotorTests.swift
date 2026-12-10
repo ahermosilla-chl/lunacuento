@@ -106,4 +106,46 @@ extension DormirTests {
         XCTAssertGreaterThan(m.volumenNodo, 0, "el volumen no subió")
         XCTAssertTrue(m.sonando)
     }
+
+    // MARK: Salvaguarda: el fin también queda programado en el audio
+
+    func testPlanDeBuffersCubreExactamenteElTiempoQueQueda() {
+        let tasa = 44_100.0, largo = 20 * 44_100
+        let p = PlanBuffers.frames(restante: 600, tasa: tasa, largoBucle: largo)
+        XCTAssertEqual(p.completos, 30)
+        XCTAssertEqual(p.resto, 0)
+        let q = PlanBuffers.frames(restante: 61.5, tasa: tasa, largoBucle: largo)
+        XCTAssertEqual(q.completos, 3)
+        XCTAssertEqual(q.resto, Int(1.5 * tasa))
+        XCTAssertEqual(PlanBuffers.frames(restante: 0, tasa: tasa, largoBucle: largo).completos, 0)
+        XCTAssertEqual(PlanBuffers.frames(restante: -5, tasa: tasa, largoBucle: largo).resto, 0)
+    }
+
+    func testLosFramesProgramadosSonElTiempoQueQueda() throws {
+        let m = MotorDormir.compartido
+        m.reiniciarParaPruebas()
+        defer { m.reiniciarParaPruebas() }
+        m.reproducir(.ruidoBlanco, minutos: 10)
+        let fin = Date().addingTimeInterval(20)
+        while Date() < fin, m.buffersProgramados == 0 { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        try XCTSkipUnless(m.motorCorriendo, "El motor de audio no arrancó en este simulador")
+        let esperado = m.restante * SintesisDormir.tasa
+        XCTAssertEqual(Double(m.framesProgramados), esperado, accuracy: SintesisDormir.tasa * 2,
+                       "el audio programado debe acabar a la hora de fin")
+    }
+
+    /// Sin pulso (como si la app no despertara con la pantalla bloqueada), el audio se calla solo al
+    /// terminar el tiempo y el motor queda `terminado`.
+    func testSinPulsoElAudioTerminaSoloALaHoraDeFin() throws {
+        let m = MotorDormir.compartido
+        m.reiniciarParaPruebas()
+        defer { m.reiniciarParaPruebas() }
+        m.pulsoDesactivado = true
+        m.reproducirPrueba(.ruidoBlanco, segundos: 2)
+        let fin = Date().addingTimeInterval(25)
+        while Date() < fin, !m.terminado { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        try XCTSkipUnless(m.motorCorriendo || m.terminado, "El motor de audio no arrancó en este simulador")
+        XCTAssertTrue(m.terminado, "el último trozo programado debe cerrar el temporizador sin el pulso")
+        XCTAssertFalse(m.sonando)
+    }
 }

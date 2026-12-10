@@ -25,6 +25,8 @@ public final class MotorDormir: ObservableObject {
     public private(set) var ultimaMedicion: (segundos: Double, bytes: Int)?
     /// Búferes entregados al nodo (pruebas).
     private(set) var buffersProgramados = 0
+    /// Frames programados en la última programación: equivalen al tiempo que queda (salvaguarda).
+    private(set) var framesProgramados = 0
 
     private let motor = AVAudioEngine()
     private let nodo = AVAudioPlayerNode()
@@ -92,7 +94,10 @@ public final class MotorDormir: ObservableObject {
         let seguia = sonando
         temporizador.reiniciar(minutos: minutos)
         terminado = false
-        if seguia { temporizador.reanudar(ahora: reloj()) }
+        if seguia {
+            temporizador.reanudar(ahora: reloj())
+            programarBucleActual() // el fin programado en el audio cambia con la duración
+        }
         actualizarPantallaBloqueada()
     }
 
@@ -107,7 +112,7 @@ public final class MotorDormir: ObservableObject {
         sonando = true
         prepararControles()
         arrancarMotor()
-        if nodo.isPlaying { nodo.volume = 0 } else { programarBucleActual() }
+        programarBucleActual() // desde el tiempo que queda (el fin queda programado en el audio)
         empezarPulso()
         actualizarPantallaBloqueada()
     }
@@ -177,11 +182,38 @@ public final class MotorDormir: ObservableObject {
         }
     }
 
+    /// Programa el bucle tantas vueltas como quepan en el tiempo que queda y, al final, un trozo con lo
+    /// que sobra. Sin `.loops`: el audio termina solo a la hora de fin aunque el pulso no despierte, y al
+    /// acabar el último trozo se llama a `finalizar` (salvaguarda del temporizador).
     private func sonarBucle(_ b: AVAudioPCMBuffer) {
         guard sonando, motor.isRunning else { return }
         nodo.stop()
         nodo.volume = 0 // el pulso lo sube con el fundido de entrada
-        nodo.scheduleBuffer(b, at: nil, options: .loops, completionHandler: nil)
+        let largo = Int(b.frameLength)
+        let plan = PlanBuffers.frames(restante: temporizador.restante(ahora: reloj()), tasa: SintesisDormir.tasa, largoBucle: largo)
+        let gen = generacion
+        let alAcabar: AVAudioPlayerNodeCompletionHandler = { [weak self] _ in
+            DispatchQueue.main.async {
+                guard let self, gen == self.generacion, self.sonando else { return }
+                self.finalizar()
+            }
+        }
+        var ultimo: AVAudioPCMBuffer?
+        if plan.resto > 0, let trozo = AVAudioPCMBuffer(pcmFormat: b.format, frameCapacity: AVAudioFrameCount(plan.resto)),
+           let origen = b.floatChannelData?[0], let destino = trozo.floatChannelData?[0] {
+            trozo.frameLength = AVAudioFrameCount(plan.resto)
+            destino.update(from: origen, count: plan.resto)
+            ultimo = trozo
+        }
+        for i in 0 ..< plan.completos {
+            let esElUltimo = ultimo == nil && i == plan.completos - 1
+            nodo.scheduleBuffer(b, at: nil, options: [], completionCallbackType: .dataPlayedBack,
+                                completionHandler: esElUltimo ? alAcabar : nil)
+        }
+        if let ultimo {
+            nodo.scheduleBuffer(ultimo, at: nil, options: [], completionCallbackType: .dataPlayedBack, completionHandler: alAcabar)
+        }
+        framesProgramados = plan.completos * largo + plan.resto
         nodo.play()
         buffersProgramados += 1
     }
@@ -257,12 +289,27 @@ public final class MotorDormir: ObservableObject {
         terminado = false
         temporizador = TemporizadorSuenio(minutos: 20)
         buffersProgramados = 0
+        framesProgramados = 0
         ultimaMedicion = nil
+        pulsoDesactivado = false
         musicaSonabaAntes = false
         reloj = { ProcessInfo.processInfo.systemUptime }
     }
 
     var motorCorriendo: Bool { motor.isRunning }
+    /// Simula que el pulso de la app no despierta (pantalla bloqueada): solo queda la salvaguarda del audio.
+    var pulsoDesactivado = false {
+        didSet { if pulsoDesactivado { pulso?.invalidate() } }
+    }
+    /// Empieza con un temporizador de pocos segundos.
+    func reproducirPrueba(_ s: SonidoDormir, segundos: TimeInterval) {
+        temporizador.reiniciar(minutos: 10)
+        temporizador.segundosForzados = segundos
+        terminado = false
+        cambiarSonido(s)
+        reanudar()
+        if pulsoDesactivado { pulso?.invalidate() }
+    }
     var volumenNodo: Float { nodo.volume }
     #endif
 }
