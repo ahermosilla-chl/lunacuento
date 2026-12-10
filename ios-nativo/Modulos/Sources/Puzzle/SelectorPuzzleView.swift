@@ -51,8 +51,12 @@ public struct PuzzleRaizView: View {
                     TableroPuzzleView(imagen: imagen, dificultad: s.dificultad, colocadasDemo: esDemo ? (demo?.colocadas ?? 0) : 0)
                 }
             }
-            .onAppear {
-                if let d = demo, ruta.isEmpty { ruta = [SeleccionPuzzle(imagenId: d.imagen, dificultad: d.dificultad)] }
+            .task {
+                // Abrir el tablero directo (-pantalla puzzlejuego): se empuja después del primer cuadro. Empujado en el
+                // mismo onAppear del arranque, la escena aún no tiene su área segura y la cabecera quedaba bajo la isla.
+                guard let d = demo, ruta.isEmpty else { return }
+                await Task.yield()
+                ruta = [SeleccionPuzzle(imagenId: d.imagen, dificultad: d.dificultad)]
             }
         }
     }
