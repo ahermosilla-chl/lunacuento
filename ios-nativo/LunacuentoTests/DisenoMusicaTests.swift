@@ -197,21 +197,14 @@ extension DisenoTests {
 extension DisenoTests {
     func testElMotorDeMusicaProgramaCompasesYSubeElNivel() {
         let anterior = MusicaFondo.defaults
-        MusicaFondo.defaults = UserDefaults(suiteName: "musica-arranque")!
-        MusicaFondo.activada = true
-        defer { MusicaFondo.detener(); MusicaFondo.defaults = anterior }
-        let antes = MusicaFondo.estado.buffersProgramados
+        MusicaPruebas.reiniciar(suite: "musica-arranque")
+        defer { MotorMusica.compartido.reiniciarParaPruebas(); MusicaFondo.defaults = anterior }
         MusicaFondo.iniciar()
-        let fin = Date().addingTimeInterval(4)
-        while Date() < fin, MusicaFondo.estado.buffersProgramados <= antes || MusicaFondo.estado.nivel <= 0 {
-            RunLoop.main.run(until: Date().addingTimeInterval(0.05))
-        }
-        let e = MusicaFondo.estado
-        print("ESTADO_MUSICA corriendo=\(e.corriendo) buffers=\(e.buffersProgramados) nivel=\(e.nivel) reintentos=\(e.reintentos) fallo=\(e.fallo)")
-        if e.fallo { XCTAssertLessThanOrEqual(e.reintentos, MotorMusica.maxReintentos); return }
-        XCTAssertTrue(e.corriendo)
-        XCTAssertGreaterThan(e.buffersProgramados, antes)
-        XCTAssertGreaterThan(e.nivel, 0)
+        let (e, segundos) = MusicaPruebas.esperarArranque()
+        let resumen = "corriendo=\(e.corriendo) buffers=\(e.buffersProgramados) nivel=\(e.nivel) reintentos=\(e.reintentos) fallo=\(e.fallo) en \(String(format: "%.2f", segundos)) s"
+        print("ESTADO_MUSICA \(resumen)")
+        if e.fallo { XCTAssertLessThanOrEqual(e.reintentos, MotorMusica.maxReintentos, resumen); return }
+        XCTAssertNil(MusicaPruebas.faltaEnArranque(e), "Arranque incompleto tras \(MusicaPruebas.esperaArranque) s: \(resumen)")
     }
 }
 

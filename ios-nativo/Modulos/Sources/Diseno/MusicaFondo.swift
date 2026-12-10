@@ -479,6 +479,37 @@ final class MotorMusica {
         reanudar()
     }
 
+    /// Solo pruebas: deja el motor como recién creado (sin fuentes sonando, volúmenes y contadores a 0,
+    /// sin bucles en caché, sin lector, dormir ni vista previa) para que cada prueba parta de cero.
+    func reiniciarParaPruebas() {
+        quiere = false
+        temporizador?.invalidate()
+        temporizador = nil
+        generacion += 1
+        nodo.stop()
+        for n in nodosBucle.values { n.stop() }
+        buclesSonando.removeAll()
+        buffersBucle.removeAll()
+        for f in FuenteMusica.todas { volumen(f, 0) }
+        niveles.removeAll()
+        pendientes = 0
+        indice = 0
+        buffersProgramados = 0
+        reinicios = 0
+        reintentos = 0
+        fallo = false
+        pausado = false
+        mantenerEnFondo = false
+        narrando = false
+        atenuacion = 1
+        seccion = .calida
+        dormir = false
+        lector = false
+        vistaPrevia = nil
+        motor.stop()
+        fuente = elegirFuente()
+    }
+
     func detener() {
         quiere = false
         fundirTodo(a: nil, duracion: 0.5) { [weak self] in
