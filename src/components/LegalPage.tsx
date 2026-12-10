@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDict, type Lang } from "@/lib/i18n";
+import Correo from "./Correo";
 import { ExternalLink } from "./ParentalGate";
 import Shell from "./Shell";
 
@@ -11,11 +12,11 @@ export default function LegalPage({ lang, kind }: { lang: Lang; kind: "privacy" 
       <div className="wrap page-plain">
         <article className="card">
           <h1>{doc.title}</h1>
-          <span className="draft-note">{t.legal.draft}</span>
+          <span className="draft-note">{t.legal.updated}</span>
           {doc.sections.map((s) => (
             <section key={s.h}>
               <h2>{s.h}</h2>
-              <p>{s.p}</p>
+              <p>{s.p === "{correo}" ? <Correo t={t} /> : s.p}</p>
               {"link" in s && s.link ? (
                 <p className="legal-link"><ExternalLink t={t} href={s.link.url}>{s.link.label}</ExternalLink></p>
               ) : null}
