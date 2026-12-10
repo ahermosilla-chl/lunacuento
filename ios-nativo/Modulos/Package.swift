@@ -13,7 +13,6 @@ let package = Package(
         .library(name: "Puzzle", targets: ["Puzzle"]),
         .library(name: "Dibujo", targets: ["Dibujo"]),
         .library(name: "Juegos", targets: ["Juegos"]),
-        .library(name: "Compras", targets: ["Compras"]),
     ],
     targets: [
         .target(name: "Diseno", resources: [.copy("Fuentes"), .copy("Imagenes"), .copy("Resources/Sonidos")]),
@@ -27,7 +26,6 @@ let package = Package(
         .target(name: "Puzzle", dependencies: ["Diseno", "Contenido"]),
         .target(name: "Dibujo", dependencies: ["Diseno", "Contenido"], resources: [.process("Resources")]),
         .target(name: "Juegos", dependencies: ["Diseno", "Contenido"], resources: [.copy("Resources/Voz"), .copy("Resources/comprension.json")]),
-        .target(name: "Compras"),
     ],
     swiftLanguageModes: [.v5]
 )

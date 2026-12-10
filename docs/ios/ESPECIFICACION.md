@@ -9,7 +9,7 @@ Reglas que no cambian: nada de créditos de OpenAI ni ElevenLabs sin autorizaci�
 - SwiftUI nativa, app universal iPhone + iPad, mínimo iOS/iPadOS 18, Xcode más reciente. Bundle `com.lunacuento.app`.
 - Módulos: Cuentos (los 3 actuales, 6 páginas, ES/EN), Puzzle (rompecabezas) y Dibujo (taller con Apple Pencil).
 - **App de pago al descargar** (app de pago en la App Store), **sin compras dentro de la app**: sin "Biblioteca completa", sin cuentos gratis vs. premium, sin candados. Todo el contenido (cuentos, Noche de cuentos, láminas y puzzles) está abierto. Precio: **US$4,99, pago único en la App Store** (decisión del dueño, 9-dic-2026).
-- Sin StoreKit ni SDK de terceros (categoría Niños de Apple). El módulo `Compras` queda vacío. Enlaces externos y ajustes solo detrás de un **portón para adultos** (suma con palabras), si aplica.
+- Sin StoreKit ni SDK de terceros (categoría Niños de Apple). El módulo `Compras` se eliminó en la 1.2. Enlaces externos y ajustes solo detrás de un **portón para adultos** (suma con palabras), si aplica.
 - Datos solo en el dispositivo (nombre, progreso, favoritos, dibujos, puzzles). Sin cuentas ni red. `PrivacyInfo.xcprivacy` y categoría Niños (Kids).
 
 ## Diseño ultra premium
@@ -43,7 +43,7 @@ Sigue leyendo, favoritos, dibujos y puzzles terminados, con estado vacío.
 ## Contenido y código
 
 - Reutilizar `docs/referencia/stories.ts` e `i18n.ts` (convertidos a JSON + String Catalog `.xcstrings`) y las ilustraciones de `public/ilustraciones/` (WebP → formato que Xcode acepte, cuidando el tamaño de la app). **No regenerar imágenes.**
-- Carpeta `ios-nativo/` con el proyecto Xcode y módulos como Swift Package: Diseño, Contenido, Lector, Puzzle, Dibujo, Compras.
+- Carpeta `ios-nativo/` con el proyecto Xcode y módulos como Swift Package: Diseño, Contenido, Lector, Puzzle, Dibujo, Juegos (Compras se eliminó en la 1.2).
 - Pruebas unitarias para la lógica (puzzle, relleno, cola de la Noche de cuentos).
 
 ## Fases (un PR por fase; no seguir sin la auditoría)
