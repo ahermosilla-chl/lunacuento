@@ -41,7 +41,9 @@
    Si no alcanza el tiempo, **Mi biblioteca y Ajustes pasan a la 1.3**.
 
 **Ajustes menores:**
-- `AVSpeechSynthesizer` en español usa una voz **es-MX o es-US (latina)** si está instalada, nunca es-ES. En inglés, en-US.
+- **Voz de Letras: solo voz grabada (ElevenLabs), sin `AVSpeechSynthesizer`** (decisión del dueño, 10-dic-2026). Se mantiene la regla de `DECISIONES.md` para todos los juegos.
+  - Los clips los genera el auditor (Claude chat) con la voz de la narración y los entrega antes del PR 14.
+  - Si faltan al llegar al PR 14, la vista no lee nada, como Juegos hoy.
 - En el PR 9, "Buenas noches, {nombre}" **reutiliza el texto (`reader.goodnight`) y el estilo** de la pantalla de buenas noches del modo dormir del lector. Se extrae a un componente compartido en vez de copiarlo.
 
 ## 0. Estado de partida (revisado en el código, 10-dic-2026)
@@ -235,6 +237,10 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
   - el trazo invertido o el garabato no aprueban;
   - el trazo con ruido de ±5 % aprueba;
   - toda ilustración nombrada existe.
+- **`docs/ios/voz-letras.md`**: la lista final de clips de Letras.
+  - Para cada clip: id, texto exacto en ES y en EN (por ejemplo "L de Luna" / "L for Luna") y nombre de archivo según la convención de `Juegos/Resources/Voz/{es,en}/<id>.m4a`.
+  - Las letras sin palabra de los cuentos (Ñ, K, W, X…) llevan una palabra simple igual de corta (por ejemplo "K de koala"), sin ilustración.
+  - Una prueba comprueba que cada letra tiene su id de clip en la lista.
 - Gate: `--only juegos`.
 
 **PR 13 · Lienzo compartido y pantalla de trazar**
@@ -247,7 +253,8 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 
 **PR 14 · "L de Luna" y la tarjeta en Juegos**
 - Tras trazar bien: tarjeta "L de Luna" con la ilustración del cuento y la palabra resaltada.
-- La palabra se dice con **`AVSpeechSynthesizer`**, lenta. En español usa es-MX y, si no está, es-US; nunca es-ES. En inglés, en-US.
+- La palabra suena con `VozGrabada` y los clips de `docs/ios/voz-letras.md` (`Juegos/Resources/Voz/{es,en}`). Si falta un clip, no se lee nada y queda un log, como en Juegos. Sin `AVSpeechSynthesizer`.
+- Prueba: si los clips ya llegaron, cada letra tiene su clip en ES y en EN (como la prueba de clips de Mates y Comprensión).
 - `NivelLetras` (fácil, medio y difícil) cambia la tolerancia y las ayudas. Sin edad.
 - Selector de letras (abecedario en rejilla de botones de ≥44 pt) y progreso de letras trazadas.
 - Tarjeta Letras en Juegos.
@@ -277,18 +284,6 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
   - En iOS ese valor es el **número de build** (`CFBundleVersion`, por ejemplo "2"), **no** la versión de marketing ("1.0").
 - **Publicación:** la 1.2 se publica en modo manual y la app pasa a Gratis **el mismo día, nunca antes**.
 
-## Decisión pendiente: voz de Letras
-
-`docs/ios/DECISIONES.md`, "Voz de los juegos: siempre grabada (ElevenLabs) — regla del dueño", dice:
-
-- `VozSistema` (`AVSpeechSynthesizer`) se eliminó de Juegos;
-- si falta un clip, no se lee nada.
-
-El encargo de la 1.2 permite `AVSpeechSynthesizer` para las palabras de Letras. Hay que confirmar con el dueño antes del PR 14:
-
-- **(a) Excepción solo para Letras:** voz del sistema es-MX/es-US/en-US.
-- **(b) Mantener la regla:** Letras sin voz hasta grabar los clips, lo que requiere autorizar créditos.
-
 ## 3. Riesgos
 
 | Riesgo | Qué puede pasar | Mitigación |
@@ -301,7 +296,7 @@ El encargo de la 1.2 permite `AVSpeechSynthesizer` para las palabras de Letras. 
 | | El Pencil y el dedo generan puntos muy distintos. | Remuestreo por distancia, no por evento. Pruebas con ruido. |
 | | Letras sin ilustración de los cuentos (por ejemplo Ñ, K, W, X). | Se muestra la palabra sin imagen y se anota como pendiente. No se genera nada. |
 | **Peso de la app** | Hoy pesa 37 MB. | Sonidos sintetizados en memoria (0 MB); Memorice y Letras reutilizan ilustraciones (0 MB); trazos en código (≈KB). Objetivo: crecer < 1 MB. Medir en el PR 15. |
-| **Voz** | `AVSpeechSynthesizer` suena peor que la narración de ElevenLabs y depende de las voces instaladas. | Aceptable en la 1.2. Pendiente: palabras y letras con la voz de la narración **solo con autorización del dueño** (créditos). |
+| **Voz de Letras** | Los clips grabados pueden no llegar a tiempo para el PR 14. | La vista funciona sin voz (no lee nada y deja un log). Los clips se añaden después en un PR pequeño con su prueba de clips completos. |
 | **Tamaño de los PR** | El PR 8 (motor y pantalla bloqueada) es el más arriesgado para 30 min. | Si no alcanza, partir en 8a (motor y temporizador) y 8b (Now Playing e interrupciones). |
 | **Revisión de Apple de la 1.0** | Si Apple pide cambios en la 1.0, hay que arreglar sobre la 1.0. | Los arreglos van en `claude/lunacuento-ios-demo2` (congelada), con build 3 de la 1.0. La 1.2 (`claude/lunacuento-ios-1.2`) renumera sus builds desde 4 si hace falta. Plan B para 2.5.4: ver "Ajustes del dueño", punto 2. |
 
@@ -313,7 +308,7 @@ El encargo de la 1.2 permite `AVSpeechSynthesizer` para las palabras de Letras. 
 
 ## 5. Queda para después (no en la 1.2)
 
-- Letras en minúsculas y en cursiva; voz grabada de letras y palabras (requiere autorización de créditos).
+- Letras en minúsculas y en cursiva (con sus clips de voz).
 - Más sonidos para dormir (viento, fuego, latido), mezcla de dos sonidos y volumen por sonido.
 - Memorice con modo de dos jugadores.
 - **Backlog del dueño:** Rutina de noche, Emociones, Encuentra las diferencias, canciones de cuna narradas y cuentos nuevos.
