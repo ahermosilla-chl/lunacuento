@@ -479,6 +479,7 @@ final class MotorMusica {
         reanudar()
     }
 
+    #if DEBUG
     /// Solo pruebas: deja el motor como recién creado (sin fuentes sonando, volúmenes y contadores a 0,
     /// sin bucles en caché, sin lector, dormir ni vista previa) para que cada prueba parta de cero.
     func reiniciarParaPruebas() {
@@ -509,6 +510,7 @@ final class MotorMusica {
         motor.stop()
         fuente = elegirFuente()
     }
+    #endif
 
     func detener() {
         quiere = false
