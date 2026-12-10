@@ -14,7 +14,7 @@
 | dibujo | `DibujoTests` (F2): relleno por píxeles, herramientas |
 | puzzle | `PuzzleTests` (F3): piezas, encaje, progreso |
 | juegos | `JuegosTests`: sesión de preguntas (puntaje, reintento, estrellas guardadas) y generador de Mates (rangos, una sola correcta, distractores) |
-| compras | `ComprasTests` (F4): StoreKit Testing, restaurar, bloqueo |
+| dormir | `DormirTests` (1.2): síntesis de sonidos, bucles, temporizador y fundido |
 | app | compila la app para simulador |
 | web | `npm run lint` + `npm run build` |
 
