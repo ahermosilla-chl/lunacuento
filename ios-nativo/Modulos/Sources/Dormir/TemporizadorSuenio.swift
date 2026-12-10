@@ -4,6 +4,17 @@ import Foundation
 /// Es lógica pura: el tiempo entra como parámetro (`ahora`, en segundos de un reloj monótono), así el
 /// volumen se calcula del reloj y no de cuántas veces se despertó un `Timer` (en segundo plano pueden
 /// llegar tarde; el resultado es el mismo).
+/// Cuántas vueltas completas del bucle y cuántos frames sueltos caben en el tiempo que queda.
+/// El audio se programa así, sin `.loops`: aunque el temporizador de la app no despierte, el sonido se
+/// calla solo a la hora de fin (salvaguarda).
+public enum PlanBuffers {
+    public static func frames(restante: TimeInterval, tasa: Double, largoBucle: Int) -> (completos: Int, resto: Int) {
+        guard largoBucle > 0 else { return (0, 0) }
+        let total = max(0, Int((restante * tasa).rounded(.down)))
+        return (total / largoBucle, total % largoBucle)
+    }
+}
+
 public struct TemporizadorSuenio: Equatable, Sendable {
     public static let opciones = [10, 20, 30]
     /// Fundido de salida al final (segundos).
@@ -12,6 +23,8 @@ public struct TemporizadorSuenio: Equatable, Sendable {
     public static let fundidoEntrada: TimeInterval = 2
 
     public private(set) var minutos: Int
+    /// Solo pruebas: duración en segundos que reemplaza a `minutos`.
+    var segundosForzados: TimeInterval?
     /// Tiempo corrido antes de la última reanudación.
     private var acumulado: TimeInterval = 0
     /// Momento de la última reanudación; nil si está en pausa o sin empezar.
@@ -21,7 +34,7 @@ public struct TemporizadorSuenio: Equatable, Sendable {
         self.minutos = minutos
     }
 
-    public var duracion: TimeInterval { TimeInterval(minutos) * 60 }
+    public var duracion: TimeInterval { segundosForzados ?? TimeInterval(minutos) * 60 }
     public var enPausa: Bool { desde == nil }
 
     /// Empieza o sigue contando. No hace nada si ya cuenta.
@@ -40,6 +53,7 @@ public struct TemporizadorSuenio: Equatable, Sendable {
     /// Vuelve a empezar con otra duración (en pausa, listo para `reanudar`).
     public mutating func reiniciar(minutos: Int) {
         self.minutos = minutos
+        segundosForzados = nil
         acumulado = 0
         desde = nil
     }
