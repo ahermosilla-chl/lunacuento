@@ -1,62 +1,136 @@
-# Auditoría iOS (derivada de `docs/ios/ESPECIFICACION.md`)
+# Auditoría iOS
 
-Marca cada punto en el PR como cumplido, pendiente o no aplica a la fase.
+Derivada de `docs/ios/ESPECIFICACION.md` y de `docs/ios/PLAN-1.2.md`.
+Reescrita el 10-dic-2026 para el modelo vigente: **app de pago al descargar, US$4,99 en la App Store**, sin compras dentro de la app.
 
-## Transversal (todas las fases)
-- [ ] Proyecto en `ios-nativo/`, SwiftUI, universal iPhone + iPad, despliegue mínimo iOS/iPadOS 18, bundle `com.lunacuento.app`.
-- [ ] Módulos Swift Package: Diseño, Contenido, Lector, Puzzle, Dibujo, Compras.
-- [ ] `xcodebuild build` y `xcodebuild test` sin errores ni avisos nuevos.
-- [ ] Capturas en `docs/capturas-ios/`: iPhone 16 Pro y iPad Pro 13", claro y noche.
-- [ ] Sin SDK de terceros, sin trackers, sin anuncios, sin red en tiempo de ejecución.
-- [ ] Sin claves en el repo. No se usaron créditos de OpenAI ni ElevenLabs.
-- [ ] Textos en ES y EN (String Catalog); nada de texto fijo en vistas.
-- [ ] Chequeo de que la web (`npm run build`, `npm run lint`) sigue pasando.
+En cada PR, marca cada punto como cumplido, pendiente o no aplica.
+
+- `[x]` cumplido y comprobado (en el código, en las pruebas o en el CI);
+- `[ ]` pendiente;
+- *(verificar)* significa que existe pero falta una revisión completa.
+
+## Modelo de pago (vigente desde la 1.0)
+
+- [x] App de pago al descargar (US$4,99). Sin compras dentro de la app, sin suscripciones, sin anuncios y sin periodo de prueba.
+- [x] Sin StoreKit y sin RevenueCat. Nada bloqueado: el campo `premium` de `cuentos.json` se lee y se ignora; no hay candados, avisos de compra ni "Biblioteca completa".
+- [x] El módulo `Compras` se eliminó en la 1.2 (PR 1).
+- [x] Sin enlaces externos ni publicidad en las vistas infantiles.
+- [x] Las acciones sensibles van detrás del **portón para adultos** (suma con palabras): hoy, compartir o exportar dibujos.
+- [ ] Ajustes para adultos detrás del portón: cambiar nombre, sonido on/off y borrar progreso (1.2, PR 5).
+- [ ] Pendiente al final de la 1.2: pasar a gratis con compra única. Ver el bloque "Compra dentro de la app" del plan. Mientras no se detalle, este modelo sigue vigente.
+
+## Transversal
+
+- [x] Proyecto en `ios-nativo/`, SwiftUI, universal iPhone + iPad, mínimo iOS/iPadOS 18, bundle `com.lunacuento.app`, equipo N35DDQ394B.
+- [x] Módulos Swift Package: Diseno, Contenido, Lector, Puzzle, Dibujo y Juegos.
+- [x] La versión y el build salen de `project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`). La 1.0 es el build 2; la 1.2, el build 3.
+- [x] `xcodebuild build` y `xcodebuild test` sin errores (CI en cada push; `gate.sh --only` en la Mac).
+- [x] Capturas en `docs/capturas-ios/` (iPhone 16 Pro y iPad Pro 13", claro y noche, y arranque).
+- [x] Sin SDK de terceros (el paquete no tiene dependencias), sin trackers, sin anuncios y sin red en tiempo de ejecución.
+- [x] Sin claves en el repo. Los créditos de OpenAI y ElevenLabs solo se usan con autorización explícita del dueño.
+- [x] Textos en ES y EN. La interfaz general usa `Localizable.xcstrings`; Juegos y Dibujo usan `T("es", "en")` en código (decisión registrada).
+  - [ ] *(verificar)* que no quede texto fijo en un solo idioma.
+- [x] `scripts/exportar-contenido-ios.mjs` no se ejecuta: sobrescribe `Localizable.xcstrings`, que se edita a mano.
+- [ ] Si un PR toca la web: `npm run build` y `npm run lint` en verde. No aplica a los PR solo iOS.
 
 ## Diseño
-- [ ] Tokens de CLAUDE.md en claro y noche, mismos nombres en el catálogo de colores.
-- [ ] Baloo 2 y Nunito embebidas y registradas; funciona sin red.
-- [ ] Cielo nocturno vivo (luna, estrellas, luciérnagas), sin degradados baratos ni emojis como íconos.
-- [ ] Resortes fluidos a 120 Hz; "Reducir movimiento" respetado (sin giros, cambio directo).
-- [ ] Botones ≥ 44 pt; contraste AA; VoiceOver con etiquetas; Dynamic Type en la interfaz de adultos.
-- [ ] Ícono de app y pantalla de inicio definitivos (sin parpadeo blanco).
 
-## Contenido (F0)
-- [ ] 3 cuentos × 6 páginas, ES/EN, en JSON; `{n}` sustituido por el nombre.
-- [ ] Ilustraciones convertidas desde `public/ilustraciones/` sin regenerar; peso de la app razonable (anotar MB).
-- [ ] Títulos "Pronto" y datos `image`/`audio` listos; audio ElevenLabs sin generar.
-- [ ] Pruebas de carga del contenido (todos los cuentos y páginas existen y tienen imagen).
+- [x] Tokens de CLAUDE.md en claro y noche, con los mismos nombres (`Paleta`).
+- [x] Baloo 2 y Nunito embebidas y registradas; funcionan sin red.
+- [x] Cielo nocturno vivo (luna, estrellas, luciérnagas), sin degradados decorativos ni emojis como íconos.
+- [x] "Reducir movimiento" respetado: sin giros ni vuelos, cambio directo.
+- [x] Ícono de la app y pantalla de inicio (luna `--sun` sobre `--night`), sin parpadeo blanco.
+- [ ] *(verificar)* Botones ≥ 44 pt, contraste AA, etiquetas de VoiceOver en todas las pantallas y Dynamic Type en la interfaz de adultos. Hay unas 46 etiquetas; falta una revisión pantalla por pantalla.
 
-## Cuentos (F1)
-- [ ] Estante de madera, portadas con volumen, cinta "Pronto", filtros por tema y edad.
-- [ ] Transición zoom portada → lector.
-- [ ] Tapa 3D que se abre; hoja que sigue el dedo con ancla en el lomo y sombra proporcional.
-- [ ] Umbral ~35 % o gesto rápido; toque en los lados; flechas de teclado en iPad.
-- [ ] Doble página en iPad horizontal, página única en vertical y en iPhone; Stage Manager.
-- [ ] Lectura acompañada con palabra iluminada (`willSpeakRange`) y pase de página solo.
-- [ ] Modo dormir: papel oscuro, voz lenta, temporizador 10/20, "Buenas noches, {nombre}", pantalla activa.
+## Contenido
 
-## Dibujo (F2)
-- [x] PencilKit: dedo y Pencil, rechazo de palma, 4 herramientas, goma, deshacer/rehacer.
+- [x] 10 cuentos × 6 páginas, ES/EN, en JSON; `{n}` se sustituye por el nombre.
+- [x] Ilustraciones convertidas desde `public/ilustraciones/` sin regenerar: 10 portadas y 60 páginas.
+- [x] Narración grabada de los 10 cuentos con tiempos por palabra (`Narracion/`).
+- [x] Pruebas de carga: todos los cuentos y páginas existen y tienen imagen (`ContenidoTests`).
+- [x] Peso del `.app`: **37 MB** (archivo de la 1.0, build 2). Volver a medir al cerrar la 1.2.
+
+## Cuentos
+
+- [x] Estante de madera, portadas con volumen, filtros por tema.
+- [x] Transición con zoom de la portada al lector (`matchedTransitionSource` y `.zoom`).
+- [x] Tapa 3D que se abre; hoja que sigue el dedo con ancla en el lomo y sombra proporcional.
+- [x] Umbral de ~35 % o gesto rápido, toque en los lados y flechas del teclado en iPad (`onKeyPress`).
+- [x] Doble página en iPad horizontal; página única en vertical y en iPhone.
+  - [ ] *(verificar)* Stage Manager.
+- [x] Lectura acompañada con la palabra iluminada y pase de página solo.
+- [x] Modo dormir: papel oscuro, voz lenta, temporizador de 10/20, "Buenas noches, {nombre}", pantalla activa.
+- [x] Noche de cuentos: recorre todos los cuentos.
+- [ ] *(verificar en dispositivo)* Con la pantalla bloqueada siguen la música y la página narrada en curso, pero el paso a la página siguiente no está garantizado. Ver el plan, "Ajustes del dueño", punto 2. Plan B ante un rechazo por 2.5.4: quitar `UIBackgroundModes` en la 1.0, build 3.
+
+## Dibujo
+
+- [x] PencilKit: dedo y Pencil, rechazo de palma, herramientas, goma, deshacer y rehacer.
 - [x] Paleta de círculos grandes.
 - [x] Relleno por píxeles portado de `raster-fill.ts`, con pruebas y sin fugas por huecos pequeños.
-- [x] Galería local. Compartir/exportar solo tras el portón.
+- [x] Galería local. Compartir o exportar solo tras el portón.
+- [x] Láminas de los 10 cuentos más extras: 25 en `laminas.json`.
 
-## Puzzle (F3)
-- [ ] Piezas con lengüetas (`Path`), arrastre con dedo o Pencil, imán con háptica y sonido.
-- [ ] Guía fantasma opcional, bordes primero.
-- [ ] 4 / 9 o 16 / 24 piezas según edad. Celebración y progreso guardado.
-- [ ] Pruebas unitarias de la lógica de encaje.
+## Puzzle
 
-## Compras, portón, ajustes, biblioteca (F4)
-- [ ] StoreKit 2 directo, producto `lunacuento_biblioteca` (US$7,99), no consumible; sin RevenueCat.
-- [ ] "Restaurar compras" visible; pruebas con StoreKit Testing.
-- [ ] Gratis: 2 cuentos, 1 puzzle, dibujo básico. Lo demás bloqueado hasta comprar.
-- [ ] Portón para adultos (suma con palabras) ante compra, enlaces externos y ajustes.
-- [ ] Mi biblioteca: sigue leyendo, favoritos, dibujos, puzzles, estado vacío.
-- [ ] Datos solo en el dispositivo (nombre, progreso, favoritos, dibujos, puzzles).
+- [x] Piezas con lengüetas (`Path`), arrastre con dedo o Pencil, imán con háptica y sonido.
+- [x] Guía fantasma.
+- [x] 4, 9, 16 o 24 piezas. Celebración (confeti, trofeo) y progreso guardado.
+- [x] Pruebas unitarias del encaje y del catálogo (`PuzzleTests`).
+- [x] Imágenes de los 10 cuentos: portada y 6 páginas de cada uno (`CatalogoPuzzle`).
+  - [ ] Prueba explícita "cada cuento tiene puzzle y lámina" (1.2, PR 6).
 
-## Pulido y publicación (F5)
-- [ ] Háptica (CoreHaptics) y sonidos (AVAudioEngine) en acciones clave, con botón de sonido.
-- [ ] Accesibilidad completa (VoiceOver, Dynamic Type, contraste).
-- [ ] `PrivacyInfo.xcprivacy` y categoría Niños (Kids).
-- [ ] Metadatos de App Store (ES/EN) y build en TestFlight.
+## Juegos (Mates y Comprensión)
+
+- [x] Pestaña Juegos con tarjetas grandes; niveles con estrellas guardadas en el dispositivo.
+- [x] Voz grabada en ES y EN para todas las preguntas y la retroalimentación (prueba de clips completos).
+- [x] Tarjetas verticales en iPad, sin texto partido ni montado.
+
+## Pulido y publicación
+
+- [x] Háptica (`UIImpactFeedbackGenerator`) y sonidos (`AVAudioEngine`) en acciones clave, con botón de sonido (`lc_sound`).
+- [x] `PrivacyInfo.xcprivacy` en la app.
+- [x] `ITSAppUsesNonExemptEncryption = false` y categoría Educación.
+- [ ] Confirmar la categoría Niños (Kids) y la franja de edad en App Store Connect.
+- [x] Metadatos y capturas de App Store (iPhone 6,9" e iPad 13", ES).
+- [x] Build subido con `scripts/testflight.sh`. La 1.0 (build 2) está en revisión de Apple.
+
+## Versión 1.2 (`claude/lunacuento-ios-1.2`)
+
+Se marca a medida que entran los PR del plan.
+
+### Base
+- [x] PR 1: Compras borrado, `CatalogoPuzzle.swift`, versión 1.2 build 3, `gate.sh` con `dormir`.
+- [x] PR 2: esta auditoría reescrita para el modelo de US$4,99.
+
+### Sonidos para dormir (módulo `Dormir`)
+- [ ] Lluvia, grillos, mar, ruido blanco y caja de música, sintetizados con `AVAudioEngine`: sin archivos de terceros y +0 MB.
+- [ ] Bucles sin salto audible en la costura; pico ≤ −3 dBFS (pruebas `DormirTests`).
+- [ ] Temporizador de 10/20/30 min con fundido final; la luna se apaga al terminar.
+- [ ] Sigue sonando con la pantalla bloqueada; controles en la pantalla bloqueada (Now Playing); interrupciones bien manejadas.
+- [ ] Botón grande de pausa (≥ 88 pt). "Buenas noches, {nombre}" con el mismo texto y estilo que el lector.
+- [ ] Entrada desde Inicio ("Hora de dormir") y desde la cabecera de Cuentos.
+
+### Memorice (en Juegos)
+- [ ] Parejas con personajes e ilustraciones de los 10 cuentos, sin imágenes nuevas.
+- [ ] Nivel fácil/medio/difícil (4/6/8 pares). **Sin edad**: no se pide ni se guarda.
+- [ ] Volteo 3D, con cambio directo si "Reducir movimiento" está activo.
+- [ ] Háptica, sonido y celebración; progreso guardado.
+- [ ] VoiceOver en cada carta.
+
+### Letras (en Juegos)
+- [ ] Trazo con dedo o Pencil sobre el lienzo PencilKit compartido, con guía de puntos y flechas.
+- [ ] ES: A–Z + Ñ; EN: A–Z. Nivel fácil/medio/difícil, **sin edad**.
+- [ ] Evaluador de trazo con pruebas: aprueba el trazo guía y el trazo con ruido, rechaza el invertido.
+- [ ] "L de Luna": palabra + ilustración de los cuentos + voz de la palabra (es-MX/es-US, nunca es-ES).
+  - Si el dueño mantiene la regla "voz de juegos siempre grabada", queda pendiente de su decisión. Ver el plan.
+
+### Mi biblioteca, Ajustes y puzzles (al final; Mi biblioteca y Ajustes pueden pasar a la 1.3)
+- [ ] Mi biblioteca: sigue leyendo, favoritos y leídos, con estado vacío.
+- [ ] Ajustes detrás del portón: nombre, sonido y borrar progreso (con confirmación).
+- [ ] Prueba de que cada cuento tiene puzzle y lámina.
+
+### Cierre de la 1.2
+- [ ] Todo lo nuevo en iPhone y iPad, en vertical y en horizontal, claro y noche (capturas de CI con `[capturas]`).
+- [ ] Peso del `.app` medido: debe crecer menos de 1 MB.
+- [ ] Decisiones en `docs/ios/DECISIONES.md` y registro en `docs/ios/operaciones.md`.

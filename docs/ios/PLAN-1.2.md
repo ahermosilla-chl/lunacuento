@@ -265,6 +265,30 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 
 **Orden aprobado:** 1 → 2 → 7–9 → 10–11 → 12–14 → 3–6 → 15. Si falta tiempo, 3–5 (Mi biblioteca y Ajustes) pasan a la 1.3.
 
+## Compra dentro de la app (al final de la 1.2)
+
+**Solo pendiente.** Sin detalle ni código todavía; se detalla cuando terminen Dormir, Memorice y Letras.
+
+- **Modelo:** app gratis y una compra única no consumible, "Lunacuento completo", de US$4,99.
+  - Con Compartir en familia y con Restaurar compras.
+  - Todo detrás del portón para adultos.
+- **Quien compró la versión de pago** recibe todo desbloqueado.
+  - Se decide con `AppTransaction.originalAppVersion`.
+  - En iOS ese valor es el **número de build** (`CFBundleVersion`, por ejemplo "2"), **no** la versión de marketing ("1.0").
+- **Publicación:** la 1.2 se publica en modo manual y la app pasa a Gratis **el mismo día, nunca antes**.
+
+## Decisión pendiente: voz de Letras
+
+`docs/ios/DECISIONES.md`, "Voz de los juegos: siempre grabada (ElevenLabs) — regla del dueño", dice:
+
+- `VozSistema` (`AVSpeechSynthesizer`) se eliminó de Juegos;
+- si falta un clip, no se lee nada.
+
+El encargo de la 1.2 permite `AVSpeechSynthesizer` para las palabras de Letras. Hay que confirmar con el dueño antes del PR 14:
+
+- **(a) Excepción solo para Letras:** voz del sistema es-MX/es-US/en-US.
+- **(b) Mantener la regla:** Letras sin voz hasta grabar los clips, lo que requiere autorizar créditos.
+
 ## 3. Riesgos
 
 | Riesgo | Qué puede pasar | Mitigación |
