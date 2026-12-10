@@ -83,6 +83,8 @@ targets:
         product: Dibujo
       - package: Modulos
         product: Juegos
+      - package: Modulos
+        product: Dormir
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
