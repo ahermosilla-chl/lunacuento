@@ -1,8 +1,48 @@
 # Plan de la versión 1.2 (iOS)
 
-> Solo plan. Todavía no hay código. Rama base: `claude/lunacuento-ios-demo2`. La 1.0 (build 2) está en revisión de Apple.
+> Plan aprobado por el dueño el 10-dic-2026, con los ajustes de la sección "Ajustes del dueño". La 1.0 (build 2) está en revisión de Apple.
 > Reglas: ciclo corto de `CLAUDE.md` (un objetivo y un PR por prompt, ≤30 min), `gate.sh --only <módulos>` y CI en la nube.
 > Sin red, sin SDK de terceros, sin créditos de OpenAI ni ElevenLabs.
+
+## Ajustes del dueño (10-dic-2026)
+
+1. **Ramas.**
+   - `claude/lunacuento-ios-demo2` queda **congelada en la 1.0 (build 2)**, solo para arreglos que pida la revisión de Apple.
+   - Toda la 1.2 se hace en **`claude/lunacuento-ios-1.2`**, creada desde demo2 en el commit del plan.
+2. **Audio en segundo plano de la 1.0.** Comprobado en el código; aún no en un dispositivo.
+   - **La sesión de audio queda en `.playback` durante el lector.**
+     - La narración y la música llaman a `PreparacionSesionPublica.preparar()`.
+     - `PreparacionSesion` pone `.playback` y comenta "sigue con la pantalla bloqueada: noche de cuentos".
+     - `UIBackgroundModes: [audio]` está declarado.
+     - Nada pausa el audio al pasar a segundo plano: no hay `scenePhase`, `didEnterBackground` ni `willResignActive`.
+   - **Con la pantalla bloqueada sigue sonando:**
+     - la música del lector (`AVAudioEngine`);
+     - la página narrada en curso (`AVAudioPlayer` o `AVSpeechSynthesizer`).
+   - **No está garantizado el paso a la página siguiente.** `alTerminar` pone `solicitud = .adelante` en estado de SwiftUI y la narración de la nueva página arranca desde la vista. Con la escena en segundo plano, SwiftUI puede no procesar ese cambio hasta volver. Así que la música sigue, pero la narración puede quedarse en la página actual.
+   - **Conclusión:** sí hay audio real que continúa (música y página en curso), y eso justifica el modo de fondo ante la guía 2.5.4. Hay que probarlo en un dispositivo.
+   - **Plan B si Apple rechaza por 2.5.4:** un arreglo de la 1.0 que quita `UIBackgroundModes` (build 3 de la 1.0, en demo2). En ese caso la 1.2 renumera sus builds a partir de 4.
+   - **No se toca demo2 todavía.**
+3. **Sin edad en Memorice ni Letras.**
+   - Selector de nivel **fácil / medio / difícil**, como `NivelComprension`.
+   - En Memorice: 4, 6 y 8 pares.
+   - En Letras:
+     - fácil: tolerancia amplia y flecha siempre visible;
+     - medio: tolerancia normal;
+     - difícil: sin flecha tras el primer trazo.
+   - No se pide ni se guarda la edad.
+4. **Orden de los PR:**
+   - 1 y 2;
+   - Dormir (7–9);
+   - Memorice (10–11);
+   - Letras (12–14);
+   - al final Mi biblioteca, Ajustes y la prueba de puzzles (3–6);
+   - cierre (15).
+
+   Si no alcanza el tiempo, **Mi biblioteca y Ajustes pasan a la 1.3**.
+
+**Ajustes menores:**
+- `AVSpeechSynthesizer` en español usa una voz **es-MX o es-US (latina)** si está instalada, nunca es-ES. En inglés, en-US.
+- En el PR 9, "Buenas noches, {nombre}" **reutiliza el texto (`reader.goodnight`) y el estilo** de la pantalla de buenas noches del modo dormir del lector. Se extrae a un componente compartido en vez de copiarlo.
 
 ## 0. Estado de partida (revisado en el código, 10-dic-2026)
 
@@ -142,7 +182,7 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 **PR 9 · Pantalla "Hora de dormir"**
 - Cielo nocturno con luna `--sun` y 5 sonidos en tarjetas grandes con ícono SF Symbol. Sin emojis.
 - Chips de 10/20/30 min y botón grande de pausa/reproducir (≥88 pt).
-- Al terminar, la luna se apaga (baja su brillo hasta quedar en contorno) y queda "Buenas noches, {nombre}".
+- Al terminar, la luna se apaga (baja su brillo hasta quedar en contorno) y queda "Buenas noches, {nombre}". Usa el mismo texto (`reader.goodnight`) y el mismo estilo que el modo dormir del lector, extraído a un componente compartido.
 - "Reducir movimiento": cambio directo, sin pulso.
 - VoiceOver: "Lluvia, reproduciendo, quedan 12 minutos".
 - Tarjeta en Inicio y botón en Cuentos. `-pantalla dormirsonidos` para las capturas de CI.
@@ -151,7 +191,7 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 ### Memorice
 
 **PR 10 · Modelo de Memorice (`Juegos`)**
-- `TableroMemorice(pares:semilla:)`: 4, 6 u 8 pares según el nivel (0–3, 4–5 y 6–7 años).
+- `NivelMemorice` (fácil, medio y difícil, como `NivelComprension`) y `TableroMemorice(nivel:semilla:)` con 4, 6 u 8 pares. Sin edad.
 - Personajes tomados de las portadas y páginas de los 10 cuentos. Recorte cuadrado de la ilustración existente, con un recurso fijo por personaje en una lista curada en código y sin imágenes nuevas.
 - Lógica:
   - voltear;
@@ -207,7 +247,8 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 
 **PR 14 · "L de Luna" y la tarjeta en Juegos**
 - Tras trazar bien: tarjeta "L de Luna" con la ilustración del cuento y la palabra resaltada.
-- La palabra se dice con **`AVSpeechSynthesizer`** (voz del sistema ES o EN, lenta).
+- La palabra se dice con **`AVSpeechSynthesizer`**, lenta. En español usa es-MX y, si no está, es-US; nunca es-ES. En inglés, en-US.
+- `NivelLetras` (fácil, medio y difícil) cambia la tolerancia y las ayudas. Sin edad.
 - Selector de letras (abecedario en rejilla de botones de ≥44 pt) y progreso de letras trazadas.
 - Tarjeta Letras en Juegos.
 - Pruebas: lógica del progreso de letras.
@@ -222,11 +263,7 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 - Registro en `operaciones.md`, con el peso del `.app`.
 - `testflight.sh` solo archivando (`LUNACUENTO_SOLO_ARCHIVO=1`). La subida, cuando lo autorice el dueño.
 
-**Orden y paralelismo**
-- 1 → 2 primero, porque el PR 1 cambia `Package.swift`.
-- Después, 3–5, 7–9, 10–11 y 12–14 son cuatro bloques independientes y pueden ir en cualquier orden.
-- 13 va antes de 14.
-- 15 va al final.
+**Orden aprobado:** 1 → 2 → 7–9 → 10–11 → 12–14 → 3–6 → 15. Si falta tiempo, 3–5 (Mi biblioteca y Ajustes) pasan a la 1.3.
 
 ## 3. Riesgos
 
@@ -242,7 +279,7 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 | **Peso de la app** | Hoy pesa 37 MB. | Sonidos sintetizados en memoria (0 MB); Memorice y Letras reutilizan ilustraciones (0 MB); trazos en código (≈KB). Objetivo: crecer < 1 MB. Medir en el PR 15. |
 | **Voz** | `AVSpeechSynthesizer` suena peor que la narración de ElevenLabs y depende de las voces instaladas. | Aceptable en la 1.2. Pendiente: palabras y letras con la voz de la narración **solo con autorización del dueño** (créditos). |
 | **Tamaño de los PR** | El PR 8 (motor y pantalla bloqueada) es el más arriesgado para 30 min. | Si no alcanza, partir en 8a (motor y temporizador) y 8b (Now Playing e interrupciones). |
-| **Revisión de Apple de la 1.0** | Si Apple pide cambios en la 1.0, hay que arreglar sobre la 1.0. | La 1.2 no se archiva hasta que la 1.0 salga. Los arreglos de la 1.0 van con build 3+ de la 1.0 y se reordenan los números de build. |
+| **Revisión de Apple de la 1.0** | Si Apple pide cambios en la 1.0, hay que arreglar sobre la 1.0. | Los arreglos van en `claude/lunacuento-ios-demo2` (congelada), con build 3 de la 1.0. La 1.2 (`claude/lunacuento-ios-1.2`) renumera sus builds desde 4 si hace falta. Plan B para 2.5.4: ver "Ajustes del dueño", punto 2. |
 
 ## 4. Versión y build
 
