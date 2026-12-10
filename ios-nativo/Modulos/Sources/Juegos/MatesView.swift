@@ -79,17 +79,22 @@ public struct MatesRaizView: View {
             Sonidos.tocar(.chispa)
             jugando = nivel
         } label: {
-            HStack(spacing: 16) {
+            // iPad (ancho regular): tarjeta vertical, porque en 3 columnas no cabe la fila dibujos + texto + botón
+            // y se desbordaba sobre la vecina ("Nivel / 1"). iPhone: una columna, fila horizontal.
+            let disposicion = grande ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(spacing: 16))
+            disposicion {
                 HStack(spacing: -10) {
                     ForEach(Array(Self.objetos(nivel).enumerated()), id: \.offset) { _, o in
                         ObjetoMatesView(o).frame(width: grande ? 64 : 52)
                     }
                 }
-                .frame(width: grande ? 150 : 120)
+                .frame(width: grande ? 150 : 120, alignment: grande ? .leading : .center)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: T("Nivel \(nivel.rawValue)", "Level \(nivel.rawValue)"))
                         .font(.baloo(grande ? 32 : 28, .negrita, relativoA: .title))
                         .foregroundStyle(Paleta.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                     Text(verbatim: nivel.edades)
                         .font(.nunito(17, .semi))
                         .foregroundStyle(Paleta.muted)
@@ -109,8 +114,9 @@ public struct MatesRaizView: View {
                     .foregroundStyle(Color.white)
                     .frame(width: 56, height: 56)
                     .background(Circle().fill(Paleta.violet))
+                    .frame(maxWidth: grande ? .infinity : nil, alignment: .trailing)
             }
-            .padding(16)
+            .padding(grande ? 20 : 16)
             .frame(maxWidth: .infinity, minHeight: grande ? 150 : 120)
             .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Self.color(nivel)))
             .shadow(color: Paleta.ink.opacity(0.12), radius: 12, y: 8)

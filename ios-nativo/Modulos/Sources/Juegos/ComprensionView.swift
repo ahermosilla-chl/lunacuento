@@ -234,7 +234,9 @@ public struct ComprensionRaizView: View {
             Sonidos.tocar(.chispa)
             jugando = nivel
         } label: {
-            HStack(spacing: 16) {
+            // iPad: tarjeta vertical para que el título use todo el ancho de la columna (antes se partía en 3 líneas).
+            let disposicion = grande ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(spacing: 16))
+            disposicion {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: T("Nivel \(nivel.rawValue)", "Level \(nivel.rawValue)"))
                         .font(.nunito(16, .extra))
@@ -258,6 +260,7 @@ public struct ComprensionRaizView: View {
                     .foregroundStyle(Color.white)
                     .frame(width: 56, height: 56)
                     .background(Circle().fill(Paleta.violet))
+                    .frame(maxWidth: grande ? .infinity : nil, alignment: .trailing)
             }
             .padding(20)
             .frame(maxWidth: .infinity, minHeight: grande ? 150 : 120)
