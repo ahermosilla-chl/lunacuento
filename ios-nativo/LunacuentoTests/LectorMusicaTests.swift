@@ -9,16 +9,18 @@ extension LectorTests {
 
     func testPasarSeisPaginasNoReiniciaNiPausaLaMusica() throws {
         let anterior = MusicaFondo.defaults
-        MusicaFondo.defaults = UserDefaults(suiteName: "musica-paginas")!
-        MusicaFondo.activada = true
-        defer { MusicaFondo.lector(false); MusicaFondo.detener(); MusicaFondo.defaults = anterior }
+        MusicaPruebas.reiniciar(suite: "musica-paginas")
+        defer { MotorMusica.compartido.reiniciarParaPruebas(); MusicaFondo.defaults = anterior }
         MusicaFondo.lector(true)
         MusicaFondo.iniciar()
-        let fin = Date().addingTimeInterval(5)
-        while Date() < fin, MusicaFondo.estado.buffersProgramados == 0 { esperar(0.05) }
+        let (arranque, segundos) = MusicaPruebas.esperarArranque()
+        try XCTSkipIf(arranque.fallo, "El motor de audio no arrancó en este simulador")
+        if let falta = MusicaPruebas.faltaEnArranque(arranque) {
+            XCTFail("Arranque incompleto tras \(String(format: "%.2f", segundos)) s: \(falta)")
+            return
+        }
         esperar(0.6)
         let antes = MusicaFondo.estado
-        try XCTSkipIf(antes.fallo, "El motor de audio no arrancó en este simulador")
 
         let cuento = try XCTUnwrap(Biblioteca.catalogo.cuentos.first)
         let narrador = NarradorVoz()
