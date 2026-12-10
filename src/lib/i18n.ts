@@ -80,7 +80,15 @@ const es = {
     price: "US$4,99", once: "pago único", back: "Volver", pick: "Elegir otro cuento", tag: "En la app",
   },
   final: { title: "¿Leemos esta noche?", cta: "Abrir un cuento" },
-  footer: { rights: "© 2026 Lunacuento", privacy: "Privacidad", terms: "Términos" },
+  footer: { rights: "© 2026 Lunacuento", privacy: "Privacidad", terms: "Términos", support: "Soporte" },
+  support: {
+    title: "Soporte", path: "soporte", write: "Escríbenos:",
+    faq: [
+      { q: "¿Cómo cambio el nombre?", a: "En la pantalla de inicio, toca el lápiz junto al saludo y escribe el nombre nuevo. Se guarda solo en este dispositivo." },
+      { q: "¿Funciona sin conexión?", a: "Sí. Los cuentos, la voz, los puzzles y los dibujos vienen dentro de la app: no necesita internet." },
+      { q: "¿Cómo reporto un problema?", a: "Escríbenos al correo de arriba. Cuéntanos qué pasó y el modelo de tu iPhone o iPad." },
+    ],
+  },
   legal: {
     updated: "Última actualización: 10 de diciembre de 2026",
     back: "Volver al inicio",
@@ -183,7 +191,15 @@ const en: typeof es = {
     price: "US$4.99", once: "one-time purchase", back: "Back", pick: "Pick another story", tag: "In the app",
   },
   final: { title: "Story time tonight?", cta: "Open a story" },
-  footer: { rights: "© 2026 Lunacuento", privacy: "Privacy", terms: "Terms" },
+  footer: { rights: "© 2026 Lunacuento", privacy: "Privacy", terms: "Terms", support: "Support" },
+  support: {
+    title: "Support", path: "support", write: "Write to us:",
+    faq: [
+      { q: "How do I change the name?", a: "On the home screen, tap the pencil next to the greeting and type the new name. It is saved only on this device." },
+      { q: "Does it work offline?", a: "Yes. The stories, the voice, the puzzles and the drawings are inside the app: no internet needed." },
+      { q: "How do I report a problem?", a: "Write to the email above. Tell us what happened and your iPhone or iPad model." },
+    ],
+  },
   legal: {
     updated: "Last updated: December 10, 2026",
     back: "Back to home",
