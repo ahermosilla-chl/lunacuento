@@ -74,7 +74,7 @@ Suenan al tocar una pestaña o una tarjeta de la vista infantil; después se abr
 |---|---|---|---|
 | `sec-inicio` | Inicio | Home | Pestaña |
 | `sec-cuentos` | Cuentos | Stories | Pestaña y tarjeta de Inicio |
-| `sec-puzzle` | Puzzle | Puzzle | Pestaña y tarjeta |
+| `sec-puzzle` | Puzzle (grabado como "Puzle.": con "Puzzle" la voz ES lo decía en inglés; regrabado el 11-dic) | Puzzle | Pestaña y tarjeta |
 | `sec-dibujo` | Dibujo | Drawing | Pestaña y tarjeta |
 | `sec-juegos` | Juegos | Games | Pestaña |
 | `sec-mates` | Mates | Math | Tarjeta (Inicio y Juegos) |
