@@ -15,6 +15,7 @@
 | puzzle | `PuzzleTests` (F3): piezas, encaje, progreso |
 | juegos | `JuegosTests`: sesión de preguntas (puntaje, reintento, estrellas guardadas) y generador de Mates (rangos, una sola correcta, distractores) |
 | dormir | `DormirTests` (1.2): síntesis de sonidos, bucles, temporizador y fundido |
+| compras | `AccesoTests` (1.2): mapa de acceso gratis, regla de builds de la 1.0, decisión y compra con `SKTestSession` |
 | app | compila la app para simulador |
 | web | `npm run lint` + `npm run build` |
 

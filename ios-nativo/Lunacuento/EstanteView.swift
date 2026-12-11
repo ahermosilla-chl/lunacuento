@@ -11,6 +11,7 @@ struct EstanteView: View {
 
     @Environment(\.horizontalSizeClass) private var claseAncho
     @State private var ruta: [String] = []
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var filtro = FiltroEstante()
     @State private var chispas: [String: Int] = [:]
     @State private var anchoVista: CGFloat = 390
@@ -246,11 +247,14 @@ struct EstanteView: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(libro.titulo + ". " + L("shelf.soon"))
         } else {
+            let bloqueado = !acceso.cuentoAbierto(libro.id)
             Button {
+                if bloqueado { EstadoAcceso.tocarBloqueado(); return }
                 chispas[libro.id, default: 0] += 1
                 ruta.append(libro.id)
             } label: {
                 imagen
+                    .candado(bloqueado, tamano: 34, etiqueta: EstadoAcceso.etiquetaBloqueado)
                     .overlay { RafagaEstrellas(disparo: chispas[libro.id, default: 0]).frame(width: anchoPortada * 1.4, height: anchoPortada * 1.4) }
                     .respirar(fase: Double(libro.id.utf8.reduce(0) { $0 + Int($1) } % 30) / 10)
                     .flotar(amplitud: 0, grados: 1.0, periodo: 3.6, fase: Double(libro.id.utf8.reduce(0) { $0 + Int($1) } % 20) / 10)
@@ -331,8 +335,11 @@ extension EstanteView {
     var botonNoche: some View {
         Button {
             Sonidos.tocar(.click)
-            let ultimo = AlmacenProgreso().ultimo().flatMap { Biblioteca.cuento(id: $0.cuentoId) }
-            let inicio = ultimo ?? Biblioteca.catalogo.cuentos.first
+            // En gratis, la Noche de cuentos recorre solo los cuentos abiertos.
+            let ultimo = AlmacenProgreso().ultimo().flatMap { Biblioteca.cuento(id: $0.cuentoId) }.flatMap {
+                EstadoAcceso.compartido.cuentoAbierto($0.id) ? $0 : nil
+            }
+            let inicio = ultimo ?? EstadoAcceso.compartido.cuentosAbiertos.first
             if let c = inicio { abrirNoche(c.id) }
         } label: {
             HStack(spacing: 6) {

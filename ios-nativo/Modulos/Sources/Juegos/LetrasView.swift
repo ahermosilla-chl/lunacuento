@@ -49,6 +49,7 @@ public struct LetrasRaizView: View {
     @State private var confeti = 0
     @State private var eligiendo = false
     @State private var receptor = ReceptorTrazos()
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @Environment(\.horizontalSizeClass) private var clase
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
 
@@ -258,7 +259,13 @@ public struct LetrasRaizView: View {
         return ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 12)], spacing: 12) {
                 ForEach(Array(letras.enumerated()), id: \.offset) { i, l in
+                    let bloqueada = !acceso.abierto(.letras, i)
                     Button {
+                        if bloqueada {
+                            eligiendo = false // primero se cierra la hoja de letras
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { EstadoAcceso.tocarBloqueado() }
+                            return
+                        }
                         Sonidos.tocar(.click)
                         indice = i
                         reiniciar()
@@ -276,6 +283,7 @@ public struct LetrasRaizView: View {
                                         .padding(4)
                                 }
                             }
+                            .candado(bloqueada, tamano: 26, etiqueta: EstadoAcceso.etiquetaBloqueado)
                     }
                     .buttonStyle(PulsarEscala(sonido: nil))
                     .accessibilityLabel(T("Letra \(l.id)", "Letter \(l.id)"))
@@ -315,8 +323,10 @@ public struct LetrasRaizView: View {
         VozJuegos.lector.leer(clips: [p.clip], idioma: .actual)
     }
 
+    /// Las flechas recorren solo las letras abiertas (en gratis, A–E).
     private func mover(_ paso: Int) {
-        indice = (indice + paso + letras.count) % letras.count
+        let total = acceso.completo ? letras.count : min(BloqueAcceso.letras.gratis, letras.count)
+        indice = ((min(indice, total - 1) + paso) % total + total) % total
         reiniciar()
     }
 

@@ -1,0 +1,43 @@
+{
+  "identifier" : "5C1D7E2A-3B4F-4A51-9C2E-7A1B2C3D4E5F",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Todos los cuentos, sonidos, juegos, puzzles y láminas. Pago único.",
+          "displayName" : "Lunacuento completo",
+          "locale" : "es_419"
+        },
+        {
+          "description" : "Every story, sound, game, puzzle and coloring page. One-time purchase.",
+          "displayName" : "Lunacuento complete",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "lunacuento_completo",
+      "referenceName" : "Lunacuento completo",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "es_CL",
+    "_storefront" : "CHL",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

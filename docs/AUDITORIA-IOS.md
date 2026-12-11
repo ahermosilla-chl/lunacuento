@@ -9,7 +9,7 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - `[ ]` pendiente;
 - *(verificar)* significa que existe pero falta una revisión completa.
 
-## Modelo de pago (vigente desde la 1.0)
+## Modelo de pago de la 1.0 (reemplazado en la 1.2, ver abajo)
 
 - [x] App de pago al descargar (US$4,99). Sin compras dentro de la app, sin suscripciones, sin anuncios y sin periodo de prueba.
 - [x] Sin StoreKit y sin RevenueCat. Nada bloqueado: el campo `premium` de `cuentos.json` se lee y se ignora; no hay candados, avisos de compra ni "Biblioteca completa".
@@ -17,7 +17,20 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - [x] Sin enlaces externos ni publicidad en las vistas infantiles.
 - [x] Las acciones sensibles van detrás del **portón para adultos** (suma con palabras): hoy, compartir o exportar dibujos.
 - [x] Ajustes para adultos detrás del portón: cambiar nombre, sonido on/off y borrar progreso (1.2, PR 5).
-- [ ] Pendiente al final de la 1.2: pasar a gratis con compra única. Ver el bloque "Compra dentro de la app" del plan. Mientras no se detalle, este modelo sigue vigente.
+- [x] Al final de la 1.2 se pasó a gratis con compra única (sección siguiente).
+
+## Modelo de pago desde la 1.2: gratis + "Lunacuento completo"
+
+- [x] Compra no consumible única `lunacuento_completo` (US$4,99, Compartir en familia), con StoreKit 2 directo en el módulo `Compras`: `Product.products`, `purchase`, `Transaction.updates` al arrancar, `Transaction.currentEntitlements`, verificación y `finish()`. Sin RevenueCat ni SDK.
+- [x] Gratis: 2 primeros cuentos del estante, Lluvia, Memorice fácil, Letras A–E, 1 puzzle por nivel, 3 láminas, Mates y Comprensión nivel 1 (`MapaAcceso`, con pruebas). La Noche de cuentos recorre solo los cuentos abiertos.
+- [x] Lo demás: candado suave (ícono, sin texto infantil; VoiceOver dice "Bloqueado") → portón para adultos → pantalla de compra.
+- [x] Pantalla de compra solo tras el portón: qué incluye, precio de StoreKit (no fijo), Comprar, Restaurar compras (`AppStore.sync`), Términos y Privacidad. También desde Ajustes.
+- [x] Quien compró la 1.0 (`AppTransaction.originalAppVersion`, número de build, < 4) tiene todo sin comprar; sin red, vale la última respuesta guardada. Interruptor solo DEBUG en Ajustes para simularlo (en sandbox y TestFlight vale "1.0").
+- [x] `Configuracion/Lunacuento.storekit` en el esquema (Run) y prueba `SKTestSession` que compra y abre todo.
+- [x] Versión 1.2, build 4 (primer build gratis).
+- [ ] *(dueño)* Crear el producto en App Store Connect y pasar la app a gratis cuando la 1.0 esté publicada.
+- [ ] *(verificar en dispositivo)* Comprar en sandbox, restaurar y simular comprador de la 1.0.
+- [ ] Enlaces de Términos y Privacidad: hoy muestran un resumen dentro de la app; poner el dominio en `EnlacesLegales.sitio` al publicar la web.
 
 ## Transversal
 

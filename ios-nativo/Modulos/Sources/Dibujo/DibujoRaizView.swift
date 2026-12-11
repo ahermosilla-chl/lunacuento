@@ -15,6 +15,7 @@ public struct DibujoRaizView: View {
     private let demo: DestinoDibujo?
 
     @State private var ruta: [DestinoDibujo] = []
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @Environment(\.horizontalSizeClass) private var claseAncho
 
     /// `demo`: "libre", "galeria" o el id de una lámina (para abrir directo en capturas).
@@ -105,12 +106,15 @@ public struct DibujoRaizView: View {
     private var rejilla: some View {
         let columnas = [GridItem(.adaptive(minimum: claseAncho == .regular ? 200 : 150), spacing: 14)]
         return LazyVGrid(columns: columnas, spacing: 14) {
-            ForEach(laminas) { lamina in
+            ForEach(Array(laminas.enumerated()), id: \.element.id) { i, lamina in
+                let bloqueada = !acceso.abierto(.laminas, i)
                 Button {
+                    if bloqueada { EstadoAcceso.tocarBloqueado(); return }
                     ruta.append(.lamina(lamina.id))
                 } label: {
                     VStack(spacing: 6) {
                         MiniaturaLamina(lamina: lamina)
+                            .candado(bloqueada, etiqueta: EstadoAcceso.etiquetaBloqueado)
                         Text(verbatim: lamina.titulo)
                             .font(.nunito(16, .negrita))
                             .foregroundStyle(Paleta.ink)

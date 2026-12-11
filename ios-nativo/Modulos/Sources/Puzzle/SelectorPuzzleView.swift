@@ -17,6 +17,7 @@ public struct PuzzleRaizView: View {
 
     @AppStorage("puzzle.dificultad") private var dificultadGuardada = Dificultad.piezas9.rawValue
     @State private var ruta: [SeleccionPuzzle] = []
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @Environment(\.horizontalSizeClass) private var claseAncho
 
     public init(demo: (imagen: String, dificultad: Int, colocadas: Int)? = nil) {
@@ -101,18 +102,22 @@ public struct PuzzleRaizView: View {
 
     private var rejilla: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: claseAncho == .regular ? 190 : 150), spacing: 14)], spacing: 14) {
-            ForEach(imagenes) { imagen in
-                tarjeta(imagen)
+            ForEach(Array(imagenes.enumerated()), id: \.element.id) { i, imagen in
+                // En gratis, el primer puzzle de cada nivel.
+                let bloqueado = !acceso.abierto(.puzzlesPorNivel, i)
+                tarjeta(imagen, bloqueado: bloqueado)
+                    .candado(bloqueado, etiqueta: EstadoAcceso.etiquetaBloqueado)
             }
         }
     }
 
-    private func tarjeta(_ imagen: ImagenPuzzle) -> some View {
+    private func tarjeta(_ imagen: ImagenPuzzle, bloqueado: Bool) -> some View {
         let hecho = almacen.estaCompleto(imagen: imagen.id, dificultad: dificultad)
         let avance = almacen.hayAvance(imagen: imagen.id, dificultad: dificultad)
         let titulo = imagen.pagina.map { sustituir(L("puzzle.paginaDe"), ["t": imagen.titulo[idioma], "n": "\($0)"]) }
             ?? sustituir(L("cuento.portada"), ["t": imagen.titulo[idioma]])
         return Button {
+            if bloqueado { EstadoAcceso.tocarBloqueado(); return }
             ruta.append(SeleccionPuzzle(imagenId: imagen.id, dificultad: dificultad))
         } label: {
             VStack(alignment: .leading, spacing: 8) {

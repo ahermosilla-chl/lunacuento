@@ -6,6 +6,7 @@ import Dibujo
 import Lector
 import Juegos
 import Dormir
+import Compras
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
@@ -124,6 +125,7 @@ struct RaizView: View {
                 if let clip = VozJuegos.clipPestana(nueva) { VozJuegos.decir(clip) } // nombre de la pestaña
                 MusicaFondo.seccion(Self.seccionMusical(pestana: nueva)) // el color cambia suave en el próximo compás
             }
+            .atenderCompra(ingles: Idioma.actual == .en) // candado → portón → compra
             .onAppear {
                 if Pantalla.inicial == .estante { pestana = 1 }
                 MusicaFondo.seccion(Self.seccionMusical(pestana: pestana))

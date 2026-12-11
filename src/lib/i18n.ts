@@ -64,8 +64,8 @@ const es = {
   plans: {
     title: "La app",
     app: {
-      name: "La app completa", price: "US$4,99", per: "pago único",
-      feat: ["Todos los cuentos", "Todos los dibujos", "Puzzles y juegos", "Modo dormir", "Sin anuncios", "Sin suscripciones", "Sin compras dentro de la app"],
+      free: "Gratis para empezar", name: "Lunacuento completo", price: "US$4,99", per: "pago único",
+      feat: ["Todos los cuentos", "Todos los dibujos", "Puzzles y juegos", "Modo dormir", "Sin anuncios", "Sin suscripciones", "Compartir en familia"],
     },
     appStore: { small: "Descárgala en", big: "App Store" },
     soon: "Muy pronto en la App Store.",
@@ -96,9 +96,9 @@ const es = {
       title: "Privacidad",
       sections: [
         { h: "Lo único que se guarda", p: "El nombre del niño o niña y su actividad: el cuento por el que va, sus favoritos y sus dibujos. Todo queda solo en el dispositivo. No tenemos servidores y nada de esto sale del dispositivo." },
-        { h: "Lo que no hay", p: "Sin cuentas, sin anuncios, sin rastreadores, sin analítica y sin SDK de terceros. La app no se conecta a internet y no pide permisos (cámara, micrófono, ubicación, contactos ni fotos)." },
+        { h: "Lo que no hay", p: "Sin cuentas, sin anuncios, sin rastreadores, sin analítica y sin SDK de terceros. La app solo se conecta con Apple para la compra y no pide permisos (cámara, micrófono, ubicación, contactos ni fotos)." },
         { h: "Compartir un dibujo", p: "Solo una persona adulta puede compartir un dibujo, después de la pregunta para adultos. Lo envía ella con el menú de compartir del sistema, al destino que elija." },
-        { h: "Pago", p: "La app cuesta US$4,99, un pago único en la App Store. La compra la hace una persona adulta con su cuenta de Apple y la cobra Apple; no vemos datos de pago. Sin compras dentro de la app ni suscripciones." },
+        { h: "Pago", p: "La app es gratis para empezar. \"Lunacuento completo\" (US$4,99) es una compra única dentro de la app, detrás de la pregunta para adultos. La hace una persona adulta con su cuenta de Apple y la cobra Apple; no vemos datos de pago. Sin suscripciones ni anuncios." },
         { h: "Esta web", p: "La web también guarda el nombre y la actividad solo en tu navegador. Como cualquier sitio, el servicio que la aloja (Vercel) puede registrar datos técnicos de acceso, como la dirección IP." },
         { h: "Borrar los datos", p: "Desinstala la app o borra los datos del sitio en tu navegador." },
         { h: "Contacto", p: "{correo}" },
@@ -108,7 +108,9 @@ const es = {
       title: "Términos",
       sections: [
         { h: "El servicio", p: "Lunacuento ofrece cuentos, puzzles y dibujos para leer, escuchar y pintar en familia. La app la compra una persona adulta con su cuenta de Apple." },
-        { h: "Pago único", p: "La app cuesta US$4,99 y se paga una sola vez en la App Store; la cobra Apple. Todo está incluido: sin suscripciones ni compras dentro de la app." },
+        { h: "Gratis y pago único", p: "La app es gratis y trae una parte para empezar (2 cuentos, juegos y dibujos). \"Lunacuento completo\" cuesta US$4,99, es una compra única dentro de la app y abre todo; la cobra Apple. Sin suscripciones. Se comparte con la familia mediante Compartir en familia." },
+        { h: "Restaurar compras", p: "Si cambias de dispositivo o reinstalas la app, toca \"Restaurar compras\" en la pantalla de compra (detrás de la pregunta para adultos), con la misma cuenta de Apple." },
+        { h: "Quienes compraron la app antes", p: "Si compraste la versión de pago anterior de la app, tienes todo incluido sin volver a pagar." },
         { h: "Reembolsos", p: "Los reembolsos los gestiona Apple, según las reglas de la App Store." },
         { h: "Uso", p: "Los cuentos y dibujos son para uso personal y familiar. Puedes imprimir los dibujos para colorear en casa." },
         { h: "Cambios", p: "Si cambiamos estos términos, lo avisaremos en el sitio antes de que apliquen." },
@@ -175,8 +177,8 @@ const en: typeof es = {
   plans: {
     title: "The app",
     app: {
-      name: "The full app", price: "US$4.99", per: "one-time purchase",
-      feat: ["Every story", "Every drawing", "Puzzles and games", "Sleep mode", "No ads", "No subscriptions", "No in-app purchases"],
+      free: "Free to start", name: "Lunacuento complete", price: "US$4.99", per: "one-time purchase",
+      feat: ["Every story", "Every drawing", "Puzzles and games", "Sleep mode", "No ads", "No subscriptions", "Family Sharing"],
     },
     appStore: { small: "Download on the", big: "App Store" },
     soon: "Coming soon to the App Store.",
@@ -207,9 +209,9 @@ const en: typeof es = {
       title: "Privacy",
       sections: [
         { h: "The only thing we keep", p: "The child's name and their activity: the story they are on, their favorites and their drawings. Everything stays on the device. We have no servers and none of this leaves the device." },
-        { h: "What there isn't", p: "No accounts, no ads, no trackers, no analytics and no third-party SDKs. The app doesn't connect to the internet and asks for no permissions (camera, microphone, location, contacts or photos)." },
+        { h: "What there isn't", p: "No accounts, no ads, no trackers, no analytics and no third-party SDKs. The app only connects to Apple for the purchase and asks for no permissions (camera, microphone, location, contacts or photos)." },
         { h: "Sharing a drawing", p: "Only an adult can share a drawing, after the grown-ups question. They send it with the system share menu, to wherever they choose." },
-        { h: "Payment", p: "The app costs US$4.99, a one-time purchase on the App Store. An adult buys it with their Apple account and Apple charges for it; we never see payment details. No in-app purchases and no subscriptions." },
+        { h: "Payment", p: "The app is free to start. \"Lunacuento complete\" (US$4.99) is a one-time in-app purchase, behind the grown-ups question. An adult buys it with their Apple account and Apple charges for it; we never see payment details. No subscriptions and no ads." },
         { h: "This website", p: "The website also keeps the name and activity only in your browser. Like any site, the service that hosts it (Vercel) may log technical access data, such as the IP address." },
         { h: "Deleting data", p: "Uninstall the app, or clear this site's data in your browser." },
         { h: "Contact", p: "{correo}" },
@@ -219,7 +221,9 @@ const en: typeof es = {
       title: "Terms",
       sections: [
         { h: "The service", p: "Lunacuento offers stories, puzzles and drawings to read, listen to and color as a family. The app is bought by an adult with their Apple account." },
-        { h: "One-time purchase", p: "The app costs US$4.99, paid once on the App Store; Apple charges for it. Everything is included: no subscriptions and no in-app purchases." },
+        { h: "Free with a one-time purchase", p: "The app is free and includes a part to get started (2 stories, games and drawings). \"Lunacuento complete\" costs US$4.99, is a one-time in-app purchase and unlocks everything; Apple charges for it. No subscriptions. It is shared with your family through Family Sharing." },
+        { h: "Restoring purchases", p: "If you switch devices or reinstall the app, tap \"Restore purchases\" on the purchase screen (behind the grown-ups question), with the same Apple account." },
+        { h: "Earlier buyers", p: "If you bought the earlier paid version of the app, you get everything included without paying again." },
         { h: "Refunds", p: "Refunds are handled by Apple, under the App Store's rules." },
         { h: "Use", p: "Stories and drawings are for personal and family use. You can print the coloring pages at home." },
         { h: "Changes", p: "If we change these terms, we will post a notice on the site before they apply." },
