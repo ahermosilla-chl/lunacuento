@@ -57,3 +57,27 @@ extension ContenidoTests {
         }
     }
 }
+
+extension ContenidoTests {
+    func testBorrarProgresoDeLaAppNoTocaNombreNiSonido() {
+        let suite = "lc.borrar.\(UUID().uuidString)"
+        let ud = UserDefaults(suiteName: suite)!
+        ud.removePersistentDomain(forName: suite)
+        let a = Contenido.AlmacenProgreso(defaults: ud)
+        a.guardar(cuento: "a", pagina: 1)
+        a.alternarFavorito("a")
+        for k in ["lc_puzzle_hechos", "lc_puzzle.x.9", "lc_juegos_estrellas_mates_1", "lc_memorice_nivel", "lc_letras_hechas_1"] {
+            ud.set(1, forKey: k)
+        }
+        ud.set("Emilia", forKey: "nombre")
+        ud.set(false, forKey: "lc_sound")
+        a.borrarProgresoDeLaApp()
+        XCTAssertNil(a.ultimo())
+        XCTAssertTrue(a.favoritos().isEmpty)
+        for k in ["lc_puzzle_hechos", "lc_puzzle.x.9", "lc_juegos_estrellas_mates_1", "lc_memorice_nivel", "lc_letras_hechas_1"] {
+            XCTAssertNil(ud.object(forKey: k), k)
+        }
+        XCTAssertEqual(ud.string(forKey: "nombre"), "Emilia")
+        XCTAssertEqual(ud.object(forKey: "lc_sound") as? Bool, false)
+    }
+}
