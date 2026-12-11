@@ -13,21 +13,19 @@ extension AccesoTests {
         sesion.disableDialogs = true
         sesion.clearTransactions()
         let defaults = UserDefaults.standard
-        let antes = (defaults.object(forKey: EstadoAcceso.claveCompleto), defaults.object(forKey: Tienda.claveApp10))
+        let antes = defaults.object(forKey: EstadoAcceso.claveCompleto)
         defer {
             sesion.clearTransactions()
-            defaults.set(antes.0, forKey: EstadoAcceso.claveCompleto)
-            defaults.set(antes.1, forKey: Tienda.claveApp10)
+            defaults.set(antes, forKey: EstadoAcceso.claveCompleto)
             EstadoAcceso.compartido.fijar(.gratis)
         }
-        defaults.removeObject(forKey: Tienda.claveApp10)
 
         let productos = try await Product.products(for: [Tienda.productoId])
         let producto = try XCTUnwrap(productos.first)
         XCTAssertEqual(producto.type, .nonConsumable)
         XCTAssertTrue(producto.isFamilyShareable)
 
-        // Sin compra: gratis (en la sesión de prueba originalAppVersion vale "1.0", no es comprador de la 1.0).
+        // Sin compra: gratis. El acceso completo solo viene de la compra.
         await Tienda.compartida.actualizar()
         XCTAssertEqual(EstadoAcceso.compartido.acceso, .gratis)
 

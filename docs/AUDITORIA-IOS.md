@@ -9,7 +9,7 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - `[ ]` pendiente;
 - *(verificar)* significa que existe pero falta una revisión completa.
 
-## Modelo de pago de la 1.0 (reemplazado en la 1.2, ver abajo)
+## Modelo de pago de la 1.0 (nunca publicado: se retiró de revisión; ver abajo)
 
 - [x] App de pago al descargar (US$4,99). Sin compras dentro de la app, sin suscripciones, sin anuncios y sin periodo de prueba.
 - [x] Sin StoreKit y sin RevenueCat. Nada bloqueado: el campo `premium` de `cuentos.json` se lee y se ignora; no hay candados, avisos de compra ni "Biblioteca completa".
@@ -25,19 +25,19 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - [x] Gratis: 2 primeros cuentos del estante, Lluvia, Memorice fácil, Letras A–E, 1 puzzle por nivel, 3 láminas, Mates y Comprensión nivel 1 (`MapaAcceso`, con pruebas). La Noche de cuentos recorre solo los cuentos abiertos.
 - [x] Lo demás: candado suave (ícono, sin texto infantil; VoiceOver dice "Bloqueado") → portón para adultos → pantalla de compra.
 - [x] Pantalla de compra solo tras el portón: qué incluye, precio de StoreKit (no fijo), Comprar, Restaurar compras (`AppStore.sync`), Términos y Privacidad. También desde Ajustes.
-- [x] Quien compró la 1.0 (`AppTransaction.originalAppVersion`, número de build, < 4) tiene todo sin comprar; sin red, vale la última respuesta guardada. Interruptor solo DEBUG en Ajustes para simularlo (en sandbox y TestFlight vale "1.0").
+- [x] El acceso completo viene solo de la compra (`Transaction.currentEntitlements`). Sin regla de comprador de la 1.0, que nunca se vendió: se quitaron `AppTransaction`, `lc_acceso_app10`, el interruptor DEBUG y sus pruebas (build 5).
 - [x] `Configuracion/Lunacuento.storekit` en el esquema (Run) y prueba `SKTestSession` que compra y abre todo.
-- [x] Versión 1.2, build 4 (primer build gratis).
-- [ ] *(dueño)* Crear el producto en App Store Connect y pasar la app a gratis cuando la 1.0 esté publicada.
-- [ ] *(verificar en dispositivo)* Comprar en sandbox, restaurar y simular comprador de la 1.0.
+- [x] Versión 1.2, build 5.
+- [ ] *(dueño)* Crear el producto `lunacuento_completo` en App Store Connect y adjuntarlo a la 1.2.
+- [ ] *(verificar en dispositivo)* Comprar en sandbox y restaurar.
 - [x] Términos y Privacidad abren `https://lunacuento.vercel.app/{es|en}/{terminos|privacidad}/` (las mismas URL de App Store Connect; las 4 responden 200), tras el portón.
-- [x] Primer arranque sin decisión guardada (quien viene de la 1.0): no se muestran candados hasta que responde Compras o pasan 2 s (`EstadoAcceso.pendiente`, con pruebas).
+- [x] Primer arranque: sin espera especial; arranca en gratis hasta que `currentEntitlements` responde (se quitó `EstadoAcceso.pendiente`, que era para la 1.0).
 
 ## Transversal
 
 - [x] Proyecto en `ios-nativo/`, SwiftUI, universal iPhone + iPad, mínimo iOS/iPadOS 18, bundle `com.lunacuento.app`, equipo N35DDQ394B.
 - [x] Módulos Swift Package: Diseno, Contenido, Lector, Puzzle, Dibujo y Juegos.
-- [x] La versión y el build salen de `project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`). La 1.0 es el build 2; la 1.2, el build 3.
+- [x] La versión y el build salen de `project.yml` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`). La 1.0 (build 2, nunca publicada) se retiró de revisión; la 1.2 sube con el build 5.
 - [x] `xcodebuild build` y `xcodebuild test` sin errores (CI en cada push; `gate.sh --only` en la Mac).
 - [x] Capturas en `docs/capturas-ios/` (iPhone 16 Pro y iPad Pro 13", claro y noche, y arranque).
 - [x] Sin SDK de terceros (el paquete no tiene dependencias), sin trackers, sin anuncios y sin red en tiempo de ejecución.

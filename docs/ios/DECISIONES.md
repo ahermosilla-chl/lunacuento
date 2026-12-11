@@ -185,14 +185,14 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Nivel inicial:** Memorice y Letras siempre empiezan en fácil.
 - **Dependencias:** Puzzle y Dibujo dependen de Juegos, por `VozJuegos`.
 
-### Compra única "Lunacuento completo" (1.2, build 4)
+### Compra única "Lunacuento completo" (1.2, build 4; build 5 sin regla de la 1.0)
 - **Dónde vive cada pieza.** El mapa de acceso (`MapaAcceso`, `EstadoAcceso`) está en Contenido, porque todos los módulos lo leen. StoreKit (`Tienda`, `CompraView`) está en el módulo nuevo `Compras`, que solo usa la app.
 - **Cómo se abre la compra.** El candado (`.candado`) y la presentación (`SolicitudCompra`, `.atenderCompra`) están en Diseno. Así Lector, Juegos, Puzzle, Dibujo y Dormir no dependen de Compras.
 - **Quién presenta el portón.** La pantalla de más arriba que esté a la vista: la raíz, u Hora de dormir, que se abre a pantalla completa encima. Si lo presentara la raíz, el portón quedaría tapado.
 - **Gratis = los primeros de cada lista**, en el orden en que la app los muestra. El campo `premium` de `cuentos.json` sigue ignorado. Las flechas de Letras recorren solo A–E.
-- **Comprador de la 1.0.** `originalAppVersion` es el `CFBundleVersion`, y los builds 1–3 cuentan como compra. En sandbox y TestFlight vale "1.0", que no es un entero y no cuenta. Sin red se usa la última respuesta guardada (`lc_acceso_app10`), y la última decisión (`lc_acceso_completo`) sirve para arrancar sin parpadeo de candados.
+- **Sin regla de comprador de la 1.0 (build 5, 11-dic-2026).** La 1.0 de pago se retiró de revisión y nunca se vendió, así que la 1.2 es la primera versión pública. El acceso completo viene **solo** de la compra `lunacuento_completo` (`Transaction.currentEntitlements`, verificada y no revocada). Se quitaron `CompradorAnterior`, `DecisionAcceso`, `AppTransaction.originalAppVersion`, la clave `lc_acceso_app10`, el interruptor DEBUG "Simular comprador de la 1.0" y sus pruebas. `lc_acceso_completo` solo guarda la última decisión, para arrancar sin parpadeo.
 - **La compra en sí.** `Transaction.currentEntitlements` es local y manda: un reembolso vuelve a cerrar. Se compra con la acción de SwiftUI `@Environment(\.purchase)`, que conoce la escena.
 - **Términos y Privacidad.** Son enlaces a `https://lunacuento.vercel.app/<idioma>/terminos/` y `/privacidad/`, con barra final como en App Store Connect. El resumen interno queda solo de respaldo, si `sitio` estuviera vacío.
-- **Primer arranque.** Sin `lc_acceso_completo` guardado, `EstadoAcceso.pendiente` muestra todo sin candados hasta la primera respuesta de Compras, o hasta 2 s. Así quien compró la 1.0 nunca ve candados. El costo es una ventana de 2 s como máximo, solo la primera vez, en la que un usuario gratis podría abrir algo.
+- **Primer arranque.** Se quitó la espera de 2 s sin candados (`EstadoAcceso.pendiente`), que solo existía para quien venía de la 1.0. Sin decisión guardada, la app arranca en gratis. Quien ya compró y reinstala ve candados solo hasta que `currentEntitlements` responde, que es local y tarda un instante.
 - **En el iPhone.** Instalada con `iphone.sh` (sin Xcode), la app no usa el `.storekit` y muestra "no disponible" hasta que exista el producto en App Store Connect. Para comprar en local: Xcode → Run.
 
