@@ -160,15 +160,14 @@ public struct CompraView: View {
     }
 }
 
-/// Términos y Privacidad en la web. Mientras no haya dominio publicado, se muestra un resumen dentro de la app.
+/// Términos y Privacidad en la web publicada (las mismas URL que usa App Store Connect, con barra final).
+/// Solo se llega aquí tras el portón para adultos. Si `sitio` quedara vacío, se muestra el resumen interno.
 enum EnlacesLegales {
-    /// Ej. "https://lunacuento.app". Vacío hasta publicar la web.
-    static let sitio = ""
+    static let sitio = "https://lunacuento.vercel.app"
 
-    static func url(_ l: CompraView.Legal) -> URL? {
+    static func url(_ l: CompraView.Legal, idioma: Idioma = .actual) -> URL? {
         guard !sitio.isEmpty else { return nil }
-        let idioma = Idioma.actual == .en ? "en" : "es"
-        return URL(string: "\(sitio)/\(idioma)/\(l == .terminos ? "terminos" : "privacidad")")
+        return URL(string: "\(sitio)/\(idioma == .en ? "en" : "es")/\(l == .terminos ? "terminos" : "privacidad")/")
     }
 }
 

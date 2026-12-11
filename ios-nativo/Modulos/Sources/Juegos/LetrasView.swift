@@ -325,7 +325,7 @@ public struct LetrasRaizView: View {
 
     /// Las flechas recorren solo las letras abiertas (en gratis, A–E).
     private func mover(_ paso: Int) {
-        let total = acceso.completo ? letras.count : min(BloqueAcceso.letras.gratis, letras.count)
+        let total = acceso.completo || acceso.pendiente ? letras.count : min(BloqueAcceso.letras.gratis, letras.count)
         indice = ((min(indice, total - 1) + paso) % total + total) % total
         reiniciar()
     }

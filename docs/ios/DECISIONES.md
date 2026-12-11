@@ -192,6 +192,7 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Gratis = los primeros de cada lista**, en el orden en que la app los muestra. El campo `premium` de `cuentos.json` sigue ignorado. Las flechas de Letras recorren solo A–E.
 - **Comprador de la 1.0.** `originalAppVersion` es el `CFBundleVersion`, y los builds 1–3 cuentan como compra. En sandbox y TestFlight vale "1.0", que no es un entero y no cuenta. Sin red se usa la última respuesta guardada (`lc_acceso_app10`), y la última decisión (`lc_acceso_completo`) sirve para arrancar sin parpadeo de candados.
 - **La compra en sí.** `Transaction.currentEntitlements` es local y manda: un reembolso vuelve a cerrar. Se compra con la acción de SwiftUI `@Environment(\.purchase)`, que conoce la escena.
-- **Términos y Privacidad.** Aún no hay dominio publicado, así que se muestran como un resumen dentro de la app. Con `EnlacesLegales.sitio` pasan a ser enlaces a la web.
+- **Términos y Privacidad.** Son enlaces a `https://lunacuento.vercel.app/<idioma>/terminos/` y `/privacidad/`, con barra final como en App Store Connect. El resumen interno queda solo de respaldo, si `sitio` estuviera vacío.
+- **Primer arranque.** Sin `lc_acceso_completo` guardado, `EstadoAcceso.pendiente` muestra todo sin candados hasta la primera respuesta de Compras, o hasta 2 s. Así quien compró la 1.0 nunca ve candados. El costo es una ventana de 2 s como máximo, solo la primera vez, en la que un usuario gratis podría abrir algo.
 - **En el iPhone.** Instalada con `iphone.sh` (sin Xcode), la app no usa el `.storekit` y muestra "no disponible" hasta que exista el producto en App Store Connect. Para comprar en local: Xcode → Run.
 

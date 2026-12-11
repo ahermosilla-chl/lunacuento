@@ -30,7 +30,8 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - [x] Versión 1.2, build 4 (primer build gratis).
 - [ ] *(dueño)* Crear el producto en App Store Connect y pasar la app a gratis cuando la 1.0 esté publicada.
 - [ ] *(verificar en dispositivo)* Comprar en sandbox, restaurar y simular comprador de la 1.0.
-- [ ] Enlaces de Términos y Privacidad: hoy muestran un resumen dentro de la app; poner el dominio en `EnlacesLegales.sitio` al publicar la web.
+- [x] Términos y Privacidad abren `https://lunacuento.vercel.app/{es|en}/{terminos|privacidad}/` (las mismas URL de App Store Connect; las 4 responden 200), tras el portón.
+- [x] Primer arranque sin decisión guardada (quien viene de la 1.0): no se muestran candados hasta que responde Compras o pasan 2 s (`EstadoAcceso.pendiente`, con pruebas).
 
 ## Transversal
 
