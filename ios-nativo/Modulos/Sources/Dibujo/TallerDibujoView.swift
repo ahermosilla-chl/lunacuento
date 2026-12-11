@@ -2,25 +2,6 @@ import Diseno
 import PencilKit
 import SwiftUI
 
-/// PKCanvasView dentro de SwiftUI (el modelo es dueño del lienzo), metido en un contenedor UIKit
-/// que recorta (clipsToBounds + esquinas) y solo acepta toques dentro del papel visible.
-struct LienzoPencil: UIViewRepresentable {
-    let lienzo: PKCanvasView
-    let activo: Bool
-    /// Marco visible del papel en coordenadas de la ventana (con zoom, solo la parte que se ve).
-    let marcoVisible: CGRect
-    let escala: CGFloat
-
-    func makeUIView(context: Context) -> ContenedorLienzo { ContenedorLienzo(lienzo: lienzo) }
-
-    func updateUIView(_ vista: ContenedorLienzo, context: Context) {
-        vista.lienzo.isUserInteractionEnabled = activo
-        vista.marcoVisible = marcoVisible
-        // Con zoom el contenedor se agranda: el radio en pantalla sigue siendo 22 pt.
-        vista.layer.cornerRadius = 22 / max(escala, 1)
-    }
-}
-
 /// Destino de navegación del taller: crea el modelo UNA sola vez (en `.task`) y no en el `init`,
 /// que SwiftUI vuelve a ejecutar en cada redibujo del padre (cada uno lanzaría otro análisis de la lámina).
 struct TallerDibujoView: View {
