@@ -27,8 +27,8 @@
   ],
   "settings" : {
     "_failTransactionsEnabled" : false,
-    "_locale" : "es_CL",
-    "_storefront" : "CHL",
+    "_locale" : "en_US",
+    "_storefront" : "USA",
     "_storeKitErrors" : [
 
     ]
