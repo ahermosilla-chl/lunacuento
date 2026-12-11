@@ -16,7 +16,7 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - [x] El módulo `Compras` se eliminó en la 1.2 (PR 1).
 - [x] Sin enlaces externos ni publicidad en las vistas infantiles.
 - [x] Las acciones sensibles van detrás del **portón para adultos** (suma con palabras): hoy, compartir o exportar dibujos.
-- [ ] Ajustes para adultos detrás del portón: cambiar nombre, sonido on/off y borrar progreso (1.2, PR 5).
+- [x] Ajustes para adultos detrás del portón: cambiar nombre, sonido on/off y borrar progreso (1.2, PR 5).
 - [ ] Pendiente al final de la 1.2: pasar a gratis con compra única. Ver el bloque "Compra dentro de la app" del plan. Mientras no se detalle, este modelo sigue vigente.
 
 ## Transversal
@@ -78,7 +78,7 @@ En cada PR, marca cada punto como cumplido, pendiente o no aplica.
 - [x] 4, 9, 16 o 24 piezas. Celebración (confeti, trofeo) y progreso guardado.
 - [x] Pruebas unitarias del encaje y del catálogo (`PuzzleTests`).
 - [x] Imágenes de los 10 cuentos: portada y 6 páginas de cada uno (`CatalogoPuzzle`).
-  - [ ] Prueba explícita "cada cuento tiene puzzle y lámina" (1.2, PR 6).
+  - [x] Prueba explícita "cada cuento tiene puzzle y lámina" (1.2, PR 6).
 
 ## Juegos (Mates y Comprensión)
 
@@ -104,33 +104,41 @@ Se marca a medida que entran los PR del plan.
 - [x] PR 2: esta auditoría reescrita para el modelo de US$4,99.
 
 ### Sonidos para dormir (módulo `Dormir`)
-- [ ] Lluvia, grillos, mar, ruido blanco y caja de música, sintetizados con `AVAudioEngine`: sin archivos de terceros y +0 MB.
-- [ ] Bucles sin salto audible en la costura; pico ≤ −3 dBFS (pruebas `DormirTests`).
-- [ ] Temporizador de 10/20/30 min con fundido final; la luna se apaga al terminar.
-- [ ] Sigue sonando con la pantalla bloqueada; controles en la pantalla bloqueada (Now Playing); interrupciones bien manejadas.
-- [ ] Botón grande de pausa (≥ 88 pt). "Buenas noches, {nombre}" con el mismo texto y estilo que el lector.
-- [ ] Entrada desde Inicio ("Hora de dormir") y desde la cabecera de Cuentos.
+- [x] Lluvia, grillos, mar, ruido blanco y caja de música, sintetizados con `AVAudioEngine`: sin archivos de terceros y +0 MB.
+- [x] Bucles sin salto audible en la costura; pico ≤ −3 dBFS (pruebas `DormirTests`).
+- [x] Temporizador de 10/20/30 min con fundido final; la luna se apaga al terminar.
+- [ ] *(verificar en dispositivo)* Sigue sonando con la pantalla bloqueada y se detiene sola al terminar (salvaguarda: buffers finitos, prueba sin pulso); Now Playing e interrupciones implementados.
+- [x] Botón grande de pausa (≥ 88 pt). "Buenas noches, {nombre}" con el mismo texto y estilo que el lector.
+- [x] Entrada desde Inicio ("Hora de dormir") y desde la cabecera de Cuentos.
 
 ### Memorice (en Juegos)
-- [ ] Parejas con personajes e ilustraciones de los 10 cuentos, sin imágenes nuevas.
-- [ ] Nivel fácil/medio/difícil (4/6/8 pares). **Sin edad**: no se pide ni se guarda.
-- [ ] Volteo 3D, con cambio directo si "Reducir movimiento" está activo.
-- [ ] Háptica, sonido y celebración; progreso guardado.
-- [ ] VoiceOver en cada carta.
+- [x] Parejas con personajes e ilustraciones de los 10 cuentos, sin imágenes nuevas.
+- [x] Nivel fácil/medio/difícil (4/6/8 pares). **Sin edad**: no se pide ni se guarda.
+- [x] Volteo 3D, con cambio directo si "Reducir movimiento" está activo.
+- [x] Háptica, sonido y celebración; progreso guardado.
+- [x] VoiceOver en cada carta.
 
 ### Letras (en Juegos)
-- [ ] Trazo con dedo o Pencil sobre el lienzo PencilKit compartido, con guía de puntos y flechas.
-- [ ] ES: A–Z + Ñ; EN: A–Z. Nivel fácil/medio/difícil, **sin edad**.
-- [ ] Evaluador de trazo con pruebas: aprueba el trazo guía y el trazo con ruido, rechaza el invertido.
-- [ ] "L de Luna": palabra + ilustración de los cuentos + voz **grabada** de la palabra (ElevenLabs, clips de `docs/ios/voz-1.2.md`).
+- [x] Trazo con dedo o Pencil sobre el lienzo PencilKit compartido, con guía de puntos y flechas.
+- [x] ES: A–Z + Ñ; EN: A–Z. Nivel fácil/medio/difícil, **sin edad**.
+- [x] Evaluador de trazo con pruebas: aprueba el trazo guía y el trazo con ruido; rechaza el invertido en medio y difícil (en fácil se acepta, para niños de 3 años).
+- [x] "L de Luna": palabra + ilustración de los cuentos. La voz **grabada** está conectada (`let-*`), pero **faltan los clips**: los genera el auditor desde `docs/ios/voz-1.2.md`.
   - Sin `AVSpeechSynthesizer`. Si falta un clip, no se lee nada.
 
 ### Mi biblioteca, Ajustes y puzzles (al final; Mi biblioteca y Ajustes pueden pasar a la 1.3)
-- [ ] Mi biblioteca: sigue leyendo, favoritos y leídos, con estado vacío.
-- [ ] Ajustes detrás del portón: nombre, sonido y borrar progreso (con confirmación).
-- [ ] Prueba de que cada cuento tiene puzzle y lámina.
+- [x] Mi biblioteca: sigue leyendo, favoritos y leídos, con estado vacío.
+- [x] Ajustes detrás del portón: nombre, sonido y borrar progreso (con confirmación).
+- [x] Prueba de que cada cuento tiene puzzle y lámina.
+
+### Uso sin leer (observación del dueño, niña de 3 años)
+- [x] Fondo claro decorado con un motivo por sección, con movimiento muy lento (quieto con "Reducir movimiento").
+- [x] Manito que enseña el gesto la primera vez y tras un rato sin actividad.
+- [x] Instrucción hablada al entrar a Memorice, Letras, Puzzle y Dibujo, y nombre hablado al tocar pestañas y tarjetas (voz grabada).
+- [ ] **Faltan los 79 clips** de `docs/ios/voz-1.2.md`: hasta que lleguen, no suena nada.
+- [x] Memorice y Letras empiezan en fácil; ninguna acción infantil queda solo con texto (las tarjetas de nivel de Comprensión ahora tienen dibujo).
+- [ ] *(verificar con la niña)* ¿Llega a cada juego y entiende qué hacer sin que nadie le lea?
 
 ### Cierre de la 1.2
 - [ ] Todo lo nuevo en iPhone y iPad, en vertical y en horizontal, claro y noche (capturas de CI con `[capturas]`).
-- [ ] Peso del `.app` medido: debe crecer menos de 1 MB.
-- [ ] Decisiones en `docs/ios/DECISIONES.md` y registro en `docs/ios/operaciones.md`.
+- [ ] Peso del `.app` medido: **43 MB** (Release sin firmar, 10-dic) frente a 37 MB del archivo de la 1.0 build 2. Supera el objetivo de +1 MB. Hay que ver si la diferencia es de la 1.2 o ya venía de la 1.1 (los clips de voz de Juegos suman 2,7 MB) y medirlo con un archivo comparable.
+- [x] Decisiones en `docs/ios/DECISIONES.md` y registro en `docs/ios/operaciones.md`.

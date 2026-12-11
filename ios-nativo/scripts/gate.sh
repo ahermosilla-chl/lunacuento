@@ -22,6 +22,10 @@ quiere() { [ "$SOLO" = "todo" ] || [[ ",$SOLO," == *",$1,"* ]]; }
 
 cd "$RAIZ/ios-nativo"
 command -v xcodegen >/dev/null && xcodegen generate >/dev/null
+# Las copias sueltas de los módulos (Products/<config>/<Modulo>.swiftmodule) a veces quedan viejas y las
+# pruebas las toman antes que el framework recién compilado ("has no member …"). Se borran; Xcode las regenera.
+PRODUCTOS=$(xcodebuild -project Lunacuento.xcodeproj -scheme Lunacuento -showBuildSettings 2>/dev/null | awk -F' = ' '/ BUILD_DIR /{print $2; exit}')
+[ -n "$PRODUCTOS" ] && rm -rf "$PRODUCTOS"/Debug-iphonesimulator/*.swiftmodule
 IFS=$'\t' read -r UDID NOMBRE < <(python3 scripts/elegir-simulador.py iphone)
 DEST="platform=iOS Simulator,id=$UDID"
 FALLOS=()

@@ -37,3 +37,12 @@ En pausa hasta que exista Apple Developer. Ver `docs/ios/DECISIONES.md`.
 | 2026-12-07 | F0 · `1c60cde` | verde | ajustes de auditoría, cielo con la ilustración |
 | 2026-12-07 | F0 · `2cb839c` | verde en el 3.er intento (~25 min con capturas) | encabezado legible, arranque real. Los 2 primeros intentos se cancelaron a los 15 min sin runner de macOS (cola de GitHub), sin ejecutar pasos: relanzar con `gh api -X POST repos/<repo>/actions/runs/<id>/rerun` |
 | 2026-12-07 | F0 · PR #9 fusionado con rebase | — | main en `56e6b0d` |
+| 2026-12-10 | 1.2 · PR #17, #15, #16, #20 (PR 7), #21 (PR 8) | gate local OK; CI verde en #17 y #21 | pruebas de música más robustas; síntesis y motor de Dormir con fin garantizado |
+| 2026-12-10 | 1.2 · PR #22–#28 (PR 9, 10–11, 12, 13, 14, 3–4, 6, 5) | gate local OK por módulo; CI verde en `994e3cf` (PR 5) | Hora de dormir, Memorice, Letras, LienzoPencil en Diseno, Mi biblioteca, Ajustes. Las corridas intermedias se cancelaron por concurrencia (gana la última) |
+| 2026-12-10 | 1.2 · PR #29 (uso sin leer) | gate local OK | fondos decorados, manito, nombres e instrucciones hablados |
+
+### Notas de la 1.2
+
+- **Módulos viejos en DerivedData.** En la Mac, las pruebas a veces tomaban una copia vieja de un módulo (`Build/Products/Debug-iphonesimulator/<Modulo>.swiftmodule`) en vez del framework recién compilado. El síntoma es un "has no member …" en un método que sí existe. Desde la 1.2, `gate.sh` borra esas copias antes de compilar (Xcode las regenera).
+- **`ipad.sh` e `iphone.sh`.** Ahora consideran solo los dispositivos físicos: `devicectl` también lista los simuladores, y con un iPad y un simulador de iPad el script pedía elegir y fallaba sin terminal.
+- **Voz de la 1.2.** Los 79 clips (letras, instrucciones y nombres de secciones) están en `docs/ios/voz-1.2.md`. Mientras no lleguen, la app no dice nada en esos puntos.

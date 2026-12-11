@@ -144,3 +144,43 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **iOS**: ninguna pantalla mostraba compras.
   - Se borraron de `Localizable.xcstrings` 30 claves sin uso, cada una comprobada con grep: `buy.*` (24), `coloring.locked`, `cuento.gratis`, `cuento.bloqueadoAviso`, `cuento.premium`, `puzzle.bloqueado` y `puzzle.bloqueadoCorto`.
   - La prueba de `ContenidoTests`, que miraba `buy.restore`, ahora mira `gate.cancel`.
+
+## Versión 1.2 (diciembre 2026)
+
+### Dormir
+- **Síntesis propia.** Los 5 sonidos se sintetizan en el dispositivo (`SintesisDormir`, semilla fija): +0 MB y sin licencias. Bucles de 20 a 30 s con un fundido de igual potencia de 1,5 s en la costura.
+- **Fin garantizado aunque la pantalla esté bloqueada.** No se usa `.loops`. Se programan solo las vueltas que caben en el tiempo restante más un trozo final, y al terminar el último buffer se llama a `finalizar()`. Así el sonido se calla solo aunque el temporizador de la app no despierte. Pausar, reanudar o cambiar el sonido o los minutos reprograma desde el tiempo que queda.
+- **"Buenas noches, {nombre}".** Es un solo componente (`PantallaBuenasNoches`, en Diseno) que comparten el lector y Dormir. Cerrar la pantalla de Dormir no corta el sonido.
+
+### Música
+- `MusicaFondo.iniciar()` no reprograma si la música ya suena. Antes reiniciaba el bucle al volver a una pestaña, y hacía fallar `testPasarSeisPaginasNoReiniciaNiPausaLaMusica` cuando corría `LectorTests` completo.
+
+### Memorice
+- **Figuras:** las 10 portadas de los cuentos, sin imágenes nuevas.
+- **Lógica:** `TableroMemorice` es lógica pura y nunca deja más de 2 cartas abiertas. Una pareja fallida se tapa a los 0,9 s.
+- **Tablero:** la rejilla se calcula para que quepa entera, sin scroll. La portada va en un overlay de marco fijo, porque con `scaledToFill` agrandaba la carta.
+
+### Letras
+- **Trazos:** polilíneas y arcos en un cuadrado unitario.
+- **Evaluador** (sin ML): un trazo vale si cumple las tres condiciones:
+  - toca en orden los puntos de control, cada 0,06;
+  - la precisión de lo dibujado es suficiente, así que rayar todo no vale;
+  - empieza y termina cerca de los extremos.
+- **Niveles:** tolerancia 0,16, 0,11 y 0,08. El trazo al revés solo vale en fácil.
+- **Palabras:** cuando la palabra sale en los cuentos o los juegos, lleva su ilustración (por ejemplo "L de Luna"). Si no, una palabra simple sin dibujo.
+- **Voz:** solo grabada, clips `let-*` (ver `docs/ios/voz-1.2.md`). Sin clip, no suena nada.
+- **Lienzo:** `LienzoPencil` pasó a Diseno, y Letras usa `PKCanvasView` con `drawingPolicy = .anyInput`, para dedo y Pencil. Cada trazo se evalúa al soltar y se borra; lo aprobado lo dibuja SwiftUI.
+
+### Mi biblioteca y Ajustes
+- **Datos:** favoritos y leídos viven en `AlmacenProgreso` (Contenido), en UserDefaults. `terminar()` marca el cuento como leído.
+- **Borrar progreso** (en Ajustes, tras el portón): borra la lectura, los favoritos, los leídos y el avance de los juegos (prefijos `lc_puzzle`, `lc_juegos_estrellas_`, `lc_memorice_`, `lc_letras_`). Conserva el nombre, el idioma, el sonido y los dibujos guardados.
+
+### Uso sin leer (observación del dueño con una niña de 3 años)
+- **Fondos:** `FondoDecorado`, con un motivo por sección (luna y estrellas, nubes, hojas, estrellitas). Opacidad 0,16, sin degradados, quieto con "Reducir movimiento".
+- **Manito:** `ManitoGuia` sale la primera vez (clave `lc_guia_<juego>`) y tras 9 s sin tocar.
+  - En Dibujo sale solo la primera vez: el toque de PencilKit no llega a SwiftUI y la mano reaparecería mientras se pinta.
+  - En Letras, cada trazo reinicia la espera.
+- **Nombres hablados:** al tocar una tarjeta se escucha el nombre y luego se abre, con una espera de 1,4 s como máximo. Al tocar una pestaña, la pestaña cambia enseguida y el nombre suena encima: `TabView` no permite retrasar el cambio.
+  - El mismo clip no se repite dentro de 2 s (la tarjeta de Inicio y el cambio de pestaña).
+- **Nivel inicial:** Memorice y Letras siempre empiezan en fácil.
+- **Dependencias:** Puzzle y Dibujo dependen de Juegos, por `VozJuegos`.

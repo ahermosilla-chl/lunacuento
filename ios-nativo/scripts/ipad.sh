@@ -155,6 +155,9 @@ for d in datos.get("result", {}).get("devices", []):
     hw, props, con = d.get("hardwareProperties", {}), d.get("deviceProperties", {}), d.get("connectionProperties", {})
     if hw.get("deviceType") != os.environ.get("TIPO_DISPOSITIVO", "iPad"):
         continue
+    # devicectl también lista los simuladores: solo cuentan los dispositivos físicos.
+    if hw.get("reality", "physical") != "physical":
+        continue
     udid = hw.get("udid") or d.get("identifier", "")
     print("\t".join([udid, props.get("name", "iPad"), props.get("osVersionNumber", "?"),
                      props.get("developerModeStatus", "?"), con.get("tunnelState", con.get("pairingState", "?"))]))
