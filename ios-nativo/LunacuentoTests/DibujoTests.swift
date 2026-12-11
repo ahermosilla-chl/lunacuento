@@ -1,4 +1,5 @@
 import PencilKit
+import Diseno
 import XCTest
 @testable import Dibujo
 @testable import Diseno
