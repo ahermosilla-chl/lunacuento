@@ -79,6 +79,8 @@ struct InicioView: View {
     @State private var aviso: String?
     @State private var dibujos: [URL] = []
     @State private var dormirAbierto = false
+    @State private var porton = false
+    @State private var ajustes = false
     @ObservedObject private var motorDormir = MotorDormir.compartido
     @Environment(\.colorScheme) private var esquema
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
@@ -103,6 +105,12 @@ struct InicioView: View {
                 .onAppear { dibujos = Self.buscarDibujos() }
         }
         .avisoCorto($aviso)
+        .sheet(isPresented: $porton) {
+            PortonAdultos(ingles: Idioma.actual == .en) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { ajustes = true }
+            }
+        }
+        .sheet(isPresented: $ajustes) { AjustesView() }
         .fullScreenCover(isPresented: $dormirAbierto) {
             DormirView(nombre: nombre) { dormirAbierto = false }
         }
@@ -227,10 +235,24 @@ struct InicioView: View {
     /// Saludo arriba a la izquierda: el castillo queda a la derecha y no se tapa.
     private var saludo: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: L("app.nombre"))
-                .font(.baloo(regular ? 30 : 24, .negrita, relativoA: .title2))
-                .foregroundStyle(Paleta.moonText)
-                .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
+            HStack(spacing: 10) {
+                Text(verbatim: L("app.nombre"))
+                    .font(.baloo(regular ? 30 : 24, .negrita, relativoA: .title2))
+                    .foregroundStyle(Paleta.moonText)
+                    .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
+                // Ajustes para adultos (tras el portón): discreto, sobre el cielo.
+                Button {
+                    porton = true
+                } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Paleta.moonText)
+                        .frame(width: 44, height: 44)
+                        .background(Circle().fill(Paleta.night2))
+                }
+                .buttonStyle(PulsarEscala())
+                .accessibilityLabel(L("ajustes.abrir"))
+            }
             HStack(spacing: 10) {
                 Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
                     .font(.baloo(regular ? 44 : 32, .negrita, relativoA: .largeTitle))
