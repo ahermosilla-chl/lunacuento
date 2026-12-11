@@ -474,7 +474,10 @@ final class MotorMusica {
         return FuenteMusica.elegir(dormir: dormir, lector: lector, elegida: MusicaFondo.pistaElegida) { archivosBucle[$0] != nil }
     }
 
+    /// Empieza la música. Si ya suena (motor corriendo, sin pausa ni fallo) no hace nada: llamarla otra vez
+    /// (al terminar el arranque, al volver a una pestaña…) no debe reprogramar ni cortar lo que suena.
     func iniciar() {
+        if quiere, motor.isRunning, !pausado, !fallo { return }
         quiere = true
         reanudar()
     }
