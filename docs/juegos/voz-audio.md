@@ -4,7 +4,7 @@ Regla del dueño (2026-12-08): **en los juegos la voz es siempre ElevenLabs**; n
 Voces: ES **Lizy** (`rrErIO88ehxTnspOjKvf`), EN **Deena** (`AxzMVtV7pDlw0UUh7wLx`), modelo `eleven_v4`, como en la narración de los cuentos.
 
 ## Archivos
-`ios-nativo/Modulos/Sources/Juegos/Resources/Voz/<es|en>/<id>.m4a` (AAC mono 64 kbps, normalizados a -18 LUFS, recortados; 202 clips, 2,3 MB).
+`ios-nativo/Modulos/Sources/Juegos/Resources/Voz/<es|en>/<id>.m4a` (AAC mono 64 kbps, normalizados a -18 LUFS, recortados; 202 clips de Juegos + 79 de la 1.2 (letras, instrucciones y secciones; ver `docs/ios/voz-1.2.md`)).
 Textos exactos por id: `docs/juegos/voz-manifiesto.json`.
 
 ## Ids y cómo se componen las frases

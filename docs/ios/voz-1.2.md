@@ -2,6 +2,8 @@
 
 Frases nuevas de la 1.2: las letras, las instrucciones de cada juego y los nombres de las secciones. Antes este archivo se iba a llamar `voz-letras.md`; se renombró porque reúne todas las frases.
 
+**Estado (2026-12-10):** los 79 clips están generados y en el repo (ES Lizy, EN Deena, `eleven_v4`, AAC mono 64 kbps, −18 LUFS, bordes recortados). Las letras se leyeron por su nombre ("Ele de Luna", "Ka de koala"; en inglés "L, for Luna") para que la voz no deletree raro; los textos exactos están en `docs/juegos/voz-manifiesto.json`.
+
 **Reglas**
 
 - Solo voz grabada (ElevenLabs), con la misma voz de la narración. Sin `AVSpeechSynthesizer` ni voz del sistema.

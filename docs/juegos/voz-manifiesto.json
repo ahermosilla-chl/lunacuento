@@ -408,6 +408,165 @@
   "fb-reintento-2": {
    "es": "¡Casi! Prueba de nuevo.",
    "en": "Almost! Try once more."
+  },
+  "let-a": {
+   "es": "A de abeja.",
+   "en": "A, for apple."
+  },
+  "let-b": {
+   "es": "Be de banana.",
+   "en": "B, for bee."
+  },
+  "let-c": {
+   "es": "Ce de conejo.",
+   "en": "C, for cat."
+  },
+  "let-d": {
+   "es": "De de dragón.",
+   "en": "D, for dog."
+  },
+  "let-e": {
+   "es": "E de estrella.",
+   "en": "E, for egg."
+  },
+  "let-f": {
+   "es": "Efe de flor.",
+   "en": "F, for fish."
+  },
+  "let-g": {
+   "es": "Ge de gato.",
+   "en": "G, for goat."
+  },
+  "let-h": {
+   "es": "Hache de hueso.",
+   "en": "H, for honey."
+  },
+  "let-i": {
+   "es": "I de isla.",
+   "en": "I, for igloo."
+  },
+  "let-j": {
+   "es": "Jota de jabón.",
+   "en": "J, for juice."
+  },
+  "let-k": {
+   "es": "Ka de koala.",
+   "en": "K, for kite."
+  },
+  "let-l": {
+   "es": "Ele de Luna.",
+   "en": "L, for Luna."
+  },
+  "let-m": {
+   "es": "Eme de manzana.",
+   "en": "M, for monkey."
+  },
+  "let-n": {
+   "es": "Ene de nido.",
+   "en": "N, for nest."
+  },
+  "let-enie": {
+   "es": "Eñe de ñandú."
+  },
+  "let-o": {
+   "es": "O de oso.",
+   "en": "O, for octopus."
+  },
+  "let-p": {
+   "es": "Pe de perro.",
+   "en": "P, for pacifier."
+  },
+  "let-q": {
+   "es": "Cu de queso.",
+   "en": "Q, for queen."
+  },
+  "let-r": {
+   "es": "Erre de ratón.",
+   "en": "R, for rabbit."
+  },
+  "let-s": {
+   "es": "Ese de semillas.",
+   "en": "S, for scarf."
+  },
+  "let-t": {
+   "es": "Te de Tilo.",
+   "en": "T, for Tilo."
+  },
+  "let-u": {
+   "es": "U de uva.",
+   "en": "U, for umbrella."
+  },
+  "let-v": {
+   "es": "Ve de vaca.",
+   "en": "V, for violin."
+  },
+  "let-w": {
+   "es": "Doble ve de wafle.",
+   "en": "W, for whale."
+  },
+  "let-x": {
+   "es": "Equis de xilófono.",
+   "en": "X, for xylophone."
+  },
+  "let-y": {
+   "es": "Ye de yoyó.",
+   "en": "Y, for yo-yo."
+  },
+  "let-z": {
+   "es": "Zeta de zanahoria.",
+   "en": "Z, for zebra."
+  },
+  "mem-instruccion": {
+   "es": "Busca las parejas iguales.",
+   "en": "Find the matching pairs."
+  },
+  "let-instruccion": {
+   "es": "Sigue la línea con el dedo.",
+   "en": "Follow the line with your finger."
+  },
+  "puz-instruccion": {
+   "es": "Arrastra las piezas a su lugar.",
+   "en": "Drag the pieces into place."
+  },
+  "dib-instruccion": {
+   "es": "Elige un color y pinta.",
+   "en": "Pick a color and paint."
+  },
+  "sec-inicio": {
+   "es": "Inicio.",
+   "en": "Home."
+  },
+  "sec-cuentos": {
+   "es": "Cuentos.",
+   "en": "Stories."
+  },
+  "sec-puzzle": {
+   "es": "Puzzle.",
+   "en": "Puzzle."
+  },
+  "sec-dibujo": {
+   "es": "Dibujo.",
+   "en": "Drawing."
+  },
+  "sec-juegos": {
+   "es": "Juegos.",
+   "en": "Games."
+  },
+  "sec-mates": {
+   "es": "Mates.",
+   "en": "Math."
+  },
+  "sec-comprension": {
+   "es": "Comprensión.",
+   "en": "Quiz."
+  },
+  "sec-memorice": {
+   "es": "Memorice.",
+   "en": "Memory."
+  },
+  "sec-letras": {
+   "es": "Letras.",
+   "en": "Letters."
   }
  }
 }
