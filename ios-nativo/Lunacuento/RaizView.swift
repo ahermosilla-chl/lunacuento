@@ -121,6 +121,7 @@ struct RaizView: View {
             }
             .onChange(of: pestana) { _, nueva in
                 Sonidos.tocar(.click)
+                if let clip = VozJuegos.clipPestana(nueva) { VozJuegos.decir(clip) } // nombre de la pestaña
                 MusicaFondo.seccion(Self.seccionMusical(pestana: nueva)) // el color cambia suave en el próximo compás
             }
             .onAppear {

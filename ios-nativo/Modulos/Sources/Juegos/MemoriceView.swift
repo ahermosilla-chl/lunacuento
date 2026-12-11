@@ -2,7 +2,7 @@ import Contenido
 import Diseno
 import SwiftUI
 
-/// Memorice: parejas de portadas de los cuentos. Empieza en el último nivel jugado (fácil la primera vez).
+/// Memorice: parejas de portadas de los cuentos. Siempre empieza en fácil.
 /// Los niveles se eligen con tres botones de cartas (2, 3 y 4 filas): no hace falta leer.
 public struct MemoriceRaizView: View {
     public static let juego = "memorice"
@@ -22,7 +22,8 @@ public struct MemoriceRaizView: View {
     public init(progreso: ProgresoMemorice = ProgresoMemorice(), semilla: UInt64? = nil) {
         self.progreso = progreso
         self.semilla = semilla
-        _tablero = State(initialValue: TableroMemorice(nivel: progreso.ultimoNivel, semilla: semilla))
+        // Siempre empieza en fácil (niños de 3 años): el nivel se cambia con los íconos de arriba.
+        _tablero = State(initialValue: TableroMemorice(nivel: .facil, semilla: semilla))
     }
 
     private var grande: Bool { clase == .regular }
@@ -34,11 +35,13 @@ public struct MemoriceRaizView: View {
                 selectorNivel
                 rejilla(en: geo.size, apaisado: apaisado)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .manitoGuia(.tocar(UnitPoint(x: 0.38, y: 0.18)), clave: "memorice", reinicio: tablero.intentos,
+                                activa: !tablero.terminado)
             }
             .padding(.horizontal, grande ? 32 : 16)
             .padding(.vertical, grande ? 20 : 12)
         }
-        .background(Paleta.bg.ignoresSafeArea())
+        .background(FondoDecorado(.juegos))
         .overlay { ConfetiView(disparo: confeti).allowsHitTesting(false) }
         .overlay { if tablero.terminado { celebracion } }
         .sensoryFeedback(.success, trigger: aciertos)

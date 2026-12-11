@@ -293,8 +293,12 @@ struct InicioView: View {
             if let juego { rutaJuegos = [juego] }
             pestana = destino
         }
-        if reducirMovimiento { abrir(); return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { abrir() }
+        // Se escucha el nombre (voz grabada) y luego se abre; sin clip, como antes.
+        let clip = juego?.clipNombre ?? VozJuegos.clipPestana(destino) ?? ""
+        VozJuegos.decirYLuego(clip) {
+            if reducirMovimiento { abrir(); return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { abrir() }
+        }
     }
 
     private func circuloAccion(_ acceso: Acceso, medida: CGFloat) -> some View {

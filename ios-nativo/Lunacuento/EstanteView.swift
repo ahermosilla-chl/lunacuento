@@ -66,7 +66,7 @@ struct EstanteView: View {
                     estantes
                 }
             }
-            .background(Paleta.bg)
+            .background(FondoDecorado(.cuentos))
             .ignoresSafeArea(edges: .top)
             .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { anchoVista = $0 }
             .toolbar(.hidden, for: .navigationBar)

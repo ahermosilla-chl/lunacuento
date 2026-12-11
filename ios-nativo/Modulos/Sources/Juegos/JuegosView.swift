@@ -44,7 +44,7 @@ public struct JuegosRaizView: View {
                 .frame(maxWidth: 1000)
                 .frame(maxWidth: .infinity)
             }
-            .background(Paleta.bg.ignoresSafeArea())
+            .background(FondoDecorado(.juegos))
             .navigationDestination(for: Juego.self) { juego in
                 switch juego {
                 case .mates: MatesRaizView()
@@ -60,7 +60,7 @@ public struct JuegosRaizView: View {
     private func tarjeta(_ juego: Juego) -> some View {
         Button {
             Sonidos.tocar(.chispa)
-            ruta = [juego]
+            VozJuegos.decirYLuego(juego.clipNombre) { ruta = [juego] }
         } label: {
             VStack(spacing: 12) {
                 Group {

@@ -46,7 +46,7 @@ public struct DibujoRaizView: View {
                 .frame(maxWidth: 900)
                 .frame(maxWidth: .infinity)
             }
-            .background(Paleta.bg.ignoresSafeArea())
+            .background(FondoDecorado(.dibujo))
             .navigationDestination(for: DestinoDibujo.self) { destino in
                 switch destino {
                 case .libre:

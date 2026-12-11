@@ -51,7 +51,7 @@ struct GaleriaDibujosView: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .background(Paleta.bg.ignoresSafeArea())
+        .background(FondoDecorado(.dibujo))
         .navigationTitle(T("Mis dibujos", "My drawings"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: cargar)

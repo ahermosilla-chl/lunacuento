@@ -56,7 +56,8 @@ public struct LetrasRaizView: View {
         self.progreso = progreso
         let letras = AlfabetoTrazos.letras(.actual)
         self.letras = letras
-        _nivel = State(initialValue: progreso.ultimoNivel)
+        // Siempre empieza en fácil (niños de 3 años).
+        _nivel = State(initialValue: .facil)
         _indice = State(initialValue: letraInicial.flatMap { l in letras.firstIndex { $0.id == l } } ?? 0)
     }
 
@@ -82,7 +83,7 @@ public struct LetrasRaizView: View {
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity)
         }
-        .background(Paleta.bg.ignoresSafeArea())
+        .background(FondoDecorado(.juegos))
         .overlay { ConfetiView(disparo: confeti).allowsHitTesting(false) }
         .sensoryFeedback(.success, trigger: aciertos)
         .sensoryFeedback(.error, trigger: error)
@@ -144,10 +145,17 @@ public struct LetrasRaizView: View {
             LienzoPencil(lienzo: receptor.lienzo, activo: !completa)
         }
         .frame(width: lado, height: lado)
+        .manitoGuia(.trazar(guiaManito), clave: "letras", reinicio: aciertos + error + indice * 100, activa: !completa)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(T("Letra \(letra.id)", "Letter \(letra.id)"))
         .accessibilityValue(completa ? (palabra?.texto ?? "") : T("Trazo \(hechos + 1) de \(letra.trazos.count)", "Stroke \(hechos + 1) of \(letra.trazos.count)"))
         .accessibilityHint(T("Sigue la línea con el dedo", "Follow the line with your finger"))
+    }
+
+    /// Recorrido de la manito: el trazo que toca ahora.
+    private var guiaManito: [UnitPoint] {
+        guard hechos < letra.trazos.count else { return [] }
+        return letra.trazos[hechos].controles(paso: 0.15).map { UnitPoint(x: $0.x, y: $0.y) }
     }
 
     private func camino(_ t: TrazoLetra, _ lado: CGFloat) -> Path {

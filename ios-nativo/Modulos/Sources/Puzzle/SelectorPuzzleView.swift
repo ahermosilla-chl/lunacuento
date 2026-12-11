@@ -44,7 +44,7 @@ public struct PuzzleRaizView: View {
                 .frame(maxWidth: 900)
                 .frame(maxWidth: .infinity)
             }
-            .background(Paleta.bg.ignoresSafeArea())
+            .background(FondoDecorado(.puzzle))
             .navigationDestination(for: SeleccionPuzzle.self) { s in
                 if let imagen = imagenes.first(where: { $0.id == s.imagenId }) {
                     let esDemo = demo?.imagen == imagen.id && demo?.dificultad == s.dificultad
