@@ -122,7 +122,7 @@ Se marca a medida que entran los PR del plan.
 - [ ] Trazo con dedo o Pencil sobre el lienzo PencilKit compartido, con guía de puntos y flechas.
 - [ ] ES: A–Z + Ñ; EN: A–Z. Nivel fácil/medio/difícil, **sin edad**.
 - [ ] Evaluador de trazo con pruebas: aprueba el trazo guía y el trazo con ruido, rechaza el invertido.
-- [ ] "L de Luna": palabra + ilustración de los cuentos + voz **grabada** de la palabra (ElevenLabs, clips de `docs/ios/voz-letras.md`).
+- [ ] "L de Luna": palabra + ilustración de los cuentos + voz **grabada** de la palabra (ElevenLabs, clips de `docs/ios/voz-1.2.md`).
   - Sin `AVSpeechSynthesizer`. Si falta un clip, no se lee nada.
 
 ### Mi biblioteca, Ajustes y puzzles (al final; Mi biblioteca y Ajustes pueden pasar a la 1.3)
