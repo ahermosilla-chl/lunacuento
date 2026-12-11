@@ -2,6 +2,7 @@ import SwiftUI
 import Contenido
 import Diseno
 import Juegos
+import Dormir
 
 /// Las zonas de la app a las que lleva el Inicio (el número es la pestaña).
 enum Acceso: Int, CaseIterable {
@@ -77,6 +78,8 @@ struct InicioView: View {
     @State private var borrador = ""
     @State private var aviso: String?
     @State private var dibujos: [URL] = []
+    @State private var dormirAbierto = false
+    @ObservedObject private var motorDormir = MotorDormir.compartido
     @Environment(\.colorScheme) private var esquema
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
     @State private var toques: [Int: Int] = [:]
@@ -100,6 +103,9 @@ struct InicioView: View {
                 .onAppear { dibujos = Self.buscarDibujos() }
         }
         .avisoCorto($aviso)
+        .fullScreenCover(isPresented: $dormirAbierto) {
+            DormirView(nombre: nombre) { dormirAbierto = false }
+        }
         .alert(L("inicio.nombreEtiqueta"), isPresented: $editando) {
             TextField(L("inicio.nombre"), text: $borrador)
             Button(L("mobile.done")) {
@@ -115,7 +121,7 @@ struct InicioView: View {
     private func disposicion(_ tam: CGSize) -> some View {
         if regular && tam.width > tam.height {
             // iPad horizontal: cielo a la izquierda, tarjetas a la derecha.
-            let alturaExtras = (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
+            let alturaExtras = 96 + (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
             let altura = min(max((tam.height - 200 - CGFloat(alturaExtras)) / CGFloat(Acceso.allCases.count), 120), 290)
             // El cielo va de fondo (llega hasta el borde inferior, sin franja blanca); a la derecha, las tarjetas.
             HStack(spacing: 0) {
@@ -183,6 +189,9 @@ struct InicioView: View {
     /// "Sigue leyendo" (solo con progreso) y "Mis dibujos" (solo si hay).
     @ViewBuilder
     private var extras: some View {
+        tarjetaDormir
+            .entradaEnCascada(orden: 4)
+            .frame(maxWidth: 640)
         if let u = ultimo {
             tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
                 .entradaEnCascada(orden: 4)
@@ -399,6 +408,43 @@ struct InicioView: View {
                 }
             }
         }
+    }
+
+    /// "Hora de dormir": abre los sonidos para dormir. Tarjeta de noche con luna; si ya suena, lo dice.
+    private var tarjetaDormir: some View {
+        Button {
+            Sonidos.tocar(.chispa)
+            dormirAbierto = true
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "moon.zzz.fill")
+                    .font(.system(size: 30, weight: .semibold))
+                    .foregroundStyle(Paleta.sun)
+                    .frame(width: 56, height: 56)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: L("dormir.titulo"))
+                        .font(.baloo(22, .negrita, relativoA: .headline))
+                        .foregroundStyle(Paleta.moonText)
+                    Text(verbatim: motorDormir.sonando ? (motorDormir.sonido?.nombre ?? "") + " · " + L("dormir.sonando") : L("dormir.abrir"))
+                        .font(.nunito(15, .semi, relativoA: .subheadline))
+                        .foregroundStyle(Paleta.moonMuted)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: motorDormir.sonando ? "speaker.wave.2.fill" : "play.fill")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(Paleta.sunInk)
+                    .frame(width: 56, height: 56)
+                    .background(Circle().fill(Paleta.sun))
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Paleta.night))
+        }
+        .buttonStyle(PulsarEscala(sonido: nil))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(L("dormir.titulo"))
+        .accessibilityValue(motorDormir.sonando ? L("dormir.sonando") : "")
     }
 
     private func tarjetaSigueLeyendo(_ cuento: Cuento, pagina: Int) -> some View {

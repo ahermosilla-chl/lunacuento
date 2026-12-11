@@ -32,6 +32,8 @@ targets:
         product: Dibujo
       - package: Modulos
         product: Juegos
+      - package: Modulos
+        product: Dormir
     info:
       path: Lunacuento/Info.plist
       properties:

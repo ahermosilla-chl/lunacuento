@@ -5,10 +5,11 @@ import Puzzle
 import Dibujo
 import Lector
 import Juegos
+import Dormir
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
-    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates, comprension
+    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates, comprension, dormirsonidos
 
     static var inicial: Pantalla {
         UserDefaults.standard.string(forKey: "pantalla").flatMap(Pantalla.init(rawValue:)) ?? .inicio
@@ -142,6 +143,8 @@ struct RaizView: View {
             MatesRaizView()
         case .comprension:
             ComprensionRaizView()
+        case .dormirsonidos:
+            DormirView(nombre: nombre) {}
         }
     }
 

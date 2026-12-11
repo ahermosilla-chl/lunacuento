@@ -353,26 +353,8 @@ public struct LectorView: View {
     }
 
     private var pantallaBuenasNoches: some View {
-        ZStack {
-            Paleta.night3.ignoresSafeArea()
-            VStack(spacing: 18) {
-                Image(systemName: "moon.stars.fill")
-                    .font(.system(size: 64))
-                    .foregroundStyle(Paleta.sun)
-                    .accessibilityHidden(true)
-                Text(verbatim: L("reader.goodnight") + ", " + nombre)
-                    .font(.baloo(compacto ? 38 : 54, .negrita, relativoA: .largeTitle))
-                    .foregroundStyle(Paleta.moonText)
-                    .multilineTextAlignment(.center)
-                Text(verbatim: L("reader.tapBack"))
-                    .font(.nunito(17, .semi, relativoA: .body))
-                    .foregroundStyle(Paleta.moonMuted)
-            }
-            .padding(24)
-        }
-        .contentShape(Rectangle())
-        .onTapGesture { cerrar() }
-        .accessibilityAddTraits(.isButton)
+        PantallaBuenasNoches(texto: L("reader.goodnight") + ", " + nombre, pista: L("reader.tapBack"),
+                             compacto: compacto, alTocar: { cerrar() })
     }
 
     // MARK: Acciones
