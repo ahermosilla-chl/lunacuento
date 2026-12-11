@@ -55,45 +55,32 @@ public final class EstadoAcceso: ObservableObject {
     public static let claveCompleto = "lc_acceso_completo"
 
     @Published public private(set) var acceso: NivelAcceso
-    /// Primer arranque (sin decisión guardada): todavía no se sabe si hay acceso. Mientras tanto no se
-    /// muestran candados, para que quien compró la 1.0 no los vea un instante. Termina con la primera
-    /// respuesta de Compras (`fijar`) o a los `espera` segundos (queda en gratis).
-    @Published public private(set) var pendiente: Bool
 
     /// La app registra aquí cómo pedir la compra: portón para adultos y luego la pantalla de compra.
     public static var pedirCompra: (() -> Void)?
 
-    public init(defaults: UserDefaults = .standard, espera: TimeInterval = 2) {
+    public init(defaults: UserDefaults = .standard) {
         var completo = defaults.bool(forKey: Self.claveCompleto)
-        var guardado = defaults.object(forKey: Self.claveCompleto) != nil
         #if DEBUG
         // Solo capturas y pruebas: "-acceso gratis" o "-acceso completo".
-        if let forzado = defaults.string(forKey: "acceso") { completo = forzado == "completo"; guardado = true }
+        if let forzado = defaults.string(forKey: "acceso") { completo = forzado == "completo" }
         #endif
         acceso = completo ? .completo : .gratis
-        pendiente = !guardado
-        if pendiente {
-            DispatchQueue.main.asyncAfter(deadline: .now() + espera) { [weak self] in self?.pendiente = false }
-        }
     }
 
     public var completo: Bool { acceso == .completo }
 
     public func fijar(_ nuevo: NivelAcceso) {
-        let aplicar = {
-            if self.acceso != nuevo { self.acceso = nuevo }
-            if self.pendiente { self.pendiente = false }
-        }
-        if Thread.isMainThread { aplicar() } else { DispatchQueue.main.async(execute: aplicar) }
+        guard nuevo != acceso else { return }
+        if Thread.isMainThread { acceso = nuevo } else { DispatchQueue.main.async { self.acceso = nuevo } }
     }
 
-    /// Mientras `pendiente`, todo se ve abierto (sin candados).
     public func abierto(_ bloque: BloqueAcceso, _ indice: Int) -> Bool {
-        pendiente || MapaAcceso.abierto(bloque, indice: indice, acceso: acceso)
+        MapaAcceso.abierto(bloque, indice: indice, acceso: acceso)
     }
 
     public func cuentoAbierto(_ id: String) -> Bool {
-        pendiente || MapaAcceso.cuentoAbierto(id, en: Biblioteca.catalogo.cuentos, acceso: acceso)
+        MapaAcceso.cuentoAbierto(id, en: Biblioteca.catalogo.cuentos, acceso: acceso)
     }
 
     /// Cuentos abiertos, en el orden del estante (para la Noche de cuentos).

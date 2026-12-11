@@ -39,45 +39,4 @@ final class AccesoTests: XCTestCase {
             XCTAssertEqual(abiertas, ["A", "B", "C", "D", "E"], "\(idioma)")
         }
     }
-
-    // MARK: Quien compró la 1.0 (AppTransaction.originalAppVersion = número de build)
-
-    func testReglaDeBuilds() {
-        XCTAssertEqual(CompradorAnterior.primerBuildGratis, 4)
-        XCTAssertTrue(CompradorAnterior.compro10(originalAppVersion: "1"))
-        XCTAssertTrue(CompradorAnterior.compro10(originalAppVersion: "2"))
-        XCTAssertTrue(CompradorAnterior.compro10(originalAppVersion: "3"))
-        XCTAssertFalse(CompradorAnterior.compro10(originalAppVersion: "4"))
-        XCTAssertFalse(CompradorAnterior.compro10(originalAppVersion: "12"))
-        // Sandbox y TestFlight: siempre "1.0" → no cuenta como comprador de la 1.0.
-        XCTAssertFalse(CompradorAnterior.compro10(originalAppVersion: "1.0"))
-        XCTAssertFalse(CompradorAnterior.compro10(originalAppVersion: ""))
-    }
-
-    func testElBuildDeEstaVersionEsElPrimeroGratis() {
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
-        XCTAssertEqual(build.flatMap(Int.init), CompradorAnterior.primerBuildGratis)
-    }
-
-    // MARK: Decisión de acceso
-
-    func testDecision() {
-        typealias D = DecisionAcceso
-        XCTAssertEqual(D.resolver(compra: false, app10: false, app10Guardado: nil).acceso, .gratis)
-        XCTAssertEqual(D.resolver(compra: true, app10: false, app10Guardado: nil).acceso, .completo)
-        XCTAssertEqual(D.resolver(compra: false, app10: true, app10Guardado: nil).acceso, .completo)
-        XCTAssertEqual(D.resolver(compra: false, app10: false, app10Guardado: nil, simular10: true).acceso, .completo)
-        // Se guarda lo que respondió AppTransaction.
-        XCTAssertEqual(D.resolver(compra: false, app10: true, app10Guardado: nil).app10Guardar, true)
-    }
-
-    /// Sin red o con AppTransaction fallando: vale la última respuesta guardada; nunca se le quita el acceso.
-    func testSinRedSeUsaLoGuardado() {
-        let r = DecisionAcceso.resolver(compra: false, app10: nil, app10Guardado: true)
-        XCTAssertEqual(r.acceso, .completo)
-        XCTAssertEqual(r.app10Guardar, true)
-        let nuevo = DecisionAcceso.resolver(compra: false, app10: nil, app10Guardado: nil)
-        XCTAssertEqual(nuevo.acceso, .gratis)
-        XCTAssertNil(nuevo.app10Guardar)
-    }
 }

@@ -10,10 +10,6 @@ import StoreKit
 public final class Tienda: ObservableObject {
     public static let compartida = Tienda()
     public static let productoId = "lunacuento_completo"
-    /// Guarda la última respuesta de `AppTransaction` (comprador de la 1.0).
-    public static let claveApp10 = "lc_acceso_app10"
-    /// Solo DEBUG: simula a quien compró la 1.0 (en sandbox `originalAppVersion` vale "1.0").
-    public static let claveSimular10 = "lc_debug_compro10"
 
     @Published public private(set) var producto: Product?
     @Published public private(set) var cargando = false
@@ -50,30 +46,19 @@ public final class Tienda: ObservableObject {
         }
     }
 
-    /// Revisa la compra y la regla de la 1.0, y publica el acceso.
+    /// El acceso completo viene solo de la compra `lunacuento_completo` (verificada y no revocada).
+    /// `currentEntitlements` es local: funciona sin red. Un reembolso vuelve a cerrar.
     public func actualizar() async {
         var compra = false
         for await resultado in Transaction.currentEntitlements {
             if case let .verified(t) = resultado, t.productID == Self.productoId, t.revocationDate == nil { compra = true }
         }
-        var app10: Bool?
-        do {
-            if case let .verified(t) = try await AppTransaction.shared {
-                app10 = CompradorAnterior.compro10(originalAppVersion: t.originalAppVersion)
-            }
-        } catch {
-            registro.info("AppTransaction no disponible: se usa lo guardado (\(error.localizedDescription, privacy: .public))")
-        }
-        var simular10 = false
         #if DEBUG
-        simular10 = defaults.bool(forKey: Self.claveSimular10)
         if defaults.string(forKey: "acceso") != nil { return } // capturas: acceso forzado por argumento
         #endif
-        let r = DecisionAcceso.resolver(compra: compra, app10: app10, app10Guardado: defaults.object(forKey: Self.claveApp10) as? Bool,
-                                        simular10: simular10)
-        if let g = r.app10Guardar { defaults.set(g, forKey: Self.claveApp10) }
-        defaults.set(r.acceso == .completo, forKey: EstadoAcceso.claveCompleto)
-        EstadoAcceso.compartido.fijar(r.acceso)
+        let acceso: NivelAcceso = compra ? .completo : .gratis
+        defaults.set(compra, forKey: EstadoAcceso.claveCompleto)
+        EstadoAcceso.compartido.fijar(acceso)
     }
 
     /// Compra con la acción de SwiftUI (`@Environment(\.purchase)`), que conoce la escena.
