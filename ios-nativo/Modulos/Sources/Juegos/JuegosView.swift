@@ -4,18 +4,19 @@ import Diseno
 
 /// Juegos de la pestaña "Juegos".
 public enum Juego: String, Hashable, CaseIterable {
-    case mates, comprension, memorice
+    case mates, comprension, memorice, letras
 
     public var titulo: String {
         switch self {
         case .mates: return T("Mates", "Math")
         case .comprension: return T("Comprensión", "Quiz")
         case .memorice: return T("Memorice", "Memory")
+        case .letras: return T("Letras", "Letters")
         }
     }
 }
 
-/// Pestaña Juegos: tarjetas grandes (Mates, Comprensión, Memorice). `ruta` permite abrir un juego desde Inicio.
+/// Pestaña Juegos: tarjetas grandes (Mates, Comprensión, Memorice, Letras). `ruta` permite abrir un juego desde Inicio.
 public struct JuegosRaizView: View {
     @Binding var ruta: [Juego]
     @Environment(\.horizontalSizeClass) private var clase
@@ -49,6 +50,7 @@ public struct JuegosRaizView: View {
                 case .mates: MatesRaizView()
                 case .comprension: ComprensionRaizView()
                 case .memorice: MemoriceRaizView()
+                case .letras: LetrasRaizView()
                 }
             }
         }
@@ -66,6 +68,7 @@ public struct JuegosRaizView: View {
                     case .mates: IlustracionMates()
                     case .comprension: IlustracionComprension()
                     case .memorice: IlustracionMemorice()
+                    case .letras: IlustracionLetras()
                     }
                 }
                 .aspectRatio(1.4, contentMode: .fit)
