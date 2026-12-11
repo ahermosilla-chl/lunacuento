@@ -189,6 +189,7 @@ public struct LectorView: View {
 
     private var iconosBarra: some View {
         HStack(spacing: 10) {
+            BotonFavorito(cuentoId: cuento.id)
             BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
             MenuPistas(enLector: true) // elegir pista (también en la noche de cuentos)
             BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))

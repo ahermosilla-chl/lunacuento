@@ -50,6 +50,7 @@ struct EstanteView: View {
     /// Alto de la barra de estado / isla (la cabecera ignora el área segura para que el cielo llegue arriba).
     @State private var margenSuperior: CGFloat = 50
     @State private var dormirAbierto = false
+    @State private var bibliotecaAbierta = false
     private var porFila: Int { regular ? 3 : 2 }
     /// Ancho de cada portada: reparte el ancho disponible (con tope) para que el estante llene la pantalla.
     private var anchoPortada: CGFloat {
@@ -133,12 +134,13 @@ struct EstanteView: View {
             HStack(spacing: 8) {
                 Spacer(minLength: 0)
                 botonNoche
+                botonBiblioteca
                 botonDormir
                 iconosAudio
             }
             VStack(alignment: .trailing, spacing: 8) {
                 iconosAudio
-                HStack(spacing: 8) { botonNoche; botonDormir }
+                HStack(spacing: 8) { botonNoche; botonBiblioteca; botonDormir }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
@@ -288,6 +290,25 @@ extension EstanteView {
     private func abrirNoche(_ id: String) { ruta.append(LectorDestino.prefijoNoche + id) }
 
     /// "Noche de cuentos": playlist en modo dormir desde el último cuento leído (o el primero).
+    /// Libros: abre Mi biblioteca (sigue leyendo, favoritos y leídos).
+    var botonBiblioteca: some View {
+        Button {
+            Sonidos.tocar(.click)
+            bibliotecaAbierta = true
+        } label: {
+            Image(systemName: "books.vertical.fill")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(Paleta.moonText)
+                .frame(width: 48, height: 48)
+                .background(Circle().fill(Paleta.night2))
+        }
+        .buttonStyle(PulsarEscala(sonido: nil))
+        .accessibilityLabel(L("library.title"))
+        .fullScreenCover(isPresented: $bibliotecaAbierta) {
+            MiBibliotecaView(nombre: nombre) { bibliotecaAbierta = false }
+        }
+    }
+
     /// Luna: abre los sonidos para dormir.
     var botonDormir: some View {
         Button {
