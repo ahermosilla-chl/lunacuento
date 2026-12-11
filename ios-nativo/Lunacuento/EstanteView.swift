@@ -1,4 +1,5 @@
 import SwiftUI
+import Dormir
 import Contenido
 import Diseno
 import Lector
@@ -48,6 +49,7 @@ struct EstanteView: View {
     private var regular: Bool { claseAncho == .regular }
     /// Alto de la barra de estado / isla (la cabecera ignora el área segura para que el cielo llegue arriba).
     @State private var margenSuperior: CGFloat = 50
+    @State private var dormirAbierto = false
     private var porFila: Int { regular ? 3 : 2 }
     /// Ancho de cada portada: reparte el ancho disponible (con tope) para que el estante llene la pantalla.
     private var anchoPortada: CGFloat {
@@ -131,11 +133,12 @@ struct EstanteView: View {
             HStack(spacing: 8) {
                 Spacer(minLength: 0)
                 botonNoche
+                botonDormir
                 iconosAudio
             }
             VStack(alignment: .trailing, spacing: 8) {
                 iconosAudio
-                botonNoche
+                HStack(spacing: 8) { botonNoche; botonDormir }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
@@ -285,6 +288,25 @@ extension EstanteView {
     private func abrirNoche(_ id: String) { ruta.append(LectorDestino.prefijoNoche + id) }
 
     /// "Noche de cuentos": playlist en modo dormir desde el último cuento leído (o el primero).
+    /// Luna: abre los sonidos para dormir.
+    var botonDormir: some View {
+        Button {
+            Sonidos.tocar(.click)
+            dormirAbierto = true
+        } label: {
+            Image(systemName: "moon.zzz.fill")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(Paleta.sunInk)
+                .frame(width: 48, height: 48)
+                .background(Circle().fill(Paleta.sun))
+        }
+        .buttonStyle(PulsarEscala(sonido: nil))
+        .accessibilityLabel(L("dormir.abrir"))
+        .fullScreenCover(isPresented: $dormirAbierto) {
+            DormirView(nombre: nombre) { dormirAbierto = false }
+        }
+    }
+
     var botonNoche: some View {
         Button {
             Sonidos.tocar(.click)
