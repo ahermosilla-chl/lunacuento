@@ -1,3 +1,4 @@
+import Juegos
 import SwiftUI
 import Contenido
 import Diseno
@@ -20,12 +21,15 @@ struct TableroPuzzleView: View {
         VStack(spacing: 0) {
             cabecera
             GeometryReader { geo in mundo(geo.size) }
+                .manitoGuia(.arrastrar(desde: UnitPoint(x: 0.5, y: 0.86), hasta: UnitPoint(x: 0.5, y: 0.35)),
+                            clave: "puzzle", activa: !modelo.celebrando)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(sustituir(L("puzzle.tablero"), ["t": modelo.imagen.titulo[idioma]]))
             barraInferior
         }
-        .background(Paleta.bg.ignoresSafeArea())
+        .background(FondoDecorado(.puzzle))
         .overlay { if modelo.celebrando { celebracion } }
+        .onAppear { VozJuegos.decir(VozJuegos.instruccionPuzzle) }
         .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog(L("puzzle.reiniciarPregunta"), isPresented: $preguntaReinicio, titleVisibility: .visible) {
             Button(L("puzzle.reiniciar"), role: .destructive) { withAnimation(movimiento) { modelo.reiniciar() } }

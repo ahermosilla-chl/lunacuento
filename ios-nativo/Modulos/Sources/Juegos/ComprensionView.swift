@@ -196,7 +196,7 @@ public struct ComprensionRaizView: View {
             .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
-        .background(Paleta.bg.ignoresSafeArea())
+        .background(FondoDecorado(.juegos))
         .onAppear(perform: cargar)
         .fullScreenCover(item: $jugando, onDismiss: cargar) { nivel in
             SesionPreguntasView(
@@ -237,6 +237,16 @@ public struct ComprensionRaizView: View {
             // iPad: tarjeta vertical para que el título use todo el ancho de la columna (antes se partía en 3 líneas).
             let disposicion = grande ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(spacing: 16))
             disposicion {
+                // Dibujo del nivel: se reconoce sin leer.
+                HStack(spacing: -10) {
+                    ForEach(Self.dibujosNivel(nivel), id: \.self) { r in
+                        if let ui = Ilustraciones.imagen(r) {
+                            Image(uiImage: ui).resizable().scaledToFit()
+                                .frame(width: grande ? 64 : 52, height: grande ? 64 : 52)
+                        }
+                    }
+                }
+                .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: T("Nivel \(nivel.rawValue)", "Level \(nivel.rawValue)"))
                         .font(.nunito(16, .extra))
@@ -268,6 +278,15 @@ public struct ComprensionRaizView: View {
             .shadow(color: Paleta.ink.opacity(0.12), radius: 12, y: 8)
         }
         .buttonStyle(PulsarEscala(sonido: nil))
+    }
+
+    /// Dibujos de cada nivel: animal y comida; casa y objeto; portada de un cuento.
+    static func dibujosNivel(_ n: NivelComprension) -> [String] {
+        switch n {
+        case .uno: return ["animal-conejo", "item-zanahoria"]
+        case .dos: return ["item-nido", "item-paraguas"]
+        case .tres: return ["portada-lampara-de-la-luna"]
+        }
     }
 }
 

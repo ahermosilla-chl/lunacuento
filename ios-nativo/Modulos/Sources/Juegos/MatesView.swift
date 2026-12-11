@@ -38,7 +38,7 @@ public struct MatesRaizView: View {
             .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
-        .background(Paleta.bg.ignoresSafeArea())
+        .background(FondoDecorado(.juegos))
         .onAppear(perform: cargar)
         .fullScreenCover(item: $jugando, onDismiss: cargar) { nivel in
             SesionPreguntasView(
