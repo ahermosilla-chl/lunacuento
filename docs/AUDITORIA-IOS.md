@@ -134,11 +134,17 @@ Se marca a medida que entran los PR del plan.
 - [x] Fondo claro decorado con un motivo por sección, con movimiento muy lento (quieto con "Reducir movimiento").
 - [x] Manito que enseña el gesto la primera vez y tras un rato sin actividad.
 - [x] Instrucción hablada al entrar a Memorice, Letras, Puzzle y Dibujo, y nombre hablado al tocar pestañas y tarjetas (voz grabada).
-- [ ] **Faltan los 79 clips** de `docs/ios/voz-1.2.md`: hasta que lleguen, no suena nada.
+- [x] Los 79 clips de `docs/ios/voz-1.2.md` (letras, instrucciones y secciones) están grabados (commit `4b65741`).
 - [x] Memorice y Letras empiezan en fácil; ninguna acción infantil queda solo con texto (las tarjetas de nivel de Comprensión ahora tienen dibujo).
-- [ ] *(verificar con la niña)* ¿Llega a cada juego y entiende qué hacer sin que nadie le lea?
+- [x] Probado con la niña: llega a cada juego y entiende qué hacer sin que nadie le lea (confirmado por el dueño, 10-dic).
+
+### Arreglos de la auditoría 1.2
+- [x] Dormir: reanudar, cambiar los minutos o cambiar el sonido ya no lo apaga. `sonarBucle()` estrena generación antes de `nodo.stop()`; tres pruebas con el motor real.
+- [x] `VozJuegos.decirYLuego` ignora los toques repetidos mientras espera: la acción ocurre una sola vez (con prueba).
+- [x] Al abrir un cuento o un juego con voz (Juegos, Puzzle, Dibujo), Hora de dormir se pausa si estaba sonando.
 
 ### Cierre de la 1.2
+- [x] Probado en iPhone (confirmado por el dueño, 10-dic).
 - [ ] Todo lo nuevo en iPhone y iPad, en vertical y en horizontal, claro y noche (capturas de CI con `[capturas]`).
 - [ ] Peso del `.app` medido: **43 MB** (Release sin firmar, 10-dic) frente a 37 MB del archivo de la 1.0 build 2. Supera el objetivo de +1 MB. Hay que ver si la diferencia es de la 1.2 o ya venía de la 1.1 (los clips de voz de Juegos suman 2,7 MB) y medirlo con un archivo comparable.
 - [x] Decisiones en `docs/ios/DECISIONES.md` y registro en `docs/ios/operaciones.md`.

@@ -1,11 +1,13 @@
 import SwiftUI
 import Contenido
 import Diseno
+import Dormir
 
 @main
 struct LunacuentoApp: App {
     init() {
         Fuentes.registrar()
+        PausaDormir.pausar = { MotorDormir.compartido.pausar() } // cuentos y juegos con voz la pausan
         #if DEBUG
         // Solo para CI: retrasa el primer cuadro para poder capturar la pantalla de arranque del sistema.
         let segundos = UserDefaults.standard.double(forKey: "retrasoArranque")

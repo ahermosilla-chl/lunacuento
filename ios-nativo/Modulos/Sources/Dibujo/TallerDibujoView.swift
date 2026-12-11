@@ -75,7 +75,7 @@ private struct ContenidoTaller: View {
         .background(FondoDecorado(.dibujo))
         // El toque del lienzo no llega a SwiftUI: la manito sale solo la primera vez.
         .manitoGuia(.tocar(UnitPoint(x: 0.5, y: 0.42)), clave: "dibujo", repetir: false)
-        .onAppear { VozJuegos.decir(VozJuegos.instruccionDibujo) }
+        .onAppear { PausaDormir.pausarSiSuena(); VozJuegos.decir(VozJuegos.instruccionDibujo) }
         // Pintando en horizontal la barra de pestañas estorba: se oculta (volver y acciones siguen arriba).
         .toolbar(apaisado ? .hidden : .automatic, for: .tabBar)
         .navigationTitle(modelo.lamina?.titulo ?? T("Papel libre", "Free paper"))

@@ -29,7 +29,7 @@ struct TableroPuzzleView: View {
         }
         .background(FondoDecorado(.puzzle))
         .overlay { if modelo.celebrando { celebracion } }
-        .onAppear { VozJuegos.decir(VozJuegos.instruccionPuzzle) }
+        .onAppear { PausaDormir.pausarSiSuena(); VozJuegos.decir(VozJuegos.instruccionPuzzle) }
         .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog(L("puzzle.reiniciarPregunta"), isPresented: $preguntaReinicio, titleVisibility: .visible) {
             Button(L("puzzle.reiniciar"), role: .destructive) { withAnimation(movimiento) { modelo.reiniciar() } }

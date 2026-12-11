@@ -25,11 +25,21 @@ public extension VozJuegos {
         lector.leer(clips: [clip], idioma: .actual)
     }
 
+    /// Hay una acción esperando a que termine su nombre: los toques repetidos se ignoran.
+    private(set) static var esperando = false
+
     /// Dice el nombre y luego hace la acción (como mucho 1,4 s después). Sin clip o sin sonido, enseguida.
+    /// Mientras espera, otros toques no hacen nada: la acción se ejecuta una sola vez.
     static func decirYLuego(_ clip: String, _ accion: @escaping () -> Void) {
+        guard !esperando else { return }
         let espera = Sonidos.activado ? min(lector.duracion(clips: [clip], idioma: .actual), 1.4) : 0
         decir(clip)
-        if espera <= 0 { accion() } else { DispatchQueue.main.asyncAfter(deadline: .now() + espera, execute: accion) }
+        if espera <= 0 { accion(); return }
+        esperando = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + espera) {
+            esperando = false
+            accion()
+        }
     }
 }
 

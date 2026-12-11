@@ -46,12 +46,13 @@ public struct JuegosRaizView: View {
             }
             .background(FondoDecorado(.juegos))
             .navigationDestination(for: Juego.self) { juego in
-                switch juego {
+                Group { switch juego {
                 case .mates: MatesRaizView()
                 case .comprension: ComprensionRaizView()
                 case .memorice: MemoriceRaizView()
                 case .letras: LetrasRaizView()
-                }
+                } }
+                .onAppear { PausaDormir.pausarSiSuena() } // juegos con voz: Dormir no suena encima
             }
         }
         .tint(Paleta.violetInk)

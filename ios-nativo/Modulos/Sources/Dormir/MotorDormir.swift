@@ -187,11 +187,14 @@ public final class MotorDormir: ObservableObject {
     /// acabar el último trozo se llama a `finalizar` (salvaguarda del temporizador).
     private func sonarBucle(_ b: AVAudioPCMBuffer) {
         guard sonando, motor.isRunning else { return }
+        // Generación nueva ANTES de `stop()`: `stop()` dispara los avisos de fin de los buffers viejos, y con
+        // la misma generación llamarían a `finalizar()` (al reanudar o cambiar minutos se apagaba el sonido).
+        generacion += 1
+        let gen = generacion
         nodo.stop()
         nodo.volume = 0 // el pulso lo sube con el fundido de entrada
         let largo = Int(b.frameLength)
         let plan = PlanBuffers.frames(restante: temporizador.restante(ahora: reloj()), tasa: SintesisDormir.tasa, largoBucle: largo)
-        let gen = generacion
         let alAcabar: AVAudioPlayerNodeCompletionHandler = { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self, gen == self.generacion, self.sonando else { return }
