@@ -1,10 +1,14 @@
 # Lunacuento
 
-> **Giro de plataforma:** la app pasa a ser **nativa SwiftUI para iPhone y iPad** (Cuentos, Puzzle y Dibujo). **Capacitor y Android quedan en pausa.** La web sigue como vitrina. El diseño, los cuentos, las ilustraciones y los tokens siguen vigentes. Especificación en `docs/ios/ESPECIFICACION.md`; auditoría en `docs/AUDITORIA-IOS.md`; código en `ios-nativo/` (fases F0–F5, un PR por fase). Sin RevenueCat ni SDK de terceros.
+> **Giro de plataforma:** la app pasa a ser **nativa SwiftUI para iPhone y iPad** (Cuentos, Puzzle y Dibujo). **Capacitor y Android quedan en pausa** (no son plan vigente). La web sigue como vitrina. El diseño, los cuentos, las ilustraciones y los tokens siguen vigentes. Especificación en `docs/ios/ESPECIFICACION.md`; auditoría en `docs/AUDITORIA-IOS.md`; código en `ios-nativo/` (fases F0–F5, un PR por fase). Sin RevenueCat ni SDK de terceros: StoreKit 2 directo.
 >
-> **Modelo iOS desde la 1.2 (decisión del dueño, 10-dic-2026): app gratis + compra única no consumible "Lunacuento completo"** (`lunacuento_completo`, US$4,99, Compartir en familia), con StoreKit 2 directo en el módulo `Compras` (sin RevenueCat ni SDK). Gratis: 2 primeros cuentos, Lluvia en Hora de dormir, Memorice fácil, Letras A–E, 1 puzzle por nivel, 3 láminas, Mates y Comprensión nivel 1; lo demás lleva candado suave → portón → pantalla de compra. El acceso completo viene solo de la compra (`Transaction.currentEntitlements`). La 1.0 de pago se retiró de revisión y nunca se vendió: la primera versión pública es la 1.2. El campo `premium` de `cuentos.json` sigue ignorado (manda el orden del estante). El producto y el precio en App Store Connect los crea el dueño. *(La 1.0, app de pago al descargar a US$4,99, nunca se publicó.)*
+> **Modelo vigente (decisión del dueño, 10-dic-2026): app GRATIS + compra única no consumible "Lunacuento completo"** (`lunacuento_completo`, US$4,99, con Compartir en familia y Restaurar compras), con StoreKit 2 directo en el módulo `Compras` (sin RevenueCat ni SDK). La compra solo se ve tras el portón para adultos.
+>
+> **Publicada en la App Store el 11-dic-2026** (1.2 build 5, etiqueta `v1.2-build5`): https://apps.apple.com/cl/app/lunacuento/id6845275845. Disponible en 147 países, sin la UE ni China.
+>
+> **Detalle del modelo:** Gratis: 2 primeros cuentos, Lluvia en Hora de dormir, Memorice fácil, Letras A–E, 1 puzzle por nivel, 3 láminas, Mates y Comprensión nivel 1; lo demás lleva candado suave → portón → pantalla de compra. El acceso completo viene solo de la compra (`Transaction.currentEntitlements`). La 1.0 de pago se retiró de revisión y nunca se vendió: la primera versión pública es la 1.2. El campo `premium` de `cuentos.json` sigue ignorado (manda el orden del estante). El producto y el precio en App Store Connect los gestiona el dueño. *(La 1.0 de pago se retiró de revisión antes de publicarse; no hay compradores anteriores.)*
 
-Web premium y bilingüe (español / inglés) de cuentos digitales para niños de 0 a 7 años. Cada cuento usa el nombre del niño o niña, se puede leer o escuchar con las palabras iluminándose, tiene modo dormir y un dibujo para colorear. Modelo vigente: **app de pago único de US$4,99 en la App Store** (todo incluido, nada bloqueado). *(El modelo anterior —app gratis con 2 cuentos + US$7,99 dentro de la app— ya no rige.)* La web es una **vitrina**: muestra la app, deja leer cuentos de muestra y lleva a la App Store; no cobra nada.
+Web premium y bilingüe (español / inglés) de cuentos digitales para niños de 0 a 7 años. Cada cuento usa el nombre del niño o niña, se puede leer o escuchar con las palabras iluminándose, tiene modo dormir y un dibujo para colorear. Modelo vigente: **app gratis en la App Store** con una parte abierta para empezar y una **compra única no consumible, "Lunacuento completo" (US$4,99)**, que abre todo (ver la nota de arriba). La web es una **vitrina**: muestra la app, deja leer cuentos de muestra y lleva a la App Store; no cobra nada.
 
 Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 
@@ -16,11 +20,11 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 ## Stack (decidido)
 
 - Next.js 15 (App Router, TypeScript). Sin Tailwind: CSS propio con tokens en `:root` (`src/app/globals.css`).
-- **Sitio 100 % estático** (`output: "export"`, carpeta `out/`) para empaquetarlo como app con **Capacitor** (iOS y Android). Sin middleware, sin rutas de servidor, sin cookies ni SSR. Todas las rutas se generan con `generateStaticParams`.
+- **Sitio 100 % estático** (`output: "export"`, carpeta `out/`), publicado en Vercel (lunacuento.vercel.app). Sin middleware, sin rutas de servidor, sin cookies ni SSR. Todas las rutas se generan con `generateStaticParams`.
 - Rutas por idioma: `/es/...` y `/en/...`; `/` redirige **en el cliente** según el idioma guardado o `navigator.languages`.
 - Todo local para poder leer sin conexión: ilustraciones en el repo, fuentes embebidas con `next/font` (nada de CDN obligatorio).
-- Monetización: **app de pago único de US$4,99 en la App Store**, sin compras dentro de la app ni RevenueCat (ver nota de arriba). **Sin Supabase ni Lemon Squeezy.**
-- La web (Vercel u otro hosting estático) es vitrina: un solo botón a la App Store (`src/lib/stores.ts`, app publicada el 11-dic-2026: https://apps.apple.com/cl/app/lunacuento/id6845275845). Sin Google Play (Android en pausa).
+- Monetización: **app gratis + compra única no consumible "Lunacuento completo" (`lunacuento_completo`, US$4,99)** con StoreKit 2 directo en la app iOS nativa: Restaurar compras (`AppStore.sync`) y Compartir en familia. Sin suscripciones, sin anuncios, sin RevenueCat ni SDK de terceros. La web no vende nada. **Sin Supabase ni Lemon Squeezy.**
+- La web (Vercel) es vitrina: un solo botón a la App Store (`src/lib/stores.ts`, app publicada el 11-dic-2026: https://apps.apple.com/cl/app/lunacuento/id6845275845). Sin Google Play (Android en pausa). Términos y Privacidad de la web (`/es|en/terminos/`, `/es|en/privacidad/`) son los que enlaza la app y App Store Connect.
 
 ## Referencias en el repo
 
@@ -33,8 +37,8 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 
 ## Fases
 
-1. **Web y lector** (prioridad): home vitrina, estante, lector-libro, colorear, planes (una sola tarjeta: la app completa · US$4,99 · pago único, con botón a la App Store, sin cobro), selector ES/EN. Compatible con exportación estática.
-2. **(En pausa; reemplazada por la app nativa iOS, ver `docs/ios/ESPECIFICACION.md`)** App con Capacitor + compras dentro de la app: empaquetar `out/` para iOS y Android, compra no consumible "Biblioteca completa", restaurar compras, bloqueo de cuentos `premium` sin compra.
+1. **Web y lector** (prioridad): home vitrina, estante, lector-libro, colorear, planes (una sola tarjeta: "Gratis para empezar · Lunacuento completo US$4,99, pago único", con botón a la App Store, sin cobro en la web), selector ES/EN. Compatible con exportación estática.
+2. **App nativa iOS (SwiftUI)**, que reemplazó al plan con Capacitor (Capacitor y Android en pausa). Ver `docs/ios/ESPECIFICACION.md`. La 1.2 (build 5) está publicada: app gratis + compra única "Lunacuento completo" con StoreKit 2, candados suaves, portón para adultos, Restaurar compras y Compartir en familia.
 3. **Imágenes**: ilustraciones definitivas con la API de OpenAI, **siempre modelo `gpt-image-2`**, con una guía de estilo única para que todos los cuentos se vean de la misma familia aunque los personajes cambien. Se guardan como archivos locales.
 4. **Voz**: narración con ElevenLabs usando el endpoint con timestamps para iluminar palabra por palabra. Hasta entonces, `speechSynthesis` del navegador como respaldo. Audios locales.
 5. **Contenido**: llegar a 10 cuentos para el lanzamiento.
@@ -99,26 +103,26 @@ Tokens (modo claro; el modo oscuro usa los mismos nombres en `globals.css`):
 
 ## Estructura de la experiencia
 
-- Navegación: **Inicio, Cuentos, Pintar, Mi biblioteca** (`/[lang]`, `/cuentos`, `/pintar`, `/biblioteca`). Header en escritorio/tablet, barra inferior en móvil, barra mínima en la app nativa. Páginas con `Shell`; el lector y la compra son pantallas completas sin navegación.
+- Navegación: **Inicio, Cuentos, Pintar, Mi biblioteca** (`/[lang]`, `/cuentos`, `/pintar`, `/biblioteca`). Header en escritorio/tablet, barra inferior en móvil, barra mínima en la app nativa. Páginas con `Shell`; el lector es pantalla completa sin navegación.
 - Inicio móvil (≤760 px): saludo "¡Hola, {n}!", dos accesos grandes ilustrados (`acceso-leer`, `acceso-pintar`), fila horizontal "Sigue leyendo" (solo con progreso), fila de portadas y barra inferior fija.
 - Inicio escritorio y tablet: **hero integrado** (`HeroStage`): "¡Elige un cuento! para {n}", filtros por tema y estante de portadas con volumen sobre la ilustración `hero-inicio` **a sangre completa** (`cover`, sin fundidos ni viñeta; alto ≈540–620 px; niño y zorro a la izquierda, castillo a la derecha; contenido centrado en vertical y empezando en `--stage-left`). Debajo: "Sigue leyendo" (solo con progreso), "Nuevos contenidos" (**solo si algún cuento tiene `isNew: true`**; hoy ninguno), miniaturas para pintar, planes y CTA final. No inventar novedades ni frases como "cuentos nuevos cada semana".
 - Taller de pintura (`/pintar`): dibujo grande al centro, paleta de círculos y barra de herramientas con íconos (pincel, relleno, goma, deshacer, rehacer; reiniciar y guardar arriba). Dos motores: **raster** (dibujos de línea generados, relleno **por píxeles** sobre zonas cerradas, `src/lib/raster-fill.ts`) y **SVG** (los 3 dibujos vectoriales de respaldo, por zonas). Un dibujo usa raster si su imagen está en el manifiesto. Exportar PNG solo en la web (en la app falta el plugin de compartir/archivos). Los dibujos raster no se pintan con teclado (los SVG sí). **No agregar botones que no funcionen.**
 - Mi biblioteca: sigue leyendo, favoritos, leídos y mis dibujos; estado vacío y esqueleto de carga.
-- Persistencia solo en `localStorage` del dispositivo: `lc_name` (nombre), `lc_library` (progreso, favoritos, leídos), `lc_paint` (dibujos pintados), `lc_lang`, `lc_biblioteca` (copia de la compra). Sin avatar, foto, campanita de notificaciones ni perfiles.
+- Persistencia solo en `localStorage` del dispositivo: `lc_name` (nombre), `lc_library` (progreso, favoritos, leídos), `lc_paint` (dibujos pintados), `lc_lang`. Sin avatar, foto, campanita de notificaciones ni perfiles.
 - Ilustraciones definitivas: `docs/guia-ilustracion.md` (estilo único) y `scripts/generar-ilustraciones.mjs` (se ejecuta en la Mac del dueño con `OPENAI_API_KEY` del entorno, siempre `gpt-image-2`, tope de gasto 8 US$ con contador). Salen a `public/ilustraciones/` + `manifest.json`; la web usa el manifiesto y, si falta una imagen, el placeholder vectorial marcado `ILUSTRACION-PENDIENTE` (`grep -rn ILUSTRACION-PENDIENTE src`). **No generar imágenes ni audio sin autorización**; nunca guardar la clave en el repo.
-- Portón para adultos y modo app nativa se mantienen: acciones sensibles solo detrás del portón; sin enlaces externos ni publicidad en las vistas infantiles. (Compras y `NEXT_PUBLIC_MODO_PRUEBA` se eliminaron con el modelo de pago único.)
+- Portón para adultos: en la app iOS, la compra, Restaurar compras, Ajustes y compartir dibujos van solo detrás del portón; sin enlaces externos ni publicidad en las vistas infantiles. La web no tiene compras (`NEXT_PUBLIC_MODO_PRUEBA` ya no existe).
 
 ## Datos y seguridad
 
-- Sin backend propio por ahora: no hay cuentas ni base de datos. El pago lo cobra la App Store al descargar; la app no valida compras.
+- Sin backend propio: no hay cuentas ni base de datos. La compra "Lunacuento completo" la cobra Apple y la app la verifica en el dispositivo con StoreKit 2 (`VerificationResult`, `Transaction.currentEntitlements`, `finish()`); la última decisión se guarda localmente (`lc_acceso_completo`). Un reembolso vuelve a cerrar el contenido.
 - Nunca guardar claves en el repo. Si una fase futura necesita variables, documentarlas en `.env.example` con valores vacíos.
 - El sitio debe funcionar completo (cuentos gratis, estante, colorear) sin conexión una vez cargado y sin ninguna variable de entorno.
 
 ## Privacidad (contenido infantil)
 
 - De los niños solo se guarda el nombre y su actividad en la app (cuento por el que van, favoritos, dibujos pintados), y todo en el dispositivo (`localStorage`). Nada de fotos, avatares, edad exacta ni datos sensibles; nada sale del dispositivo.
-- Las compras las hace el adulto con su cuenta de la tienda. Sin anuncios ni trackers de terceros.
-- Páginas de Privacidad y Términos (borrador) enlazadas en el footer.
+- La compra única la hace una persona adulta, tras el portón, con su cuenta de Apple; Apple la cobra y no vemos datos de pago. Se puede restaurar y compartir con la familia; los reembolsos los gestiona Apple. Sin anuncios ni trackers de terceros. La app solo se conecta con Apple para la compra.
+- Páginas de Privacidad y Términos enlazadas en el footer de la web y desde la pantalla de compra de la app.
 
 ## Contenido
 
