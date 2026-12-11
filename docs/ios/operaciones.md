@@ -41,6 +41,8 @@ En pausa hasta que exista Apple Developer. Ver `docs/ios/DECISIONES.md`.
 | 2026-12-10 | 1.2 · PR #17, #15, #16, #20 (PR 7), #21 (PR 8) | gate local OK; CI verde en #17 y #21 | pruebas de música más robustas; síntesis y motor de Dormir con fin garantizado |
 | 2026-12-10 | 1.2 · PR #22–#28 (PR 9, 10–11, 12, 13, 14, 3–4, 6, 5) | gate local OK por módulo; CI verde en `994e3cf` (PR 5) | Hora de dormir, Memorice, Letras, LienzoPencil en Diseno, Mi biblioteca, Ajustes. Las corridas intermedias se cancelaron por concurrencia (gana la última) |
 | 2026-12-10 | 1.2 · PR #29 (uso sin leer) | gate local OK | fondos decorados, manito, nombres e instrucciones hablados |
+| 2026-12-10 | 1.2 · PR #32–#36 (compra única, enlaces legales, voz "Puzle", build 5 sin regla de la 1.0, `.storekit` USA) | gate local OK (`compras,app` y módulos tocados) | acceso completo solo por la compra `lunacuento_completo` |
+| 2026-12-11 | **1.2 (5) · `fe7e247`, etiqueta `v1.2-build5`** | **aprobada por Apple y publicada el 11-dic-2026** | primera versión pública (la 1.0 de pago se retiró de revisión sin venderse). Ficha: https://apps.apple.com/cl/app/lunacuento/id6845275845 |
 
 ### Notas de la 1.2
 

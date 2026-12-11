@@ -62,7 +62,7 @@ npm run capturas                      # Playwright en 375, 768 y 1280 px
 
 Cualquier hosting estático sirve la carpeta `out/`. En Vercel el repo ya trae `vercel.json` (`npm run build`, salida `out/`, `trailingSlash`): importar el repo y listo.
 
-Antes de publicar, reemplazar en `src/lib/stores.ts` el marcador `[APP_STORE_URL]` por el enlace real. Mientras sea un marcador, el botón muestra un aviso de "muy pronto".
+El enlace a la App Store está en `src/lib/stores.ts` (app publicada el 11-dic-2026: https://apps.apple.com/cl/app/lunacuento/id6845275845).
 
 ## Estructura
 
