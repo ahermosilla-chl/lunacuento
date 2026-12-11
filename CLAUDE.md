@@ -20,7 +20,7 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 - Rutas por idioma: `/es/...` y `/en/...`; `/` redirige **en el cliente** según el idioma guardado o `navigator.languages`.
 - Todo local para poder leer sin conexión: ilustraciones en el repo, fuentes embebidas con `next/font` (nada de CDN obligatorio).
 - Monetización: **app de pago único de US$4,99 en la App Store**, sin compras dentro de la app ni RevenueCat (ver nota de arriba). **Sin Supabase ni Lemon Squeezy.**
-- La web (Vercel u otro hosting estático) es vitrina: un solo botón a la App Store (`src/lib/stores.ts`, marcador `[APP_STORE_URL]` hasta publicar). Sin Google Play (Android en pausa).
+- La web (Vercel u otro hosting estático) es vitrina: un solo botón a la App Store (`src/lib/stores.ts`, app publicada el 11-dic-2026: https://apps.apple.com/cl/app/lunacuento/id6845275845). Sin Google Play (Android en pausa).
 
 ## Referencias en el repo
 
