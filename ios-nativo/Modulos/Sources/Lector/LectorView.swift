@@ -111,6 +111,7 @@ public struct LectorView: View {
         }
         .onAppear {
             foco = true
+            PausaDormir.pausarSiSuena()
             UIApplication.shared.isIdleTimerDisabled = dormir
             atenuarBrillo(dormir)
             MusicaFondo.lector(true) // bucle de cuentos (en modo dormir, la sintetizada suave)

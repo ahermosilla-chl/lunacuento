@@ -148,4 +148,65 @@ extension DormirTests {
         XCTAssertTrue(m.terminado, "el último trozo programado debe cerrar el temporizador sin el pulso")
         XCTAssertFalse(m.sonando)
     }
+
+    // MARK: Reprogramar no apaga el sonido (auditoría 1.2)
+
+    /// Espera a que el motor programe un bucle nuevo (o hasta 20 s).
+    private func esperarBucle(_ m: MotorDormir, mas que: Int) {
+        let fin = Date().addingTimeInterval(20)
+        while Date() < fin, m.buffersProgramados <= que { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+    }
+
+    private func esperar(_ segundos: TimeInterval) {
+        RunLoop.main.run(until: Date().addingTimeInterval(segundos))
+    }
+
+    /// `sonarBucle` hace `nodo.stop()`, que dispara los avisos de fin de los buffers viejos: no deben
+    /// llamar a `finalizar()`.
+    func testPausarYReanudarSigueSonando() throws {
+        let m = MotorDormir.compartido
+        m.reiniciarParaPruebas()
+        defer { m.reiniciarParaPruebas() }
+        m.reproducirPrueba(.ruidoBlanco, segundos: 60)
+        esperarBucle(m, mas: 0)
+        try XCTSkipUnless(m.motorCorriendo, "El motor de audio no arrancó en este simulador")
+        m.pausar()
+        esperar(0.3)
+        let antes = m.buffersProgramados
+        m.reanudar()
+        esperarBucle(m, mas: antes)
+        esperar(2)
+        XCTAssertTrue(m.sonando, "al reanudar se apagó")
+        XCTAssertFalse(m.terminado)
+    }
+
+    func testCambiarMinutosSigueSonando() throws {
+        let m = MotorDormir.compartido
+        m.reiniciarParaPruebas()
+        defer { m.reiniciarParaPruebas() }
+        m.reproducirPrueba(.ruidoBlanco, segundos: 60)
+        esperarBucle(m, mas: 0)
+        try XCTSkipUnless(m.motorCorriendo, "El motor de audio no arrancó en este simulador")
+        let antes = m.buffersProgramados
+        m.cambiarMinutos(20)
+        esperarBucle(m, mas: antes)
+        esperar(2)
+        XCTAssertTrue(m.sonando, "al cambiar los minutos se apagó")
+        XCTAssertFalse(m.terminado)
+    }
+
+    func testCambiarSonidoSigueSonando() throws {
+        let m = MotorDormir.compartido
+        m.reiniciarParaPruebas()
+        defer { m.reiniciarParaPruebas() }
+        m.reproducirPrueba(.ruidoBlanco, segundos: 60)
+        esperarBucle(m, mas: 0)
+        try XCTSkipUnless(m.motorCorriendo, "El motor de audio no arrancó en este simulador")
+        let antes = m.buffersProgramados
+        m.cambiarSonido(.lluvia)
+        esperarBucle(m, mas: antes)
+        esperar(2)
+        XCTAssertTrue(m.sonando, "al cambiar el sonido se apagó")
+        XCTAssertFalse(m.terminado)
+    }
 }
