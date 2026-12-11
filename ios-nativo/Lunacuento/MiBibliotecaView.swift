@@ -8,6 +8,7 @@ struct MiBibliotecaView: View {
     let alCerrar: () -> Void
 
     @State private var ruta: [String] = []
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var ultimo: (cuento: Cuento, pagina: Int)?
     @State private var favoritos: [Cuento] = []
     @State private var leidos: [Cuento] = []
@@ -113,7 +114,9 @@ struct MiBibliotecaView: View {
 
     private func portada(_ c: Cuento) -> some View {
         let ancho: CGFloat = grande ? 170 : 128
+        let bloqueado = !acceso.cuentoAbierto(c.id)
         return Button {
+            if bloqueado { EstadoAcceso.tocarBloqueado(); return }
             Sonidos.tocar(.chispa)
             ruta.append(c.id)
         } label: {
@@ -128,6 +131,7 @@ struct MiBibliotecaView: View {
                 .frame(width: ancho, height: ancho * 1.4)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .shadow(color: Paleta.ink.opacity(0.15), radius: 8, y: 5)
+                .candado(bloqueado, etiqueta: EstadoAcceso.etiquetaBloqueado)
                 .matchedTransitionSource(id: c.id, in: espacio)
                 Text(verbatim: c.titulo[idioma])
                     .font(.nunito(15, .extra, relativoA: .subheadline))

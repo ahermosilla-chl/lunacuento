@@ -184,3 +184,14 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
   - El mismo clip no se repite dentro de 2 s (la tarjeta de Inicio y el cambio de pestaña).
 - **Nivel inicial:** Memorice y Letras siempre empiezan en fácil.
 - **Dependencias:** Puzzle y Dibujo dependen de Juegos, por `VozJuegos`.
+
+### Compra única "Lunacuento completo" (1.2, build 4)
+- **Dónde vive cada pieza.** El mapa de acceso (`MapaAcceso`, `EstadoAcceso`) está en Contenido, porque todos los módulos lo leen. StoreKit (`Tienda`, `CompraView`) está en el módulo nuevo `Compras`, que solo usa la app.
+- **Cómo se abre la compra.** El candado (`.candado`) y la presentación (`SolicitudCompra`, `.atenderCompra`) están en Diseno. Así Lector, Juegos, Puzzle, Dibujo y Dormir no dependen de Compras.
+- **Quién presenta el portón.** La pantalla de más arriba que esté a la vista: la raíz, u Hora de dormir, que se abre a pantalla completa encima. Si lo presentara la raíz, el portón quedaría tapado.
+- **Gratis = los primeros de cada lista**, en el orden en que la app los muestra. El campo `premium` de `cuentos.json` sigue ignorado. Las flechas de Letras recorren solo A–E.
+- **Comprador de la 1.0.** `originalAppVersion` es el `CFBundleVersion`, y los builds 1–3 cuentan como compra. En sandbox y TestFlight vale "1.0", que no es un entero y no cuenta. Sin red se usa la última respuesta guardada (`lc_acceso_app10`), y la última decisión (`lc_acceso_completo`) sirve para arrancar sin parpadeo de candados.
+- **La compra en sí.** `Transaction.currentEntitlements` es local y manda: un reembolso vuelve a cerrar. Se compra con la acción de SwiftUI `@Environment(\.purchase)`, que conoce la escena.
+- **Términos y Privacidad.** Aún no hay dominio publicado, así que se muestran como un resumen dentro de la app. Con `EnlacesLegales.sitio` pasan a ser enlaces a la web.
+- **En el iPhone.** Instalada con `iphone.sh` (sin Xcode), la app no usa el `.storekit` y muestra "no disponible" hasta que exista el producto en App Store Connect. Para comprar en local: Xcode → Run.
+

@@ -26,6 +26,7 @@ public struct DormirView: View {
     private let alCerrar: () -> Void
 
     @ObservedObject private var motor = MotorDormir.compartido
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var elegido: SonidoDormir = .lluvia
     @State private var minutos = 20
     @Environment(\.horizontalSizeClass) private var claseAncho
@@ -54,6 +55,7 @@ public struct DormirView: View {
             }
         }
         .animation(reducirMovimiento ? nil : .easeInOut(duration: 1.2), value: motor.terminado)
+        .atenderCompra(ingles: Idioma.actual == .en) // el candado de un sonido abre el portón aquí encima
         .onAppear {
             if let s = motor.sonido { elegido = s }
             minutos = motor.temporizador.minutos
@@ -157,7 +159,9 @@ public struct DormirView: View {
     private func tarjeta(_ s: SonidoDormir) -> some View {
         let activo = elegido == s
         let sonandoEste = motor.sonido == s && motor.sonando
+        let bloqueado = !acceso.abierto(.sonidosDormir, SonidoDormir.allCases.firstIndex(of: s) ?? 0)
         return Button {
+            if bloqueado { EstadoAcceso.tocarBloqueado(); return }
             Sonidos.tocar(.click)
             elegido = s
             if motor.sonido == nil {
@@ -183,6 +187,7 @@ public struct DormirView: View {
             .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(activo ? Paleta.night : Paleta.night2))
             .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(activo ? Paleta.sun : Color.clear, lineWidth: 3))
+            .candado(bloqueado, etiqueta: EstadoAcceso.etiquetaBloqueado)
         }
         .buttonStyle(PulsarEscala(sonido: nil))
         .accessibilityLabel(s.nombre)

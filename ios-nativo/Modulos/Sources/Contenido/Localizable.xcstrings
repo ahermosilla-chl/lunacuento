@@ -3638,6 +3638,380 @@
           }
         }
       }
+    },
+    "acceso.bloqueado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueado: se abre con Lunacuento completo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked: opens with Lunacuento complete"
+          }
+        }
+      }
+    },
+    "compra.comprar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar · {p}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy · {p}"
+          }
+        }
+      }
+    },
+    "compra.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo completar. Inténtalo de nuevo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong. Please try again."
+          }
+        }
+      }
+    },
+    "compra.incluyeCuentos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los 10 cuentos, con voz y modo dormir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 10 stories, with narration and sleep mode"
+          }
+        }
+      }
+    },
+    "compra.incluyeDormir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los 5 sonidos de Hora de dormir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 5 bedtime sounds"
+          }
+        }
+      }
+    },
+    "compra.incluyeJuegos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los niveles de Mates, Comprensión, Memorice y el alfabeto completo en Letras"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every level of Math, Quiz and Memory, and the whole alphabet in Letters"
+          }
+        }
+      }
+    },
+    "compra.incluyeLaminas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las láminas para pintar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every coloring page"
+          }
+        }
+      }
+    },
+    "compra.incluyePuzzles": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los puzzles, en todos los niveles"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every puzzle, at every level"
+          }
+        }
+      }
+    },
+    "compra.nadaQueRestaurar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No encontramos una compra con esta cuenta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't find a purchase for this account."
+          }
+        }
+      }
+    },
+    "compra.noDisponible": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra no está disponible ahora. Revisa la conexión e inténtalo más tarde."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase isn't available right now. Check your connection and try again later."
+          }
+        }
+      }
+    },
+    "compra.nota": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra la cobra Apple con tu cuenta. Compartir en familia incluido. Los reembolsos los gestiona Apple."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple charges the purchase to your account. Family Sharing included. Refunds are handled by Apple."
+          }
+        }
+      }
+    },
+    "compra.pagoUnico": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pago único. Sin suscripciones ni anuncios."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time purchase. No subscriptions, no ads."
+          }
+        }
+      }
+    },
+    "compra.pendiente": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra está pendiente de aprobación."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase is waiting for approval."
+          }
+        }
+      }
+    },
+    "compra.privacidad": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "compra.privacidadTexto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunacuento guarda solo el nombre del niño o la niña y su actividad (cuentos leídos, favoritos, dibujos), y todo queda en el dispositivo. Nada sale del dispositivo: sin cuentas, sin anuncios y sin rastreadores. La compra la procesa Apple; nunca vemos datos de pago."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunacuento only stores the child's name and their activity (stories read, favorites, drawings), and it all stays on the device. Nothing leaves the device: no accounts, no ads and no trackers. Apple processes the purchase; we never see payment details."
+          }
+        }
+      }
+    },
+    "compra.restaurada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra restaurada. ¡Todo abierto!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase restored. Everything is unlocked!"
+          }
+        }
+      }
+    },
+    "compra.restaurar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compras"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        }
+      }
+    },
+    "compra.subtitulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo Lunacuento, para siempre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of Lunacuento, forever."
+          }
+        }
+      }
+    },
+    "compra.terminos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Términos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "compra.terminosTexto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunacuento es gratis para empezar. Lunacuento completo es una compra única dentro de la app que abre todos los cuentos, sonidos, juegos, puzzles y láminas. La cobra Apple con la cuenta de la persona adulta; no es una suscripción. Se puede restaurar en otros dispositivos con la misma cuenta y se comparte con la familia. Los reembolsos los gestiona Apple. Quienes compraron la versión de pago anterior tienen todo incluido sin volver a pagar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunacuento is free to start. Lunacuento complete is a one-time in-app purchase that unlocks every story, sound, game, puzzle and coloring page. Apple charges it to the adult's account; it is not a subscription. It can be restored on other devices with the same account and is shared with your family. Refunds are handled by Apple. People who bought the earlier paid version get everything included without paying again."
+          }
+        }
+      }
+    },
+    "compra.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunacuento completo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunacuento complete"
+          }
+        }
+      }
+    },
+    "compra.yaTienes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya tienes Lunacuento completo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have Lunacuento complete"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

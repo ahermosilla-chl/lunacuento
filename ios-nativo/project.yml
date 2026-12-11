@@ -9,7 +9,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.2"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
 packages:
   Modulos:
     path: Modulos
@@ -34,6 +34,8 @@ targets:
         product: Juegos
       - package: Modulos
         product: Dormir
+      - package: Modulos
+        product: Compras
     info:
       path: Lunacuento/Info.plist
       properties:
@@ -71,6 +73,8 @@ targets:
     platform: iOS
     sources:
       - LunacuentoTests
+      - path: Configuracion/Lunacuento.storekit
+        buildPhase: resources
     dependencies:
       - target: Lunacuento
       - package: Modulos
@@ -87,6 +91,8 @@ targets:
         product: Juegos
       - package: Modulos
         product: Dormir
+      - package: Modulos
+        product: Compras
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
@@ -96,6 +102,9 @@ schemes:
     build:
       targets:
         Lunacuento: all
+    run:
+      # Compra local para probar desde Xcode (Product → Run): "lunacuento_completo", US$4,99.
+      storeKitConfiguration: Configuracion/Lunacuento.storekit
     test:
       targets:
         - LunacuentoTests

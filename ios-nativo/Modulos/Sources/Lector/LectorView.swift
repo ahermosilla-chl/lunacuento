@@ -399,7 +399,7 @@ public struct LectorView: View {
 
     /// Pasa al siguiente cuento (vuelve al primero al acabar la lista).
     private func siguienteCuento() {
-        guard noche, let sig = ColaNoche.siguiente(despues: cuento.id, en: Biblioteca.catalogo.cuentos) else { return }
+        guard noche, let sig = ColaNoche.siguiente(despues: cuento.id, en: EstadoAcceso.compartido.cuentosAbiertos) else { return }
         narrador.detener()
         cuento = sig
         estado = EstadoLibro(total: sig.paginas.count, indice: 0)

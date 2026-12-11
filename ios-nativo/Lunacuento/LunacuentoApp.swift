@@ -2,6 +2,7 @@ import SwiftUI
 import Contenido
 import Diseno
 import Dormir
+import Compras
 
 @main
 struct LunacuentoApp: App {
@@ -27,6 +28,12 @@ struct LunacuentoApp: App {
     var body: some Scene {
         WindowGroup {
             RaizView()
+                .task {
+                    // Compra única (StoreKit 2): candado → portón → pantalla de compra.
+                    EstadoAcceso.pedirCompra = { SolicitudCompra.compartida.pedir() }
+                    SolicitudCompra.vista = { AnyView(CompraView()) }
+                    Tienda.compartida.iniciar()
+                }
         }
     }
 }

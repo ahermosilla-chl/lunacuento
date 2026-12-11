@@ -74,6 +74,7 @@ struct InicioView: View {
 
     @Environment(\.horizontalSizeClass) private var claseAncho
     @State private var ruta: [String] = []
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var editando = false
     @State private var borrador = ""
     @State private var aviso: String?
@@ -475,7 +476,9 @@ struct InicioView: View {
 
     private func tarjetaSigueLeyendo(_ cuento: Cuento, pagina: Int) -> some View {
         let total = cuento.paginas.count
+        let bloqueado = !acceso.cuentoAbierto(cuento.id)
         return Button {
+            if bloqueado { EstadoAcceso.tocarBloqueado(); return }
             ruta.append(cuento.id)
         } label: {
             HStack(spacing: 14) {
@@ -518,6 +521,7 @@ struct InicioView: View {
             .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
             .shadow(color: Paleta.ink.opacity(0.18), radius: 14, x: 0, y: 8)
         }
+        .candado(bloqueado, etiqueta: EstadoAcceso.etiquetaBloqueado)
         .buttonStyle(PulsarEscala())
         .accessibilityLabel(
             L("continue.title") + ": " + cuento.titulo[idioma] + ". "

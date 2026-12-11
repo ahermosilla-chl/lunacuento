@@ -11,6 +11,7 @@
 # puzzle     | pruebas PuzzleTests (piezas, encaje, progreso)                  [F3]
 # juegos     | pruebas JuegosTests (sesión de preguntas, estrellas, Mates; en 1.2 también Memorice y Letras)
 # dormir     | pruebas DormirTests (síntesis, bucles, temporizador y fundido)  [1.2]
+# compras    | pruebas AccesoTests (mapa de acceso gratis, regla de builds de la 1.0, decisión)  [1.2]
 # app        | compila la app para simulador
 # web        | npm run lint y npm run build (solo si se tocó código web)
 set -euo pipefail
@@ -45,6 +46,7 @@ quiere dibujo && probar dibujo DibujoTests
 quiere puzzle && probar puzzle PuzzleTests
 quiere juegos && probar juegos JuegosTests
 quiere dormir && probar dormir DormirTests
+quiere compras && probar compras AccesoTests
 if quiere app; then
   echo "== app (compilación)"
   xcodebuild build -project Lunacuento.xcodeproj -scheme Lunacuento -sdk iphonesimulator \

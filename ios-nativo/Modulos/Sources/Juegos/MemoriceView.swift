@@ -13,6 +13,7 @@ public struct MemoriceRaizView: View {
     private let semilla: UInt64?
     @State private var tablero: TableroMemorice
     @State private var confeti = 0
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var aciertos = 0
     @State private var fallos = 0
     @State private var bloqueado = false
@@ -56,7 +57,9 @@ public struct MemoriceRaizView: View {
         HStack(spacing: 12) {
             ForEach(NivelMemorice.allCases) { n in
                 let activo = tablero.nivel == n
+                let bloqueado = !acceso.abierto(.nivelesMemorice, NivelMemorice.allCases.firstIndex(of: n) ?? 0)
                 Button {
+                    if bloqueado { EstadoAcceso.tocarBloqueado(); return }
                     Sonidos.tocar(.click)
                     nuevo(n)
                 } label: {
@@ -65,6 +68,7 @@ public struct MemoriceRaizView: View {
                         .foregroundStyle(activo ? Color.white : Paleta.violetInk)
                         .frame(width: 64, height: 56)
                         .background(Capsule().fill(activo ? Paleta.violet : Paleta.violetSoft))
+                        .candado(bloqueado, tamano: 24, etiqueta: EstadoAcceso.etiquetaBloqueado)
                 }
                 .buttonStyle(PulsarEscala(sonido: nil))
                 .accessibilityLabel(n.titulo + ", " + T("\(n.pares) parejas", "\(n.pares) pairs"))

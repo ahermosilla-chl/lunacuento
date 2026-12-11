@@ -218,6 +218,7 @@ a.bk:active { transform: translateY(-6px) rotate(-1deg); }
 .plan { background: var(--surface); border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-card); min-width: 0; }
 .plan.main { background: var(--night); color: var(--moon-text); box-shadow: 0 14px 30px -12px rgba(29, 26, 85, .6); }
 .plan h3 { font-size: 30px; }
+.plan-free { margin: 0 0 4px; font-weight: 800; font-size: 15px; color: var(--violet-ink); }
 .plan .price { font-family: var(--font-display); font-size: 48px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .plan .price small { font: 400 18px var(--font-body); color: var(--moon-muted); }
 .plan ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 18px; }

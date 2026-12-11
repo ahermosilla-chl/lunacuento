@@ -8,6 +8,7 @@ public struct MatesRaizView: View {
 
     @Environment(\.horizontalSizeClass) private var clase
     @State private var jugando: NivelMates?
+    @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var estrellas: [Int: Int] = [:]
     private let registro: RegistroEstrellas
 
@@ -74,8 +75,10 @@ public struct MatesRaizView: View {
     }
 
     private func tarjeta(_ nivel: NivelMates) -> some View {
+        let bloqueado = !acceso.abierto(.nivelesMates, NivelMates.allCases.firstIndex(of: nivel) ?? 0)
         let ganadas = estrellas[nivel.rawValue, default: 0]
         return Button {
+            if bloqueado { EstadoAcceso.tocarBloqueado(); return }
             Sonidos.tocar(.chispa)
             jugando = nivel
         } label: {
@@ -121,6 +124,7 @@ public struct MatesRaizView: View {
             .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Self.color(nivel)))
             .shadow(color: Paleta.ink.opacity(0.12), radius: 12, y: 8)
         }
+        .candado(bloqueado, tamano: 36, etiqueta: EstadoAcceso.etiquetaBloqueado)
         .buttonStyle(PulsarEscala(sonido: nil))
     }
 }
