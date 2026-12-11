@@ -9,7 +9,7 @@ import Dormir
 
 /// Pantallas que se pueden abrir directo con el argumento `-pantalla` (las capturas de CI lo usan).
 enum Pantalla: String {
-    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates, comprension, dormirsonidos, memorice, letras
+    case inicio, estante, lector, dormir, final, diseno, puzzle, puzzlejuego, dibujo, mates, comprension, dormirsonidos, memorice, letras, biblioteca
 
     static var inicial: Pantalla {
         UserDefaults.standard.string(forKey: "pantalla").flatMap(Pantalla.init(rawValue:)) ?? .inicio
@@ -147,6 +147,8 @@ struct RaizView: View {
             NavigationStack { MemoriceRaizView(semilla: 7) }
         case .letras:
             NavigationStack { LetrasRaizView(letraInicial: UserDefaults.standard.string(forKey: "letra")) }
+        case .biblioteca:
+            MiBibliotecaView(nombre: nombre) {}
         case .dormirsonidos:
             DormirView(nombre: nombre) {}
         }
