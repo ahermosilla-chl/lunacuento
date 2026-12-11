@@ -237,7 +237,7 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
   - el trazo invertido o el garabato no aprueban;
   - el trazo con ruido de ±5 % aprueba;
   - toda ilustración nombrada existe.
-- **`docs/ios/voz-letras.md`**: la lista final de clips de Letras.
+- **`docs/ios/voz-1.2.md`** (antes `voz-letras.md`): la lista final de clips de Letras, instrucciones y nombres de secciones.
   - Para cada clip: id, texto exacto en ES y en EN (por ejemplo "L de Luna" / "L for Luna") y nombre de archivo según la convención de `Juegos/Resources/Voz/{es,en}/<id>.m4a`.
   - Las letras sin palabra de los cuentos (Ñ, K, W, X…) llevan una palabra simple igual de corta (por ejemplo "K de koala"), sin ilustración.
   - Una prueba comprueba que cada letra tiene su id de clip en la lista.
@@ -253,7 +253,7 @@ Tabla de `gate.sh` (se actualiza en el PR 1):
 
 **PR 14 · "L de Luna" y la tarjeta en Juegos**
 - Tras trazar bien: tarjeta "L de Luna" con la ilustración del cuento y la palabra resaltada.
-- La palabra suena con `VozGrabada` y los clips de `docs/ios/voz-letras.md` (`Juegos/Resources/Voz/{es,en}`). Si falta un clip, no se lee nada y queda un log, como en Juegos. Sin `AVSpeechSynthesizer`.
+- La palabra suena con `VozGrabada` y los clips de `docs/ios/voz-1.2.md` (`Juegos/Resources/Voz/{es,en}`). Si falta un clip, no se lee nada y queda un log, como en Juegos. Sin `AVSpeechSynthesizer`.
 - Prueba: si los clips ya llegaron, cada letra tiene su clip en ES y en EN (como la prueba de clips de Mates y Comprensión).
 - `NivelLetras` (fácil, medio y difícil) cambia la tolerancia y las ayudas. Sin edad.
 - Selector de letras (abecedario en rejilla de botones de ≥44 pt) y progreso de letras trazadas.
