@@ -1,15 +1,12 @@
 /** Una palabra del texto de una página, lista para iluminarse durante la narración. */
-export type Word = { text: string; isName: boolean };
+export type Word = { text: string };
 
-/**
- * Divide el texto de una página en palabras y reemplaza {n} por el nombre.
- * Cada palabra que contiene el nombre se marca para destacarla.
- */
-export function tokenize(text: string, name: string): Word[] {
+/** Divide el texto de una página en palabras. */
+export function tokenize(text: string): Word[] {
   return text
     .split(/\s+/)
     .filter(Boolean)
-    .map((tok) => (tok.includes("{n}") ? { text: tok.split("{n}").join(name), isName: true } : { text: tok, isName: false }));
+    .map((tok) => ({ text: tok }));
 }
 
 /** Índice del primer carácter de cada palabra dentro de `words.join(" ")`, para el evento boundary. */
@@ -21,11 +18,6 @@ export function wordStarts(words: Word[]): number[] {
     pos += w.text.length + 1;
   }
   return starts;
-}
-
-/** Limpia el nombre ingresado: sin etiquetas, sin saltos, máximo 18 caracteres. */
-export function cleanName(v: string): string {
-  return v.replace(/[<>{}\n\r\t]/g, "").slice(0, 18);
 }
 
 /** Generador pseudoaleatorio determinista (mismo resultado en servidor y cliente). */

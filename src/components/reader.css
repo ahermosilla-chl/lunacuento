@@ -86,8 +86,6 @@
 .story-text { font-family: var(--font-display); font-weight: 500; font-size: clamp(17px, 3.2cqw, 36px); line-height: 1.5; color: var(--paper-fg); transition: font-size .3s; }
 .story-text .w { border-radius: 8px; padding: 0 .16em; margin: 0 -.16em; transition: background .12s, color .12s, box-shadow .12s; }
 .story-text .w.on { background: var(--hl); color: var(--hl-ink); box-shadow: 0 3px 0 var(--hl-shadow); }
-.story-text .nm { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.story-text .w.on.nm { text-decoration-color: transparent; }
 .end-actions { margin-top: 2.4cqw; display: flex; flex-wrap: wrap; gap: 12px; }
 .end-actions .btn { min-height: 48px; font-size: 16px; padding: 0 20px; }
 

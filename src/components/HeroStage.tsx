@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dict, Lang } from "@/lib/i18n";
-import { DEFAULT_NAME } from "@/lib/i18n";
-import { useKidName, setKidName, useRawKidName } from "@/lib/name-store";
 import { COMING_SOON, FILTERS, STORIES, VALUES, VALUES_SHORT, type ValueKey } from "@/lib/stories";
 import BookCard from "./BookCard";
 import IlluImg from "./IlluImg";
@@ -29,13 +27,11 @@ const SPARKLES: [number, number, number, number][] = [
 ];
 
 /**
- * Hero de escritorio y tablet: "¡Elige un cuento! para {nombre}", filtros y estante de portadas integrados sobre la ilustración.
+ * Hero de escritorio y tablet: "¡Elige un cuento!", filtros y estante de portadas integrados sobre la ilustración.
  * La ilustración vive en una caja centrada de proporción 3:2 y alto fijo (nunca se estira: a la izquierda y a la derecha el cielo
  * continúa con el color de los bordes). Capas de parallax suave (luna, nubes, destellos) con el mouse y el scroll.
  */
 export default function HeroStage({ lang, t }: { lang: Lang; t: Dict }) {
-  const raw = useRawKidName();
-  const name = useKidName(DEFAULT_NAME[lang]);
   const [filter, setFilter] = useState<Filter>("all");
   const match = (values: ValueKey[]) => filter === "all" || values.includes(filter);
   const list = STORIES.filter((s) => match(s.values));
@@ -110,22 +106,6 @@ export default function HeroStage({ lang, t }: { lang: Lang; t: Dict }) {
       <div className="wrap stage-body">
         <div className="stage-head">
           <h1 id="stage-title">{t.shelf.title}</h1>
-          <label className="stage-for" htmlFor="kid-name">
-            <span>{t.shelf.forLabel}</span>
-            <input
-              id="kid-name"
-              type="text"
-              autoComplete="off"
-              autoCapitalize="words"
-              spellCheck={false}
-              maxLength={18}
-              placeholder={DEFAULT_NAME[lang]}
-              value={raw}
-              onChange={(e) => setKidName(e.target.value)}
-              aria-label={t.hero.nameLabel}
-              size={Math.max(6, (raw || name).length + 1)}
-            />
-          </label>
           <div className="chips stage-chips" role="group" aria-label={t.shelf.filters}>
             {(["all", ...FILTERS] as Filter[]).map((k) => (
               <button key={k} type="button" className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>

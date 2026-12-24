@@ -10,23 +10,20 @@ export type LegalSection = { h: string; p: string; link?: { label: string; url: 
 
 const es = {
   meta: {
-    title: "Lunacuento · Cuentos con su nombre",
-    description: "Cuentos ilustrados para niños de 0 a 7 años, con su nombre, narración y modo dormir.",
+    title: "Lunacuento · Cuentos para dormir",
+    description: "Cuentos ilustrados para niños de 0 a 7 años, con narración, modo dormir y dibujos para pintar.",
   },
   nav: { home: "Inicio", stories: "Cuentos", paint: "Pintar", library: "Mi biblioteca", libraryShort: "Biblioteca", app: "Descarga la app", soundOn: "Sonido activado: apagar", soundOff: "Sonido apagado: activar", menu: "Menú principal", lang: "Idioma", skip: "Saltar al contenido" },
   hero: {
     eyebrow: "Para niños de 0 a 7 años",
-    hello: "¡Hola, {n}!",
-    title: ["Cuentos que llevan", "su nombre hasta", "la luna."],
+    title: ["Cuentos que", "acompañan", "hasta el sueño."],
     lede: "Escúchalos, léelos y coloréalos.",
-    nameLabel: "¿Cómo se llama tu peque?",
-    namePlaceholder: "Emilia",
     cta: "Leer un cuento",
-    bookLine: "Cuando la casa se quedó en silencio, {n} miró por la ventana…",
+    bookLine: "Cuando la casa se quedó en silencio, Nico miró por la ventana…",
   },
-  shelf: { title: "¡Elige un cuento!", forLabel: "para", note: "Toca un libro para abrirlo.", soon: "Pronto", open: "Abrir", all: "Todos", ages: "años", minutes: "min", more: "Ver todos los cuentos", ageFilter: "Filtrar por edad", ageGroups: ["Hasta 3 años", "4–5 años", "6–7 años"], forName: "para {n}", filters: "Filtrar por tema", empty: "Pronto habrá más cuentos de este tema." },
+  shelf: { title: "¡Elige un cuento!", note: "Toca un libro para abrirlo.", soon: "Pronto", open: "Abrir", all: "Todos", ages: "años", minutes: "min", more: "Ver todos los cuentos", ageFilter: "Filtrar por edad", ageGroups: ["Hasta 3 años", "4–5 años", "6–7 años"], filters: "Filtrar por tema", empty: "Pronto habrá más cuentos de este tema." },
   features: [
-    { title: "Con su nombre", text: "Tu peque es quien vive la aventura." },
+    { title: "Nico y sus amigos", text: "Diez cuentos tranquilos para antes de dormir." },
     { title: "Escucha y lee", text: "Las palabras se iluminan al narrar." },
     { title: "Modo dormir", text: "Luz tenue y se apaga sola." },
   ],
@@ -35,7 +32,7 @@ const es = {
     read: { title: "Leer cuentos", text: "Elige un libro" },
     paint: { title: "Pintar dibujos", text: "Toca y colorea" },
   },
-  mobile: { hi: "¡Hola!", change: "Cambiar nombre", done: "Listo", all: "Ver todos" },
+  mobile: { hi: "¡Hola!", all: "Ver todos" },
   continue: { title: "Sigue leyendo", page: "Página {a} de {b}", resume: "Seguir leyendo" },
   news: { title: "Nuevos contenidos", badge: "Nuevo" },
   library: {
@@ -48,9 +45,9 @@ const es = {
     sleep: "Modo dormir", timer: "Apagar en", close: "Cerrar", prev: "Atrás", next: "Siguiente", end: "Fin",
     listen: "Escuchar", pause: "Pausa", color: "Colorear", hint: "Desliza la página con el dedo",
     goodnight: "Buenas noches", tapBack: "Toca para volver", noVoice: "Este navegador no tiene voz; las palabras se iluminan solas.",
-    forName: "para {n}", closeBook: "Cerrar el libro", prevPage: "Página anterior", nextPage: "Página siguiente",
+    closeBook: "Cerrar el libro", prevPage: "Página anterior", nextPage: "Página siguiente",
     pageOf: "Página {a} de {b}", timerOff: "Sin apagar", timerMin: "Apagar en {m} min", sleepOn: "Salir del modo dormir",
-    again: "Leer otra vez", cover: "Tapa del cuento", favAdd: "Guardar en favoritos", favRemove: "Quitar de favoritos", toLibrary: "Volver a los cuentos", endMsg: "¡Terminaste el cuento, {n}!",
+    again: "Leer otra vez", cover: "Tapa del cuento", favAdd: "Guardar en favoritos", favRemove: "Quitar de favoritos", toLibrary: "Volver a los cuentos", endMsg: "¡Terminaste el cuento!",
   },
   coloring: {
     title: "¡A pintar!", studio: "Taller de pintura", clear: "Borrar", colors: "Colores", drawing: "Dibujo para colorear", pick: "Elige un dibujo", all: "Todos",
@@ -84,22 +81,22 @@ const es = {
   support: {
     title: "Soporte", path: "soporte", write: "Escríbenos:",
     faq: [
-      { q: "¿Cómo cambio el nombre?", a: "En la pantalla de inicio, toca el lápiz junto al saludo y escribe el nombre nuevo. Se guarda solo en este dispositivo." },
+      { q: "¿Cómo se llama el niño de los cuentos?", a: "Se llama Nico. Los cuentos ya no piden el nombre de tu peque: así, en la app, siempre se escuchan con la voz grabada." },
       { q: "¿Funciona sin conexión?", a: "Sí. Los cuentos, la voz, los puzzles y los dibujos vienen dentro de la app: no necesita internet." },
       { q: "¿Cómo reporto un problema?", a: "Escríbenos al correo de arriba. Cuéntanos qué pasó y el modelo de tu iPhone o iPad." },
     ],
   },
   legal: {
-    updated: "Última actualización: 10 de diciembre de 2026",
+    updated: "Última actualización: 24 de diciembre de 2026",
     back: "Volver al inicio",
     privacy: {
       title: "Privacidad",
       sections: [
-        { h: "Lo único que se guarda", p: "El nombre del niño o niña y su actividad: el cuento por el que va, sus favoritos y sus dibujos. Todo queda solo en el dispositivo. No tenemos servidores y nada de esto sale del dispositivo." },
+        { h: "Lo único que se guarda", p: "Solo la actividad del niño o niña: el cuento por el que va, sus favoritos y sus dibujos. No pedimos ni guardamos su nombre. Todo queda solo en el dispositivo. No tenemos servidores y nada de esto sale del dispositivo." },
         { h: "Lo que no hay", p: "Sin cuentas, sin anuncios, sin rastreadores, sin analítica y sin SDK de terceros. La app solo se conecta con Apple para la compra y no pide permisos (cámara, micrófono, ubicación, contactos ni fotos)." },
         { h: "Compartir un dibujo", p: "Solo una persona adulta puede compartir un dibujo, después de la pregunta para adultos. Lo envía ella con el menú de compartir del sistema, al destino que elija." },
         { h: "Pago", p: "La app es gratis para empezar. \"Lunacuento completo\" (US$4,99) es una compra única dentro de la app, detrás de la pregunta para adultos. La hace una persona adulta con su cuenta de Apple y la cobra Apple; no vemos datos de pago. Sin suscripciones ni anuncios." },
-        { h: "Esta web", p: "La web también guarda el nombre y la actividad solo en tu navegador. Como cualquier sitio, el servicio que la aloja (Vercel) puede registrar datos técnicos de acceso, como la dirección IP." },
+        { h: "Esta web", p: "La web guarda la actividad solo en tu navegador. Como cualquier sitio, el servicio que la aloja (Vercel) puede registrar datos técnicos de acceso, como la dirección IP." },
         { h: "Borrar los datos", p: "Desinstala la app o borra los datos del sitio en tu navegador." },
         { h: "Contacto", p: "{correo}" },
       ] as LegalSection[],
@@ -122,23 +119,20 @@ const es = {
 
 const en: typeof es = {
   meta: {
-    title: "Lunacuento · Stories with their name",
-    description: "Illustrated stories for kids ages 0 to 7, with their name, narration and a sleep mode.",
+    title: "Lunacuento · Bedtime stories",
+    description: "Illustrated stories for kids ages 0 to 7, with narration, a sleep mode and drawings to color.",
   },
   nav: { home: "Home", stories: "Stories", paint: "Paint", library: "My library", libraryShort: "Library", app: "Get the app", soundOn: "Sound on: turn off", soundOff: "Sound off: turn on", menu: "Main menu", lang: "Language", skip: "Skip to content" },
   hero: {
     eyebrow: "For kids ages 0 to 7",
-    hello: "Hi, {n}!",
-    title: ["Stories that carry", "their name all the", "way to the moon."],
+    title: ["Stories that", "tuck them in", "for the night."],
     lede: "Listen, read and color them.",
-    nameLabel: "What's your little one's name?",
-    namePlaceholder: "Emma",
     cta: "Read a story",
-    bookLine: "When the house went quiet, {n} looked out the window…",
+    bookLine: "When the house went quiet, Nico looked out the window…",
   },
-  shelf: { title: "Pick a story!", forLabel: "for", note: "Tap a book to open it.", soon: "Soon", open: "Open", all: "All", ages: "yrs", minutes: "min", more: "See all stories", ageFilter: "Filter by age", ageGroups: ["Up to 3 yrs", "4–5 yrs", "6–7 yrs"], forName: "for {n}", filters: "Filter by topic", empty: "More stories on this topic are coming soon." },
+  shelf: { title: "Pick a story!", note: "Tap a book to open it.", soon: "Soon", open: "Open", all: "All", ages: "yrs", minutes: "min", more: "See all stories", ageFilter: "Filter by age", ageGroups: ["Up to 3 yrs", "4–5 yrs", "6–7 yrs"], filters: "Filter by topic", empty: "More stories on this topic are coming soon." },
   features: [
-    { title: "With their name", text: "Your little one lives the adventure." },
+    { title: "Nico and friends", text: "Ten calm stories for bedtime." },
     { title: "Listen and read", text: "Words light up as it reads." },
     { title: "Sleep mode", text: "Dim light, and it turns itself off." },
   ],
@@ -147,7 +141,7 @@ const en: typeof es = {
     read: { title: "Read stories", text: "Pick a book" },
     paint: { title: "Paint pictures", text: "Tap and color" },
   },
-  mobile: { hi: "Hi!", change: "Change name", done: "Done", all: "See all" },
+  mobile: { hi: "Hi!", all: "See all" },
   continue: { title: "Keep reading", page: "Page {a} of {b}", resume: "Keep reading" },
   news: { title: "New content", badge: "New" },
   library: {
@@ -160,9 +154,9 @@ const en: typeof es = {
     sleep: "Sleep mode", timer: "Stop in", close: "Close", prev: "Back", next: "Next", end: "The end",
     listen: "Listen", pause: "Pause", color: "Color", hint: "Swipe the page with your finger",
     goodnight: "Good night", tapBack: "Tap to go back", noVoice: "This browser has no voice; words will light up on their own.",
-    forName: "for {n}", closeBook: "Close the book", prevPage: "Previous page", nextPage: "Next page",
+    closeBook: "Close the book", prevPage: "Previous page", nextPage: "Next page",
     pageOf: "Page {a} of {b}", timerOff: "Don't stop", timerMin: "Stop in {m} min", sleepOn: "Leave sleep mode",
-    again: "Read again", cover: "Story cover", favAdd: "Save to favorites", favRemove: "Remove from favorites", toLibrary: "Back to stories", endMsg: "You finished the story, {n}!",
+    again: "Read again", cover: "Story cover", favAdd: "Save to favorites", favRemove: "Remove from favorites", toLibrary: "Back to stories", endMsg: "You finished the story!",
   },
   coloring: {
     title: "Time to paint!", studio: "Paint studio", clear: "Clear", colors: "Colors", drawing: "Coloring page", pick: "Pick a drawing", all: "All",
@@ -196,22 +190,22 @@ const en: typeof es = {
   support: {
     title: "Support", path: "support", write: "Write to us:",
     faq: [
-      { q: "How do I change the name?", a: "On the home screen, tap the pencil next to the greeting and type the new name. It is saved only on this device." },
+      { q: "What is the name of the child in the stories?", a: "His name is Nico. The stories no longer ask for your little one's name, so in the app they always play with the recorded voice." },
       { q: "Does it work offline?", a: "Yes. The stories, the voice, the puzzles and the drawings are inside the app: no internet needed." },
       { q: "How do I report a problem?", a: "Write to the email above. Tell us what happened and your iPhone or iPad model." },
     ],
   },
   legal: {
-    updated: "Last updated: December 10, 2026",
+    updated: "Last updated: December 24, 2026",
     back: "Back to home",
     privacy: {
       title: "Privacy",
       sections: [
-        { h: "The only thing we keep", p: "The child's name and their activity: the story they are on, their favorites and their drawings. Everything stays on the device. We have no servers and none of this leaves the device." },
+        { h: "The only thing we keep", p: "Only the child's activity: the story they are on, their favorites and their drawings. We do not ask for or keep their name. Everything stays on the device. We have no servers and none of this leaves the device." },
         { h: "What there isn't", p: "No accounts, no ads, no trackers, no analytics and no third-party SDKs. The app only connects to Apple for the purchase and asks for no permissions (camera, microphone, location, contacts or photos)." },
         { h: "Sharing a drawing", p: "Only an adult can share a drawing, after the grown-ups question. They send it with the system share menu, to wherever they choose." },
         { h: "Payment", p: "The app is free to start. \"Lunacuento complete\" (US$4.99) is a one-time in-app purchase, behind the grown-ups question. An adult buys it with their Apple account and Apple charges for it; we never see payment details. No subscriptions and no ads." },
-        { h: "This website", p: "The website also keeps the name and activity only in your browser. Like any site, the service that hosts it (Vercel) may log technical access data, such as the IP address." },
+        { h: "This website", p: "The website keeps the activity only in your browser. Like any site, the service that hosts it (Vercel) may log technical access data, such as the IP address." },
         { h: "Deleting data", p: "Uninstall the app, or clear this site's data in your browser." },
         { h: "Contact", p: "{correo}" },
       ] as LegalSection[],
@@ -239,4 +233,3 @@ export function getDict(lang: Lang): Dict {
   return DICT[lang];
 }
 
-export const DEFAULT_NAME: Record<Lang, string> = { es: "Emilia", en: "Emma" };

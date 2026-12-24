@@ -3,10 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Dict, Lang } from "@/lib/i18n";
-import { DEFAULT_NAME } from "@/lib/i18n";
-import { useKidName } from "@/lib/name-store";
 import { COMING_SOON, FILTERS, VALUES, VALUES_SHORT, type Story, type ValueKey } from "@/lib/stories";
-import { fmt } from "@/lib/text";
 import BookCard from "./BookCard";
 
 type Filter = "all" | ValueKey;
@@ -22,7 +19,6 @@ function ageOverlaps(age: string, [lo, hi]: [number, number]) {
 export default function Shelf({ lang, t, stories, ageFilter, moreHref, as: Heading = "h2" }: { lang: Lang; t: Dict; stories: Story[]; ageFilter?: boolean; moreHref?: string; as?: "h1" | "h2" }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [age, setAge] = useState<number | null>(null);
-  const name = useKidName(DEFAULT_NAME[lang]);
   const match = (values: ValueKey[], ageStr: string) =>
     (filter === "all" || values.includes(filter)) && (age === null || ageOverlaps(ageStr, AGE_RANGES[age]));
   const list = stories.filter((s) => match(s.values, s.age));
@@ -34,7 +30,6 @@ export default function Shelf({ lang, t, stories, ageFilter, moreHref, as: Headi
         <div className="shelf-head">
           <Heading id="shelf-title" className="section-title">
             {t.shelf.title}
-            <span className="for">{fmt(t.shelf.forName, { n: name })}</span>
           </Heading>
           <div className="chips" role="group" aria-label={t.shelf.filters}>
             {(["all", ...FILTERS] as Filter[]).map((k) => (
