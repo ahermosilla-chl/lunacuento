@@ -35,8 +35,17 @@ final class ContenidoTests: XCTestCase {
         for p in c.pronto { XCTAssertNotNil(Ilustraciones.imagen(p.portada)) }
     }
 
-    func testPersonalizarReemplazaElNombre() {
-        XCTAssertEqual(personalizar("Hola, {n}. Buenas noches, {n}.", nombre: "Luz"), "Hola, Luz. Buenas noches, Luz.")
+    /// 1.3: el niño de los cuentos se llama Nico. Ningún texto lleva ya el marcador del nombre.
+    func testNingunCuentoLlevaElMarcadorDelNombre() {
+        for c in Biblioteca.catalogo.cuentos {
+            for idioma in Idioma.allCases {
+                XCTAssertFalse(c.titulo[idioma].contains("{n}"), c.id)
+                XCTAssertFalse(c.resumen[idioma].contains("{n}"), c.id)
+                for p in c.paginas { XCTAssertFalse(p.texto[idioma].contains("{n}"), c.id) }
+            }
+        }
+        let todo = Biblioteca.catalogo.cuentos.flatMap { c in c.paginas.map { $0.texto[.es] } }.joined(separator: " ")
+        XCTAssertTrue(todo.contains("Nico"))
     }
 
     func testTextosDeInterfazExisten() {
@@ -116,11 +125,18 @@ extension ContenidoTests {
         }
     }
 
-    func testLaNarracionGrabadaSoloSirveConElNombreGrabado() throws {
-        let c = try XCTUnwrap(Biblioteca.catalogo.cuentos.first { Narraciones.pagina(cuento: $0.id, idioma: .es, indice: 0) != nil })
-        let p = try XCTUnwrap(Narraciones.pagina(cuento: c.id, idioma: .es, indice: 0))
-        XCTAssertNotNil(Narraciones.pagina(cuento: c.id, idioma: .es, indice: 0, nombre: p.nombreGrabado))
-        XCTAssertNil(Narraciones.pagina(cuento: c.id, idioma: .es, indice: 0, nombre: "Luz"))
+    /// 1.3: la narración ya no depende de ningún nombre guardado (antes solo sonaba con "Emilia"/"Emma").
+    func testLaNarracionGrabadaNoDependeDelNombreGuardado() throws {
+        let ud = UserDefaults.standard
+        let anterior = ud.string(forKey: "nombre")
+        defer { ud.set(anterior, forKey: "nombre") }
+        for nombre in ["Luz", "Tomás", ""] {
+            ud.set(nombre, forKey: "nombre")
+            for c in Biblioteca.catalogo.cuentos {
+                XCTAssertNotNil(Narraciones.pagina(cuento: c.id, idioma: .es, indice: 0), c.id)
+                XCTAssertNotNil(Narraciones.pagina(cuento: c.id, idioma: .en, indice: 5), c.id)
+            }
+        }
         XCTAssertNil(Narraciones.pagina(cuento: "no-existe", idioma: .es, indice: 0))
     }
 
@@ -130,7 +146,7 @@ extension ContenidoTests {
         XCTAssertEqual(p.indicePalabra(en: p.palabras[0].inicio), 0)
         XCTAssertEqual(p.indicePalabra(en: p.palabras[1].inicio + 0.001), 1)
         // Las palabras grabadas coinciden en número con las del texto (se emparejan por orden).
-        let texto = personalizar(c.paginas[0].texto[.es], nombre: p.nombreGrabado)
+        let texto = c.paginas[0].texto[.es]
         XCTAssertEqual(texto.split(whereSeparator: \.isWhitespace).count, p.palabras.count)
     }
 }
@@ -147,12 +163,23 @@ extension ContenidoTests {
                     let p = Narraciones.pagina(cuento: c.id, idioma: idioma, indice: i)
                     XCTAssertNotNil(p, "\(c.id) \(idioma.rawValue)-\(i + 1)")
                     if let p {
-                        let texto = personalizar(c.paginas[i].texto[idioma], nombre: p.nombreGrabado)
-                        XCTAssertEqual(texto.split(whereSeparator: \.isWhitespace).count, p.palabras.count, "\(c.id) \(idioma.rawValue)-\(i + 1)")
+                        // Texto igual al audio: las palabras de la grabación son, una a una y en orden, las del texto
+                        // (comparadas sin puntuación ni mayúsculas; los tiempos vienen de la alineación de la grabación).
+                        let texto = c.paginas[i].texto[idioma]
+                        let delTexto = texto.split(whereSeparator: \.isWhitespace).map { Self.soloLetras(String($0)) }.filter { !$0.isEmpty }
+                        let delAudio = p.palabras.map { Self.soloLetras($0.palabra) }.filter { !$0.isEmpty }
+                        XCTAssertEqual(delTexto, delAudio, "\(c.id) \(idioma.rawValue)-\(i + 1)")
+                        XCTAssertNotNil(Narraciones.url(de: p), "\(c.id) \(idioma.rawValue)-\(i + 1): falta el audio")
+                        XCTAssertGreaterThan(p.duracion, 2, "\(c.id) \(idioma.rawValue)-\(i + 1)")
                     }
                 }
             }
         }
+    }
+
+    static func soloLetras(_ s: String) -> String {
+        s.lowercased().unicodeScalars.filter { CharacterSet.letters.contains($0) || CharacterSet.decimalDigits.contains($0) }
+            .map(String.init).joined()
     }
 
     func testUnaPaginaSinImagenUsaLaPortada() throws {

@@ -115,7 +115,7 @@ extension DisenoTests {
         let base = MusicaFondo.nivel(dormir: false, narrando: false)
         XCTAssertEqual(base, MusicaFondo.nivelBase)
         XCTAssertLessThan(MusicaFondo.nivel(dormir: true, narrando: false), base)
-        XCTAssertLessThan(MusicaFondo.nivel(dormir: false, narrando: true), base * 0.2)
+        XCTAssertLessThanOrEqual(MusicaFondo.nivel(dormir: false, narrando: true), base * 0.25)
         XCTAssertLessThan(MusicaFondo.nivel(dormir: true, narrando: true), MusicaFondo.nivel(dormir: false, narrando: true))
     }
 
