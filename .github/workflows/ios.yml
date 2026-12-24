@@ -81,13 +81,25 @@ jobs:
           du -sh "$APP"
           plutil -p "$APP/Info.plist" | head -40
 
+      # Con el simulador a medio arrancar, el servicio local de StoreKit no responde (SKInternalErrorDomain 3)
+      # y la prueba de compra queda esperando a la App Store real. Se espera al arranque completo.
+      - name: Arrancar el simulador de las pruebas
+        timeout-minutes: 10
+        run: |
+          UDID=$(echo "$IPHONE" | cut -f1)
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          sleep 20
+
       - name: Correr las pruebas
+        timeout-minutes: 30
         run: |
           set -o pipefail
           UDID=$(echo "$IPHONE" | cut -f1)
           xcodebuild test -project Lunacuento.xcodeproj -scheme Lunacuento \
             -destination "platform=iOS Simulator,id=$UDID" \
             -derivedDataPath build -resultBundlePath build/pruebas.xcresult \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 120 \
             CODE_SIGNING_ALLOWED=NO | tee pruebas.log | tail -60
 
       - name: Capturas del simulador
