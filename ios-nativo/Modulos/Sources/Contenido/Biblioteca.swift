@@ -23,11 +23,6 @@ public enum Biblioteca {
     }
 }
 
-/// Reemplaza {n} por el nombre del niño o niña.
-public func personalizar(_ texto: String, nombre: String) -> String {
-    texto.replacingOccurrences(of: "{n}", with: nombre)
-}
-
 /// Textos de la interfaz (String Catalog, español e inglés).
 public func L(_ clave: String) -> String {
     String(localized: String.LocalizationValue(clave), bundle: Bundle.module)

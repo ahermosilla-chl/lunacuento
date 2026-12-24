@@ -13,7 +13,7 @@ public enum OpcionTemporizador: CaseIterable, Equatable {
     }
 }
 
-/// Temporizador del modo dormir: 10 o 20 minutos, o ninguno.
+/// Temporizador de la nana del modo dormir: suena unos minutos y baja sola en el último.
 public struct TemporizadorDormir: Equatable {
     public let inicio: Date
     public let duracion: TimeInterval
@@ -22,6 +22,12 @@ public struct TemporizadorDormir: Equatable {
         guard let minutos = opcion.minutos else { return nil }
         self.inicio = inicio
         self.duracion = TimeInterval(minutos * 60)
+    }
+
+    /// Con los minutos elegidos en Ajustes.
+    public init(minutos: Int, inicio: Date = Date()) {
+        self.inicio = inicio
+        self.duracion = TimeInterval(max(1, minutos) * 60)
     }
 
     public func restante(ahora: Date = Date()) -> TimeInterval {

@@ -3,41 +3,51 @@ import SwiftUI
 import Contenido
 import Diseno
 
-/// Pantalla del lector: barra superior, libro, controles, modo dormir con temporizador y pantalla final.
+/// Pantalla del lector (1.3). Arriba solo hay dos botones: volver y la luna. La narración grabada empieza
+/// sola. La luna es el modo dormir: baja el brillo, lee el cuento sin música debajo, sigue con una nana
+/// y apaga la pantalla de la app; el audio continúa con el teléfono bloqueado.
+/// Al terminar de día: siguiente cuento a un toque, pintar o repetir (nada empieza solo).
 public struct LectorView: View {
-    /// Cuento en pantalla: cambia solo en la noche de cuentos (pasa al siguiente).
+    /// Cuento en pantalla: cambia al tocar "Siguiente cuento".
     @State private var cuento: Cuento
-    let nombre: String
-    private let nocheInicial: Bool
     let conApertura: Bool
+    /// Abre la lámina del cuento para pintar (lo resuelve la app). Sin él no hay botón "Pintar".
+    let alPintar: ((Cuento) -> Void)?
 
     @Environment(\.dismiss) private var cerrar
     @Environment(\.horizontalSizeClass) private var claseAncho
+    @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
     @StateObject private var narrador = NarradorVoz()
     @State private var estado: EstadoLibro
     @State private var solicitud: Direccion?
-    @State private var escuchando = false
+    @State private var escuchando: Bool
     @State private var rafaga = 0
     @State private var dormir: Bool
-    @State private var temporizador: TemporizadorDormir?
-    @State private var buenasNoches: Bool
-    /// Noche de cuentos: al terminar un cuento en modo dormir sigue el siguiente (bucle).
-    @State private var noche = false
+    /// Nana tras el cuento (modo dormir): cuánto le queda.
+    @State private var temporizadorNana: TemporizadorDormir?
+    @State private var nanaSonando = false
+    /// Pantalla "apagada": negro y brillo al mínimo; el teléfono puede bloquearse solo.
+    @State private var apagada = false
     @State private var brilloOriginal: CGFloat?
+    @State private var turno = 0
     @FocusState private var foco: Bool
 
     private let idioma = Idioma.actual
     private let reloj = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    public init(cuento: Cuento, nombre: String, paginaInicial: Int = 0, dormirInicial: Bool = false,
-                conApertura: Bool = true, buenasNochesInicial: Bool = false, nocheInicial: Bool = false) {
+    /// Segundos con "Buenas noches" a la vista antes de apagar la pantalla.
+    public static let segundosAntesDeApagar: TimeInterval = 12
+
+    public init(cuento: Cuento, paginaInicial: Int = 0, dormirInicial: Bool = false,
+                conApertura: Bool = true, alPintar: ((Cuento) -> Void)? = nil) {
         self._cuento = State(initialValue: cuento)
-        self.nocheInicial = nocheInicial
-        self.nombre = nombre
         self.conApertura = conApertura
-        self._estado = State(initialValue: EstadoLibro(total: cuento.paginas.count, indice: paginaInicial))
+        self.alPintar = alPintar
+        let inicial = EstadoLibro(total: cuento.paginas.count, indice: paginaInicial)
+        self._estado = State(initialValue: inicial)
         self._dormir = State(initialValue: dormirInicial)
-        self._buenasNoches = State(initialValue: buenasNochesInicial)
+        // La narración empieza sola, salvo con VoiceOver (hablarían dos voces a la vez).
+        self._escuchando = State(initialValue: !inicial.esFinal && !UIAccessibility.isVoiceOverRunning)
     }
 
     private var compacto: Bool { claseAncho == .compact }
@@ -45,27 +55,39 @@ public struct LectorView: View {
     public var body: some View {
         ZStack {
             fondo.ignoresSafeArea()
-            if estado.esFinal {
-                pantallaFinal
+            if estado.esFinal && dormir {
+                PantallaBuenasNoches(texto: L("reader.goodnight"), pista: L("reader.tapBack"),
+                                     compacto: compacto, alTocar: { cerrar() })
+                    .transition(.opacity)
             } else {
                 VStack(spacing: 0) {
                     barraSuperior
-                    LibroView(
-                        cuento: cuento, nombre: nombre, idioma: idioma, dormir: dormir,
-                        resaltado: escuchando ? narrador.rango : nil, conApertura: conApertura,
-                        estado: $estado, solicitud: $solicitud, alCambiar: alCambiarPagina
-                    )
-                    .id(cuento.id) // el siguiente cuento de la noche entra con su propia apertura
-                    .padding(.horizontal, 8)
-                    controles
+                    if estado.esFinal {
+                        pantallaFinal
+                    } else {
+                        LibroView(
+                            cuento: cuento, idioma: idioma, dormir: dormir,
+                            resaltado: narrador.rango, conApertura: conApertura,
+                            estado: $estado, solicitud: $solicitud, alCambiar: { alCambiarPagina(estado) }
+                        )
+                        .id(cuento.id) // el siguiente cuento entra con su propia apertura
+                        .padding(.horizontal, 8)
+                        controles
+                    }
                 }
             }
-            if buenasNoches {
-                pantallaBuenasNoches
+            if apagada {
+                Color.black.ignoresSafeArea()
+                    .contentShape(Rectangle())
+                    .onTapGesture { encenderPantalla() }
+                    .accessibilityLabel(L("reader.wake"))
+                    .accessibilityAddTraits(.isButton)
                     .transition(.opacity)
             }
         }
         .overlay { RafagaEstrellas(disparo: rafaga) }
+        .statusBarHidden(apagada)
+        .persistentSystemOverlays(apagada ? .hidden : .automatic)
         .focusable()
         .focused($foco)
         .focusEffectDisabled()
@@ -75,64 +97,50 @@ public struct LectorView: View {
             return .handled
         }
         .onReceive(reloj) { ahora in
-            guard let t = temporizador else { return }
-            if t.haTerminado(ahora: ahora) { terminarNoche(); return }
-            // Último minuto: la música y la voz bajan poco a poco.
-            let v = t.volumen(ahora: ahora)
-            if v < 1 {
-                MusicaFondo.atenuar(v, duracion: 0.9)
-                narrador.volumen = v
-            }
-        }
-        .onChange(of: dormir) { _, activo in
-            UIApplication.shared.isIdleTimerDisabled = activo || noche
-            atenuarBrillo(activo)
-            if !activo {
-                temporizador = nil
-                terminarModoNoche()
-                MusicaFondo.atenuar(1)
-                narrador.volumen = 1
-            }
-            MusicaFondo.modoDormir(activo) // más lenta y más baja
-            if !activo { temporizador = nil }
-            if escuchando { leer() }
+            guard let t = temporizadorNana else { return }
+            if t.haTerminado(ahora: ahora) { terminarNana(); return }
+            let v = t.volumen(ahora: ahora) // último minuto: la nana baja poco a poco
+            if v < 1 { MusicaFondo.atenuar(v, duracion: 0.9) }
         }
         .onChange(of: estado.indice) { _, nuevo in
             let almacen = AlmacenProgreso()
             if nuevo >= cuento.paginas.count {
-                if !noche { // de noche no hay fanfarria: solo sigue el próximo cuento
-                    Sonidos.reproducir(.celebrate)
-                    rafaga += 1
-                }
                 almacen.terminar(cuento: cuento.id)
             } else {
                 almacen.guardar(cuento: cuento.id, pagina: nuevo)
             }
         }
+        // Al salir de la app (o al bloquearse) el brillo vuelve al del usuario; al volver, se atenúa otra vez.
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            if let b = brilloOriginal { UIScreen.main.brightness = b }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            guard dormir, let b = brilloOriginal else { return }
+            UIScreen.main.brightness = apagada ? 0 : min(b, 0.25)
+        }
         .onAppear {
             foco = true
+            UIApplication.shared.isIdleTimerDisabled = true // la pantalla no se apaga a mitad del cuento
             PausaDormir.pausarSiSuena()
-            UIApplication.shared.isIdleTimerDisabled = dormir
-            atenuarBrillo(dormir)
-            MusicaFondo.lector(true) // bucle de cuentos (en modo dormir, la sintetizada suave)
-            MusicaFondo.modoDormir(dormir)
+            MusicaFondo.cuentoDeNoche(HoraNoche.es())
+            MusicaFondo.ambito(.lector)
             if estado.indice < cuento.paginas.count {
                 AlmacenProgreso().guardar(cuento: cuento.id, pagina: estado.indice)
             }
-            narrador.alTerminar = {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
-                    if escuchando { solicitud = .adelante }
-                }
+            narrador.alTerminar = { alTerminarPagina() }
+            if dormir { aplicarDormir(true) }
+            if estado.esFinal {
+                finDelCuento()
+            } else {
+                empezarALeer(tras: conApertura && !reducirMovimiento ? 2.6 : 0.6)
             }
-            if nocheInicial { iniciarNoche() }
         }
         .onDisappear {
+            turno += 1
             narrador.detener()
-            terminarModoNoche()
-            atenuarBrillo(false)
-            MusicaFondo.atenuar(1)
-            MusicaFondo.lector(false)
-            MusicaFondo.modoDormir(false)
+            aplicarDormir(false)
+            MusicaFondo.finDeCuento(false)
+            MusicaFondo.ambito(.inicio)
             MusicaFondo.ducking(false)
             UIApplication.shared.isIdleTimerDisabled = false
         }
@@ -152,111 +160,38 @@ public struct LectorView: View {
         }
     }
 
-    // MARK: Barra superior
+    // MARK: Barra superior: solo volver y la luna
 
-    /// iPad: una fila. iPhone: botones arriba y el título debajo, para que nada se aplaste.
-    /// Si los botones no caben con texto (iPhone chico o letra grande), quedan solo con ícono.
     private var barraSuperior: some View {
-        Group {
-            if compacto {
-                VStack(spacing: 6) {
-                    ViewThatFits(in: .horizontal) {
-                        filaBotones(conTexto: true)
-                        filaBotones(conTexto: false)
-                    }
-                    tituloCuento
-                }
-            } else {
-                HStack(spacing: 12) {
-                    botonVolver(conTexto: true)
-                    tituloCuento
-                    iconosBarra
-                    menuDormir(conTexto: true)
-                }
+        HStack {
+            Button {
+                cerrar()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 19, weight: .heavy))
+                    .foregroundStyle(Paleta.violetInk)
+                    .frame(width: 52, height: 52)
+                    .background(Circle().fill(Color.white))
             }
+            .buttonStyle(PulsarEscala())
+            .accessibilityLabel(L("reader.back"))
+            Spacer(minLength: 0)
+            Button {
+                alternarDormir()
+            } label: {
+                Image(systemName: "moon.fill")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(dormir ? Paleta.sunInk : Paleta.sun)
+                    .frame(width: 52, height: 52)
+                    .background(Circle().fill(dormir ? Paleta.sun : Paleta.night2))
+            }
+            .buttonStyle(PulsarEscala(sonido: nil))
+            .accessibilityLabel(dormir ? L("reader.sleepOn") : L("reader.sleep"))
+            .accessibilityHint(L("reader.sleepHint"))
+            .accessibilityAddTraits(dormir ? .isSelected : [])
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-    }
-
-    private func filaBotones(conTexto: Bool) -> some View {
-        HStack(spacing: 10) {
-            botonVolver(conTexto: conTexto)
-            Spacer(minLength: 0)
-            iconosBarra
-            menuDormir(conTexto: conTexto)
-        }
-    }
-
-    private var iconosBarra: some View {
-        HStack(spacing: 10) {
-            BotonFavorito(cuentoId: cuento.id)
-            BotonMusica(etiquetaActiva: L("musica.activada"), etiquetaApagada: L("musica.apagada"))
-            MenuPistas(enLector: true) // elegir pista (también en la noche de cuentos)
-            BotonSonido(etiquetaActivo: L("sonido.activado"), etiquetaApagado: L("sonido.apagado"))
-        }
-    }
-
-    private var tituloCuento: some View {
-        Text(verbatim: cuento.titulo[idioma])
-            .font(.baloo(compacto ? 20 : 24, .semi, relativoA: .title3))
-            .foregroundStyle(Paleta.moonText)
-            .lineLimit(compacto ? 2 : 1)
-            .multilineTextAlignment(.center)
-            .minimumScaleFactor(0.7)
-            .frame(maxWidth: .infinity)
-            .accessibilityAddTraits(.isHeader)
-    }
-
-    private func botonVolver(conTexto: Bool) -> some View {
-        Button {
-            cerrar()
-        } label: {
-            HStack(spacing: 6) {
-                Image(systemName: "chevron.left").font(.system(size: 15, weight: .bold))
-                if conTexto {
-                    Text(verbatim: L("nav.stories")).font(.nunito(16, .extra, relativoA: .callout))
-                        .lineLimit(1).fixedSize()
-                }
-            }
-            .foregroundStyle(Paleta.violetInk)
-            .padding(.horizontal, conTexto ? 16 : 0)
-            .frame(minWidth: 48, minHeight: 48)
-            .background(Capsule().fill(Color.white))
-        }
-        .buttonStyle(PulsarEscala())
-        .accessibilityLabel(L("reader.toLibrary"))
-    }
-
-    private func menuDormir(conTexto: Bool) -> some View {
-        Menu {
-            Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "10")) { activarDormir(.minutos10) }
-            Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "20")) { activarDormir(.minutos20) }
-            Button(L("reader.timerMin").replacingOccurrences(of: "{m}", with: "60")) { activarDormir(.minutos60) }
-            Button(L("reader.timerAllNight")) { activarDormir(.todaLaNoche) }
-            Divider()
-            Button {
-                iniciarNoche()
-            } label: {
-                Label(L("reader.storyNight"), systemImage: "moon.stars.fill")
-            }
-            if dormir {
-                Button(L("reader.sleepOn"), role: .destructive) { dormir = false }
-            }
-        } label: {
-            HStack(spacing: 6) {
-                Image(systemName: dormir ? "moon.zzz.fill" : "moon.fill").font(.system(size: 15, weight: .bold))
-                if conTexto {
-                    Text(verbatim: L("reader.sleepShort")).font(.nunito(16, .extra, relativoA: .callout))
-                        .lineLimit(1).fixedSize()
-                }
-            }
-            .foregroundStyle(dormir ? Paleta.sunInk : Paleta.moonText)
-            .padding(.horizontal, conTexto ? 16 : 0)
-            .frame(minWidth: 48, minHeight: 48)
-            .background(Capsule().fill(dormir ? Paleta.sun : Paleta.night2))
-        }
-        .accessibilityLabel(L("reader.sleep"))
     }
 
     // MARK: Controles
@@ -325,90 +260,277 @@ public struct LectorView: View {
         )
     }
 
-    // MARK: Pantallas
+    // MARK: Fin del cuento (de día): siguiente a un toque, pintar o repetir
+
+    private var siguiente: Cuento? {
+        let abiertos = EstadoAcceso.compartido.cuentosAbiertos
+        guard abiertos.count > 1 else { return nil }
+        return ColaNoche.siguiente(despues: cuento.id, en: abiertos)
+    }
 
     private var pantallaFinal: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            Text(verbatim: L("reader.endMsg").replacingOccurrences(of: "{n}", with: nombre))
-                .font(.baloo(compacto ? 34 : 46, .negrita, relativoA: .largeTitle))
-                .foregroundStyle(Paleta.moonText)
-                .multilineTextAlignment(.center)
-            BotonPildora(L("reader.again")) {
-                estado.reiniciar()
-                AlmacenProgreso().guardar(cuento: cuento.id, pagina: 0)
+        GeometryReader { geo in
+            let ancho = geo.size.width > geo.size.height
+            let lado = ancho ? min(geo.size.height * 0.62, 300) : min(geo.size.width * 0.5, geo.size.height * 0.36, 300)
+            let disposicion = ancho ? AnyLayout(HStackLayout(spacing: 36)) : AnyLayout(VStackLayout(spacing: 22))
+            disposicion {
+                if let sig = siguiente {
+                    Button {
+                        abrir(sig)
+                    } label: {
+                        VStack(spacing: 12) {
+                            portada(sig, ancho: lado)
+                            Text(verbatim: sig.titulo[idioma])
+                                .font(.baloo(compacto ? 22 : 28, .negrita, relativoA: .title2))
+                                .foregroundStyle(Paleta.moonText)
+                                .multilineTextAlignment(.center)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.7)
+                                .frame(maxWidth: lado * 1.5)
+                        }
+                    }
+                    .buttonStyle(PulsarEscala())
+                    .accessibilityLabel(L("reader.nextStory") + ": " + sig.titulo[idioma])
+                }
+                VStack(spacing: 14) {
+                    if alPintar != nil {
+                        botonFinal(L("reader.paint"), "paintbrush.pointed.fill", principal: siguiente == nil) {
+                            alPintar?(cuento)
+                        }
+                    }
+                    botonFinal(L("reader.againShort"), "arrow.counterclockwise", principal: false) {
+                        repetir()
+                    }
+                }
+                .frame(maxWidth: 300)
             }
-            Button {
-                cerrar()
-            } label: {
-                Text(verbatim: L("reader.toLibrary"))
-                    .font(.baloo(18, .semi, relativoA: .headline))
-                    .foregroundStyle(Paleta.moonText)
-                    .padding(.horizontal, 24)
-                    .frame(minHeight: 52)
-                    .overlay(Capsule().strokeBorder(Paleta.moonMuted, lineWidth: 2))
-            }
-            .buttonStyle(PulsarEscala())
-            Spacer()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .padding(24)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
     }
 
-    private var pantallaBuenasNoches: some View {
-        PantallaBuenasNoches(texto: L("reader.goodnight") + ", " + nombre, pista: L("reader.tapBack"),
-                             compacto: compacto, alTocar: { cerrar() })
+    private func portada(_ c: Cuento, ancho: CGFloat) -> some View {
+        ZStack {
+            if let ui = Ilustraciones.imagen(c.portada) {
+                Image(uiImage: ui).resizable().scaledToFill()
+            } else {
+                Color(hexTexto: c.color)
+            }
+        }
+        .frame(width: ancho, height: ancho * 1.3)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay {
+            Image(systemName: "play.fill")
+                .font(.system(size: ancho * 0.16, weight: .bold))
+                .foregroundStyle(Paleta.sunInk)
+                .frame(width: ancho * 0.4, height: ancho * 0.4)
+                .background(Circle().fill(Paleta.sun))
+                .shadow(color: .black.opacity(0.3), radius: 8, y: 4)
+        }
+        .shadow(color: .black.opacity(0.35), radius: 14, y: 10)
     }
 
-    // MARK: Acciones
+    private func botonFinal(_ titulo: String, _ simbolo: String, principal: Bool, accion: @escaping () -> Void) -> some View {
+        Button(action: accion) {
+            HStack(spacing: 10) {
+                Image(systemName: simbolo).font(.system(size: 18, weight: .bold))
+                Text(verbatim: titulo).font(.baloo(21, .semi, relativoA: .headline))
+            }
+            .foregroundStyle(principal ? Paleta.sunInk : Paleta.moonText)
+            .frame(maxWidth: .infinity, minHeight: 58)
+            .background(Capsule().fill(principal ? Paleta.sun : Paleta.night2))
+        }
+        .buttonStyle(PulsarEscala())
+    }
+
+    // MARK: Leer
 
     private func pedir(_ direccion: Direccion) {
         if estado.puede(direccion) { solicitud = direccion }
     }
 
-    private func activarDormir(_ opcion: OpcionTemporizador) {
-        Sonidos.reproducir(.whoosh)
-        temporizador = TemporizadorDormir(opcion: opcion)
-        dormir = true
-    }
-
-    // MARK: Noche de cuentos
-
-    /// Empieza la playlist desde este cuento, en modo dormir y con 60 min por defecto.
-    private func iniciarNoche() {
-        noche = true
-        temporizador = TemporizadorDormir(opcion: ColaNoche.temporizadorPorDefecto)
-        dormir = true
-        UIApplication.shared.isIdleTimerDisabled = true
-        MusicaFondo.mantenerEnFondo(true)
-        ReproduccionRemota.compartida.activar(titulo: cuento.titulo[idioma], alternar: {
-            alternarEscuchar()
-            ReproduccionRemota.compartida.titular(cuento.titulo[idioma], sonando: escuchando)
-        }, siguiente: { siguienteCuento() })
-        if !escuchando {
-            escuchando = true
-            leer()
+    /// Empieza a leer tras la apertura del libro (si nadie pausó o cambió de cuento mientras tanto).
+    private func empezarALeer(tras segundos: TimeInterval) {
+        turno += 1
+        let mio = turno
+        let id = cuento.id
+        DispatchQueue.main.asyncAfter(deadline: .now() + segundos) {
+            guard mio == turno, escuchando, cuento.id == id, !narrador.hablando else { return }
+            leer(estado.indice)
         }
     }
 
-    private func terminarModoNoche() {
-        guard noche else { return }
-        noche = false
+    private func leer(_ indice: Int) {
+        guard indice < cuento.paginas.count else { return }
+        let texto = cuento.paginas[indice].texto[idioma]
+        let grabacion = Narraciones.pagina(cuento: cuento.id, idioma: idioma, indice: indice)
+        if !narrador.hablar(texto, lento: dormir, grabacion: grabacion) { escuchando = false }
+        if dormir { ReproduccionRemota.compartida.titular(cuento.titulo[idioma], sonando: true) }
+    }
+
+    private func alternarEscuchar() {
+        if escuchando {
+            escuchando = false
+            turno += 1
+            narrador.pausar()
+        } else {
+            escuchando = true
+            if !narrador.reanudar() { leer(estado.indice) }
+        }
+        if dormir { ReproduccionRemota.compartida.titular(cuento.titulo[idioma], sonando: escuchando) }
+    }
+
+    /// La voz terminó la página: pasa sola. Con la pantalla bloqueada o apagada no hay animación que
+    /// esperar, así que el estado avanza directo (el audio no depende de que la vista se dibuje).
+    private func alTerminarPagina() {
+        // Bloqueado o con la pantalla apagada: la página siguiente empieza de inmediato, sin hueco de
+        // silencio (un hueco sin audio en segundo plano puede hacer que el sistema suspenda la app).
+        if UIApplication.shared.applicationState != .active || apagada {
+            guard escuchando else { return }
+            avanzarSinAnimacion()
+            return
+        }
+        let mio = turno
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            guard mio == turno, escuchando else { return }
+            if UIApplication.shared.applicationState == .active, !apagada {
+                solicitud = .adelante
+            } else {
+                avanzarSinAnimacion()
+            }
+        }
+    }
+
+    private func avanzarSinAnimacion() {
+        var nuevo = estado
+        nuevo.avanzar()
+        estado = nuevo
+        alCambiarPagina(nuevo)
+    }
+
+    private func alCambiarPagina(_ nuevo: EstadoLibro) {
+        if nuevo.esFinal {
+            finDelCuento()
+        } else if escuchando {
+            leer(nuevo.indice)
+        } else {
+            narrador.detener()
+        }
+    }
+
+    private func finDelCuento() {
+        escuchando = false
+        turno += 1
+        narrador.detener()
+        if dormir {
+            empezarNana()
+        } else {
+            Sonidos.reproducir(.celebrate)
+            rafaga += 1
+            MusicaFondo.finDeCuento(true)
+        }
+    }
+
+    private func repetir() {
+        MusicaFondo.finDeCuento(false)
+        estado.reiniciar()
+        AlmacenProgreso().guardar(cuento: cuento.id, pagina: 0)
+        escuchando = !UIAccessibility.isVoiceOverRunning
+        empezarALeer(tras: 0.6)
+    }
+
+    private func abrir(_ otro: Cuento) {
+        MusicaFondo.finDeCuento(false)
+        narrador.detener()
+        cuento = otro
+        estado = EstadoLibro(total: otro.paginas.count, indice: 0)
+        escuchando = !UIAccessibility.isVoiceOverRunning
+        empezarALeer(tras: conApertura && !reducirMovimiento ? 2.6 : 0.6)
+    }
+
+    // MARK: Dormir (la luna)
+
+    private func alternarDormir() {
+        Sonidos.reproducir(.whoosh)
+        dormir.toggle()
+        aplicarDormir(dormir)
+        if dormir, estado.esFinal { empezarNana() }
+    }
+
+    /// Entra o sale del modo dormir: brillo, velocidad de la voz, música callada bajo la voz, audio con la
+    /// pantalla bloqueada y controles en la pantalla bloqueada.
+    private func aplicarDormir(_ activo: Bool) {
+        atenuarBrillo(activo)
+        narrador.lento(activo)
+        MusicaFondo.modoDormir(activo)
+        MusicaFondo.mantenerEnFondo(activo)
+        if activo {
+            MusicaFondo.finDeCuento(false)
+            MusicaFondo.callar(true) // sin música bajo la voz: la nana entra al terminar el cuento
+            UIApplication.shared.isIdleTimerDisabled = true
+            ReproduccionRemota.compartida.activar(titulo: cuento.titulo[idioma], alternar: { alternarDesdeBloqueo() })
+            ReproduccionRemota.compartida.titular(cuento.titulo[idioma], sonando: escuchando)
+        } else {
+            temporizadorNana = nil
+            nanaSonando = false
+            apagada = false
+            MusicaFondo.nana(false)
+            MusicaFondo.callar(false)
+            MusicaFondo.atenuar(1)
+            UIApplication.shared.isIdleTimerDisabled = true
+            ReproduccionRemota.compartida.desactivar()
+        }
+    }
+
+    /// Botón de pausa de la pantalla bloqueada: pausa la voz o, si ya suena la nana, la nana.
+    private func alternarDesdeBloqueo() {
+        if temporizadorNana != nil {
+            nanaSonando.toggle()
+            MusicaFondo.callar(!nanaSonando)
+            ReproduccionRemota.compartida.titular(L("reader.nana"), sonando: nanaSonando)
+        } else {
+            alternarEscuchar()
+        }
+    }
+
+    /// Fin del cuento en modo dormir: se enciende la luna de esta noche, entra la nana y, tras unos
+    /// segundos con "Buenas noches", la pantalla se apaga y el teléfono puede bloquearse solo.
+    private func empezarNana() {
+        TreintaLunas().registrar()
+        temporizadorNana = TemporizadorDormir(minutos: AjustesDormir.minutosNana())
+        nanaSonando = true
+        MusicaFondo.atenuar(1, duracion: 0.1)
+        MusicaFondo.nana(true)
+        ReproduccionRemota.compartida.titular(L("reader.nana"), sonando: true)
+        programarApagado()
+    }
+
+    private func programarApagado() {
+        turno += 1
+        let mio = turno
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.segundosAntesDeApagar) {
+            guard mio == turno, dormir, estado.esFinal else { return }
+            withAnimation(.easeInOut(duration: 1.5)) { apagada = true }
+            UIScreen.main.brightness = 0
+            UIApplication.shared.isIdleTimerDisabled = false // el teléfono se bloquea solo; la nana sigue
+        }
+    }
+
+    private func encenderPantalla() {
+        withAnimation(.easeInOut(duration: 0.4)) { apagada = false }
+        UIApplication.shared.isIdleTimerDisabled = true
+        atenuarBrillo(true)
+        if temporizadorNana != nil { programarApagado() }
+    }
+
+    private func terminarNana() {
+        temporizadorNana = nil
+        nanaSonando = false
+        MusicaFondo.nana(false)
+        MusicaFondo.callar(true)
         MusicaFondo.mantenerEnFondo(false)
         ReproduccionRemota.compartida.desactivar()
-    }
-
-    /// Pasa al siguiente cuento (vuelve al primero al acabar la lista).
-    private func siguienteCuento() {
-        guard noche, let sig = ColaNoche.siguiente(despues: cuento.id, en: EstadoAcceso.compartido.cuentosAbiertos) else { return }
-        narrador.detener()
-        cuento = sig
-        estado = EstadoLibro(total: sig.paginas.count, indice: 0)
-        ReproduccionRemota.compartida.titular(sig.titulo[idioma], sonando: true)
-        escuchando = true
-        // Deja terminar la apertura del libro antes de leer.
-        DispatchQueue.main.asyncAfter(deadline: .now() + (conApertura ? 2.6 : 0.3)) {
-            if noche, escuchando, estado.indice == 0, cuento.id == sig.id { leer() }
-        }
     }
 
     /// Modo dormir: el brillo baja; al salir vuelve al de antes.
@@ -416,54 +538,10 @@ public struct LectorView: View {
         let pantalla = UIScreen.main
         if activo {
             if brilloOriginal == nil { brilloOriginal = pantalla.brightness }
-            pantalla.brightness = min(brilloOriginal ?? 0.3, 0.3)
+            pantalla.brightness = min(brilloOriginal ?? 0.25, 0.25)
         } else if let b = brilloOriginal {
             pantalla.brightness = b
             brilloOriginal = nil
-        }
-    }
-
-    private func terminarNoche() {
-        terminarModoNoche()
-        temporizador = nil
-        narrador.detener()
-        escuchando = false
-        withAnimation(.easeInOut(duration: 0.8)) { buenasNoches = true }
-    }
-
-    private func alternarEscuchar() {
-        if escuchando {
-            escuchando = false
-            narrador.detener()
-        } else {
-            escuchando = true
-            leer()
-        }
-    }
-
-    private func leer() {
-        guard estado.indice < cuento.paginas.count else { return }
-        let texto = personalizar(cuento.paginas[estado.indice].texto[idioma], nombre: nombre)
-        // Voz grabada si existe para este cuento, idioma y página y el nombre es el de la grabación.
-        let grabacion = Narraciones.pagina(cuento: cuento.id, idioma: idioma, indice: estado.indice, nombre: nombre)
-        narrador.hablar(texto, idioma: idioma, lento: dormir, grabacion: grabacion)
-    }
-
-    private func alCambiarPagina() {
-        if estado.esFinal, noche, dormir {
-            // Noche de cuentos: pausa suave y sigue el próximo cuento, sin anunciar nada.
-            narrador.detener()
-            let terminado = cuento.id
-            DispatchQueue.main.asyncAfter(deadline: .now() + ColaNoche.pausaEntreCuentos) {
-                if noche, cuento.id == terminado { siguienteCuento() }
-            }
-        } else if estado.esFinal {
-            escuchando = false
-            narrador.detener()
-        } else if escuchando {
-            leer()
-        } else {
-            narrador.detener()
         }
     }
 }

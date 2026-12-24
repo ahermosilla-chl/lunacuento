@@ -88,10 +88,11 @@ public struct AlmacenProgreso {
     /// Prefijos del progreso de los juegos (Puzzle, estrellas de Mates y Comprensión, Memorice, Letras).
     static let prefijosJuegos = ["lc_puzzle", "lc_juegos_estrellas_", "lc_memorice_", "lc_letras_"]
 
-    /// "Borrar progreso" de Ajustes: lectura, favoritos, leídos y el progreso de los juegos.
+    /// "Borrar progreso" de Ajustes: lectura, favoritos, leídos, las treinta lunas y el progreso de los juegos.
     /// No toca el nombre, el idioma, el sonido ni los dibujos guardados.
     public func borrarProgresoDeLaApp() {
         borrarTodo()
+        defaults.removeObject(forKey: TreintaLunas.clave)
         for clave in defaults.dictionaryRepresentation().keys
         where Self.prefijosJuegos.contains(where: { clave.hasPrefix($0) }) {
             defaults.removeObject(forKey: clave)
