@@ -336,27 +336,3 @@ public struct LetrasRaizView: View {
         withAnimation(reducirMovimiento ? nil : .easeInOut(duration: 0.2)) { completa = false }
     }
 }
-
-/// Ilustración de la tarjeta Letras: "L" grande junto a la portada de la luna.
-public struct IlustracionLetras: View {
-    public init() {}
-    public var body: some View {
-        GeometryReader { g in
-            let s = min(g.size.width, g.size.height)
-            ZStack {
-                Paleta.sunSoft
-                HStack(spacing: s * 0.08) {
-                    Text(verbatim: "L")
-                        .font(.balooFija(s * 0.62, .negrita))
-                        .foregroundStyle(Paleta.violetInk)
-                    if let ui = Ilustraciones.imagen("portada-lampara-de-la-luna") {
-                        Image(uiImage: ui).resizable().scaledToFill()
-                            .frame(width: s * 0.5, height: s * 0.62)
-                            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    }
-                }
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}

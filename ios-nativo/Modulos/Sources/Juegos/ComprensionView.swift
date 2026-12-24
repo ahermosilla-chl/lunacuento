@@ -158,7 +158,6 @@ public struct ComprensionRaizView: View {
     public static let juego = "comprension"
 
     @Environment(\.horizontalSizeClass) private var clase
-    @AppStorage("nombre") private var nombreGuardado = ""
     @State private var jugando: NivelComprension?
     @ObservedObject private var acceso = EstadoAcceso.compartido
     @State private var estrellas: [Int: Int] = [:]
@@ -171,9 +170,6 @@ public struct ComprensionRaizView: View {
     }
 
     private var grande: Bool { clase == .regular }
-    private var nombre: String {
-        nombreGuardado.isEmpty ? Biblioteca.catalogo.nombrePorDefecto[.actual] : nombreGuardado
-    }
 
     public var body: some View {
         ScrollView {
@@ -203,7 +199,7 @@ public struct ComprensionRaizView: View {
             SesionPreguntasView(
                 juego: Self.juego, nivel: nivel.rawValue, registro: registro,
                 nuevaSesion: {
-                    var g = GeneradorComprension(nivel: nivel, banco: banco, nombre: nombre)
+                    var g = GeneradorComprension(nivel: nivel, banco: banco)
                     return g.sesion()
                 },
                 escena: { EscenaComprensionView(escena: $0, banco: banco) },
@@ -231,7 +227,6 @@ public struct ComprensionRaizView: View {
     private func tarjeta(_ nivel: NivelComprension) -> some View {
         let bloqueado = !acceso.abierto(.nivelesComprension, NivelComprension.allCases.firstIndex(of: nivel) ?? 0)
         let ganadas = estrellas[nivel.rawValue, default: 0]
-        let fondo: Color = nivel == .uno ? Paleta.mintSoft : (nivel == .dos ? Paleta.sunSoft : Paleta.violetSoft)
         return Button {
             if bloqueado { EstadoAcceso.tocarBloqueado(); return }
             Sonidos.tocar(.chispa)
@@ -241,11 +236,14 @@ public struct ComprensionRaizView: View {
             let disposicion = grande ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(spacing: 16))
             disposicion {
                 // Dibujo del nivel: se reconoce sin leer.
-                HStack(spacing: -10) {
+                HStack(spacing: 4) {
                     ForEach(Self.dibujosNivel(nivel), id: \.self) { r in
-                        if let ui = Ilustraciones.imagen(r) {
-                            Image(uiImage: ui).resizable().scaledToFit()
-                                .frame(width: grande ? 64 : 52, height: grande ? 64 : 52)
+                        if r.hasPrefix("portada-"), let ui = Ilustraciones.imagen(r) {
+                            Image(uiImage: ui).resizable().scaledToFill()
+                                .frame(width: grande ? 60 : 52, height: grande ? 84 : 72)
+                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        } else {
+                            FichaIlustrada(r).frame(width: grande ? 60 : 52, height: grande ? 60 : 52)
                         }
                     }
                 }
@@ -277,7 +275,7 @@ public struct ComprensionRaizView: View {
             }
             .padding(20)
             .frame(maxWidth: .infinity, minHeight: grande ? 150 : 120)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(fondo))
+            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
             .shadow(color: Paleta.ink.opacity(0.12), radius: 12, y: 8)
         }
         .candado(bloqueado, tamano: 36, etiqueta: EstadoAcceso.etiquetaBloqueado)
@@ -291,28 +289,5 @@ public struct ComprensionRaizView: View {
         case .dos: return ["item-nido", "item-paraguas"]
         case .tres: return ["portada-lampara-de-la-luna"]
         }
-    }
-}
-
-/// Ilustración de Comprensión para Inicio y la pestaña Juegos: conejo y zanahoria si existen; si no, "?".
-public struct IlustracionComprension: View {
-    public init() {}
-    public var body: some View {
-        GeometryReader { g in
-            let s = min(g.size.width, g.size.height)
-            ZStack {
-                Paleta.mintSoft
-                if let conejo = Ilustraciones.imagen("animal-conejo"), let zanahoria = Ilustraciones.imagen("item-zanahoria") {
-                    Image(uiImage: conejo).resizable().scaledToFit().frame(width: s * 0.7).offset(x: -s * 0.08)
-                    Image(uiImage: zanahoria).resizable().scaledToFit().frame(width: s * 0.32).offset(x: s * 0.28, y: s * 0.24)
-                } else {
-                    Circle().fill(Paleta.surface).frame(width: s * 0.7)
-                    Text(verbatim: "?")
-                        .font(.balooFija(s * 0.5, .negrita))
-                        .foregroundStyle(Paleta.violetInk)
-                }
-            }
-        }
-        .accessibilityHidden(true)
     }
 }

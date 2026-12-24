@@ -248,7 +248,7 @@ final class JuegosTests: XCTestCase {
     func testCadaNivelDeComprensionDaCincoDelTipoEsperado() {
         for nivel in NivelComprension.allCases {
             for semilla in UInt64(0)..<50 {
-                var g = GeneradorComprension(nivel: nivel, nombre: "Emilia", semilla: semilla)
+                var g = GeneradorComprension(nivel: nivel, semilla: semilla)
                 let s = g.sesion()
                 XCTAssertEqual(s.preguntas.count, 5)
                 XCTAssertEqual(Set(s.preguntas.map(\.clips)).count, 5, "5 preguntas distintas")
@@ -266,17 +266,17 @@ final class JuegosTests: XCTestCase {
                     }
                 }
             }
-            XCTAssertEqual(GeneradorComprension(nivel: nivel, nombre: "x").disponibles.count, [.uno: 10, .dos: 14, .tres: 20][nivel])
+            XCTAssertEqual(GeneradorComprension(nivel: nivel).disponibles.count, [.uno: 10, .dos: 14, .tres: 20][nivel])
         }
     }
 
     func testComprensionMismaSemillaMismaSesionYCorrectaVariable() {
-        var a = GeneradorComprension(nivel: .tres, nombre: "Emilia", semilla: 7)
-        var b = GeneradorComprension(nivel: .tres, nombre: "Emilia", semilla: 7)
+        var a = GeneradorComprension(nivel: .tres, semilla: 7)
+        var b = GeneradorComprension(nivel: .tres, semilla: 7)
         XCTAssertEqual(a.sesion().preguntas, b.sesion().preguntas)
         var posiciones = Set<Int>()
         for s in UInt64(0)..<30 {
-            var g = GeneradorComprension(nivel: .uno, nombre: "x", semilla: s)
+            var g = GeneradorComprension(nivel: .uno, semilla: s)
             g.sesion().preguntas.forEach { posiciones.insert($0.correcta) }
         }
         XCTAssertEqual(posiciones, [0, 1, 2], "la correcta cambia de lugar")
@@ -309,21 +309,17 @@ final class JuegosTests: XCTestCase {
         let usa = banco.preguntas.filter { $0.tema == "usa" }
         XCTAssertEqual(usa.count, 8)
         for e in usa {
-            var g = GeneradorComprension(nivel: .dos, nombre: "x", semilla: 1)
+            var g = GeneradorComprension(nivel: .dos, semilla: 1)
             XCTAssertEqual(g.pregunta(e).escena, .pregunta, e.id)
         }
         XCTAssertEqual(SinEscena.paginas.proporcion, 1.5)
         XCTAssertEqual(SinEscena.cuadrados.proporcion, 1)
     }
 
-    func testNombreSeSustituyeEnLosEnunciados() {
-        XCTAssertEqual(GeneradorComprension.conNombre("¿Qué hizo {n}?", "Tomás"), "¿Qué hizo Tomás?")
-        let banco = BancoComprension.compartido
-        if let e = banco.preguntas.first(where: { $0.enunciado.es.contains("{n}") }) {
-            var g = GeneradorComprension(nivel: .tres, nombre: "Tomás", semilla: 1)
-            let p = g.pregunta(e)
-            XCTAssertTrue(p.enunciadoES.contains("Tomás") && !p.enunciadoES.contains("{n}"))
-            XCTAssertFalse(p.enunciadoEN.contains("{n}"))
+    /// 1.3: sin nombre del niño; ningún enunciado lleva el marcador.
+    func testNingunEnunciadoLlevaElMarcadorDelNombre() {
+        for e in BancoComprension.compartido.preguntas {
+            XCTAssertFalse(e.enunciado.es.contains("{n}") || e.enunciado.en.contains("{n}"), e.id)
         }
     }
 }

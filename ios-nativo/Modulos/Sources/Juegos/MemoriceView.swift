@@ -253,33 +253,3 @@ struct MiniCartas: View {
         .accessibilityHidden(true)
     }
 }
-
-/// Ilustración de la tarjeta Memorice: dos portadas iguales y un dorso.
-public struct IlustracionMemorice: View {
-    public init() {}
-    public var body: some View {
-        GeometryReader { g in
-            let s = min(g.size.width, g.size.height)
-            let fig = FiguraMemorice.todas.first
-            ZStack {
-                Paleta.violetSoft
-                HStack(spacing: s * 0.06) {
-                    ForEach(0..<2, id: \.self) { _ in
-                        Group {
-                            if let f = fig, let ui = Ilustraciones.imagen(f.recurso) {
-                                Image(uiImage: ui).resizable().scaledToFill()
-                            } else { Paleta.violet }
-                        }
-                        .frame(width: s * 0.42, height: s * 0.56)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    }
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(Paleta.violet)
-                        .overlay(Image(systemName: "moon.stars.fill").font(.system(size: s * 0.14)).foregroundStyle(Paleta.sun))
-                        .frame(width: s * 0.42, height: s * 0.56)
-                }
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}

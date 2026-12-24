@@ -10,12 +10,6 @@ public extension VozJuegos {
     static let instruccionPuzzle = "puz-instruccion"
     static let instruccionDibujo = "dib-instruccion"
 
-    /// Clip del nombre de una pestaña (0 Inicio, 1 Cuentos, 2 Puzzle, 3 Dibujo, 4 Juegos).
-    static func clipPestana(_ i: Int) -> String? {
-        ["sec-inicio", "sec-cuentos", "sec-puzzle", "sec-dibujo", "sec-juegos"].indices.contains(i)
-            ? ["sec-inicio", "sec-cuentos", "sec-puzzle", "sec-dibujo", "sec-juegos"][i] : nil
-    }
-
     private static var ultimo: (clip: String, cuando: Date)?
 
     /// Dice un clip. El mismo clip no se repite dentro de 2 s (tocar la tarjeta y que cambie la pestaña).

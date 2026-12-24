@@ -1,24 +1,27 @@
 import Foundation
 
-/// Objetos que se cuentan (dibujados con SwiftUI).
+/// Objetos que se cuentan: ilustraciones del paquete (`item-<nombre>`), las mismas de Comprensión.
 public enum ObjetoMates: String, CaseIterable, Equatable {
-    case estrella, manzana, globo, flor
+    case manzana, banana, zanahoria, pelota
+
+    /// Ilustración en Contenido/Ilustraciones.
+    public var imagen: String { "item-\(rawValue)" }
 
     var nombreES: (uno: String, varios: String) {
         switch self {
-        case .estrella: return ("estrella", "estrellas")
         case .manzana: return ("manzana", "manzanas")
-        case .globo: return ("globo", "globos")
-        case .flor: return ("flor", "flores")
+        case .banana: return ("banana", "bananas")
+        case .zanahoria: return ("zanahoria", "zanahorias")
+        case .pelota: return ("pelota", "pelotas")
         }
     }
 
     var nombreEN: (uno: String, varios: String) {
         switch self {
-        case .estrella: return ("star", "stars")
         case .manzana: return ("apple", "apples")
-        case .globo: return ("balloon", "balloons")
-        case .flor: return ("flower", "flowers")
+        case .banana: return ("banana", "bananas")
+        case .zanahoria: return ("carrot", "carrots")
+        case .pelota: return ("ball", "balls")
         }
     }
 }
@@ -106,7 +109,7 @@ public struct GeneradorMates {
     private mutating func contar(_ rango: ClosedRange<Int>) -> Pregunta<EscenaMates> {
         let o = objeto()
         let n = Int.random(in: rango, using: &azar)
-        return armar(es: "¿\(o == .globo ? "Cuántos" : "Cuántas") \(o.nombreES.varios) hay?",
+        return armar(es: "¿Cuántas \(o.nombreES.varios) hay?",
                      en: "How many \(o.nombreEN.varios) are there?",
                      escena: .contar(o, n), correcta: n, minimo: 1)
     }
