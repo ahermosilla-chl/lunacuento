@@ -117,7 +117,6 @@ struct ResaltadoRedondeado: TextRenderer {
 struct PaginaUnica: View {
     let cuento: Cuento
     let indice: Int
-    let nombre: String
     let idioma: Idioma
     let estilo: EstiloPagina
     let resaltado: NSRange?
@@ -132,7 +131,7 @@ struct PaginaUnica: View {
                                   escena: cuento.paginas[indice].escena, color: cuento.color)
                     .frame(height: geo.size.height * (ancha ? 0.62 : 0.5))
                 PaginaTexto(
-                    texto: personalizar(cuento.paginas[indice].texto[idioma], nombre: nombre),
+                    texto: cuento.paginas[indice].texto[idioma],
                     numero: indice + 1,
                     tamano: max(15, min(geo.size.width / (ancha ? 16 : 17) * escalaTexto, ancha ? 46 : 24)),
                     estilo: estilo,

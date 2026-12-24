@@ -6,7 +6,6 @@ import Diseno
 /// con ancla en el lomo. Con "Reducir movimiento" no hay giros: la página cambia directo.
 struct LibroView: View {
     let cuento: Cuento
-    let nombre: String
     let idioma: Idioma
     let dormir: Bool
     let resaltado: NSRange?
@@ -21,10 +20,9 @@ struct LibroView: View {
     @State private var direccion: Direccion?
     @State private var girando = false
 
-    init(cuento: Cuento, nombre: String, idioma: Idioma, dormir: Bool, resaltado: NSRange?, conApertura: Bool,
+    init(cuento: Cuento, idioma: Idioma, dormir: Bool, resaltado: NSRange?, conApertura: Bool,
          estado: Binding<EstadoLibro>, solicitud: Binding<Direccion?>, alCambiar: @escaping () -> Void) {
         self.cuento = cuento
-        self.nombre = nombre
         self.idioma = idioma
         self.dormir = dormir
         self.resaltado = resaltado
@@ -71,7 +69,7 @@ struct LibroView: View {
             if abierto, !girando, let paso = EntradaPagina.paso(pedida, estado: estado, reducirMovimiento: reducir) { completar(paso.direccion) }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(personalizar(cuento.paginas[min(estado.indice, cuento.paginas.count - 1)].texto[idioma], nombre: nombre))
+        .accessibilityLabel(cuento.paginas[min(estado.indice, cuento.paginas.count - 1)].texto[idioma])
         .accessibilityAdjustableAction { sentido in
             switch sentido {
             case .increment: if abierto, !girando, estado.puedeAvanzar { completar(.adelante) }
@@ -254,7 +252,7 @@ struct LibroView: View {
     private func ladoDerecho(_ i: Int) -> some View {
         if i >= 0 && i < cuento.paginas.count {
             PaginaTexto(
-                texto: personalizar(cuento.paginas[i].texto[idioma], nombre: nombre),
+                texto: cuento.paginas[i].texto[idioma],
                 numero: i + 1,
                 tamano: 25,
                 estilo: estilo,
@@ -269,7 +267,7 @@ struct LibroView: View {
     private func unica(_ i: Int) -> some View {
         if i >= 0 && i < cuento.paginas.count {
             PaginaUnica(
-                cuento: cuento, indice: i, nombre: nombre, idioma: idioma, estilo: estilo,
+                cuento: cuento, indice: i, idioma: idioma, estilo: estilo,
                 resaltado: i == estado.indice && direccion == nil ? resaltado : nil
             )
         } else {

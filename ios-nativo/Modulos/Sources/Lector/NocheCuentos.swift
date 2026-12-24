@@ -2,14 +2,9 @@ import Contenido
 import Foundation
 import MediaPlayer
 
-/// Cola de la "Noche de cuentos": orden de la biblioteca (todos los cuentos: la app es de pago al descargar)
-/// y al acabar vuelve al primero (bucle infinito). Pura, para probarla sin audio.
+/// El cuento que se ofrece al terminar otro ("Siguiente cuento"): el siguiente abierto en el orden del
+/// estante; tras el último vuelve al primero. Pura, para probarla sin audio. Nunca empieza solo.
 public enum ColaNoche {
-    /// Pausa entre un cuento y el siguiente.
-    public static let pausaEntreCuentos: TimeInterval = 3
-    /// Temporizador por defecto al empezar la noche de cuentos.
-    public static let temporizadorPorDefecto = OpcionTemporizador.minutos60
-
     /// El cuento que sigue a `id`. Si `id` no está en la lista, empieza por el primero.
     public static func siguiente(despues id: String, en lista: [Cuento]) -> Cuento? {
         guard !lista.isEmpty else { return nil }
@@ -23,18 +18,18 @@ final class ReproduccionRemota {
     static let compartida = ReproduccionRemota()
     private var objetivos: [Any] = []
 
-    func activar(titulo: String, alternar: @escaping () -> Void, siguiente: @escaping () -> Void) {
+    func activar(titulo: String, alternar: @escaping () -> Void, siguiente: (() -> Void)? = nil) {
         desactivar()
         let centro = MPRemoteCommandCenter.shared()
         centro.playCommand.isEnabled = true
         centro.pauseCommand.isEnabled = true
         centro.togglePlayPauseCommand.isEnabled = true
-        centro.nextTrackCommand.isEnabled = true
+        centro.nextTrackCommand.isEnabled = siguiente != nil
         objetivos = [
             centro.playCommand.addTarget { _ in alternar(); return .success },
             centro.pauseCommand.addTarget { _ in alternar(); return .success },
             centro.togglePlayPauseCommand.addTarget { _ in alternar(); return .success },
-            centro.nextTrackCommand.addTarget { _ in siguiente(); return .success },
+            centro.nextTrackCommand.addTarget { _ in siguiente?(); return siguiente == nil ? .commandFailed : .success },
         ]
         titular(titulo, sonando: true)
     }

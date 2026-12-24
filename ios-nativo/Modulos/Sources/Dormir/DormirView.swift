@@ -19,10 +19,9 @@ extension SonidoDormir {
 }
 
 /// "Hora de dormir": cielo nocturno con luna, 5 sonidos grandes, temporizador de 10/20/30 min y un botón
-/// grande de pausa. Al terminar, la luna se apaga y queda "Buenas noches, {nombre}" (igual que el lector).
+/// grande de pausa. Al terminar, la luna se apaga y queda "Buenas noches" y la luna (igual que el lector).
 /// Cerrar la pantalla no corta el sonido: sigue con la pantalla bloqueada hasta que termine el tiempo.
 public struct DormirView: View {
-    private let nombre: String
     private let alCerrar: () -> Void
 
     @ObservedObject private var motor = MotorDormir.compartido
@@ -32,8 +31,7 @@ public struct DormirView: View {
     @Environment(\.horizontalSizeClass) private var claseAncho
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
 
-    public init(nombre: String, alCerrar: @escaping () -> Void) {
-        self.nombre = nombre
+    public init(alCerrar: @escaping () -> Void) {
         self.alCerrar = alCerrar
     }
 
@@ -44,7 +42,7 @@ public struct DormirView: View {
             Paleta.night3.ignoresSafeArea()
             CieloNocturno(enfoqueX: 0.5).ignoresSafeArea()
             if motor.terminado {
-                PantallaBuenasNoches(texto: L("reader.goodnight") + ", " + nombre, pista: L("reader.tapBack"),
+                PantallaBuenasNoches(texto: L("reader.goodnight"), pista: L("reader.tapBack"),
                                      compacto: !regular) {
                     motor.detener()
                     alCerrar()

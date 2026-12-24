@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Pantalla "Buenas noches, {nombre}" (fondo de noche, luna amarilla). La comparten el modo dormir del
-/// lector y los sonidos para dormir: mismo texto y mismo estilo. Tocarla vuelve.
+/// Pantalla "Buenas noches": solo el saludo y la luna, sobre el fondo de noche. La comparten el modo dormir
+/// del lector y los sonidos para dormir. Tocarla vuelve (VoiceOver lo dice con `pista`).
 public struct PantallaBuenasNoches: View {
     private let texto: String
     private let pista: String
@@ -19,17 +19,14 @@ public struct PantallaBuenasNoches: View {
         ZStack {
             Paleta.night3.ignoresSafeArea()
             VStack(spacing: 18) {
-                Image(systemName: "moon.stars.fill")
-                    .font(.system(size: 64))
+                Image(systemName: "moon.fill")
+                    .font(.system(size: compacto ? 84 : 120))
                     .foregroundStyle(Paleta.sun)
                     .accessibilityHidden(true)
                 Text(verbatim: texto)
                     .font(.baloo(compacto ? 38 : 54, .negrita, relativoA: .largeTitle))
                     .foregroundStyle(Paleta.moonText)
                     .multilineTextAlignment(.center)
-                Text(verbatim: pista)
-                    .font(.nunito(17, .semi, relativoA: .body))
-                    .foregroundStyle(Paleta.moonMuted)
             }
             .padding(24)
         }
@@ -37,5 +34,6 @@ public struct PantallaBuenasNoches: View {
         .onTapGesture { alTocar() }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+        .accessibilityHint(pista)
     }
 }
