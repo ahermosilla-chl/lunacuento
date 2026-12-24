@@ -134,7 +134,8 @@ struct RaizView: View {
         let pagina = Pantalla.inicial == .final ? cuento.paginas.count : ud.integer(forKey: "pagina")
         return LectorView(
             cuento: cuento, paginaInicial: pagina,
-            dormirInicial: Pantalla.inicial == .dormir, conApertura: false
+            // -dormirDemo YES con -pantalla final: la pantalla "Buenas noches" (capturas).
+            dormirInicial: Pantalla.inicial == .dormir || ud.bool(forKey: "dormirDemo"), conApertura: false
         )
     }
 }

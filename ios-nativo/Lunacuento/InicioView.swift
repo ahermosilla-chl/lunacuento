@@ -141,7 +141,9 @@ struct InicioView: View {
 
     private func disposicionVertical(_ tam: CGSize) -> some View {
         ZStack(alignment: .bottom) {
+            // El paginador deja unos puntos libres arriba: se sube para que la portada llegue al borde.
             carrusel(aSangre: true)
+                .padding(.top, -24)
                 .ignoresSafeArea()
             VStack(spacing: 14) {
                 if let c = seleccionado { titulo(c).padding(.horizontal, 24) }
@@ -223,13 +225,18 @@ struct InicioView: View {
             .frame(width: tam.width, height: tam.height)
             .matchedTransitionSource(id: c.id, in: espacio)
         } else {
-            // 2:3, lo más grande que quepa: nunca recortada ni estirada.
-            let alto = min(tam.height, tam.width * 1.5 * 0.86)
-            ZStack {
+            // En horizontal la portada va en un marco 4:5 anclado arriba: se ve la escena y no la franja
+            // baja de la tapa (reservada para el título, que aquí va al lado).
+            let alto = min(tam.height, tam.width * 1.25 * 0.9)
+            ZStack(alignment: .top) {
                 Color(hexTexto: c.color)
-                if let imagen { Image(uiImage: imagen).resizable().scaledToFill() }
+                if let imagen {
+                    Image(uiImage: imagen).resizable().scaledToFill()
+                        .frame(width: alto / 1.25, height: alto, alignment: .top)
+                        .clipped()
+                }
             }
-            .frame(width: alto / 1.5, height: alto)
+            .frame(width: alto / 1.25, height: alto)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .shadow(color: .black.opacity(0.45), radius: 18, y: 12)
             .matchedTransitionSource(id: c.id, in: espacio)
@@ -350,30 +357,32 @@ struct InicioView: View {
 /// Treinta lunas: una por cada noche con cuento. Sin rachas: lo encendido no se apaga.
 struct TreintaLunasView: View {
     @Environment(\.dismiss) private var cerrar
+    @Environment(\.horizontalSizeClass) private var claseAncho
     private let lunas = TreintaLunas()
 
     var body: some View {
         let encendidas = lunas.encendidas
+        let grande = claseAncho == .regular
         ZStack {
             Paleta.night3.ignoresSafeArea()
             VStack(spacing: 20) {
                 Text(verbatim: L("lunas.titulo"))
-                    .font(.baloo(34, .negrita, relativoA: .largeTitle))
+                    .font(.baloo(grande ? 44 : 34, .negrita, relativoA: .largeTitle))
                     .foregroundStyle(Paleta.moonText)
                     .accessibilityAddTraits(.isHeader)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: grande ? 18 : 10) {
                     ForEach(0 ..< TreintaLunas.porCielo, id: \.self) { i in
                         Image(systemName: "moon.fill")
-                            .font(.system(size: 26, weight: .bold))
+                            .font(.system(size: grande ? 40 : 26, weight: .bold))
                             .foregroundStyle(i < encendidas ? Paleta.sun : Paleta.night2)
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                 }
-                .frame(maxWidth: 420)
+                .frame(maxWidth: grande ? 600 : 420)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L("lunas.cuenta").replacingOccurrences(of: "{a}", with: "\(encendidas)"))
                 Text(verbatim: L("lunas.nota"))
-                    .font(.nunito(17, .semi, relativoA: .body))
+                    .font(.nunito(grande ? 21 : 17, .semi, relativoA: .body))
                     .foregroundStyle(Paleta.moonMuted)
                     .multilineTextAlignment(.center)
                 BotonPildora(L("mobile.done")) { cerrar() }
