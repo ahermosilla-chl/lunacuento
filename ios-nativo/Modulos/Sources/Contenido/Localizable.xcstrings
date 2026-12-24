@@ -7,13 +7,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuentos con su nombre"
+            "value": "Cuentos para dormir"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stories with their name"
+            "value": "Bedtime stories"
           }
         }
       }
@@ -925,13 +925,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuentos con su nombre"
+            "value": "Cuentos para dormir"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stories with their name"
+            "value": "Bedtime stories"
           }
         }
       }
@@ -976,13 +976,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Elige un cuento, {n}!"
+            "value": "Cuentos"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick a story, {n}!"
+            "value": "Stories"
           }
         }
       }
@@ -1248,13 +1248,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Hola, {n}!"
+            "value": "¡Hola!"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hi, {n}!"
+            "value": "Hi!"
           }
         }
       }
@@ -1272,40 +1272,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time for a story"
-          }
-        }
-      }
-    },
-    "inicio.nombre": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Cómo se llama tu peque?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's your little one's name?"
-          }
-        }
-      }
-    },
-    "inicio.nombreEtiqueta": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombre del niño o la niña"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Child's name"
           }
         }
       }
@@ -1646,23 +1612,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "See all"
-          }
-        }
-      }
-    },
-    "mobile.change": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cambiar nombre"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change name"
           }
         }
       }
@@ -2574,13 +2523,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Terminaste el cuento, {n}!"
+            "value": "Fin"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You finished the story, {n}!"
+            "value": "The end"
           }
         }
       }
@@ -2615,23 +2564,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove from favorites"
-          }
-        }
-      }
-    },
-    "reader.forName": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "para {n}"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "for {n}"
           }
         }
       }
@@ -2717,23 +2649,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next page"
-          }
-        }
-      }
-    },
-    "reader.noVoice": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este navegador no tiene voz; las palabras se iluminan solas."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This browser has no voice; words will light up on their own."
           }
         }
       }
@@ -2874,104 +2789,19 @@
         }
       }
     },
-    "reader.timer": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apagar en"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stop in"
-          }
-        }
-      }
-    },
-    "reader.timerMin": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apagar en {m} min"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stop in {m} min"
-          }
-        }
-      }
-    },
-    "reader.timerOff": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin apagar"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Don't stop"
-          }
-        }
-      }
-    },
-    "reader.storyNight": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noche de cuentos"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Story night"
-          }
-        }
-      }
-    },
-    "reader.timerAllNight": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toda la noche"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All night"
-          }
-        }
-      }
-    },
     "puzzle.lograsteNombre": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Lo lograste, {n}!"
+            "value": "¡Lo lograste!"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You did it, {n}!"
+            "value": "You did it!"
           }
         }
       }
@@ -3142,40 +2972,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filter by topic"
-          }
-        }
-      }
-    },
-    "shelf.forLabel": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "para"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "for"
-          }
-        }
-      }
-    },
-    "shelf.forName": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "para {n}"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "for {n}"
           }
         }
       }
@@ -3611,13 +3407,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borra el cuento por el que van, favoritos, leídos y el avance de los juegos. Los dibujos guardados se mantienen. No se puede deshacer."
+            "value": "Borra el cuento por el que van, favoritos, leídos, las lunas y el avance de los juegos. Los dibujos guardados se mantienen. No se puede deshacer."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erases reading progress, favorites, finished stories and game progress. Saved drawings stay. This can't be undone."
+            "value": "Erases reading progress, favorites, finished stories, moons and game progress. Saved drawings stay. This can't be undone."
           }
         }
       }
@@ -3883,13 +3679,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lunacuento guarda solo el nombre del niño o la niña y su actividad (cuentos leídos, favoritos, dibujos), y todo queda en el dispositivo. Nada sale del dispositivo: sin cuentas, sin anuncios y sin rastreadores. La compra la procesa Apple; nunca vemos datos de pago."
+            "value": "Lunacuento guarda solo la actividad en la app (cuentos leídos, favoritos, lunas y dibujos), y todo queda en el dispositivo. Nada sale del dispositivo: sin cuentas, sin anuncios y sin rastreadores. La compra la procesa Apple; nunca vemos datos de pago."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lunacuento only stores the child's name and their activity (stories read, favorites, drawings), and it all stays on the device. Nothing leaves the device: no accounts, no ads and no trackers. Apple processes the purchase; we never see payment details."
+            "value": "Lunacuento only stores activity in the app (stories read, favorites, moons and drawings), and it all stays on the device. Nothing leaves the device: no accounts, no ads and no trackers. Apple processes the purchase; we never see payment details."
           }
         }
       }
@@ -4009,6 +3805,550 @@
           "stringUnit": {
             "state": "translated",
             "value": "You have Lunacuento complete"
+          }
+        }
+      }
+    },
+    "inicio.escuchar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        }
+      }
+    },
+    "inicio.escucharCuento": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar {t}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to {t}"
+          }
+        }
+      }
+    },
+    "inicio.estante": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories"
+          }
+        }
+      }
+    },
+    "inicio.pintar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paint"
+          }
+        }
+      }
+    },
+    "inicio.jugar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "inicio.cuentoDe": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuento {a} de {b}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story {a} of {b}"
+          }
+        }
+      }
+    },
+    "inicio.desliza": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza para cambiar de cuento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe to change story"
+          }
+        }
+      }
+    },
+    "estante.abiertos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para escuchar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to listen"
+          }
+        }
+      }
+    },
+    "estante.completo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Lunacuento completo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Lunacuento complete"
+          }
+        }
+      }
+    },
+    "estante.adultos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para adultos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For grown-ups"
+          }
+        }
+      }
+    },
+    "estante.volver": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "reader.back": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "reader.nextStory": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente cuento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next story"
+          }
+        }
+      }
+    },
+    "reader.paint": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paint"
+          }
+        }
+      }
+    },
+    "reader.againShort": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra vez"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Again"
+          }
+        }
+      }
+    },
+    "reader.sleepHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baja el brillo, lee el cuento y sigue con una nana"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dims the screen, reads the story and plays a lullaby"
+          }
+        }
+      }
+    },
+    "reader.wake": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para encender la pantalla"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to wake the screen"
+          }
+        }
+      }
+    },
+    "reader.nana": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nana"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lullaby"
+          }
+        }
+      }
+    },
+    "lunas.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treinta lunas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thirty moons"
+          }
+        }
+      }
+    },
+    "lunas.nota": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada noche con cuento enciende una luna."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every bedtime story lights a moon."
+          }
+        }
+      }
+    },
+    "lunas.cuenta": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{a} de 30 lunas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{a} of 30 moons"
+          }
+        }
+      }
+    },
+    "lunas.abrir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treinta lunas: {a} encendidas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thirty moons: {a} lit"
+          }
+        }
+      }
+    },
+    "ajustes.musica": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
+          }
+        }
+      }
+    },
+    "ajustes.musicaJugar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música de Jugar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play music"
+          }
+        }
+      }
+    },
+    "ajustes.nana": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nana después del cuento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lullaby after the story"
+          }
+        }
+      }
+    },
+    "ajustes.nanaMin": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{m} min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{m} min"
+          }
+        }
+      }
+    },
+    "ajustes.dormir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dormir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        }
+      }
+    },
+    "ajustes.dormirNota": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La luna del cuento baja el brillo, lee, sigue con la nana y apaga la pantalla. El audio sigue con el teléfono bloqueado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The moon in a story dims the screen, reads, plays the lullaby and turns the screen off. Audio keeps playing with the phone locked."
+          }
+        }
+      }
+    },
+    "ajustes.sonidosDormir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonidos para dormir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep sounds"
+          }
+        }
+      }
+    },
+    "ajustes.biblioteca": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi biblioteca"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My library"
+          }
+        }
+      }
+    },
+    "jugar.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡A jugar!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's play!"
+          }
+        }
+      }
+    },
+    "jugar.puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle"
           }
         }
       }

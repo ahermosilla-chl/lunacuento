@@ -62,39 +62,6 @@ struct LevantarLibro: ButtonStyle {
     }
 }
 
-/// Chip de filtro (tema o edad), de al menos 44 pt de alto.
-struct ChipFiltro: View {
-    let titulo: String
-    let activo: Bool
-    var sobreCielo = false
-    let accion: () -> Void
-
-    var body: some View {
-        Button(action: accion) {
-            Text(verbatim: titulo)
-                .font(.nunito(16, .extra, relativoA: .callout))
-                .lineLimit(1)
-                .fixedSize()
-                .foregroundStyle(colorTexto)
-                .padding(.horizontal, 18)
-                .frame(minHeight: 44)
-                .background(Capsule().fill(colorFondo))
-        }
-        .buttonStyle(PulsarEscala())
-        .accessibilityAddTraits(activo ? .isSelected : [])
-    }
-
-    private var colorFondo: Color {
-        if sobreCielo { return activo ? Paleta.sun : Paleta.night2 }
-        return activo ? Paleta.violet : Paleta.violetSoft
-    }
-
-    private var colorTexto: Color {
-        if sobreCielo { return activo ? Paleta.sunInk : Paleta.moonText }
-        return activo ? Color.white : Paleta.violetInk
-    }
-}
-
 /// Aviso corto abajo (se oculta solo).
 struct AvisoCorto: ViewModifier {
     @Binding var texto: String?
@@ -130,35 +97,21 @@ extension View {
         modifier(AvisoCorto(texto: texto))
     }
 
-    /// Destino del lector: se abre con zoom desde la portada.
-    func destinoLector(nombre: String, espacio: Namespace.ID) -> some View {
-        navigationDestination(for: String.self) { ruta in
-            // "noche:<id>" abre la Noche de cuentos desde ese cuento.
-            let noche = ruta.hasPrefix(LectorDestino.prefijoNoche)
-            let id = noche ? String(ruta.dropFirst(LectorDestino.prefijoNoche.count)) : ruta
-            if let cuento = Biblioteca.cuento(id: id) {
-                LectorDestino(cuento: cuento, nombre: nombre, espacio: espacio, noche: noche)
-            }
-        }
-    }
 }
 
 import Lector
 
+/// El lector como destino de navegación: se abre con zoom desde la portada, donde quedó el cuento.
 struct LectorDestino: View {
     let cuento: Cuento
-    let nombre: String
     let espacio: Namespace.ID
-    var noche = false
-
-    static let prefijoNoche = "noche:"
+    /// Abre la lámina del cuento (el Inicio lo resuelve). nil: sin botón "Pintar".
+    let alPintar: ((Cuento) -> Void)?
 
     var body: some View {
-        LectorView(cuento: cuento, nombre: nombre, paginaInicial: noche ? 0 : (AlmacenProgreso().pagina(de: cuento.id) ?? 0),
-                   nocheInicial: noche)
+        LectorView(cuento: cuento, paginaInicial: AlmacenProgreso().pagina(de: cuento.id) ?? 0, alPintar: alPintar)
             .navigationTransition(.zoom(sourceID: cuento.id, in: espacio))
             .toolbar(.hidden, for: .navigationBar)
-            .toolbar(.hidden, for: .tabBar)
     }
 }
 
