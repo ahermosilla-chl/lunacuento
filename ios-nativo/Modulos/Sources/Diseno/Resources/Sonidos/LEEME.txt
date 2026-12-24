@@ -4,16 +4,21 @@ Sin archivo, se usa la síntesis de Sonidos.swift.
 
 Sonidos y música generados con ElevenLabs (dic. 2026):
 pieza_tomar, pieza_soltar, pieza_encaja (puzzle y piezas arrastrables), intro_magia (4 s, logo de arranque),
-entrada_inicio (1,5 s, entrada del Inicio), chispa, celebrate, musica_juguetona y musica_cuentos (bucles de 60 s, sin voz).
+entrada_inicio (1,5 s, entrada del Inicio), chispa y celebrate.
 
 trofeo_arma (3 s, el trofeo se arma), trofeo_fanfarria (3 s, victoria), trofeo_vivas (3 s, niños celebrando): premio al terminar el Puzzle.
 
-Pistas de fondo elegibles (ElevenLabs eleven_music_v2_5, 60 s, instrumentales; verificadas sin voz con Scribe):
-- musica_arrullo.m4a  — nana: caja de música y piano suave, ~60 BPM (ideal para dormir).
-- musica_bosque.m4a   — guitarra acústica y flauta, paseo por el bosque, ~80 BPM.
-- musica_nubes.m4a    — arpa, celesta y glockenspiel, noche de estrellas, ~70 BPM.
-- musica_aventura.m4a — pizzicato, ukelele y marimba, aventura juguetona, ~100 BPM.
-Se suman a musica_cuentos y musica_juguetona (ya existentes). AAC 112 kbps estéreo.
+Música de la 1.3 (ElevenLabs eleven_music_v2_5, instrumental; licencia revisada por el dueño). Identidad sonora:
+un motivo corto de cuatro notas en caja de música, celesta y piano suave, que se repite en todas las piezas.
+- tema_lunacuento.m4a     — tema principal, 83 s, con principio y final (fin del cuento de día y video de la tienda).
+- musica_inicio.m4a       — bucle de 92 s: inicio, estante y pintar.
+- musica_cuento_dia.m4a   — bucle de 158 s, bajo la voz, de 7:00 a 18:59.
+- musica_cuento_noche.m4a — bucle de 152 s, bajo la voz, de 19:00 a 6:59.
+- musica_nana.m4a         — bucle de 154 s: entra al terminar el cuento en modo dormir (nunca bajo la voz).
+Las arma ios-nativo/scripts/musica_13.py: recorta, busca la unión más parecida, funde 3 s, iguala a −21 LUFS
+y codifica AAC mono 80 kbps. Medidas de cada unión en el informe de la versión.
+Para Jugar quedan tres de la 1.2 (60 s, AAC 112 kbps estéreo): musica_juguetona, musica_bosque y musica_aventura;
+su volumen se iguala con `PistaMusica.ganancia`. Se retiraron musica_cuentos, musica_arrullo y musica_nubes.
 
 Lápiz al pintar (Dibujo): lapiz_trazo_1.m4a y lapiz_trazo_2.m4a (2,75 s, mono, ElevenLabs SFX). Son bucles: el final está
 fundido con el inicio. Reproducir en bucle mientras el dedo o el Pencil está apoyado en el lienzo y cortar al levantarlo;
