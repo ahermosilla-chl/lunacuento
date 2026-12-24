@@ -1,4 +1,5 @@
 import SwiftUI
+import Contenido
 import Diseno
 
 /// Estrella de 5 puntas.
@@ -19,64 +20,37 @@ struct FormaEstrella: Shape {
     }
 }
 
-/// Un objeto para contar, dibujado con formas y colores de Paleta (sin emojis ni imágenes).
+/// Un objeto para contar: su ilustración (fondo blanco, esquinas redondeadas). Sin dibujos planos.
 public struct ObjetoMatesView: View {
     let objeto: ObjetoMates
     public init(_ objeto: ObjetoMates) { self.objeto = objeto }
 
     public var body: some View {
+        FichaIlustrada(objeto.imagen)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Una ilustración de ficha (animal u objeto) en su cuadrado, con esquinas suaves. Las fichas tienen fondo
+/// blanco: sobre una tarjeta clara no se ve ningún recuadro; de noche queda como una ficha blanca.
+struct FichaIlustrada: View {
+    let nombre: String
+    init(_ nombre: String) { self.nombre = nombre }
+
+    var body: some View {
         GeometryReader { g in
             let s = min(g.size.width, g.size.height)
-            ZStack { dibujo(s) }
-                .frame(width: g.size.width, height: g.size.height)
+            ZStack {
+                Color.white
+                if let ui = Ilustraciones.imagen(nombre) {
+                    Image(uiImage: ui).resizable().scaledToFit()
+                }
+            }
+            .frame(width: s, height: s)
+            .clipShape(RoundedRectangle(cornerRadius: s * 0.2, style: .continuous))
+            .frame(width: g.size.width, height: g.size.height)
         }
         .aspectRatio(1, contentMode: .fit)
-        .accessibilityHidden(true)
-    }
-
-    @ViewBuilder
-    private func dibujo(_ s: CGFloat) -> some View {
-        switch objeto {
-        case .estrella:
-            FormaEstrella().fill(Paleta.sun)
-                .overlay(FormaEstrella().stroke(Paleta.sunInk.opacity(0.35), lineWidth: max(1, s * 0.03)))
-                .frame(width: s * 0.95, height: s * 0.95)
-        case .manzana:
-            ZStack {
-                Capsule().fill(Paleta.wood).frame(width: s * 0.07, height: s * 0.2).offset(y: -s * 0.36)
-                Ellipse().fill(Paleta.mint).frame(width: s * 0.26, height: s * 0.13)
-                    .rotationEffect(.degrees(-25)).offset(x: s * 0.14, y: -s * 0.37)
-                HStack(spacing: -s * 0.2) {
-                    Circle().fill(Paleta.rose)
-                    Circle().fill(Paleta.rose)
-                }
-                .frame(width: s * 0.9, height: s * 0.62)
-                .offset(y: s * 0.08)
-                Circle().fill(Color.white.opacity(0.45)).frame(width: s * 0.12).offset(x: -s * 0.2, y: -s * 0.04)
-            }
-        case .globo:
-            ZStack {
-                Path { p in
-                    p.move(to: CGPoint(x: s * 0.5, y: s * 0.72))
-                    p.addQuadCurve(to: CGPoint(x: s * 0.5, y: s), control: CGPoint(x: s * 0.62, y: s * 0.86))
-                }
-                .stroke(Paleta.muted, lineWidth: max(1, s * 0.03))
-                .frame(width: s, height: s)
-                Ellipse().fill(Paleta.sky).frame(width: s * 0.62, height: s * 0.72).offset(y: -s * 0.13)
-                FormaEstrella().fill(Paleta.sky).frame(width: s * 0.12, height: s * 0.1).offset(y: s * 0.24)
-                Ellipse().fill(Color.white.opacity(0.45)).frame(width: s * 0.12, height: s * 0.2).offset(x: -s * 0.14, y: -s * 0.24)
-            }
-        case .flor:
-            ZStack {
-                ForEach(0..<5, id: \.self) { i in
-                    Circle().fill(Paleta.grape)
-                        .frame(width: s * 0.38)
-                        .offset(y: -s * 0.25)
-                        .rotationEffect(.degrees(Double(i) * 72))
-                }
-                Circle().fill(Paleta.sun).frame(width: s * 0.32)
-            }
-        }
     }
 }
 

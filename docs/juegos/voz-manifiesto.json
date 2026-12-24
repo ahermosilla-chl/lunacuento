@@ -185,21 +185,9 @@
    "es": "menos",
    "en": "minus"
   },
-  "m-contar-estrella": {
-   "es": "¿Cuántas estrellas hay?",
-   "en": "How many stars are there?"
-  },
   "m-contar-manzana": {
    "es": "¿Cuántas manzanas hay?",
    "en": "How many apples are there?"
-  },
-  "m-contar-globo": {
-   "es": "¿Cuántos globos hay?",
-   "en": "How many balloons are there?"
-  },
-  "m-contar-flor": {
-   "es": "¿Cuántas flores hay?",
-   "en": "How many flowers are there?"
   },
   "m-mayor": {
    "es": "¿Cuál número es mayor?",
@@ -567,6 +555,26 @@
   "sec-letras": {
    "es": "Letras.",
    "en": "Letters."
+  },
+  "m-contar-banana": {
+   "es": "¿Cuántas bananas hay?",
+   "en": "How many bananas are there?"
+  },
+  "m-contar-zanahoria": {
+   "es": "¿Cuántas zanahorias hay?",
+   "en": "How many carrots are there?"
+  },
+  "m-contar-pelota": {
+   "es": "¿Cuántas pelotas hay?",
+   "en": "How many balls are there?"
+  },
+  "sec-pintar": {
+   "es": "Pintar.",
+   "en": "Paint."
+  },
+  "sec-jugar": {
+   "es": "Jugar.",
+   "en": "Play."
   }
  }
 }

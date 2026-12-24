@@ -61,16 +61,8 @@ public struct MatesRaizView: View {
     private static func objetos(_ nivel: NivelMates) -> [ObjetoMates] {
         switch nivel {
         case .uno: return [.manzana]
-        case .dos: return [.estrella, .globo]
-        case .tres: return [.flor, .manzana, .globo]
-        }
-    }
-
-    private static func color(_ nivel: NivelMates) -> Color {
-        switch nivel {
-        case .uno: return Paleta.mintSoft
-        case .dos: return Paleta.sunSoft
-        case .tres: return Paleta.violetSoft
+        case .dos: return [.banana, .pelota]
+        case .tres: return [.zanahoria, .manzana, .pelota]
         }
     }
 
@@ -86,9 +78,9 @@ public struct MatesRaizView: View {
             // y se desbordaba sobre la vecina ("Nivel / 1"). iPhone: una columna, fila horizontal.
             let disposicion = grande ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(spacing: 16))
             disposicion {
-                HStack(spacing: -10) {
+                HStack(spacing: 4) {
                     ForEach(Array(Self.objetos(nivel).enumerated()), id: \.offset) { _, o in
-                        ObjetoMatesView(o).frame(width: grande ? 64 : 52)
+                        ObjetoMatesView(o).frame(width: grande ? 60 : (Self.objetos(nivel).count > 2 ? 40 : 52))
                     }
                 }
                 .frame(width: grande ? 150 : 120, alignment: grande ? .leading : .center)
@@ -121,7 +113,7 @@ public struct MatesRaizView: View {
             }
             .padding(grande ? 20 : 16)
             .frame(maxWidth: .infinity, minHeight: grande ? 150 : 120)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Self.color(nivel)))
+            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
             .shadow(color: Paleta.ink.opacity(0.12), radius: 12, y: 8)
         }
         .candado(bloqueado, tamano: 36, etiqueta: EstadoAcceso.etiquetaBloqueado)

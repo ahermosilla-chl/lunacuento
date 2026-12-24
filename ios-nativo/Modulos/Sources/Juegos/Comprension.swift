@@ -85,14 +85,11 @@ public enum NivelComprension: Int, CaseIterable, Identifiable {
 public struct GeneradorComprension {
     public let nivel: NivelComprension
     public let banco: BancoComprension
-    /// Reemplaza `{n}` en los enunciados.
-    public let nombre: String
     private var azar: Azar
 
-    public init(nivel: NivelComprension, banco: BancoComprension = .compartido, nombre: String, semilla: UInt64? = nil) {
+    public init(nivel: NivelComprension, banco: BancoComprension = .compartido, semilla: UInt64? = nil) {
         self.nivel = nivel
         self.banco = banco
-        self.nombre = nombre
         azar = semilla.map(Azar.init(semilla:)) ?? Azar()
     }
 
@@ -124,14 +121,10 @@ public struct GeneradorComprension {
         } else {
             escena = .pregunta
         }
-        return Pregunta(enunciadoES: Self.conNombre(e.enunciado.es, nombre),
-                        enunciadoEN: Self.conNombre(e.enunciado.en, nombre),
+        return Pregunta(enunciadoES: e.enunciado.es,
+                        enunciadoEN: e.enunciado.en,
                         escena: escena, opciones: opciones, correcta: opciones.firstIndex(of: e.correcta)!,
                         clips: Self.clips(e))
-    }
-
-    public static func conNombre(_ texto: String, _ nombre: String) -> String {
-        texto.replacingOccurrences(of: "{n}", with: nombre)
     }
 
     /// Voz grabada: un clip por pregunta (`comp-<id>`).
