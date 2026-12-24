@@ -60,13 +60,16 @@ struct PaginaTexto: View {
         ZStack {
             estilo.fondo
             VStack(spacing: 0) {
-                textoIluminado
-                    .textRenderer(ResaltadoRedondeado(color: estilo.dormir ? Paleta.sun.opacity(0.4) : Paleta.sun))
-                    .font(.balooFija(tamano * estilo.escala))
-                    .foregroundStyle(estilo.tinta)
-                    .lineSpacing(tamano * 0.28)
-                    .minimumScaleFactor(0.55)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: arriba ? .topLeading : .leading)
+                // El texto usa el tamaño más grande que quepa entero, bajando de a poco. (Con
+                // `minimumScaleFactor`, un texto de varias líneas que no cabía saltaba de golpe al mínimo:
+                // en iPhone el inglés quedaba diminuto.)
+                ViewThatFits(in: .vertical) {
+                    ForEach(Self.escalones, id: \.self) { f in
+                        bloque(f).fixedSize(horizontal: false, vertical: true)
+                    }
+                    bloque(Self.escalones.last ?? 0.6).minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: arriba ? .topLeading : .leading)
                 Text(verbatim: String(numero))
                     .font(.nunito(14, .negrita, relativoA: .footnote))
                     .foregroundStyle(estilo.numero)
@@ -75,6 +78,17 @@ struct PaginaTexto: View {
             .padding(.horizontal, tamano * 1.4)
             .padding(.vertical, tamano * 1.1)
         }
+    }
+
+    /// Tamaños que se prueban, del normal al más chico.
+    static let escalones: [CGFloat] = [1, 0.92, 0.84, 0.76, 0.68, 0.6]
+
+    private func bloque(_ factor: CGFloat) -> some View {
+        textoIluminado
+            .textRenderer(ResaltadoRedondeado(color: estilo.dormir ? Paleta.sun.opacity(0.4) : Paleta.sun))
+            .font(.balooFija(tamano * estilo.escala * factor))
+            .foregroundStyle(estilo.tinta)
+            .lineSpacing(tamano * 0.28 * factor)
     }
 
     /// El texto partido en antes · palabra que suena · después. La palabra lleva una marca que
