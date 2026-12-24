@@ -253,8 +253,11 @@ public struct ComprensionRaizView: View {
                         .font(.nunito(16, .extra))
                         .foregroundStyle(Paleta.muted)
                     Text(verbatim: nivel.titulo)
-                        .font(.baloo(grande ? 32 : 28, .negrita, relativoA: .title))
+                        .font(.baloo(grande ? 32 : 24, .negrita, relativoA: .title2))
                         .foregroundStyle(Paleta.ink)
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.75)
+                        .lineSpacing(-6)
                     HStack(spacing: 4) {
                         ForEach(0..<3, id: \.self) { i in
                             Image(systemName: i < ganadas ? "star.fill" : "star")

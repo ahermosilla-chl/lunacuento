@@ -79,17 +79,17 @@ struct TableroPuzzleView: View {
                 .accessibilityHint(L("puzzle.pistaAyuda"))
             boton(L("puzzle.guia"), icono: guia ? "eye.fill" : "eye", activo: guia) { guia.toggle() }
                 .accessibilityAddTraits(guia ? .isSelected : [])
-            boton(L("puzzle.bordes"), icono: "square.dashed", activo: modelo.bordesPrimero) {
+            boton((Idioma.actual == .en ? "Edges" : "Bordes"), etiqueta: L("puzzle.bordes"), icono: "square.dashed", activo: modelo.bordesPrimero) {
                 withAnimation(movimiento) { modelo.alternarBordesPrimero() }
             }
             .accessibilityAddTraits(modelo.bordesPrimero ? .isSelected : [])
-            boton(L("puzzle.reiniciar"), icono: "arrow.counterclockwise", activo: false) { preguntaReinicio = true }
+            boton((Idioma.actual == .en ? "Again" : "De nuevo"), etiqueta: L("puzzle.reiniciar"), icono: "arrow.counterclockwise", activo: false) { preguntaReinicio = true }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
     }
 
-    private func boton(_ titulo: String, icono: String, activo: Bool, accion: @escaping () -> Void) -> some View {
+    private func boton(_ titulo: String, etiqueta: String? = nil, icono: String, activo: Bool, accion: @escaping () -> Void) -> some View {
         Button(action: accion) {
             VStack(spacing: 2) {
                 Image(systemName: icono).font(.system(size: 17, weight: .bold))
@@ -104,6 +104,7 @@ struct TableroPuzzleView: View {
             .foregroundStyle(activo ? Color.white : Paleta.violetInk)
         }
         .buttonStyle(PulsarEscala())
+        .accessibilityLabel(etiqueta ?? titulo)
     }
 
     // MARK: Mundo
