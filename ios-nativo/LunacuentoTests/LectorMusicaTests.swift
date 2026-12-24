@@ -11,7 +11,7 @@ extension LectorTests {
         let anterior = MusicaFondo.defaults
         MusicaPruebas.reiniciar(suite: "musica-paginas")
         defer { MotorMusica.compartido.reiniciarParaPruebas(); MusicaFondo.defaults = anterior }
-        MusicaFondo.lector(true)
+        MusicaFondo.ambito(.lector)
         MusicaFondo.iniciar()
         let (arranque, segundos) = MusicaPruebas.esperarArranque()
         try XCTSkipIf(arranque.fallo, "El motor de audio no arrancó en este simulador")
@@ -25,9 +25,8 @@ extension LectorTests {
         let cuento = try XCTUnwrap(Biblioteca.catalogo.cuentos.first)
         let narrador = NarradorVoz()
         for i in 0 ..< 6 {
-            let texto = personalizar(cuento.paginas[i].texto[.es], nombre: "Emilia")
-            let grabada = Narraciones.pagina(cuento: cuento.id, idioma: .es, indice: i, nombre: "Emilia")
-            narrador.hablar(texto, idioma: .es, lento: false, grabacion: grabada)
+            let grabada = try XCTUnwrap(Narraciones.pagina(cuento: cuento.id, idioma: .es, indice: i))
+            XCTAssertTrue(narrador.hablar(cuento.paginas[i].texto[.es], lento: false, grabacion: grabada))
             esperar(0.3)
             narrador.detener()
             esperar(0.2)

@@ -59,7 +59,7 @@ extension ContenidoTests {
 }
 
 extension ContenidoTests {
-    func testBorrarProgresoDeLaAppNoTocaNombreNiSonido() {
+    func testBorrarProgresoDeLaAppNoTocaNombreNiSonidoYBorraLasLunas() {
         let suite = "lc.borrar.\(UUID().uuidString)"
         let ud = UserDefaults(suiteName: suite)!
         ud.removePersistentDomain(forName: suite)
@@ -70,6 +70,7 @@ extension ContenidoTests {
             ud.set(1, forKey: k)
         }
         ud.set("Emilia", forKey: "nombre")
+        ud.set(["2026-12-20"], forKey: TreintaLunas.clave)
         ud.set(false, forKey: "lc_sound")
         a.borrarProgresoDeLaApp()
         XCTAssertNil(a.ultimo())
@@ -78,6 +79,7 @@ extension ContenidoTests {
             XCTAssertNil(ud.object(forKey: k), k)
         }
         XCTAssertEqual(ud.string(forKey: "nombre"), "Emilia")
+        XCTAssertNil(ud.object(forKey: TreintaLunas.clave))
         XCTAssertEqual(ud.object(forKey: "lc_sound") as? Bool, false)
     }
 }

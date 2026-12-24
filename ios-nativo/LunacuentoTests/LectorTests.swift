@@ -150,7 +150,7 @@ final class ReducirMovimientoTests: XCTestCase {
 extension LectorTests {
     private var cuentos: [Cuento] { Biblioteca.catalogo.cuentos }
 
-    /// La Noche de cuentos recorre los 10 cuentos en orden (premium incluidos) y vuelve al primero.
+    /// "Siguiente cuento" recorre los cuentos en orden y vuelve al primero.
     func testLaColaSigueElOrdenYVuelveAlPrimero() throws {
         let ids = cuentos.map(\.id)
         XCTAssertEqual(ids.count, 10)
@@ -170,7 +170,6 @@ extension LectorTests {
 
     func testTodaLaNocheNoTieneLimiteYSesentaMinutosAtenua() throws {
         XCTAssertNil(TemporizadorDormir(opcion: .todaLaNoche))
-        XCTAssertEqual(ColaNoche.temporizadorPorDefecto, .minutos60)
         let inicio = Date()
         let t = try XCTUnwrap(TemporizadorDormir(opcion: .minutos60, inicio: inicio))
         XCTAssertEqual(t.volumen(ahora: inicio), 1)
@@ -195,7 +194,7 @@ extension LectorTests {
         for cuento in Biblioteca.catalogo.cuentos {
             for idioma in [Idioma.es, .en] {
                 for pagina in cuento.paginas {
-                    let texto = personalizar(pagina.texto[idioma], nombre: "Sofía")
+                    let texto = pagina.texto[idioma]
                     for r in Palabras.rangos(en: texto) {
                         let (mostrado, nuevo) = Palabras.rayasUnidas(texto, rango: NSRange(r, in: texto))
                         let rango = Range(try! XCTUnwrap(nuevo), in: mostrado)!
