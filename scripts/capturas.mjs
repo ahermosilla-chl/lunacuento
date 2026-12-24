@@ -43,7 +43,6 @@ async function revisarMiniaturas(page, etiqueta, esperadas) {
   }
   return out;
 }
-const NAME_INPUT = (w) => (w <= 760 ? "#kid-name-m" : "#kid-name"); // en móvil el saludo reemplaza al hero
 const executablePath = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 
 await mkdir(OUT, { recursive: true });
@@ -108,7 +107,6 @@ for (const w of WIDTHS) {
   // Home
   const page = await newPage(w);
   await page.goto(`${BASE}/es/`, { waitUntil: "networkidle" });
-  await page.fill(NAME_INPUT(w), "Tomás");
   await page.waitForTimeout(300);
   await noHScroll(page, `[${w}] home`);
   {
@@ -121,8 +119,7 @@ for (const w of WIDTHS) {
   }
   await cargarImagenes(page);
   await page.screenshot({ path: `${OUT}/home-${w}.png`, fullPage: true });
-  const shelfName = await (w <= 760 ? page.locator(".greet-hi").first().textContent() : page.locator("#kid-name").inputValue());
-  if (!shelfName?.includes("Tomás")) problems.push(`[${w}] el nombre no llega al ${w <= 760 ? "saludo" : "estante"}`);
+  if (await page.locator("#kid-name, #kid-name-m").count()) problems.push(`[${w}] inicio: la web ya no debe pedir el nombre`);
 
   // Navegación: horizontal en tablet/escritorio, inferior en móvil
   const navVisible = await page.locator(w <= 760 ? ".bottom-nav" : ".site-header .navlinks").isVisible();
@@ -150,8 +147,6 @@ for (const w of WIDTHS) {
 
   // Lector: tapa cerrada -> abierta
   const rp = await newPage(w);
-  await rp.goto(`${BASE}/es/`, { waitUntil: "networkidle" });
-  await rp.fill(NAME_INPUT(w), "Tomás");
   await rp.goto(`${BASE}/es/cuento/la-lampara-de-la-luna/`, { waitUntil: "domcontentloaded" });
   await rp.waitForTimeout(1700);
   await rp.screenshot({ path: `${OUT}/lector-${w}-tapa-abriendose.png` });
@@ -160,7 +155,7 @@ for (const w of WIDTHS) {
   await noHScroll(rp, `[${w}] lector`);
   await rp.screenshot({ path: `${OUT}/lector-${w}.png` });
   const txt = await rp.locator(".story-text").first().textContent();
-  if (!txt?.includes("Tomás")) problems.push(`[${w}] el nombre no llega al lector`);
+  if (!txt?.trim() || txt.includes("{n}")) problems.push(`[${w}] lector: falta el texto del cuento o quedó un {n} sin reemplazar`);
   await dragTest(rp, w, `lector-${w}-arrastre.png`);
 
   // Móvil: el temporizador aparece como chip solo con modo dormir
@@ -457,20 +452,12 @@ for (const w of [1280, 375]) {
   await p.context().close();
 }
 
-// Saludo móvil: "¡Hola, {nombre}!" con nombre; el campo solo sin nombre o al tocar "Cambiar nombre"; luna completa
+// Saludo móvil: "¡Hola!" fijo, sin campo de nombre; luna completa
 {
   const p = await newPage(375);
   await p.goto(`${BASE}/es/`, { waitUntil: "networkidle" });
-  if (!(await p.locator("#kid-name-m").isVisible())) problems.push("móvil: sin nombre debe verse el campo para escribirlo");
-  if (!/^¡Hola!$/.test((await p.locator(".greet-hi").textContent())?.trim() || "")) problems.push("móvil: sin nombre el saludo debe ser '¡Hola!'");
-  await p.locator("#kid-name-m").click();
-  await p.keyboard.type("Ana", { delay: 60 });
-  if (!(await p.locator("#kid-name-m").isVisible())) problems.push("móvil: el campo del nombre desaparece mientras se escribe");
-  await p.getByRole("button", { name: "Listo" }).click();
-  if (await p.locator("#kid-name-m").isVisible()) problems.push("móvil: con nombre guardado el campo debe ocultarse");
-  if ((await p.locator(".greet-hi").textContent())?.trim() !== "¡Hola, Ana!") problems.push(`móvil: el saludo con nombre debe ser '¡Hola, Ana!' (${await p.locator(".greet-hi").textContent()})`);
-  await p.getByRole("button", { name: "Cambiar nombre" }).click();
-  if (!(await p.locator("#kid-name-m").isVisible())) problems.push("móvil: 'Cambiar nombre' no abre el campo");
+  if (!/^¡Hola!$/.test((await p.locator(".greet-hi").textContent())?.trim() || "")) problems.push("móvil: el saludo debe ser '¡Hola!'");
+  if (await p.locator("#kid-name-m, #kid-name").count()) problems.push("móvil: la web ya no debe pedir el nombre");
   const moon = await p.locator(".m-moon").boundingBox();
   if (!moon || moon.x < 0 || moon.x + moon.width > 375 || moon.width !== moon.height) problems.push(`móvil: la luna del saludo está cortada o deformada (${JSON.stringify(moon)})`);
   await p.context().close();

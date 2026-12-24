@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { coverInk, sceneSVG } from "@/lib/art";
 import type { Dict, Lang } from "@/lib/i18n";
-import { DEFAULT_NAME } from "@/lib/i18n";
-import { useKidName } from "@/lib/name-store";
 import type { Story } from "@/lib/stories";
 import { fmt, tokenize, wordStarts, type Word } from "@/lib/text";
 import { useMedia, useReducedMotion } from "@/lib/use-media";
@@ -74,7 +72,7 @@ function StoryText({ words, active, live }: { words: Word[]; active: number; liv
     <p className="story-text" aria-live={live ? "polite" : undefined}>
       {words.map((w, i) => (
         <span key={i}>
-          <span className={`w${w.isName ? " nm" : ""}${i === active ? " on" : ""}`}>{w.text}</span>
+          <span className={`w${i === active ? " on" : ""}`}>{w.text}</span>
           {i < words.length - 1 ? " " : null}
         </span>
       ))}
@@ -108,7 +106,6 @@ const CONFETTI = Array.from({ length: 26 }, (_, i) => ({ x: (i * 37) % 100, d: (
 
 export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story: Story }) {
   const router = useRouter();
-  const name = useKidName(DEFAULT_NAME[lang]);
   const mobile = useMedia("(max-width: 699px)");
   // Tras hidratar se monta solo la vista que corresponde (en el HTML estático van ambas y el CSS elige).
   const hydrated = useMedia("(min-width: 0px)", false);
@@ -160,7 +157,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
     saveProgress(story.id, page, story.pages.length);
   }, [story.id, story.pages.length, page]);
 
-  const words = useMemo(() => story.pages.map((p) => tokenize(p.text[lang], name)), [story, lang, name]);
+  const words = useMemo(() => story.pages.map((p) => tokenize(p.text[lang])), [story, lang]);
 
   /* ---------------- Llegada: la portada vuela del estante al libro cerrado ---------------- */
   useLayoutEffect(() => {
@@ -458,9 +455,9 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
     const ws = words[index];
     const text = ws.map((w) => w.text).join(" ");
 
-    // Fase 4: narración grabada con tiempos por palabra (ElevenLabs). Solo si coincide con el nombre actual.
+    // Fase 4: narración grabada con tiempos por palabra (ElevenLabs). Se usa siempre que exista.
     const rec = story.pages[index].audio?.[lang];
-    if (rec && (rec.recordedName === "" || rec.recordedName === name)) {
+    if (rec) {
       const a = new Audio(rec.src);
       a.playbackRate = sleepRef.current ? 0.9 : 1;
       audioRef.current = a;
@@ -510,7 +507,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
       if (id === speakId.current) timed(id, ws.length);
     };
     synth.speak(u);
-  }, [words, story.pages, lang, name, stopSpeech, pageDone, timed, R.noVoice]);
+  }, [words, story.pages, lang, stopSpeech, pageDone, timed, R.noVoice]);
 
   // Narra la página actual mientras esté sonando y no haya una hoja girando.
   useEffect(() => {
@@ -591,7 +588,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
   const singleIdx = turn?.dir === 1 ? page + 1 : page;    // móvil: página que queda debajo
   const hl = turn ? -1 : active;
   const ink = coverInk(story.color);
-  const forName = fmt(R.forName, { n: name });
+  const ageLine = `${story.age} ${t.shelf.ages}`;
   const coverPage = story.coverPage;
 
   const textPaper = (i: number, live: boolean, cls = "paper pr") => (
@@ -628,7 +625,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
         <Art story={story} index={coverPage} where="cover" lang={lang} />
       )}
       <h2>{story.title[lang]}</h2>
-      <p>{forName} · {story.age} {t.shelf.ages}</p>
+      <p>{ageLine}</p>
     </div>
   );
 
@@ -656,7 +653,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
         <Link href={home} className="round" aria-label={`${R.closeBook} · ${R.toLibrary}`}><IconClose /></Link>
         <div className="r-title">
           <h1 className="disp">{story.title[lang]}</h1>
-          <p>{forName}</p>
+          <p>{ageLine}</p>
         </div>
         {sleep ? <span className="r-timer-m">{timerSelect("timer-m", true)}</span> : null}
         <SoundToggle t={t} className="round snd r-snd-m" />
@@ -793,7 +790,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
           <div className="fin-card">
             <div className="fin-moon" aria-hidden="true" />
             <h2 id="fin-title">{R.end}</h2>
-            <p>{fmt(R.endMsg, { n: name })}</p>
+            <p>{R.endMsg}</p>
             <div className="fin-actions">
               <button ref={finBtn} type="button" className="btn btn-sun btn-lg" onClick={() => { setFinale(false); setPlaying(false); setActive(-1); setPage(0); }}>{R.again}</button>
               <Link href={`/${lang}/pintar?dibujo=${story.coloring}`} className="btn btn-line">{R.color}</Link>
@@ -807,7 +804,7 @@ export default function Reader({ lang, t, story }: { lang: Lang; t: Dict; story:
         <div className="goodnight" role="dialog" aria-modal="true" aria-labelledby="gn-title">
           <div>
             <div className="moon-big" aria-hidden="true" />
-            <h2 id="gn-title">{R.goodnight}, {name}</h2>
+            <h2 id="gn-title">{R.goodnight}</h2>
             <button ref={gnBtn} type="button" className="btn btn-line" onClick={() => { setGoodnight(false); setTimer(0); }}>{R.tapBack}</button>
           </div>
         </div>

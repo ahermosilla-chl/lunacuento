@@ -1,6 +1,6 @@
 # Lunacuento
 
-Cuentos digitales bilingües (ES/EN) para niños de 0 a 7 años: con su nombre, lectura acompañada, modo dormir y dibujos para colorear.
+Cuentos digitales bilingües (ES/EN) para niños de 0 a 7 años: lectura acompañada, modo dormir y dibujos para colorear.
 
 - **Modelo**: app nativa para iPhone y iPad (SwiftUI, en [`ios-nativo/`](ios-nativo/)) de **pago único de US$4,99 en la App Store**. Todo incluido: sin compras dentro de la app, sin suscripciones, sin anuncios.
 - **Web**: vitrina estática que muestra la app, deja leer los cuentos de muestra completos y lleva a la App Store. No cobra ni bloquea nada.
@@ -56,7 +56,7 @@ node scripts/servir-estatico.mjs &   # sirve out/ en http://localhost:4173
 npm run capturas                      # Playwright en 375, 768 y 1280 px
 ```
 
-`scripts/capturas.mjs` guarda capturas en `docs/capturas/` (incluye `en-la-app-*` y `app-*`) y falla si quedan candados o botones de compra, si la invitación "En la app" no muestra el precio y el botón de la App Store, si en modo app (Capacitor simulado) sigue visible el header web, si hay scroll horizontal, errores de consola, si el arrastre de página no funciona, si el nombre no llega al estante/lector, si colorear no pinta, o si `prefers-reduced-motion` no se respeta. Usa el Chrome instalado (`CHROME_PATH`, por defecto `/usr/bin/google-chrome`).
+`scripts/capturas.mjs` guarda capturas en `docs/capturas/` (incluye `en-la-app-*` y `app-*`) y falla si quedan candados o botones de compra, si la invitación "En la app" no muestra el precio y el botón de la App Store, si en modo app (Capacitor simulado) sigue visible el header web, si hay scroll horizontal, errores de consola, si el arrastre de página no funciona, si la web vuelve a pedir el nombre, si colorear no pinta, o si `prefers-reduced-motion` no se respeta. Usa el Chrome instalado (`CHROME_PATH`, por defecto `/usr/bin/google-chrome`).
 
 ## Publicar la web
 
@@ -85,13 +85,13 @@ src/lib/art.ts           ilustraciones vectoriales deterministas y dibujos para 
 Cada página (`StoryPage`) acepta:
 
 - `image?: { src, width, height, alt }` — ilustración definitiva (fase 3, `gpt-image-2`), archivo local.
-- `audio?: { es?: PageAudio, en?: PageAudio }` con `{ src, recordedName, words: [{ word, start, end }] }` — narración con tiempos por palabra (fase 4, ElevenLabs). Si existe y coincide con el nombre, el lector la usa en vez de `speechSynthesis`.
+- `audio?: { es?: PageAudio, en?: PageAudio }` con `{ src, words: [{ word, start, end }] }` — narración con tiempos por palabra (fase 4, ElevenLabs). Si existe, el lector la usa en vez de `speechSynthesis`.
 
 No se usan créditos de OpenAI ni ElevenLabs sin autorización explícita del dueño.
 
 ## Privacidad
 
-Del niño solo se guarda el nombre, en el dispositivo (`localStorage`). Sin cuentas, sin anuncios, sin rastreadores. La app se compra una sola vez en la App Store con la cuenta de una persona adulta; Apple procesa el pago y gestiona los reembolsos.
+Del niño solo se guarda su actividad (progreso, favoritos, dibujos), en el dispositivo (`localStorage`); no se pide ni se guarda su nombre. Sin cuentas, sin anuncios, sin rastreadores. La app se compra una sola vez en la App Store con la cuenta de una persona adulta; Apple procesa el pago y gestiona los reembolsos.
 
 ## Ilustraciones (gpt-image-2)
 

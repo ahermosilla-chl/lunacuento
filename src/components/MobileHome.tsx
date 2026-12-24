@@ -4,7 +4,7 @@ import ContinueReading from "./ContinueReading";
 import CoverRow from "./CoverRow";
 import IlluImg from "./IlluImg";
 import { IconBook, IconPalette } from "./icons";
-import NameGreeting from "./NameGreeting";
+import Greeting from "./Greeting";
 
 /**
  * Inicio móvil (≤ 760 px): saludo, dos accesos grandes ilustrados, fila horizontal "Sigue leyendo" (solo con progreso)
@@ -15,7 +15,7 @@ export default function MobileHome({ lang, t }: { lang: Lang; t: Dict }) {
     <div className="m-home m-only">
       <section className="m-top" aria-label={t.mobile.hi}>
         <div className="m-moon" aria-hidden="true" />
-        <NameGreeting t={t} />
+        <Greeting t={t} />
       </section>
       <section className="m-cards" aria-label={t.quick.label}>
         <Link href={`/${lang}/cuentos`} className="m-card read">

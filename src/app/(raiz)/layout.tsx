@@ -7,7 +7,7 @@ import "../globals.css";
  */
 export const metadata: Metadata = {
   title: "Lunacuento",
-  description: "Cuentos ilustrados con su nombre · Illustrated stories with their name",
+  description: "Cuentos ilustrados para dormir · Illustrated bedtime stories",
   icons: { icon: "/icon.svg" },
 };
 
