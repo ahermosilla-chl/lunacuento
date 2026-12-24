@@ -1,532 +1,385 @@
 import SwiftUI
 import Contenido
 import Diseno
+import Dibujo
 import Juegos
-import Dormir
+import Lector
+import Puzzle
 
-/// Las zonas de la app a las que lleva el Inicio (el número es la pestaña).
-enum Acceso: Int, CaseIterable {
-    case cuentos = 1, puzzle = 2, dibujo = 3, mates = 4, comprension = 5
+/// Secciones que se abren desde el Inicio (a pantalla completa; la app no tiene barra de pestañas).
+enum Seccion: String, Identifiable {
+    case estante, pintar, jugar
+    var id: String { rawValue }
 
-    /// Pestaña que abre (Mates y Comprensión viven en la pestaña Juegos).
-    var pestana: Int { self == .comprension ? 4 : rawValue }
-
-    var imagen: String {
+    var clave: String {
         switch self {
-        case .cuentos: return "acceso-leer"
-        case .puzzle: return "acceso-puzzle"
-        case .dibujo: return "acceso-pintar"
-        case .mates, .comprension: return "" // sin ilustración: se dibujan con SwiftUI
+        case .estante: return "inicio.estante"
+        case .pintar: return "inicio.pintar"
+        case .jugar: return "inicio.jugar"
         }
     }
 
     var simbolo: String {
         switch self {
-        case .cuentos: return "play.fill"
-        case .puzzle: return "puzzlepiece.extension.fill"
-        case .dibujo: return "paintbrush.pointed.fill"
-        case .mates: return "plus.forwardslash.minus"
-        case .comprension: return "questionmark"
+        case .estante: return "books.vertical.fill"
+        case .pintar: return "paintbrush.pointed.fill"
+        case .jugar: return "puzzlepiece.extension.fill"
         }
     }
 
-    var clave: String {
+    /// Clip grabado con el nombre de la sección (para quien aún no lee).
+    var clip: String {
         switch self {
-        case .cuentos: return "nav.stories"
-        case .puzzle: return "inicio.puzzle"
-        case .dibujo: return "inicio.dibujo"
-        case .mates: return "inicio.mates"
-        case .comprension: return "inicio.comprension"
-        }
-    }
-
-    /// Color de acento (borde fino en modo noche).
-    var acento: Color {
-        switch self {
-        case .cuentos: return Paleta.violet
-        case .puzzle: return Paleta.sun
-        case .dibujo: return Paleta.mint
-        case .mates: return Paleta.sky
-        case .comprension: return Paleta.mint
-        }
-    }
-
-    var fondo: Color {
-        switch self {
-        case .cuentos: return Paleta.violetSoft
-        case .puzzle: return Paleta.sunSoft
-        case .dibujo: return Paleta.mintSoft
-        case .mates: return Paleta.sunSoft
-        case .comprension: return Paleta.mintSoft
+        case .estante: return "sec-cuentos"
+        case .pintar: return "sec-pintar"
+        case .jugar: return "sec-jugar"
         }
     }
 }
 
-/// Inicio: cielo vivo con saludo, tres tarjetas grandes (Cuentos, Puzzle, Dibujo), "Sigue leyendo" y "Mis dibujos".
-/// iPhone: cielo arriba y tarjetas debajo. iPad horizontal: cielo a un lado y tarjetas al otro.
-/// iPad vertical: cielo arriba y tarjetas en fila, llenando toda la pantalla.
+/// Inicio (1.3): la portada de un cuento a pantalla completa y un toque para escuchar. Deslizar cambia de
+/// cuento. Abajo, tres accesos claros: Cuentos (el estante), Pintar y Jugar. Arriba, las treinta lunas y la
+/// entrada de Ajustes para adultos. Sin nombre del niño, sin texto de más.
 struct InicioView: View {
-    @Binding var pestana: Int
-    /// Juego abierto en la pestaña Juegos (Mates o Comprensión desde Inicio).
-    @Binding var rutaJuegos: [Juego]
-    let nombre: String
-    @AppStorage("nombre") private var nombreGuardado = ""
-
-    @Environment(\.horizontalSizeClass) private var claseAncho
-    @State private var ruta: [String] = []
     @ObservedObject private var acceso = EstadoAcceso.compartido
-    @State private var editando = false
-    @State private var borrador = ""
-    @State private var aviso: String?
-    @State private var dibujos: [URL] = []
-    @State private var dormirAbierto = false
+    @Environment(\.horizontalSizeClass) private var claseAncho
+    @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
+    @State private var ruta: [String] = []
+    @State private var actual: String = ""
+    @State private var seccion: Seccion?
+    @State private var lamina: String?
     @State private var porton = false
     @State private var ajustes = false
-    @ObservedObject private var motorDormir = MotorDormir.compartido
-    @Environment(\.colorScheme) private var esquema
-    @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
-    @State private var toques: [Int: Int] = [:]
+    @State private var lunasAbiertas = false
+    @State private var lunas = TreintaLunas().encendidas
+    @State private var rutaJuegos: [Juego] = []
     @Namespace private var espacio
 
     private let idioma = Idioma.actual
 
-    private var regular: Bool { claseAncho == .regular }
-    private var ultimo: (cuento: Cuento, pagina: Int)? {
-        guard let u = AlmacenProgreso().ultimo(), let c = Biblioteca.cuento(id: u.cuentoId) else { return nil }
-        return (c, u.pagina)
-    }
+    /// Cuentos del carrusel: los abiertos, en el orden del estante.
+    private var cuentos: [Cuento] { acceso.cuentosAbiertos }
+
+    private var seleccionado: Cuento? { cuentos.first { $0.id == actual } ?? cuentos.first }
 
     var body: some View {
         NavigationStack(path: $ruta) {
-            GeometryReader { geo in disposicion(geo.size) }
-                .background(Paleta.bg)
-                .ignoresSafeArea(edges: .top)
-                .toolbar(.hidden, for: .navigationBar)
-                .destinoLector(nombre: nombre, espacio: espacio)
-                .onAppear { dibujos = Self.buscarDibujos() }
+            GeometryReader { geo in
+                let horizontal = geo.size.width > geo.size.height
+                ZStack {
+                    Paleta.night3.ignoresSafeArea()
+                    if horizontal {
+                        disposicionHorizontal(geo.size)
+                    } else {
+                        disposicionVertical(geo.size)
+                    }
+                }
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: String.self) { id in
+                if let cuento = Biblioteca.cuento(id: id) {
+                    LectorDestino(cuento: cuento, espacio: espacio) { c in pintar(c) }
+                }
+            }
+            .onAppear {
+                if actual.isEmpty { actual = inicial() }
+                lunas = TreintaLunas().encendidas
+                MusicaFondo.ambito(.inicio)
+            }
         }
-        .avisoCorto($aviso)
         .sheet(isPresented: $porton) {
-            PortonAdultos(ingles: Idioma.actual == .en) {
+            PortonAdultos(ingles: idioma == .en) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { ajustes = true }
             }
         }
         .sheet(isPresented: $ajustes) { AjustesView() }
-        .fullScreenCover(isPresented: $dormirAbierto) {
-            DormirView(nombre: nombre) { dormirAbierto = false }
-        }
-        .alert(L("inicio.nombreEtiqueta"), isPresented: $editando) {
-            TextField(L("inicio.nombre"), text: $borrador)
-            Button(L("mobile.done")) {
-                nombreGuardado = borrador.trimmingCharacters(in: .whitespaces)
+        .sheet(isPresented: $lunasAbiertas) { TreintaLunasView() }
+        .fullScreenCover(item: $seccion) { s in
+            Group {
+                switch s {
+                case .estante: EstanteView()
+                case .pintar: DibujoRaizView(demo: lamina)
+                case .jugar: JuegosRaizView(ruta: $rutaJuegos, puzzle: { AnyView(PuzzleRaizView()) })
+                }
             }
-            Button(L("gate.cancel"), role: .cancel) {}
+            .environment(\.cerrarSeccion, { seccion = nil })
+            .atenderCompra(ingles: idioma == .en)
+            .onAppear { MusicaFondo.ambito(s == .jugar ? .jugar : .inicio) }
+            .onDisappear {
+                lamina = nil
+                rutaJuegos = []
+                MusicaFondo.ambito(.inicio)
+            }
         }
     }
 
-    // MARK: Disposición por tamaño
+    /// El cuento que se muestra al abrir: el que quedó a medias o el primero.
+    private func inicial() -> String {
+        if let u = AlmacenProgreso().ultimo(), cuentos.contains(where: { $0.id == u.cuentoId }) { return u.cuentoId }
+        return cuentos.first?.id ?? ""
+    }
+
+    /// "Pintar" al terminar un cuento: cierra el lector y abre su lámina (si está abierta; si no, el portón).
+    private func pintar(_ cuento: Cuento) {
+        let id = cuento.colorear.replacingOccurrences(of: "colorear-", with: "")
+        let laminas = CatalogoLaminas.todas
+        ruta = []
+        if let i = laminas.firstIndex(where: { $0.id == id }), !acceso.abierto(.laminas, i) {
+            EstadoAcceso.tocarBloqueado()
+            return
+        }
+        lamina = laminas.contains(where: { $0.id == id }) ? id : nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { seccion = .pintar }
+    }
+
+    private func escuchar(_ cuento: Cuento) {
+        Sonidos.tocar(.pop)
+        ruta = [cuento.id]
+    }
+
+    // MARK: Vertical (iPhone y iPad vertical): la portada a sangre
+
+    private func disposicionVertical(_ tam: CGSize) -> some View {
+        ZStack(alignment: .bottom) {
+            carrusel(aSangre: true)
+                .ignoresSafeArea()
+            VStack(spacing: 14) {
+                if let c = seleccionado { titulo(c).padding(.horizontal, 24) }
+                if let c = seleccionado { botonEscuchar(c) }
+                puntos
+                accesos
+            }
+            .padding(.top, 18)
+            .padding(.bottom, 10)
+            .frame(maxWidth: .infinity)
+            .background(
+                UnevenRoundedRectangle(topLeadingRadius: 30, topTrailingRadius: 30, style: .continuous)
+                    .fill(Paleta.night3)
+                    .ignoresSafeArea(edges: .bottom)
+            )
+        }
+        .overlay(alignment: .top) { barraSuperior }
+    }
+
+    // MARK: Horizontal (iPad y iPhone acostado): el libro a un lado y los botones al otro
+
+    private func disposicionHorizontal(_ tam: CGSize) -> some View {
+        HStack(spacing: 0) {
+            carrusel(aSangre: false)
+                .frame(width: tam.width * 0.5)
+                .padding(.vertical, 20)
+            VStack(spacing: 18) {
+                Spacer(minLength: 0)
+                if let c = seleccionado { titulo(c) }
+                if let c = seleccionado { botonEscuchar(c) }
+                puntos
+                Spacer(minLength: 0)
+                accesos
+            }
+            .padding(.horizontal, 28)
+            .padding(.top, 76)
+            .padding(.bottom, 16)
+            .frame(maxWidth: .infinity)
+        }
+        .background { CieloNocturno(enfoqueX: 1).ignoresSafeArea().overlay(Paleta.night3.opacity(0.72).ignoresSafeArea()) }
+        .overlay(alignment: .top) { barraSuperior }
+    }
+
+    // MARK: Piezas
+
+    /// Portadas que se deslizan. Tocar la portada también empieza el cuento.
+    private func carrusel(aSangre: Bool) -> some View {
+        TabView(selection: $actual) {
+            ForEach(cuentos) { c in
+                Button {
+                    escuchar(c)
+                } label: {
+                    GeometryReader { g in
+                        portada(c, tam: g.size, aSangre: aSangre)
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L("inicio.escucharCuento").replacingOccurrences(of: "{t}", with: c.titulo[idioma]))
+                .accessibilityHint(L("inicio.desliza"))
+                .tag(c.id)
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .onChange(of: actual) { _, _ in Sonidos.tocar(.click) }
+    }
 
     @ViewBuilder
-    private func disposicion(_ tam: CGSize) -> some View {
-        if regular && tam.width > tam.height {
-            // iPad horizontal: cielo a la izquierda, tarjetas a la derecha.
-            let alturaExtras = 96 + (ultimo == nil ? 0 : 110) + (dibujos.isEmpty ? 0 : 150)
-            let altura = min(max((tam.height - 200 - CGFloat(alturaExtras)) / CGFloat(Acceso.allCases.count), 120), 290)
-            // El cielo va de fondo (llega hasta el borde inferior, sin franja blanca); a la derecha, las tarjetas.
-            HStack(spacing: 0) {
-                Color.clear.frame(width: tam.width * 0.48)
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        VStack(spacing: 16) { ForEach(Acceso.allCases, id: \.self) { tarjetaAncha($0, altura: altura) } }
-                        extras
-                    }
-                    .padding(28)
-                    // La barra de pestañas de iPadOS flota arriba: el contenido empieza debajo de ella.
-                    .padding(.top, 64)
+    private func portada(_ c: Cuento, tam: CGSize, aSangre: Bool) -> some View {
+        let imagen = Ilustraciones.imagen(c.portada)
+        if aSangre {
+            ZStack {
+                Color(hexTexto: c.color)
+                if let imagen {
+                    Image(uiImage: imagen).resizable().scaledToFill()
+                        .frame(width: tam.width, height: tam.height)
+                        .clipped()
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .frame(maxWidth: .infinity)
             }
             .frame(width: tam.width, height: tam.height)
-            .background(alignment: .topLeading) {
-                cielo(enfoqueX: 0.2, fraccion: nil)
-                    .frame(width: tam.width * 0.48, height: tam.height + Self.margenInferior)
-            }
-        } else if regular {
-            // iPad vertical: cielo y tarjetas en fila, repartidos por toda la altura (sin mitad vacía).
-            VStack(spacing: 0) {
-                // El cielo se estira: toma toda la altura que no usan las tarjetas.
-                cielo(enfoqueX: 0.35, fraccion: nil)
-                    .frame(minHeight: 300, maxHeight: .infinity)
-                VStack(alignment: .leading, spacing: 24) {
-                    HStack(alignment: .top, spacing: 18) { ForEach(Acceso.allCases, id: \.self) { tarjetaCuadrada($0) } }
-                    extras
-                }
-                .padding(.horizontal, 28)
-                .padding(.top, 28)
-                .padding(.bottom, 20)
-            }
+            .matchedTransitionSource(id: c.id, in: espacio)
         } else {
-            // iPhone vertical.
-            ScrollView {
-                VStack(spacing: 0) {
-                    // La luna queda entera bajo la barra de estado: el cielo parte debajo del recorte
-                    // y la franja de arriba toma el color del cielo.
-                    cielo(enfoqueX: 0.9, fraccion: nil, margenSuperior: Self.margenSuperior)
-                        .frame(height: 300 + Self.margenSuperior)
-                    VStack(alignment: .leading, spacing: 16) {
-                        tarjetaAncha(.cuentos)
-                        HStack(alignment: .top, spacing: 14) {
-                            tarjetaCuadrada(.puzzle)
-                            tarjetaCuadrada(.dibujo)
-                        }
-                        HStack(alignment: .top, spacing: 14) {
-                            tarjetaCuadrada(.mates)
-                            tarjetaCuadrada(.comprension)
-                        }
-                        extras
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 20)
-                    .padding(.bottom, 28)
-                }
+            // 2:3, lo más grande que quepa: nunca recortada ni estirada.
+            let alto = min(tam.height, tam.width * 1.5 * 0.86)
+            ZStack {
+                Color(hexTexto: c.color)
+                if let imagen { Image(uiImage: imagen).resizable().scaledToFill() }
             }
-            .scrollBounceBehavior(.basedOnSize)
-        }
-    }
-
-    /// "Sigue leyendo" (solo con progreso) y "Mis dibujos" (solo si hay).
-    @ViewBuilder
-    private var extras: some View {
-        tarjetaDormir
-            .entradaEnCascada(orden: 4)
-            .frame(maxWidth: 640)
-        if let u = ultimo {
-            tarjetaSigueLeyendo(u.cuento, pagina: u.pagina)
-                .entradaEnCascada(orden: 4)
-                .frame(maxWidth: 640)
-        }
-        if !dibujos.isEmpty {
-            filaDibujos.entradaEnCascada(orden: 5)
-        }
-    }
-
-    // MARK: Cielo con saludo
-
-    /// Alto del recorte/barra de estado (la vista ignora el área segura superior).
-    private static var margenSuperior: CGFloat {
-        let ventana = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
-        return ventana?.safeAreaInsets.top ?? 59
-    }
-
-    /// Alto del área segura inferior (la vista ignora solo la superior; el cielo del iPad apaisado llega al borde).
-    private static var margenInferior: CGFloat {
-        let ventana = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
-        return ventana?.safeAreaInsets.bottom ?? 0
-    }
-
-    private func cielo(enfoqueX: CGFloat, fraccion: CGFloat?, margenSuperior: CGFloat = 0) -> some View {
-        ZStack(alignment: .topLeading) {
-            CieloNocturno(enfoqueX: enfoqueX, fraccionSuperior: fraccion, paralaje: 10, margenSuperior: margenSuperior)
-            saludo.entradaEnCascada(orden: 0)
-        }
-        .clipped()
-    }
-
-    /// Saludo arriba a la izquierda: el castillo queda a la derecha y no se tapa.
-    private var saludo: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 10) {
-                Text(verbatim: L("app.nombre"))
-                    .font(.baloo(regular ? 30 : 24, .negrita, relativoA: .title2))
-                    .foregroundStyle(Paleta.moonText)
-                    .shadow(color: Paleta.night3.opacity(0.8), radius: 6, x: 0, y: 2)
-                // Ajustes para adultos (tras el portón): discreto, sobre el cielo.
-                Button {
-                    porton = true
-                } label: {
-                    Image(systemName: "gearshape.fill")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Paleta.moonText)
-                        .frame(width: 44, height: 44)
-                        .background(Circle().fill(Paleta.night2))
-                }
-                .buttonStyle(PulsarEscala())
-                .accessibilityLabel(L("ajustes.abrir"))
-            }
-            HStack(spacing: 10) {
-                Text(verbatim: personalizar(L("inicio.hola"), nombre: nombre))
-                    .font(.baloo(regular ? 44 : 32, .negrita, relativoA: .largeTitle))
-                    .foregroundStyle(Paleta.moonText)
-                    .shadow(color: Paleta.night3.opacity(0.9), radius: 8, x: 0, y: 2)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                Button {
-                    borrador = nombreGuardado
-                    editando = true
-                } label: {
-                    Image(systemName: "pencil")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Paleta.sunInk)
-                        .frame(width: 44, height: 44)
-                        .background(Circle().fill(Paleta.sun))
-                }
-                .buttonStyle(PulsarEscala())
-                .destelloOcasional()
-                .accessibilityLabel(L("mobile.change"))
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .padding(.horizontal, 20)
-        .padding(.top, regular ? 48 : 62)
-        .frame(maxWidth: regular ? 520 : 260, alignment: .leading)
-    }
-
-    // MARK: Tarjetas de acceso
-
-    /// Rebote elástico + chispas + sonido; después abre la sección (con Reducir movimiento, directo).
-    private func ir(_ acceso: Acceso) {
-        toques[acceso.rawValue, default: 0] += 1
-        Sonidos.reproducir(.chispa)
-        let destino = acceso.pestana
-        let juego: Juego? = acceso == .mates ? .mates : (acceso == .comprension ? .comprension : nil)
-        let abrir = {
-            if let juego { rutaJuegos = [juego] }
-            pestana = destino
-        }
-        // Se escucha el nombre (voz grabada) y luego se abre; sin clip, como antes.
-        let clip = juego?.clipNombre ?? VozJuegos.clipPestana(destino) ?? ""
-        VozJuegos.decirYLuego(clip) {
-            if reducirMovimiento { abrir(); return }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { abrir() }
-        }
-    }
-
-    private func circuloAccion(_ acceso: Acceso, medida: CGFloat) -> some View {
-        Image(systemName: acceso.simbolo)
-            .font(.system(size: medida * 0.42, weight: .bold))
-            .foregroundStyle(Color.white)
-            .frame(width: medida, height: medida)
-            .background(Circle().fill(Paleta.violet))
-            .accessibilityHidden(true)
-    }
-
-    private func ilustracion(_ acceso: Acceso) -> some View {
-        Color.clear
-            .aspectRatio(1, contentMode: .fit)
-            .overlay {
-                if acceso == .mates {
-                    IlustracionMates()
-                } else if acceso == .comprension {
-                    IlustracionComprension()
-                } else if let ui = Ilustraciones.imagen(acceso.imagen) {
-                    Image(uiImage: ui).resizable().scaledToFill()
-                } else {
-                    Paleta.violetSoft
-                }
-            }
+            .frame(width: alto / 1.5, height: alto)
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .respirar(fase: Double(acceso.rawValue) * 0.7)
-            .flotar(amplitud: 4, grados: 1.5, periodo: 2.6 + Double(acceso.rawValue) * 0.3, fase: Double(acceso.rawValue) * 0.4)
-    }
-
-    /// Claro: color propio de cada acceso. Noche: el mismo tinte violeta para las tres y el color
-    /// del acceso solo en el borde fino.
-    @ViewBuilder
-    private func fondoTarjeta(_ acceso: Acceso, radio: CGFloat) -> some View {
-        let forma = RoundedRectangle(cornerRadius: radio, style: .continuous)
-        if esquema == .dark {
-            forma.fill(Paleta.night2.opacity(0.35))
-                .overlay(forma.strokeBorder(acceso.acento.opacity(0.8), lineWidth: 1))
-        } else {
-            forma.fill(acceso.fondo)
+            .shadow(color: .black.opacity(0.45), radius: 18, y: 12)
+            .matchedTransitionSource(id: c.id, in: espacio)
+            .frame(width: tam.width, height: tam.height)
         }
     }
 
-    /// Tarjeta ancha: ilustración a la izquierda, título y botón de acción.
-    private func tarjetaAncha(_ acceso: Acceso, altura: CGFloat = 136) -> some View {
-        Button { ir(acceso) } label: {
-            HStack(spacing: 16) {
-                ilustracion(acceso).frame(width: altura - 24)
-                Text(verbatim: L(acceso.clave))
-                    .font(.baloo(altura > 180 ? 40 : 30, .negrita, relativoA: .title))
-                    .foregroundStyle(Paleta.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Spacer(minLength: 0)
-                circuloAccion(acceso, medida: altura > 180 ? 68 : 56)
-            }
-            .padding(12)
-            .frame(maxWidth: .infinity)
-            .background(fondoTarjeta(acceso, radio: 30))
-            .overlay { RafagaEstrellas(disparo: toques[acceso.rawValue, default: 0]).frame(width: 220, height: 220) }
-            .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
-        }
-        .buttonStyle(PulsarEscala())
-        .rebotar(disparo: toques[acceso.rawValue, default: 0], fuerza: 0.06)
-        .accessibilityLabel(L(acceso.clave))
-        .entradaEnCascada(orden: acceso.rawValue + 1)
+    private func titulo(_ c: Cuento) -> some View {
+        Text(verbatim: c.titulo[idioma])
+            .font(.baloo(claseAncho == .regular ? 40 : 30, .negrita, relativoA: .largeTitle))
+            .foregroundStyle(Paleta.moonText)
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
+            .minimumScaleFactor(0.6)
+            .accessibilityAddTraits(.isHeader)
+            .id(c.id)
+            .transition(.opacity)
+            .animation(reducirMovimiento ? nil : .easeInOut(duration: 0.2), value: actual)
     }
 
-    /// Tarjeta cuadrada: ilustración arriba, título y botón de acción abajo.
-    private func tarjetaCuadrada(_ acceso: Acceso) -> some View {
-        Button { ir(acceso) } label: {
-            VStack(spacing: 10) {
-                ilustracion(acceso)
-                HStack(spacing: 8) {
-                    Text(verbatim: L(acceso.clave))
-                        .font(.baloo(regular ? 26 : 22, .negrita, relativoA: .title2))
-                        .foregroundStyle(Paleta.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Spacer(minLength: 0)
-                    circuloAccion(acceso, medida: 44)
-                }
-                .padding(.horizontal, 4)
-            }
-            .padding(10)
-            .frame(maxWidth: .infinity)
-            .background(fondoTarjeta(acceso, radio: 28))
-            .overlay { RafagaEstrellas(disparo: toques[acceso.rawValue, default: 0]).frame(width: 220, height: 220) }
-            .shadow(color: Paleta.ink.opacity(0.14), radius: 12, x: 0, y: 8)
-        }
-        .buttonStyle(PulsarEscala())
-        .rebotar(disparo: toques[acceso.rawValue, default: 0], fuerza: 0.06)
-        .accessibilityLabel(L(acceso.clave))
-        .entradaEnCascada(orden: acceso.rawValue + 1)
-    }
-
-    // MARK: Mis dibujos
-
-    /// Los dibujos guardados (PNG) viven en Documents/Dibujos; el módulo Dibujo los escribirá ahí.
-    private static func buscarDibujos() -> [URL] {
-        guard let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return [] }
-        let carpeta = base.appendingPathComponent("Dibujos", isDirectory: true)
-        let archivos = (try? FileManager.default.contentsOfDirectory(at: carpeta, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
-        return archivos.filter { $0.pathExtension.lowercased() == "png" }
-            .sorted { ($0.lastPathComponent) > ($1.lastPathComponent) }
-            .prefix(8).map { $0 }
-    }
-
-    private var filaDibujos: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: L("library.drawings"))
-                .font(.baloo(22, .semi, relativoA: .title3))
-                .foregroundStyle(Paleta.ink)
-                .accessibilityAddTraits(.isHeader)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(dibujos, id: \.self) { url in
-                        Button { ir(.dibujo) } label: {
-                            Group {
-                                if let ui = UIImage(contentsOfFile: url.path) {
-                                    Image(uiImage: ui).resizable().scaledToFill()
-                                } else {
-                                    Paleta.mintSoft
-                                }
-                            }
-                            .frame(width: 96, height: 96)
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Paleta.line, lineWidth: 2))
-                        }
-                        .buttonStyle(PulsarEscala())
-                        .accessibilityLabel(L("library.drawings"))
-                    }
-                }
-            }
-        }
-    }
-
-    /// "Hora de dormir": abre los sonidos para dormir. Tarjeta de noche con luna; si ya suena, lo dice.
-    private var tarjetaDormir: some View {
+    private func botonEscuchar(_ c: Cuento) -> some View {
         Button {
-            Sonidos.tocar(.chispa)
-            dormirAbierto = true
+            escuchar(c)
         } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "moon.zzz.fill")
-                    .font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(Paleta.sun)
-                    .frame(width: 56, height: 56)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: L("dormir.titulo"))
-                        .font(.baloo(22, .negrita, relativoA: .headline))
-                        .foregroundStyle(Paleta.moonText)
-                    Text(verbatim: motorDormir.sonando ? (motorDormir.sonido?.nombre ?? "") + " · " + L("dormir.sonando") : L("dormir.abrir"))
-                        .font(.nunito(15, .semi, relativoA: .subheadline))
-                        .foregroundStyle(Paleta.moonMuted)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: motorDormir.sonando ? "speaker.wave.2.fill" : "play.fill")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(Paleta.sunInk)
-                    .frame(width: 56, height: 56)
-                    .background(Circle().fill(Paleta.sun))
+            HStack(spacing: 12) {
+                Image(systemName: "play.fill").font(.system(size: 24, weight: .bold))
+                Text(verbatim: L("inicio.escuchar")).font(.baloo(28, .negrita, relativoA: .title))
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Paleta.night))
+            .foregroundStyle(Paleta.sunInk)
+            .padding(.horizontal, 44)
+            .frame(minHeight: 72)
+            .background(Capsule().fill(Paleta.sun))
         }
         .buttonStyle(PulsarEscala(sonido: nil))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(L("dormir.titulo"))
-        .accessibilityValue(motorDormir.sonando ? L("dormir.sonando") : "")
+        .accessibilityLabel(L("inicio.escucharCuento").replacingOccurrences(of: "{t}", with: c.titulo[idioma]))
     }
 
-    private func tarjetaSigueLeyendo(_ cuento: Cuento, pagina: Int) -> some View {
-        let total = cuento.paginas.count
-        let bloqueado = !acceso.cuentoAbierto(cuento.id)
-        return Button {
-            if bloqueado { EstadoAcceso.tocarBloqueado(); return }
-            ruta.append(cuento.id)
-        } label: {
-            HStack(spacing: 14) {
-                if let portada = Ilustraciones.imagen(cuento.portada) {
-                    Image(uiImage: portada)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 52, height: 78)
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                } else {
-                    // Plan B (ILUSTRACION-PENDIENTE): solo si falta la portada; hoy todas existen.
-                    PortadaRespaldo(titulo: cuento.titulo[idioma], colorHex: cuento.color, temas: cuento.temas, conTitulo: false)
-                        .frame(width: 52, height: 78)
+    @ViewBuilder
+    private var puntos: some View {
+        if cuentos.count > 1 {
+            let i = cuentos.firstIndex { $0.id == actual } ?? 0
+            HStack(spacing: 7) {
+                ForEach(Array(cuentos.enumerated()), id: \.element.id) { n, _ in
+                    Circle()
+                        .fill(n == i ? Paleta.sun : Paleta.moonMuted.opacity(0.5))
+                        .frame(width: n == i ? 11 : 8, height: n == i ? 11 : 8)
                 }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: L("continue.title"))
-                        .font(.nunito(13, .extra, relativoA: .caption))
-                        .textCase(.uppercase)
-                        .foregroundStyle(Paleta.violetInk)
-                    Text(verbatim: cuento.titulo[idioma])
-                        .font(.baloo(20, .semi, relativoA: .headline))
-                        .foregroundStyle(Paleta.ink)
-                        .lineLimit(1)
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Paleta.violetSoft)
-                        Capsule().fill(Paleta.violet)
-                            .frame(width: 160 * CGFloat(pagina + 1) / CGFloat(total))
-                    }
-                    .frame(width: 160, height: 8)
-                    .accessibilityHidden(true)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "play.fill")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(Color.white)
-                    .frame(width: 56, height: 56)
-                    .background(Circle().fill(Paleta.violet))
             }
-            .padding(14)
-            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Paleta.surface))
-            .shadow(color: Paleta.ink.opacity(0.18), radius: 14, x: 0, y: 8)
+            .frame(height: 12)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(L("inicio.cuentoDe").replacingOccurrences(of: "{a}", with: "\(i + 1)")
+                .replacingOccurrences(of: "{b}", with: "\(cuentos.count)"))
         }
-        .candado(bloqueado, etiqueta: EstadoAcceso.etiquetaBloqueado)
-        .buttonStyle(PulsarEscala())
-        .accessibilityLabel(
-            L("continue.title") + ": " + cuento.titulo[idioma] + ". "
-                + L("continue.page").replacingOccurrences(of: "{a}", with: String(pagina + 1)).replacingOccurrences(of: "{b}", with: String(total))
-        )
+    }
+
+    /// Los tres accesos: Cuentos, Pintar y Jugar. Ícono grande y palabra corta.
+    private var accesos: some View {
+        HStack(spacing: 12) {
+            ForEach([Seccion.estante, .pintar, .jugar]) { s in
+                Button {
+                    Sonidos.tocar(.click)
+                    VozJuegos.decir(s.clip)
+                    seccion = s
+                } label: {
+                    VStack(spacing: 4) {
+                        Image(systemName: s.simbolo).font(.system(size: 24, weight: .bold))
+                        Text(verbatim: L(s.clave))
+                            .font(.nunito(16, .extra, relativoA: .callout))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .foregroundStyle(Paleta.moonText)
+                    .frame(maxWidth: 170, minHeight: 68)
+                    .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Paleta.night2))
+                }
+                .buttonStyle(PulsarEscala(sonido: nil))
+                .accessibilityLabel(L(s.clave))
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    /// Arriba: las treinta lunas a la izquierda y Ajustes para adultos a la derecha (tras el portón).
+    private var barraSuperior: some View {
+        HStack {
+            Button {
+                Sonidos.tocar(.chispa)
+                lunasAbiertas = true
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "moon.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(Paleta.sun)
+                    Text(verbatim: "\(lunas)").font(.baloo(20, .negrita, relativoA: .headline)).foregroundStyle(Paleta.moonText)
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 48)
+                .background(Capsule().fill(Paleta.night3.opacity(0.92)))
+            }
+            .buttonStyle(PulsarEscala(sonido: nil))
+            .accessibilityLabel(L("lunas.abrir").replacingOccurrences(of: "{a}", with: "\(lunas)"))
+            Spacer(minLength: 0)
+            Button {
+                porton = true
+            } label: {
+                Image(systemName: "gearshape.fill")
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(Paleta.moonText)
+                    .frame(width: 48, height: 48)
+                    .background(Circle().fill(Paleta.night3.opacity(0.92)))
+            }
+            .buttonStyle(PulsarEscala())
+            .accessibilityLabel(L("ajustes.abrir"))
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 6)
     }
 }
 
+/// Treinta lunas: una por cada noche con cuento. Sin rachas: lo encendido no se apaga.
+struct TreintaLunasView: View {
+    @Environment(\.dismiss) private var cerrar
+    private let lunas = TreintaLunas()
+
+    var body: some View {
+        let encendidas = lunas.encendidas
+        ZStack {
+            Paleta.night3.ignoresSafeArea()
+            VStack(spacing: 20) {
+                Text(verbatim: L("lunas.titulo"))
+                    .font(.baloo(34, .negrita, relativoA: .largeTitle))
+                    .foregroundStyle(Paleta.moonText)
+                    .accessibilityAddTraits(.isHeader)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 10) {
+                    ForEach(0 ..< TreintaLunas.porCielo, id: \.self) { i in
+                        Image(systemName: "moon.fill")
+                            .font(.system(size: 26, weight: .bold))
+                            .foregroundStyle(i < encendidas ? Paleta.sun : Paleta.night2)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                }
+                .frame(maxWidth: 420)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(L("lunas.cuenta").replacingOccurrences(of: "{a}", with: "\(encendidas)"))
+                Text(verbatim: L("lunas.nota"))
+                    .font(.nunito(17, .semi, relativoA: .body))
+                    .foregroundStyle(Paleta.moonMuted)
+                    .multilineTextAlignment(.center)
+                BotonPildora(L("mobile.done")) { cerrar() }
+            }
+            .padding(28)
+        }
+        .presentationDetents([.medium, .large])
+    }
+}

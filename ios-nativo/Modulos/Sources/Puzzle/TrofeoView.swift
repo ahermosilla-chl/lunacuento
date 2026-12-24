@@ -4,10 +4,9 @@ import SwiftUI
 import UIKit
 
 /// Celebración del Puzzle (~6 s): cielo con rayos girando, el trofeo se arma en 5 partes que vuelan desde los
-/// bordes, pulso con estrella girando, confeti y "¡Lo lograste, {nombre}!". Tocar acelera la secuencia.
+/// bordes, pulso con estrella girando, confeti y "¡Lo lograste!". Tocar acelera la secuencia.
 /// Con "Reducir movimiento": sin vuelos ni confeti; el trofeo aparece con fundido, mismos sonidos y botones.
 struct TrofeoView: View {
-    let nombre: String
     let otraVez: () -> Void
     let volver: () -> Void
 
@@ -38,7 +37,7 @@ struct TrofeoView: View {
                     .scaleEffect(pulso ? 1.12 : 1)
                     .overlay { RafagaEstrellas(disparo: chispas).frame(width: 360, height: 360) }
                 if textoVisible {
-                    Text(verbatim: L("puzzle.lograsteNombre").replacingOccurrences(of: "{n}", with: nombre))
+                    Text(verbatim: L("puzzle.lograsteNombre"))
                         .font(.baloo(36, .negrita, relativoA: .largeTitle))
                         .foregroundStyle(Paleta.moonText)
                         .multilineTextAlignment(.center)

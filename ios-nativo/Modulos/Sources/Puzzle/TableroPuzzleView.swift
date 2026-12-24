@@ -58,12 +58,15 @@ struct TableroPuzzleView: View {
                 Text(verbatim: modelo.imagen.titulo[idioma])
                     .font(.baloo(20, .semi, relativoA: .title3))
                     .foregroundStyle(Paleta.ink)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: sustituir(L("puzzle.progreso"), ["c": "\(modelo.estado.colocadas)", "n": "\(modelo.estado.total)"]))
                     .font(.nunito(14, .negrita, relativoA: .subheadline))
                     .foregroundStyle(Paleta.muted)
                     .accessibilityLabel(sustituir(L("puzzle.progreso"), ["c": "\(modelo.estado.colocadas)", "n": "\(modelo.estado.total)"]))
             }
+            .layoutPriority(1)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 16)
@@ -188,15 +191,10 @@ struct TableroPuzzleView: View {
     // MARK: Celebración
 
     private var celebracion: some View {
-        TrofeoView(nombre: Self.nombreNino, otraVez: { withAnimation(movimiento) { modelo.reiniciar() } }, volver: { cerrar() })
+        TrofeoView(otraVez: { withAnimation(movimiento) { modelo.reiniciar() } }, volver: { cerrar() })
             .transition(.opacity)
     }
 
-    /// Nombre del niño (el que se guarda en el Inicio) o el de por defecto.
-    static var nombreNino: String {
-        let guardado = UserDefaults.standard.string(forKey: "nombre")?.trimmingCharacters(in: .whitespaces) ?? ""
-        return guardado.isEmpty ? Biblioteca.catalogo.nombrePorDefecto[Idioma.actual] : guardado
-    }
 }
 
 /// Una pieza que se arrastra. La posición del gesto vive en su propio `@State`: mientras el dedo

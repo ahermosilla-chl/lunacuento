@@ -65,15 +65,7 @@ public struct PuzzleRaizView: View {
     // MARK: Partes
 
     private var cabecera: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: L("puzzle.titulo"))
-                .font(.baloo(34, .negrita, relativoA: .largeTitle))
-                .foregroundStyle(Paleta.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text(verbatim: L("puzzle.subtitulo"))
-                .font(.nunito(16, .semi, relativoA: .body))
-                .foregroundStyle(Paleta.muted)
-        }
+        CabeceraSeccion(L("puzzle.titulo"), subtitulo: L("puzzle.subtitulo"), volver: L("reader.back"))
     }
 
     private var selectorDificultad: some View {

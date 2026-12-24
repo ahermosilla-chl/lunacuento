@@ -4,7 +4,6 @@ import SwiftUI
 
 /// Mi biblioteca: sigue leyendo, favoritos y leídos, con portadas grandes. Todo se guarda solo en el dispositivo.
 struct MiBibliotecaView: View {
-    let nombre: String
     let alCerrar: () -> Void
 
     @State private var ruta: [String] = []
@@ -60,7 +59,9 @@ struct MiBibliotecaView: View {
                     .accessibilityLabel(L("reader.close"))
                 }
             }
-            .destinoLector(nombre: nombre, espacio: espacio)
+            .navigationDestination(for: String.self) { id in
+                if let cuento = Biblioteca.cuento(id: id) { LectorDestino(cuento: cuento, espacio: espacio, alPintar: nil) }
+            }
             .onAppear(perform: cargar)
             .onChange(of: ruta) { _, nueva in if nueva.isEmpty { cargar() } }
         }

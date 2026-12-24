@@ -63,15 +63,9 @@ public struct DibujoRaizView: View {
     }
 
     private var cabecera: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: T("¡A dibujar!", "Let's draw!"))
-                .font(.baloo(34, .negrita, relativoA: .largeTitle))
-                .foregroundStyle(Paleta.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text(verbatim: T("Pinta con el dedo o el lápiz", "Paint with your finger or pencil"))
-                .font(.nunito(16, .semi, relativoA: .body))
-                .foregroundStyle(Paleta.muted)
-        }
+        CabeceraSeccion(T("¡A dibujar!", "Let's draw!"),
+                        subtitulo: T("Pinta con el dedo o el lápiz", "Paint with your finger or pencil"),
+                        volver: T("Volver", "Back"))
     }
 
     private var modos: some View {
