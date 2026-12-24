@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 @testable import Diseno
 
@@ -210,24 +211,61 @@ extension DisenoTests {
 
 /// Pistas grabadas: qué suena según la sección, el modo dormir y la pista elegida.
 extension DisenoTests {
-    func testFuenteDeMusicaSegunSeccionDormirYEleccion() {
+    func testFuenteDeMusicaSegunAmbitoHoraNanaYEleccion() {
         let todas: (FuenteMusica) -> Bool = { _ in true }
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: false, hay: todas), .pista(.juguetona))
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: todas), .pista(.cuentos))
-        XCTAssertEqual(FuenteMusica.elegir(dormir: true, lector: true, hay: todas), .pista(.arrullo), "dormir por defecto = Arrullo")
-        XCTAssertEqual(FuenteMusica.elegir(dormir: true, lector: true, elegida: .bosque, hay: todas), .pista(.bosque))
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, elegida: .nubes, hay: todas), .pista(.nubes))
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: false, elegida: .nubes, hay: todas), .pista(.juguetona), "fuera del lector, juguetona")
-        XCTAssertEqual(FuenteMusica.elegir(dormir: false, lector: true, hay: { _ in false }), .sintetica)
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .inicio, noche: false, nana: false, hay: todas), .pista(.inicio))
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .lector, noche: false, nana: false, hay: todas), .pista(.cuentoDia))
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .lector, noche: true, nana: false, hay: todas), .pista(.cuentoNoche))
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .lector, noche: false, nana: false, fin: true, hay: todas), .pista(.tema),
+                       "fin del cuento de día: el tema")
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .lector, noche: true, nana: true, fin: true, hay: todas), .pista(.nana),
+                       "la nana manda")
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .jugar, noche: true, nana: false, hay: todas), .pista(.juguetona))
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .jugar, noche: false, nana: false, elegida: .bosque, hay: todas), .pista(.bosque))
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .jugar, noche: false, nana: false, elegida: .nana, hay: todas), .pista(.juguetona),
+                       "en Jugar solo valen las pistas de Jugar")
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .inicio, noche: false, nana: false, elegida: .aventura, hay: todas), .pista(.inicio),
+                       "la pista de Jugar no suena fuera de Jugar")
+        XCTAssertEqual(FuenteMusica.elegir(ambito: .lector, noche: false, nana: false, hay: { _ in false }), .sintetica)
     }
 
-    func testLasSeisPistasEstanEnElPaquete() {
-        XCTAssertEqual(PistaMusica.allCases.count, 6)
+    func testLaNocheVaDeLas19ALas659() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "America/Santiago")!
+        func hora(_ h: Int, _ m: Int = 0) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: 20, hour: h, minute: m))! }
+        XCTAssertTrue(HoraNoche.es(hora(19), calendario: cal))
+        XCTAssertTrue(HoraNoche.es(hora(23, 30), calendario: cal))
+        XCTAssertTrue(HoraNoche.es(hora(6, 59), calendario: cal))
+        XCTAssertFalse(HoraNoche.es(hora(7), calendario: cal))
+        XCTAssertFalse(HoraNoche.es(hora(18, 59), calendario: cal))
+    }
+
+    /// Las ocho pistas están en el paquete; los bucles nuevos cumplen el largo mínimo (90 s; 150 s cuento y nana).
+    func testLasPistasEstanEnElPaqueteYCumplenElLargoMinimo() throws {
+        XCTAssertEqual(PistaMusica.allCases.count, 8)
+        XCTAssertEqual(PistaMusica.deJugar, [.juguetona, .bosque, .aventura])
+        let minimos: [PistaMusica: Double] = [.inicio: 90, .cuentoDia: 150, .cuentoNoche: 150, .nana: 150, .tema: 60]
         for p in PistaMusica.allCases {
-            XCTAssertNotNil(MusicaFondo.url(p), p.archivo)
+            let url = try XCTUnwrap(MusicaFondo.url(p), p.archivo)
             XCTAssertFalse(p.nombre.es.isEmpty)
             XCTAssertFalse(p.nombre.en.isEmpty)
+            XCTAssertGreaterThan(p.ganancia, 0)
+            if let minimo = minimos[p] {
+                let archivo = try AVAudioFile(forReading: url)
+                let segundos = Double(archivo.length) / archivo.fileFormat.sampleRate
+                XCTAssertGreaterThanOrEqual(segundos, minimo, p.archivo)
+            }
         }
+        for retirada in ["musica_cuentos", "musica_arrullo", "musica_nubes"] {
+            XCTAssertNil(ArchivosSonido.urlArchivo(retirada), retirada)
+        }
+    }
+
+    /// La música nunca tapa la voz: bajo el narrador queda a menos de un cuarto, y vuelve más lento de lo que baja.
+    func testLaMusicaBajaSuaveBajoLaVoz() {
+        XCTAssertLessThanOrEqual(MusicaFondo.factorDucking, 0.25)
+        XCTAssertGreaterThanOrEqual(MusicaFondo.bajadaDucking, 0.4)
+        XCTAssertGreaterThan(MusicaFondo.subidaDucking, MusicaFondo.bajadaDucking)
     }
 
     func testLaPistaElegidaSePersiste() {

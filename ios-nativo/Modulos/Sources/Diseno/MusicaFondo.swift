@@ -206,9 +206,13 @@ public enum MusicaFondo {
     }
 
     /// Volumen base (0…1) y factores de modo dormir y de ducking mientras habla el narrador.
-    public static let nivelBase: Float = 0.3
-    public static let factorDormir: Float = 0.5
-    public static let factorDucking: Float = 0.12
+    /// Las pistas están igualadas a −21 LUFS (`ganancia` corrige las que no): 0,75 las deja de fondo.
+    public static let nivelBase: Float = 0.75
+    public static let factorDormir: Float = 0.7
+    public static let factorDucking: Float = 0.2
+    /// La música baja en `bajadaDucking` s cuando empieza la voz y vuelve en `subidaDucking` s: sin golpes.
+    public static let bajadaDucking: Double = 0.6
+    public static let subidaDucking: Double = 1.8
 
     /// Nivel final del volumen según el modo. Puro (se prueba sin audio).
     public static func nivel(dormir: Bool, narrando: Bool) -> Float {
@@ -257,16 +261,49 @@ public enum MusicaFondo {
         MotorMusica.compartido.seccion = s
     }
 
-    /// En el lector suenan los bucles de cuentos; fuera, los juguetones (con fundido entre ambos).
-    public static func lector(_ activo: Bool) {
+    /// Cambia de ámbito (inicio, cuento o jugar) con fundido entre las pistas.
+    public static func ambito(_ a: AmbitoMusica) {
         guard !sinMotor else { return }
-        MotorMusica.compartido.lector = activo
+        MotorMusica.compartido.ambito = a
+    }
+
+    /// Al abrir un cuento: decide si suena el cuento de día o el de noche (según la hora).
+    public static func cuentoDeNoche(_ noche: Bool) {
+        guard !sinMotor else { return }
+        MotorMusica.compartido.noche = noche
+    }
+
+    /// Fin del cuento (de día): suena el tema de Lunacuento hasta que se elige qué sigue.
+    public static func finDeCuento(_ activo: Bool) {
+        guard !sinMotor else { return }
+        MotorMusica.compartido.fin = activo
+    }
+
+    /// Modo dormir: mientras la voz lee no hay música (`true`); al terminar el cuento entra la nana.
+    public static func callar(_ activo: Bool, duracion: Double = 1.2) {
+        guard !sinMotor else { return }
+        MotorMusica.compartido.callada = activo
+        MotorMusica.compartido.aplicarNivel(duracion: duracion)
+    }
+
+    /// La nana del modo dormir (entra despacio). Suena aunque la música esté apagada en Ajustes: es parte
+    /// de dormir, no música de fondo.
+    public static func nana(_ activa: Bool) {
+        guard !sinMotor else { return }
+        let motor = MotorMusica.compartido
+        motor.nana = activa
+        if activa {
+            motor.callada = false
+            motor.iniciar()
+            motor.aplicarNivel(duracion: 4)
+        } else if !activada {
+            motor.detener()
+        }
     }
 
     static let clavePista = "lc_music_track"
 
-    /// Pista elegida por el niño para el lector y la noche de cuentos (nil = automática). Se guarda y se
-    /// aplica al momento con fundido, sin cortar el bucle ni la lista.
+    /// Pista elegida en Ajustes para Jugar (nil = Juguetona). Se guarda y se aplica al momento con fundido.
     public static var pistaElegida: PistaMusica? {
         get { defaults.string(forKey: clavePista).flatMap(PistaMusica.init(rawValue:)) }
         set {
@@ -290,7 +327,7 @@ public enum MusicaFondo {
     /// URL de una pista en el paquete.
     public static func url(_ pista: PistaMusica) -> URL? { ArchivosSonido.urlArchivo(pista.archivo) }
 
-    /// Noche de cuentos: la música sigue con la pantalla bloqueada (no se pausa en segundo plano).
+    /// Modo dormir: la nana sigue con la pantalla bloqueada (no se pausa en segundo plano).
     public static func mantenerEnFondo(_ activo: Bool) {
         guard !sinMotor else { return }
         MotorMusica.compartido.mantenerEnFondo = activo
@@ -314,35 +351,73 @@ public enum MusicaFondo {
     public static func ducking(_ activo: Bool) {
         guard !sinMotor else { return }
         MotorMusica.compartido.narrando = activo
-        MotorMusica.compartido.aplicarNivel(duracion: 0.4)
+        MotorMusica.compartido.aplicarNivel(duracion: activo ? bajadaDucking : subidaDucking)
     }
 }
 
 /// Las 6 pistas grabadas que el niño puede elegir (en bucle continuo, `Resources/Sonidos/musica_<id>.m4a`).
+/// Dónde está el niño: decide qué pista suena.
+public enum AmbitoMusica: String, Sendable {
+    /// Inicio, estante y pintar: la música de inicio.
+    case inicio
+    /// Dentro de un cuento: cuento de día o cuento de noche.
+    case lector
+    /// Jugar (puzzle y juegos): la pista de Jugar elegida en Ajustes.
+    case jugar
+}
+
+/// Pistas grabadas de la 1.3. Las cinco primeras comparten la melodía de Lunacuento (caja de música,
+/// celesta y piano suave); las tres últimas son las de Jugar, que vienen de la 1.2.
 public enum PistaMusica: String, CaseIterable, Identifiable, Sendable {
-    case juguetona, cuentos, arrullo, bosque, nubes, aventura
+    case tema, inicio, cuentoDia, cuentoNoche, nana, juguetona, bosque, aventura
 
     public var id: String { rawValue }
-    public var archivo: String { "musica_\(rawValue)" }
+    public var archivo: String {
+        switch self {
+        case .tema: return "tema_lunacuento"
+        case .cuentoDia: return "musica_cuento_dia"
+        case .cuentoNoche: return "musica_cuento_noche"
+        default: return "musica_\(rawValue)"
+        }
+    }
+
+    /// Ganancia que iguala la sonoridad de la pista con las demás (todas a −21 LUFS integrados, medidos).
+    /// Las de Jugar vienen de la 1.2 más fuertes (−13,4 / −14,4 / −16,1 LUFS); la de noche, rala, quedó en −23,2.
+    public var ganancia: Float {
+        switch self {
+        case .juguetona: return 0.42
+        case .bosque: return 0.47
+        case .aventura: return 0.57
+        case .cuentoNoche: return 1.29
+        default: return 1
+        }
+    }
+
+    /// Las que se pueden elegir en Ajustes para Jugar.
+    public static let deJugar: [PistaMusica] = [.juguetona, .bosque, .aventura]
 
     public var nombre: (es: String, en: String) {
         switch self {
+        case .tema: return ("Tema de Lunacuento", "Lunacuento theme")
+        case .inicio: return ("Inicio", "Home")
+        case .cuentoDia: return ("Cuento de día", "Daytime story")
+        case .cuentoNoche: return ("Cuento de noche", "Night-time story")
+        case .nana: return ("Nana", "Lullaby")
         case .juguetona: return ("Juguetona", "Playful")
-        case .cuentos: return ("Cuentos", "Stories")
-        case .arrullo: return ("Arrullo", "Lullaby")
         case .bosque: return ("Bosque", "Forest")
-        case .nubes: return ("Nubes", "Clouds")
         case .aventura: return ("Aventura", "Adventure")
         }
     }
 
     public var simbolo: String {
         switch self {
+        case .tema: return "music.note"
+        case .inicio: return "house.fill"
+        case .cuentoDia: return "sun.max.fill"
+        case .cuentoNoche: return "moon.stars.fill"
+        case .nana: return "moon.zzz.fill"
         case .juguetona: return "sparkles"
-        case .cuentos: return "book.fill"
-        case .arrullo: return "moon.zzz.fill"
         case .bosque: return "leaf.fill"
-        case .nubes: return "cloud.fill"
         case .aventura: return "map.fill"
         }
     }
@@ -361,18 +436,32 @@ enum FuenteMusica: Hashable {
         return nil
     }
 
-    /// Pura. Fuera del lector: Juguetona. En el lector: la pista elegida por el niño; si no eligió,
-    /// Cuentos (y Arrullo en modo dormir). Si falta el archivo, la sintetizada suave.
-    static func elegir(dormir: Bool, lector: Bool, elegida: PistaMusica? = nil, hay: (FuenteMusica) -> Bool) -> FuenteMusica {
+    /// Pura. La nana manda (modo dormir, al terminar el cuento). Inicio: música de inicio. Cuento: de día
+    /// o de noche según la hora. Jugar: la pista elegida en Ajustes (Juguetona si no eligió).
+    /// Si falta el archivo, la sintetizada suave.
+    static func elegir(ambito: AmbitoMusica, noche: Bool, nana: Bool, fin: Bool = false, elegida: PistaMusica? = nil,
+                       hay: (FuenteMusica) -> Bool) -> FuenteMusica {
         let deseada: PistaMusica
-        if !lector && !dormir {
-            deseada = .juguetona
-        } else if let e = elegida {
-            deseada = e
+        if nana {
+            deseada = .nana
+        } else if fin, ambito == .lector {
+            deseada = .tema // fin del cuento, de día: el tema de Lunacuento
         } else {
-            deseada = dormir ? .arrullo : .cuentos
+            switch ambito {
+            case .inicio: deseada = .inicio
+            case .lector: deseada = noche ? .cuentoNoche : .cuentoDia
+            case .jugar: deseada = elegida.flatMap { PistaMusica.deJugar.contains($0) ? $0 : nil } ?? .juguetona
+            }
         }
         return hay(.pista(deseada)) ? .pista(deseada) : .sintetica
+    }
+}
+
+/// ¿Es de noche para la música del cuento? De 19:00 a 6:59. Pura.
+public enum HoraNoche {
+    public static func es(_ fecha: Date = Date(), calendario: Calendar = .current) -> Bool {
+        let h = calendario.component(.hour, from: fecha)
+        return h >= 19 || h < 7
     }
 }
 
@@ -382,8 +471,13 @@ final class MotorMusica {
     static let compartido = MotorMusica()
 
     var seccion: SeccionMusical = .calida
-    var dormir = false { didSet { if dormir != oldValue { cambiarFuente() } } }
-    var lector = false { didSet { if lector != oldValue { cambiarFuente() } } }
+    var dormir = false
+    var ambito: AmbitoMusica = .inicio { didSet { if ambito != oldValue { cambiarFuente() } } }
+    var noche = false { didSet { if noche != oldValue { cambiarFuente() } } }
+    var nana = false { didSet { if nana != oldValue { cambiarFuente() } } }
+    var fin = false { didSet { if fin != oldValue { cambiarFuente() } } }
+    /// Modo dormir mientras lee la voz: la música queda en silencio.
+    var callada = false
     var narrando = false
     var atenuacion: Float = 1
     /// Pista que suena unos segundos como vista previa (al tocarla en el selector fuera del lector).
@@ -471,7 +565,7 @@ final class MotorMusica {
 
     private func elegirFuente() -> FuenteMusica {
         if let p = vistaPrevia, archivosBucle[.pista(p)] != nil { return .pista(p) }
-        return FuenteMusica.elegir(dormir: dormir, lector: lector, elegida: MusicaFondo.pistaElegida) { archivosBucle[$0] != nil }
+        return FuenteMusica.elegir(ambito: ambito, noche: noche, nana: nana, fin: fin, elegida: MusicaFondo.pistaElegida) { archivosBucle[$0] != nil }
     }
 
     /// Empieza la música. Si ya suena (motor corriendo, sin pausa ni fallo) no hace nada: llamarla otra vez
@@ -508,7 +602,11 @@ final class MotorMusica {
         atenuacion = 1
         seccion = .calida
         dormir = false
-        lector = false
+        ambito = .inicio
+        noche = false
+        nana = false
+        fin = false
+        callada = false
         vistaPrevia = nil
         motor.stop()
         fuente = elegirFuente()
@@ -653,7 +751,7 @@ final class MotorMusica {
             for (f, n) in self.nodosBucle where f != activa {
                 n.stop()
                 self.buclesSonando.remove(f)
-                self.buffersBucle[f] = nil // ~23 MB por pista: solo se guarda la que suena
+                self.buffersBucle[f] = nil // ~26 MB por pista de 150 s: solo se guarda la que suena
             }
             if activa != .sintetica { self.generacion += 1; self.nodo.stop() }
         }
@@ -661,13 +759,13 @@ final class MotorMusica {
 
     private func volumen(_ f: FuenteMusica, _ v: Float) {
         niveles[f] = v
-        if f == .sintetica { nodo.volume = v } else { nodosBucle[f]?.volume = v }
+        if case let .pista(p) = f { nodosBucle[f]?.volume = v * p.ganancia } else { nodo.volume = v }
     }
 
     /// Funde todas las fuentes: `activa` al nivel de la música (nunca menos de 0,01), el resto a 0.
     private func fundirTodo(a activa: FuenteMusica?, duracion: Double, alTerminar: (() -> Void)? = nil) {
         temporizador?.invalidate()
-        let meta = max(0.01 * atenuacion, MusicaFondo.nivel(dormir: dormir, narrando: narrando) * atenuacion)
+        let meta = callada ? 0 : max(0.01 * atenuacion, MusicaFondo.nivel(dormir: dormir, narrando: narrando) * atenuacion)
         let inicio = niveles
         let pasos = max(1, Int(duracion / 0.03))
         var k = 0
@@ -723,49 +821,6 @@ final class MotorMusica {
                 }
             }
         }
-    }
-}
-
-/// Selector de música: "Automática" y las 6 pistas, con su nombre ES/EN. Tocar una la elige (se guarda) y
-/// la hace sonar: en el lector queda puesta; fuera, suena unos segundos como vista previa.
-public struct MenuPistas: View {
-    @AppStorage(MusicaFondo.clavePista) private var guardada = ""
-    private let sobreNoche: Bool
-    private let enLector: Bool
-
-    public init(sobreNoche: Bool = true, enLector: Bool) {
-        self.sobreNoche = sobreNoche
-        self.enLector = enLector
-    }
-
-    static var ingles: Bool { Bundle.main.preferredLocalizations.first?.hasPrefix("en") ?? false }
-    static func nombre(_ p: PistaMusica) -> String { ingles ? p.nombre.en : p.nombre.es }
-
-    public var body: some View {
-        Menu {
-            Button {
-                MusicaFondo.pistaElegida = nil
-                guardada = ""
-            } label: {
-                Label(Self.ingles ? "Automatic" : "Automática", systemImage: guardada.isEmpty ? "checkmark" : "wand.and.stars")
-            }
-            ForEach(PistaMusica.allCases) { p in
-                Button {
-                    MusicaFondo.pistaElegida = p
-                    guardada = p.rawValue
-                    if !enLector { MusicaFondo.previsualizar(p) }
-                } label: {
-                    Label(Self.nombre(p), systemImage: guardada == p.rawValue ? "checkmark" : p.simbolo)
-                }
-            }
-        } label: {
-            Image(systemName: "music.note.list")
-                .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(sobreNoche ? Paleta.moonText : Paleta.violetInk)
-                .frame(width: 48, height: 48)
-                .background(Circle().fill(sobreNoche ? Paleta.night2 : Paleta.violetSoft))
-        }
-        .accessibilityLabel(Self.ingles ? "Choose music" : "Elegir música")
     }
 }
 
