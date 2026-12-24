@@ -60,7 +60,8 @@ struct PaginaTexto: View {
         ZStack {
             estilo.fondo
             VStack(spacing: 0) {
-                Text(atribuido)
+                textoIluminado
+                    .textRenderer(ResaltadoRedondeado(color: estilo.dormir ? Paleta.sun.opacity(0.4) : Paleta.sun))
                     .font(.balooFija(tamano * estilo.escala))
                     .foregroundStyle(estilo.tinta)
                     .lineSpacing(tamano * 0.28)
@@ -76,13 +77,39 @@ struct PaginaTexto: View {
         }
     }
 
-    private var atribuido: AttributedString {
-        var base = AttributedString(texto)
-        if let ns = resaltado, let rango = Range<AttributedString.Index>(ns, in: base) {
-            base[rango].backgroundColor = estilo.dormir ? Paleta.sun.opacity(0.4) : Paleta.sun
-            base[rango].foregroundColor = estilo.dormir ? estilo.tinta : Paleta.sunInk
+    /// El texto partido en antes · palabra que suena · después. La palabra lleva una marca que
+    /// `ResaltadoRedondeado` pinta por detrás; el texto no cambia de tamaño ni de lugar al iluminarse.
+    private var textoIluminado: Text {
+        let (mostrado, rango) = Palabras.rayasUnidas(texto, rango: resaltado)
+        guard let ns = rango, let r = Range(ns, in: mostrado) else { return Text(verbatim: mostrado) }
+        let palabra = Text(verbatim: String(mostrado[r]))
+            .foregroundStyle(estilo.dormir ? estilo.tinta : Paleta.sunInk)
+            .customAttribute(MarcaResaltado())
+        return Text("\(Text(verbatim: String(mostrado[..<r.lowerBound])))\(palabra)\(Text(verbatim: String(mostrado[r.upperBound...])))")
+    }
+}
+
+/// Marca de la palabra que se está leyendo.
+struct MarcaResaltado: TextAttribute {}
+
+/// Pinta un fondo de esquinas redondeadas, con un poco de margen, detrás de la palabra marcada.
+/// Solo dibuja: no participa en el cálculo de líneas, así que el texto no se mueve.
+struct ResaltadoRedondeado: TextRenderer {
+    let color: Color
+
+    func draw(layout: Text.Layout, in contexto: inout GraphicsContext) {
+        for linea in layout {
+            var caja: CGRect?
+            for tramo in linea where tramo[MarcaResaltado.self] != nil {
+                caja = caja.map { $0.union(tramo.typographicBounds.rect) } ?? tramo.typographicBounds.rect
+            }
+            if let caja {
+                let alto = caja.height
+                let fondo = caja.insetBy(dx: -alto * 0.14, dy: alto * 0.06)
+                contexto.fill(Path(roundedRect: fondo, cornerRadius: alto * 0.24, style: .continuous), with: .color(color))
+            }
+            for tramo in linea { contexto.draw(tramo) }
         }
-        return base
     }
 }
 

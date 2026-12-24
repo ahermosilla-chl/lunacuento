@@ -178,4 +178,33 @@ extension LectorTests {
         XCTAssertEqual(t.volumen(ahora: inicio.addingTimeInterval(3600)), 0)
         XCTAssertTrue(t.haTerminado(ahora: inicio.addingTimeInterval(3600)))
     }
+
+    // MARK: Raya de diálogo unida a su palabra
+
+    func testLaRayaNoQuedaSueltaYElTextoVisibleNoCambia() {
+        let texto = "—Ella cuida a todos mientras duermen —susurró Lía—. Buenas noches."
+        let (mostrado, _) = Palabras.rayasUnidas(texto)
+        XCTAssertEqual(mostrado.replacingOccurrences(of: "\u{2060}", with: ""), texto)
+        XCTAssertTrue(mostrado.contains("—\u{2060}susurró"))
+        XCTAssertTrue(mostrado.contains("Lía\u{2060}—"))
+        XCTAssertTrue(mostrado.contains("duermen —"), "el espacio antes de la raya sigue siendo el punto de corte")
+        XCTAssertEqual(Palabras.rayasUnidas("Sin rayas.").texto, "Sin rayas.")
+    }
+
+    func testElResaltadoSigueALaMismaPalabraEnTodosLosCuentos() {
+        for cuento in Biblioteca.catalogo.cuentos {
+            for idioma in [Idioma.es, .en] {
+                for pagina in cuento.paginas {
+                    let texto = personalizar(pagina.texto[idioma], nombre: "Sofía")
+                    for r in Palabras.rangos(en: texto) {
+                        let (mostrado, nuevo) = Palabras.rayasUnidas(texto, rango: NSRange(r, in: texto))
+                        let rango = Range(try! XCTUnwrap(nuevo), in: mostrado)!
+                        XCTAssertEqual(mostrado[rango].replacingOccurrences(of: "\u{2060}", with: ""), String(texto[r]))
+                    }
+                    // Los tiempos de la narración se emparejan por orden con las palabras del texto original: no cambian.
+                    XCTAssertEqual(Palabras.rangos(en: Palabras.rayasUnidas(texto).texto).count, Palabras.rangos(en: texto).count)
+                }
+            }
+        }
+    }
 }
