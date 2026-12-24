@@ -10,7 +10,7 @@ lanzar() { # udid nombre-salida args...
   local UDID="$1" OUT="$2"; shift 2
   xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   xcrun simctl launch "$UDID" "$BUNDLE" "$@" -AppleLanguages "(es)" -AppleLocale es_CL >/dev/null
-  sleep 7
+  sleep 14
   xcrun simctl io "$UDID" screenshot --type=png "$SALIDA/$OUT.png"
 }
 
@@ -26,8 +26,12 @@ for TIPO in iphone ipad; do
   for MODO in light dark; do
     xcrun simctl ui "$UDID" appearance "$MODO"
     P="$TIPO-$MODO"
-    lanzar "$UDID" "$P-inicio" -pantalla inicio -progresoDemo "la-lampara-de-la-luna:2"
+    lanzar "$UDID" "$P-inicio" -pantalla inicio
     lanzar "$UDID" "$P-estante" -pantalla estante
+    # 1.3: Jugar, treinta lunas y Ajustes.
+    lanzar "$UDID" "$P-jugar" -pantalla jugar
+    lanzar "$UDID" "$P-lunas" -pantalla lunas
+    lanzar "$UDID" "$P-ajustes" -pantalla ajustes
     lanzar "$UDID" "$P-lector" -pantalla lector -pagina 1
     lanzar "$UDID" "$P-dormir" -pantalla dormir -pagina 1
     lanzar "$UDID" "$P-final" -pantalla final
@@ -42,7 +46,7 @@ for TIPO in iphone ipad; do
     lanzar "$UDID" "$P-biblioteca" -pantalla biblioteca -favoritos '("un-dia-gris","la-lampara-de-la-luna")' -leidos '("tilo-y-las-moras")'
     if [ "$TIPO" = "ipad" ]; then
       # Inicio horizontal real: la app dibuja un lienzo apaisado girado 90° y aquí se endereza el PNG.
-      lanzar "$UDID" "$P-inicio-horizontal" -pantalla inicio -progresoDemo "la-lampara-de-la-luna:2" -forzarHorizontal YES
+      lanzar "$UDID" "$P-inicio-horizontal" -pantalla inicio -forzarHorizontal YES
       sips -r 270 "$SALIDA/$P-inicio-horizontal.png" >/dev/null
       lanzar "$UDID" "$P-estante-horizontal" -pantalla estante -orientacion landscape
       lanzar "$UDID" "$P-lector-horizontal" -pantalla lector -pagina 1 -orientacion landscape

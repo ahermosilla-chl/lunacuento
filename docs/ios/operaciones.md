@@ -28,7 +28,17 @@ cd ios-nativo && ./scripts/mac-gate.sh
 Genera el proyecto, compila, corre las pruebas y abre el simulador en iPad Pro 13" con la app instalada para probar el gesto de pasar página.
 
 ## TestFlight
-En pausa hasta que exista Apple Developer. Ver `docs/ios/DECISIONES.md`.
+Lo sube el dueño desde su Mac, con la cuenta de Apple ID iniciada en Xcode. Para la **1.3 (6)**, desde la raíz del repo:
+
+```bash
+unset LUNACUENTO_BUILD
+```
+
+```bash
+LUNACUENTO_TESTFLIGHT=autorizado APPLE_TEAM_ID=N35DDQ394B ios-nativo/scripts/testflight.sh
+```
+
+El `unset` va antes para que el build sea el de `project.yml` (6) y no uno heredado de la terminal. Para revisar el archivo sin subir nada, añade `LUNACUENTO_SOLO_ARCHIVO=1`.
 
 ## Registro de builds
 | Fecha | Fase / commit | Resultado | Notas |
@@ -43,6 +53,7 @@ En pausa hasta que exista Apple Developer. Ver `docs/ios/DECISIONES.md`.
 | 2026-12-10 | 1.2 · PR #29 (uso sin leer) | gate local OK | fondos decorados, manito, nombres e instrucciones hablados |
 | 2026-12-10 | 1.2 · PR #32–#36 (compra única, enlaces legales, voz "Puzle", build 5 sin regla de la 1.0, `.storekit` USA) | gate local OK (`compras,app` y módulos tocados) | acceso completo solo por la compra `lunacuento_completo` |
 | 2026-12-11 | **1.2 (5) · `fe7e247`, etiqueta `v1.2-build5`** | **aprobada por Apple y publicada el 11-dic-2026** | primera versión pública (la 1.0 de pago se retiró de revisión sin venderse). Ficha: https://apps.apple.com/cl/app/lunacuento/id6845275845 |
+| 2026-12-24 | **1.3 (6)** · rama `claude/lunacuento-ios-1.3` | gate local y CI: ver la nota del PR | Nico, inicio a pantalla completa, sin pestañas, modo dormir con nana y treinta lunas, música nueva. **Sin subir a TestFlight ni enviar a revisión** |
 
 ### Notas de la 1.2
 

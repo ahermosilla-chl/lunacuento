@@ -196,3 +196,38 @@ Una entrada por decisión, agrupada por fase. Si algo "raro" del código tiene u
 - **Primer arranque.** Se quitó la espera de 2 s sin candados (`EstadoAcceso.pendiente`), que solo existía para quien venía de la 1.0. Sin decisión guardada, la app arranca en gratis. Quien ya compró y reinstala ve candados solo hasta que `currentEntitlements` responde, que es local y tarda un instante.
 - **En el iPhone.** Instalada con `iphone.sh` (sin Xcode), la app no usa el `.storekit` y muestra "no disponible" hasta que exista el producto en App Store Connect. Para comprar en local: Xcode → Run.
 
+
+## Versión 1.3 (diciembre 2026): "YouTube lo despierta; Lunacuento lo duerme"
+
+Encargo final del dueño (24-dic-2026). Todo se decide con esa frase: menos opciones, menos estímulo, un camino corto hasta "se durmió".
+
+### Nico, el personaje
+- El niño de los 10 cuentos se llama **Nico** en ES y EN. Se eligió tratarlo como niño (en inglés *he/his*); los textos que usaban giros neutros para servir a cualquier nombre se dejaron como estaban salvo donde sonaban raros.
+- **Ya no hay nombre del niño**: sin pregunta, sin lápiz, sin saludos con nombre, sin `{n}` en cuentos, juegos ni interfaz. `personalizar`, `nombreGrabado` y el filtro "solo suena si el nombre es Emilia/Emma" se eliminaron. La clave `nombre` de quien venía de la 1.2 **no se borra ni se lee**: compra, progreso, favoritos y dibujos quedan igual (prueba `testActualizarDesdeLa12ConNombreYCompraConservaTodo`).
+- **Voz**: los cuentos solo usan la narración grabada (Lizy en ES, Deena en EN). Se quitó `AVSpeechSynthesizer` del lector: sin grabación, el narrador no habla. De 120 páginas: 83 regrabadas enteras, 25 con la frase nueva empalmada en una pausa y 12 sin cambios (`ios-nativo/scripts/voz_nico.py`). Se regrabó la página entera cuando lleva carácter (Lía susurra, el dragón bosteza) o cuando cambiaba más de la mitad.
+- "Texto igual al audio" se comprueba con la alineación que devuelve la API (palabra por palabra, en orden, contra el texto de `cuentos.json`). **No se transcribió el audio final** con otro motor.
+
+### Pantallas
+- **Sin barra de pestañas.** Inicio = portada a pantalla completa con un botón "Escuchar"; deslizar cambia de cuento (solo los abiertos). Tres accesos: Cuentos (estante), Pintar y Jugar, cada uno a pantalla completa con botón de volver (`CabeceraSeccion`, `EnvironmentValues.cerrarSeccion`).
+- **Estante sin filtros.** Abiertos arriba; los de pago a color con un candado (`lock.fill`, no la luna) y **un solo** botón "Para adultos" → portón → compra. Tocar un libro cerrado solo lo sacude.
+- **Lector**: la narración empieza sola (salvo con VoiceOver, para que no hablen dos voces). Arriba solo volver y la luna. Se eliminó la "Noche de cuentos" automática y toda reproducción encadenada.
+- **Fin del cuento** (de día): portada del siguiente a un toque, Pintar y Otra vez. Sin cuenta regresiva. De noche: solo "Buenas noches" y la luna.
+- **Jugar** agrupa Puzzle, Memorice, Letras, Mates y Comprensión. **Músicas, Sonidos para dormir y Mi biblioteca** pasaron a Ajustes (tras el portón).
+- **Juegos**: las fichas `animal-*` e `item-*` tenían fondo crema dentro del JPG (se veían como recuadros beige). `scripts/fondo_blanco.py` las lleva a blanco con un balance de blancos local (no se generó ninguna imagen). Mates cuenta manzanas, bananas, zanahorias y pelotas ilustradas en vez de dibujos planos; las tarjetas de Jugar usan ilustraciones del paquete.
+- Portadas a 1344 px donde había original (6 de 10) para que el inicio a pantalla completa no se vea blando; las otras 4 solo existen a 672 px.
+
+### Dormir
+- **La luna = modo dormir de un toque**: baja el brillo (máx. 25 %), voz más lenta, **sin música bajo la voz**; al terminar el cuento entra la nana (10/20/30 min, 20 por defecto, en Ajustes), a los 12 s de "Buenas noches" la pantalla de la app queda en negro con brillo 0 y se libera el bloqueo automático: el teléfono se bloquea solo y el audio sigue (`UIBackgroundModes: audio`).
+- **Pantalla bloqueada**: `ReproduccionRemota` publica título y play/pausa (`MPNowPlayingInfoCenter`, `MPRemoteCommandCenter`). Si la app pasa a segundo plano el brillo vuelve al del usuario.
+- **Treinta lunas** (`TreintaLunas`, clave `lc_lunas`): cada noche con un cuento terminado en modo dormir enciende una luna (la madrugada hasta las 6:00 cuenta como la noche anterior). Sin rachas, sin avisos, sin notificaciones; al llegar a 30 empieza otro cielo. Solo `UserDefaults`. "Borrar progreso" las borra.
+
+### Música (ElevenLabs, licencia revisada por el dueño)
+- Identidad: un motivo corto de caja de música, celesta y piano suave que se repite en todas las piezas nuevas: `tema_lunacuento` (fin del cuento de día y video de la tienda), `musica_inicio`, `musica_cuento_dia`, `musica_cuento_noche` (19:00–6:59) y `musica_nana`.
+- Bucles: inicio 91,6 s; cuento de día 157,7 s; cuento de noche 152,0 s; nana 154,3 s. El punto de unión se busca por correlación y se funde (`scripts/musica_13.py`).
+- Volumen igualado a −21 LUFS (mono, AAC 80 kbps). La de noche quedó en −23,2 por techo de pico y se compensa en código (`PistaMusica.ganancia` 1,29). Nana nueva: LRA 3,0 LU (tope pedido: 6).
+- Bajo la voz la música baja a ≤25 % con rampa y vuelve más lento de lo que baja.
+- De las 6 pistas de la 1.2 se conservan 3 para Jugar (juguetona, bosque, aventura; ganancia igualada en código) y se retiraron 3 (cuentos, arrullo, nubes). **Las de Jugar duran 60 s**: no cumplen el mínimo de 90 s pedido para los bucles; se dejaron porque el encargo pide conservarlas y no quedaba presupuesto con margen para regenerarlas.
+
+### Límites respetados
+- ElevenLabs: 12.419 créditos de 15.000 (voz 3.029, música 9.390). La clave solo vive en la variable de entorno.
+- Sin imágenes generadas, anuncios, micrófono ni datos que salgan del dispositivo. Precio y parte gratis sin cambios. iOS 18.

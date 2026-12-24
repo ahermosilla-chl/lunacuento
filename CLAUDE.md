@@ -6,9 +6,11 @@
 >
 > **Publicada en la App Store el 11-dic-2026** (1.2 build 5, etiqueta `v1.2-build5`): https://apps.apple.com/cl/app/lunacuento/id6845275845. Disponible en 147 países, sin la UE ni China.
 >
+> **1.3 (build 6), lista para subir (24-dic-2026), sin publicar aún.** Idea central: *"YouTube lo despierta; Lunacuento lo duerme"*. El niño de los cuentos se llama **Nico** (ES y EN): la app **ya no pide ni usa el nombre del niño** y los cuentos se narran **solo con voz grabada**. Sin barra de pestañas: Inicio con portada a pantalla completa → Cuentos, Pintar, Jugar; estante sin filtros; la luna es el modo dormir (brillo bajo, cuento, nana, pantalla apagada, audio con el teléfono bloqueado) y cada noche leída enciende una de treinta lunas. Detalle en `docs/ios/DECISIONES.md` ("Versión 1.3").
+>
 > **Detalle del modelo:** Gratis: 2 primeros cuentos, Lluvia en Hora de dormir, Memorice fácil, Letras A–E, 1 puzzle por nivel, 3 láminas, Mates y Comprensión nivel 1; lo demás lleva candado suave → portón → pantalla de compra. El acceso completo viene solo de la compra (`Transaction.currentEntitlements`). La 1.0 de pago se retiró de revisión y nunca se vendió: la primera versión pública es la 1.2. El campo `premium` de `cuentos.json` sigue ignorado (manda el orden del estante). El producto y el precio en App Store Connect los gestiona el dueño. *(La 1.0 de pago se retiró de revisión antes de publicarse; no hay compradores anteriores.)*
 
-Web premium y bilingüe (español / inglés) de cuentos digitales para niños de 0 a 7 años. Cada cuento usa el nombre del niño o niña, se puede leer o escuchar con las palabras iluminándose, tiene modo dormir y un dibujo para colorear. Modelo vigente: **app gratis en la App Store** con una parte abierta para empezar y una **compra única no consumible, "Lunacuento completo" (US$4,99)**, que abre todo (ver la nota de arriba). La web es una **vitrina**: muestra la app, deja leer cuentos de muestra y lleva a la App Store; no cobra nada.
+Web premium y bilingüe (español / inglés) de cuentos digitales para niños de 0 a 7 años. Los cuentos los protagoniza Nico; cada uno se puede leer o escuchar con las palabras iluminándose, tiene modo dormir y un dibujo para colorear. Modelo vigente: **app gratis en la App Store** con una parte abierta para empezar y una **compra única no consumible, "Lunacuento completo" (US$4,99)**, que abre todo (ver la nota de arriba). La web es una **vitrina**: muestra la app, deja leer cuentos de muestra y lleva a la App Store; no cobra nada.
 
 Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 
@@ -40,7 +42,7 @@ Responde y comenta siempre en español. Los textos visibles van en ES y EN.
 1. **Web y lector** (prioridad): home vitrina, estante, lector-libro, colorear, planes (una sola tarjeta: "Gratis para empezar · Lunacuento completo US$4,99, pago único", con botón a la App Store, sin cobro en la web), selector ES/EN. Compatible con exportación estática.
 2. **App nativa iOS (SwiftUI)**, que reemplazó al plan con Capacitor (Capacitor y Android en pausa). Ver `docs/ios/ESPECIFICACION.md`. La 1.2 (build 5) está publicada: app gratis + compra única "Lunacuento completo" con StoreKit 2, candados suaves, portón para adultos, Restaurar compras y Compartir en familia.
 3. **Imágenes**: ilustraciones definitivas con la API de OpenAI, **siempre modelo `gpt-image-2`**, con una guía de estilo única para que todos los cuentos se vean de la misma familia aunque los personajes cambien. Se guardan como archivos locales.
-4. **Voz**: narración con ElevenLabs usando el endpoint con timestamps para iluminar palabra por palabra. Hasta entonces, `speechSynthesis` del navegador como respaldo. Audios locales.
+4. **Voz**: narración grabada con ElevenLabs (Lizy en ES, Deena en EN) con tiempos por palabra para iluminar el texto. En la app iOS los cuentos usan solo la voz grabada; la web conserva `speechSynthesis` del navegador como respaldo. Audios locales.
 5. **Contenido**: llegar a 10 cuentos para el lanzamiento.
 
 **No usar créditos de OpenAI ni ElevenLabs sin autorización explícita del dueño.** Hasta entonces solo se preparan los tipos de datos (`image`, `audio`); no se hacen llamadas de prueba ni de generación.
@@ -64,12 +66,12 @@ Cada fase en su propio PR, con commits pequeños. `npm run build` y `npm run lin
 - **Desktop**: doble página (ilustración izquierda, texto derecha). **Móvil**: una sola página tipo libro (ilustración arriba, texto abajo) que se pasa girando sobre el lomo izquierdo. Nunca un simple fade.
 - `touch-action: pan-y` en el libro para que el scroll vertical siga funcionando.
 - Lectura acompañada: el texto se divide en palabras y se ilumina la que se está narrando. Al terminar una página, pasa sola con la animación.
-- Modo dormir: papel oscuro y cálido, letra más grande, voz más lenta, temporizador de 10/20 min que termina en una pantalla "Buenas noches, {nombre}". Pedir `wakeLock` si está disponible.
+- Modo dormir: papel oscuro y cálido, letra más grande, voz más lenta, temporizador de 10/20 min que termina en una pantalla "Buenas noches" (sin nombre). Pedir `wakeLock` si está disponible.
 - Respetar `prefers-reduced-motion` (sin giros, cambio directo).
 
-### Personalización
-- `{n}` en los textos se reemplaza por el nombre ingresado en el hero (guardado en `localStorage`, con valor por defecto "Emilia"/"Emma").
-- Escribir los cuentos sin adjetivos con género referidos a `{n}` (sirve para niñas y niños).
+### Personaje (desde la 1.3)
+- El niño de los cuentos se llama **Nico**, en ES y EN. No hay `{n}` ni personalización: ni la app ni la web piden, guardan o muestran el nombre del niño.
+- No prometer "su nombre" en ningún texto de la app, la web o la tienda. Cuidar que Nico no se confunda con Teo, Beto o Tilo.
 
 ### Colorear
 - Un dibujo por cuento (más extras): tocar una zona la pinta con el color elegido (por píxeles en los dibujos generados, por zonas en el SVG de respaldo). Paleta grande y táctil, deshacer/rehacer, reiniciar con confirmación. Más adelante: descarga PDF.
@@ -104,11 +106,11 @@ Tokens (modo claro; el modo oscuro usa los mismos nombres en `globals.css`):
 ## Estructura de la experiencia
 
 - Navegación: **Inicio, Cuentos, Pintar, Mi biblioteca** (`/[lang]`, `/cuentos`, `/pintar`, `/biblioteca`). Header en escritorio/tablet, barra inferior en móvil, barra mínima en la app nativa. Páginas con `Shell`; el lector es pantalla completa sin navegación.
-- Inicio móvil (≤760 px): saludo "¡Hola, {n}!", dos accesos grandes ilustrados (`acceso-leer`, `acceso-pintar`), fila horizontal "Sigue leyendo" (solo con progreso), fila de portadas y barra inferior fija.
-- Inicio escritorio y tablet: **hero integrado** (`HeroStage`): "¡Elige un cuento! para {n}", filtros por tema y estante de portadas con volumen sobre la ilustración `hero-inicio` **a sangre completa** (`cover`, sin fundidos ni viñeta; alto ≈540–620 px; niño y zorro a la izquierda, castillo a la derecha; contenido centrado en vertical y empezando en `--stage-left`). Debajo: "Sigue leyendo" (solo con progreso), "Nuevos contenidos" (**solo si algún cuento tiene `isNew: true`**; hoy ninguno), miniaturas para pintar, planes y CTA final. No inventar novedades ni frases como "cuentos nuevos cada semana".
+- Inicio móvil (≤760 px): saludo "¡Hola!", dos accesos grandes ilustrados (`acceso-leer`, `acceso-pintar`), fila horizontal "Sigue leyendo" (solo con progreso), fila de portadas y barra inferior fija.
+- Inicio escritorio y tablet: **hero integrado** (`HeroStage`): "¡Elige un cuento!", filtros por tema y estante de portadas con volumen sobre la ilustración `hero-inicio` **a sangre completa** (`cover`, sin fundidos ni viñeta; alto ≈540–620 px; niño y zorro a la izquierda, castillo a la derecha; contenido centrado en vertical y empezando en `--stage-left`). Debajo: "Sigue leyendo" (solo con progreso), "Nuevos contenidos" (**solo si algún cuento tiene `isNew: true`**; hoy ninguno), miniaturas para pintar, planes y CTA final. No inventar novedades ni frases como "cuentos nuevos cada semana".
 - Taller de pintura (`/pintar`): dibujo grande al centro, paleta de círculos y barra de herramientas con íconos (pincel, relleno, goma, deshacer, rehacer; reiniciar y guardar arriba). Dos motores: **raster** (dibujos de línea generados, relleno **por píxeles** sobre zonas cerradas, `src/lib/raster-fill.ts`) y **SVG** (los 3 dibujos vectoriales de respaldo, por zonas). Un dibujo usa raster si su imagen está en el manifiesto. Exportar PNG solo en la web (en la app falta el plugin de compartir/archivos). Los dibujos raster no se pintan con teclado (los SVG sí). **No agregar botones que no funcionen.**
 - Mi biblioteca: sigue leyendo, favoritos, leídos y mis dibujos; estado vacío y esqueleto de carga.
-- Persistencia solo en `localStorage` del dispositivo: `lc_name` (nombre), `lc_library` (progreso, favoritos, leídos), `lc_paint` (dibujos pintados), `lc_lang`. Sin avatar, foto, campanita de notificaciones ni perfiles.
+- Persistencia solo en `localStorage` del dispositivo: `lc_library` (progreso, favoritos, leídos), `lc_paint` (dibujos pintados), `lc_lang`. Sin avatar, foto, campanita de notificaciones ni perfiles.
 - Ilustraciones definitivas: `docs/guia-ilustracion.md` (estilo único) y `scripts/generar-ilustraciones.mjs` (se ejecuta en la Mac del dueño con `OPENAI_API_KEY` del entorno, siempre `gpt-image-2`, tope de gasto 8 US$ con contador). Salen a `public/ilustraciones/` + `manifest.json`; la web usa el manifiesto y, si falta una imagen, el placeholder vectorial marcado `ILUSTRACION-PENDIENTE` (`grep -rn ILUSTRACION-PENDIENTE src`). **No generar imágenes ni audio sin autorización**; nunca guardar la clave en el repo.
 - Portón para adultos: en la app iOS, la compra, Restaurar compras, Ajustes y compartir dibujos van solo detrás del portón; sin enlaces externos ni publicidad en las vistas infantiles. La web no tiene compras (`NEXT_PUBLIC_MODO_PRUEBA` ya no existe).
 
@@ -120,7 +122,7 @@ Tokens (modo claro; el modo oscuro usa los mismos nombres en `globals.css`):
 
 ## Privacidad (contenido infantil)
 
-- De los niños solo se guarda el nombre y su actividad en la app (cuento por el que van, favoritos, dibujos pintados), y todo en el dispositivo (`localStorage`). Nada de fotos, avatares, edad exacta ni datos sensibles; nada sale del dispositivo.
+- De los niños solo se guarda su actividad en la app (cuento por el que van, favoritos, dibujos pintados, lunas encendidas); no se pide ni se guarda el nombre, y todo en el dispositivo (`localStorage`). Nada de fotos, avatares, edad exacta ni datos sensibles; nada sale del dispositivo.
 - La compra única la hace una persona adulta, tras el portón, con su cuenta de Apple; Apple la cobra y no vemos datos de pago. Se puede restaurar y compartir con la familia; los reembolsos los gestiona Apple. Sin anuncios ni trackers de terceros. La app solo se conecta con Apple para la compra.
 - Páginas de Privacidad y Términos enlazadas en el footer de la web y desde la pantalla de compra de la app.
 

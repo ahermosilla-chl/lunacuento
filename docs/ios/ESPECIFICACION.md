@@ -4,6 +4,13 @@ Lunacuento pasa a ser una app **nativa para iPhone y iPad**, ultra premium, con 
 
 Reglas que no cambian: nada de créditos de OpenAI ni ElevenLabs sin autorización explícita del dueño; responder en español; textos en ES y EN; sin trackers de terceros ni anuncios.
 
+> **Vigente desde la 1.3 (diciembre 2026).** Lo que sigue describe el plan original; donde choque, manda esto y `docs/ios/DECISIONES.md` ("Versión 1.3"):
+> - App gratis + compra única "Lunacuento completo" (StoreKit 2 en el módulo `Compras`), con candados suaves y portón para adultos.
+> - El niño de los cuentos se llama **Nico**. La app no pide ni usa el nombre del niño; no hay `{n}`.
+> - Los cuentos se narran solo con voz grabada (sin `AVSpeechSynthesizer`).
+> - Sin barra de pestañas: Inicio (portada a pantalla completa) → Cuentos, Pintar, Jugar. Estante sin filtros.
+> - Modo dormir = la luna: brillo bajo, cuento, nana y pantalla apagada; audio con el teléfono bloqueado; treinta lunas.
+
 ## Decisiones tomadas
 
 - SwiftUI nativa, app universal iPhone + iPad, mínimo iOS/iPadOS 18, Xcode más reciente. Bundle `com.lunacuento.app`.
