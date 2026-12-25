@@ -1,0 +1,8 @@
+# La web no usa nada de esto; sin la lista, la CLI sube miles de archivos de iOS y agota el límite diario.
+ios-nativo
+ios
+android
+docs
+node_modules
+.next
+out
